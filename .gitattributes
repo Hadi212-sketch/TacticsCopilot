@@ -1,0 +1,7 @@
+# Normalize text in the index and use LF for shared source and documentation.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

@@ -1,0 +1,66 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local secrets; keep sanitized example configuration trackable
+.env
+.env.*
+!.env.example
+!.env.*.example
+.secrets/
+secrets/
+credentials.json
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Notebook and IDE caches
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Downloaded weights and model caches (source code remains trackable)
+/models/weights/
+/models/checkpoints/
+/model_weights/
+/.huggingface/
+/.torch/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Local raw data; do not broadly ignore data, fixtures or evaluation outputs
+/data/raw/
+/data/statsbomb/
+/datasets/statsbomb/
+/statsbomb-data/
+/open-data/
+
+# Generated temporary data, runtime logs and evaluation tool caches
+/tmp/
+/temp/
+/data/tmp/
+/data/cache/
+/logs/
+*.log
+.deepeval/
+.DeepEval/
+.trulens/
+.promptfoo/cache/
