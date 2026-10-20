@@ -117,10 +117,18 @@ B action is therefore required even for an explicitly successful gain.
 | --- | --- |
 | B Interception (`10`) | Anchor at that action for `interception.outcome.id` 4 (Won) or 16 (Success In Play), plus B-control confirmation. Generic Success (15), absent or conflicting outcomes require review; lost/out outcomes cannot establish this anchor. |
 | B Ball Recovery (`2`) | Anchor if `ball_recovery.recovery_failure` is not true and `ball_recovery.offensive` is not true, plus confirmation. These optional true-only flags may be absent; malformed/null flags require review. Offensive recovery concerns a teammate's loss and does not itself establish A's loss. |
-| B Duel (`4`) / 50-50 (`33`) | Duel must be `duel.type.id=11` (Tackle), outcome 4 or 16. For raw `50_50.outcome.id`, allow 108 (Won) or 147 (Success To Team), plus confirmation. Aerial Lost, generic/unknown success and unresolved contested touches cannot automatically anchor a gain. |
+| B Duel (`4`) / 50-50 (`33`) | Duel must be `duel.type.id=11` (Tackle), outcome 4 or 16. For raw `50_50.outcome.id`, allow only 4 (Won) or 3 (Success To Team), plus B-control confirmation. Outcomes 1 (Lost) and 2 (Success To Opposition) are non-winning; missing, unrecognized or contradictory ID/name values require review and cannot silently qualify. Aerial Lost, generic/unknown success and unresolved contested touches cannot automatically anchor a gain. |
 | B one-touch gain Pass | `pass.type.id=64` (Interception) or 66 (Recovery), completed as above, plus next B control. These are observable touches, not inferred gains from labels. |
 | A incomplete Pass, Miscontrol, Dispossessed, incomplete Dribble or incomplete Receipt | These indicate a potential loss, not B control. Only as a fallback, anchor at the first confirmed B-control observation within 3 s: retain both loss and gain references. A incomplete pass is outcome 9, incomplete dribble/receipt outcome 9; intended recipient coordinates never become the anchor. |
 | Ordinary possession-number/team change without the above linkage | `REVIEW_ANCHOR`: do not declare a confirmed loss. Same-team possession-number changes are not candidate turnovers. |
+
+The pinned World Cup Open Data uses the actual 50/50 IDs above, verified in
+[final events](https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869685.json)
+and [semifinal events](https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869519.json);
+the previously cited Events v4.0.0 specification uses different 50/50 identifiers
+(108 Won, 147 Success To Team), which must not be used for this pinned dataset.
+This source-mapping correction to the unapproved v0.1 draft
+does not change the mandatory gain-confirmation or continuity requirements.
 
 In every route, require the latest qualifying A control within 5 s before g,
 with smaller index (equal timestamp permitted). If B was already demonstrably
