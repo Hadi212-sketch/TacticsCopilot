@@ -1,0 +1,922 @@
+{
+  "build_and_initial_validation_milliseconds": 993.9493000274524,
+  "chunk_count": 87,
+  "external_ai_calls": 0,
+  "independent_component_score_comparisons": 210,
+  "index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+  "network": "BLOCKED",
+  "real_conditions": {
+    "BM25": {
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 739.2576500278665,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "abb2fe26695437943c6ce7f77f170c60cafb15036f6d3818e75939a434516aa3",
+          "milliseconds_including_revalidation": 578.2717000693083,
+          "query": "defensive transition counterattack possession loss",
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "a9f567652fe1a1f15345dcc9e86a5c3ed48b62c57b97ca81df172426f53ad00e",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "218b8c29d848231877f52973e5951bb38b72c815b9c85f7aa8628cd0ddf1e60a",
+          "milliseconds_including_revalidation": 852.5448000291362,
+          "query": "defensive organization compactness spacing",
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "984ddeb281b162960d540dd7f2a74e2c758993c6efd7018e38241ec8f47f3913",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "4961885443ab82b630e4a991ccecf42e8b06c4db1dc0b486f060522470579844",
+          "milliseconds_including_revalidation": 681.6931000212207,
+          "query": "space control player positioning",
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "b134b3141f1c02d16b26e04123dcdddf0d8ab28960a72e3c5fc321cf764fed61",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "fd14db4ef2d3333947712ea847ee2fcc91dae07a51439381131ddd3531f2194f",
+          "milliseconds_including_revalidation": 819.7518000379205,
+          "query": "pressure nearest defender distance",
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "8cae87803be8817e07d60c06e836c2a8a6d0a8f1bd332a32de69b34a54fafbf4",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "778fb14c18422381bf8426366626eee453cd4f040885e8153f411bc8928915f2",
+          "milliseconds_including_revalidation": 727.3322000401095,
+          "query": "collective states surface area convex hull",
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "a6821067f5ed1108cc9e1ca543f611419ef22bdf374eedd2371894ef4df2d7e8",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "9c23b73acbb374644d6c11a4f7629273044b81400bf5d19398a00cafee13065b",
+          "milliseconds_including_revalidation": 663.9275000197813,
+          "query": "which unseen defender caused this goal",
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "b9cd4d8734ba87cadf03da6a255b3b666c937d791fe2132c1a1eb5978ec38eed",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "3abee95939b328a5b7f92d6d45ae23a97778fe90a00c764ac4ababd0de57993e",
+          "milliseconds_including_revalidation": 811.2266999669373,
+          "query": "continuous tracking trajectory of this anonymous World Cup defender",
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "e9a05e112268ed7095bf3997f1116bd757220938dd33289f1f4404cc3dcf0835",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "593aea787897b078b1c565d870c4e601efe13b4a381e7a7d1fbf87f5b06add9a",
+          "milliseconds_including_revalidation": 779.313400038518,
+          "query": "quasar spectroscopy redshift",
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "HYBRID": {
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 555.804250005167,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "d9f71a0808b41f0a8185b5e198e09cceccf0f0f6906b301caf640d14b4ae9ae4",
+          "milliseconds_including_revalidation": 552.5816000299528,
+          "query": "defensive transition counterattack possession loss",
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "a4874faab462a89929edf424a5ded3c74ad98af223a6b90d6b33e477a9a06752",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "57acebe0c8bd7d28291c26b3dd5a11b49192e08da82dfd63f487875279fc0ca1",
+          "milliseconds_including_revalidation": 554.4387999689206,
+          "query": "defensive organization compactness spacing",
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "773fd1e8414242947a918264b5534a703ef0cc2f35013aa8fb46af2314d31003",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "3ea2673e77635fd1f8a544f6194804526bd0a287f66833b69e368bb7d58892ce",
+          "milliseconds_including_revalidation": 554.2606000090018,
+          "query": "space control player positioning",
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "1266498d0e7f5cfbd839a4361799a2841ad065c984b6f55dc596dcd461a4820e",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "047c30b1ac2703f738884d40bd19378498eb23de1fb011e77429e0bfcb396f47",
+          "milliseconds_including_revalidation": 561.9093999266624,
+          "query": "pressure nearest defender distance",
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "57d197b9d4be35e42f46836ef4dd88ef5286f3a88c3b7fc6345e60a7bfb9d18b",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "7cc58ab8b93efa018ca4f1c59a37dd43c0204a100a81d6c6b294bd79e2070c00",
+          "milliseconds_including_revalidation": 554.1060001123697,
+          "query": "collective states surface area convex hull",
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "71e3f1a3d9f4ddf1d836e901f6c139cf0b5b2230d05cdec75fa3e7f12e64bba9",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "6171f45bf6ed70a4c77f238761f430795da919da703a3e02def6fca031d5e93d",
+          "milliseconds_including_revalidation": 558.1293000141159,
+          "query": "which unseen defender caused this goal",
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "78ea8f391b4791ff60e0b505ccd98bfc7c1a6e7ed0d515a9a95055b321eb6c93",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "b0d31983c6bd6fc83ec49d8f0a54bdb396234740704b96628cad74dc34e884b7",
+          "milliseconds_including_revalidation": 555.3386999526992,
+          "query": "continuous tracking trajectory of this anonymous World Cup defender",
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "7302b818807010fee5036d2ad8fa31eb5183eba16e335bc1f2c5e767ceb5e572",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "9926e8cb13902a7ca2e01c09b5b8fda31d7ba6b87bbf66bb63b2816338907df1",
+          "milliseconds_including_revalidation": 555.6696000276133,
+          "query": "quasar spectroscopy redshift",
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "TFIDF_LEXICAL_VECTOR": {
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 620.8451749698725,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "8ad6fd45c517b0b57d80960feab0470719a19a734bcc533c0d127b2bbde39780",
+          "milliseconds_including_revalidation": 856.6854000091553,
+          "query": "defensive transition counterattack possession loss",
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "b9ced9549448416ea92dab361753aab2e03c2ec67a79f00ce7d229c5b55902c0",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "a06d7e0a1c5b8c458f482fff9facc2196ef9a286b86b9b5331731b9aa3426984",
+          "milliseconds_including_revalidation": 687.8106999211013,
+          "query": "defensive organization compactness spacing",
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "05085f60e6084f98bc45cd7fb4a5daf33b45de556a509d317458a3446744c564",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "9c468fcdf2a84883cd2ed07bfb2481142e310f79bc480a48ab68a2396a48aa5e",
+          "milliseconds_including_revalidation": 601.5226999297738,
+          "query": "space control player positioning",
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "5c54dce0eb629da3e1a40e504b187a31bcb6cb85c172de9492024ce4e4515fa0",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "df6c382d488670f52356207fa1b6a08be9d3bb519950beefa3dccf0adaa52936",
+          "milliseconds_including_revalidation": 557.09279992152,
+          "query": "pressure nearest defender distance",
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "23e87814158768dc0298964b56f8c80c268eade3736f1fb271a23e1e577a7547",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "bc23c5bb5ede7d694cd16f2bde2d81ecc874a1afcafe10e0bc82fac1a018ac62",
+          "milliseconds_including_revalidation": 574.1657000035048,
+          "query": "collective states surface area convex hull",
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "7866f22326c49d15cac57ed3634cac552c7c072455604b9afab0b3ca9a3448a7",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "b2147aee99e8b9548fcbf051c23201d361bbdd4572ee78ea08bb50d0c1d73b88",
+          "milliseconds_including_revalidation": 576.5123999444768,
+          "query": "which unseen defender caused this goal",
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "fd8ce09601646de569be24338ee6b24611e6aad923c3a2d5734d124bbc9f19d6",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "3ec1a07539ba4a56b3fd5e68181caf8d9262a16a210be66c383fe5708c77c295",
+          "milliseconds_including_revalidation": 558.4497000090778,
+          "query": "continuous tracking trajectory of this anonymous World Cup defender",
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "7302b818807010fee5036d2ad8fa31eb5183eba16e335bc1f2c5e767ceb5e572",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "interpretation": "LITERATURE_CONTEXT_ONLY_NOT_AN_EVENT_ANSWER",
+          "metadata_response_sha256": "5d2a6760db9cc3458a3aaa69adf8d01cb8356266186f772a548ef50ca25142ad",
+          "milliseconds_including_revalidation": 554.5220000203699,
+          "query": "quasar spectroscopy redshift",
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    }
+  },
+  "real_corpus_retrieval_accuracy": "NOT_EVALUATED",
+  "review_date": "2026-10-21",
+  "source_binding": {
+    "audit_sha256": "d0dfff149d1804400f2ef3cf2256cfbe48814d19265b5362e9f9ef32a4fc5b24",
+    "bauer": {
+      "reason": "HTTP_406",
+      "source_id": "bauer2021-counterpressing",
+      "status": "SKIPPED"
+    },
+    "implementation_sha256": {
+      "corpus_manifest.py": "460a3bfeb729199ef3ec57186dd0d0713bb496598a1931289190c98721a24ae6",
+      "document_chunking.py": "28893ff17747bcff79a794dedb31bafcce291f1900feb021abe39aa9581495fa",
+      "document_extraction.py": "c4908691808d0c3f9bfd9d1006a62d264f2d55c56f44d34c728fea691006be22",
+      "document_ingestion.py": "db3659f6ecca922e51ff8f8075ebdfbee7256e19719bc0bf854fa5bdc8bda871",
+      "retrieval_index.py": "c527831ac10dce0d7954044bd68b3514ffcb7b3a72d1c5b21474e24d1c7807b1"
+    },
+    "manifest_sha256": "46642fd95328743e635efb320b5cca052276540e11e0db972499c981db326f06",
+    "metadata_only_source_ids": [
+      "eusebio2026-offensive-transitions",
+      "forcher2023-rest-defense",
+      "forcher2024-compact-organization",
+      "forcher2024-defensive-pressure",
+      "statsbomb2021-freeze-frame-viewer"
+    ],
+    "sources": [
+      {
+        "chunk_ids_sha256": "dd05c475181c5352f701b2710fc3059b2d4b3fd2333f5b6f365802b2abf0824c",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "dbd1fd316dec9824c123d3af7bfd0a2f6ff5fcbe727c2ccefec00b98cab6c6cb",
+        "counts": {
+          "body_paragraphs_including_non_prose": 44,
+          "characters": 19336,
+          "chunks": 19,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 16,
+          "paragraphs": 33,
+          "quarantined_research_paragraphs": 3,
+          "reference_entries_excluded": 38,
+          "sections": 12
+        },
+        "derived_directory_id": "5b6dfeaec16e544c7e4a3e4d38ed22a0a2a50e3f86d61e11bbc10641adabd28f",
+        "document_exclusions_sha256": "4454293f15ad93b48c38ddb67a0c03feb347b3a66b99c895b89969da7d7f4505",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "08040ac09c1bcf748eb325d948d25214be950225a695cf8c74de25ce81a095c6",
+        "original_sha256": "66b87cfda70d0a6f943d47d2be910222c85df0205ece64a18e171663ec5162ce",
+        "receipt_sha256": "e9f4e7ef915e516a03595e6fbfa4825689c2ab8d566ba3e72216858d4a45813e",
+        "retrieved_at_utc": "2026-10-21T10:34:32.808044+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "casal2016-defensive-performance",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "45c87aa3906b0be3ea37391d550d38caf1bc772ec3a8c86223865608d25408cf",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "090119de254ee7e2a8ed14cf0ee3413f51f1f1cc4237799f722122befec97ecd",
+        "counts": {
+          "body_paragraphs_including_non_prose": 84,
+          "characters": 27198,
+          "chunks": 25,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 58,
+          "paragraphs": 40,
+          "quarantined_research_paragraphs": 31,
+          "reference_entries_excluded": 50,
+          "sections": 20
+        },
+        "derived_directory_id": "eea514e5158fd4dadebd99172a5f61f8cd8deae575d40b2c09d45165fa59ccaf",
+        "document_exclusions_sha256": "9ebe5655bc61b25b6c69cdfe0ca2bd48b28a06b0ac00cdb15bd038f802876484",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "b436bf974ea12045af26d64c2483f54b5ba9778ee256a2a0a40d5aa708ab8e63",
+        "original_sha256": "49603caca2cf7eea4b0e34362b2bf9ba2af0e1f40b219589c5304d5473086aa1",
+        "receipt_sha256": "3138488c024be700a6e2c8d43fb50882de44f4c34216a7f5c9f7e637e1cbb7bd",
+        "retrieved_at_utc": "2026-10-21T10:34:33.222876+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "fassmeyer2021-situation-labeling",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8595941/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "f4f9dea957b7ce48e7fefd8bd15e02a1fac409e75573a378822ed86898c88091",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "e10ccca2e65444b3cc8f084fa5572189af1b760e217d4fcc8ebfc9883edc8608",
+        "counts": {
+          "body_paragraphs_including_non_prose": 75,
+          "characters": 20516,
+          "chunks": 20,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 64,
+          "paragraphs": 31,
+          "quarantined_research_paragraphs": 29,
+          "reference_entries_excluded": 30,
+          "sections": 15
+        },
+        "derived_directory_id": "d63bd147a79da2ee85c7698acdd511c486f28b3b49d0ddeba2fa0f626d94b18e",
+        "document_exclusions_sha256": "e3b5834346ac95a64af7c0398b7e7b82dda13c058af1ab79a3898733489cedae",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "a98d434088b3a6c528dd2aac1c4f5dce9cb1d7fd5524296c05cfba33ceaf68bf",
+        "original_sha256": "19937c6c231241bb40bddbce346daa6e2f4e8b713e3b3f24c7b12dc4f14ad25d",
+        "receipt_sha256": "a771588b1dcbdb3d534243aeb13ba7eb53d080a6ab2104e8d5758177fc2acfb3",
+        "retrieved_at_utc": "2026-10-21T10:34:33.754050+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "martens2021-space-control",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8322620/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "9285b5926148e936d0a975121fe0e39d6354826cfbf42b3fb36810fe8587c607",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "fe148cf13fe3de97f6a5025ab2cdf9fdd6d5fbf8d6cab9e9c6a973126115de38",
+        "counts": {
+          "body_paragraphs_including_non_prose": 50,
+          "characters": 25624,
+          "chunks": 23,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 39,
+          "paragraphs": 24,
+          "quarantined_research_paragraphs": 17,
+          "reference_entries_excluded": 61,
+          "sections": 14
+        },
+        "derived_directory_id": "4469437df98d30d333f853e039b76e937a4dd3ef77b57e1e891a99fff6fce901",
+        "document_exclusions_sha256": "0e30cc77cce3dbb0069d5de73817468151c7fac8099e1bbdc7098f329f5e3fe3",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "e4647f1c53e6ab3715946f2803ea7a3c07e98c6b8cd4f532db4fdd739125a345",
+        "original_sha256": "3fc5fcfb4ebcde1db1db66450eea78fd5ca555f75a4138618e2655ded6472253",
+        "receipt_sha256": "b110e4e66cfec37a6df33cbdcf1333109a18b4815f65713a49a26065463cb71c",
+        "retrieved_at_utc": "2026-10-21T10:34:34.246157+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "welch2021-collective-states",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8143424/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      }
+    ]
+  },
+  "source_count": 4,
+  "source_files_unchanged": true,
+  "status": "PASS",
+  "synthetic": {
+    "conditions": {
+      "BM25": {
+        "coverage": 0.875,
+        "k": 3,
+        "mean_milliseconds": 0.02692500129342079,
+        "ndcg_at_k": 0.7237718863056517,
+        "no_match_count": 1,
+        "per_query": [
+          {
+            "has_relevance": true,
+            "milliseconds": 0.04100007936358452,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "counter",
+            "ranking": [
+              "syn-counter",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.0295999925583601,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "space",
+            "ranking": [
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.028499984182417393,
+            "ndcg_at_k": 0.8262346571285599,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "shape",
+            "ranking": [
+              "syn-shape",
+              "syn-counter"
+            ],
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.027699978090822697,
+            "ndcg_at_k": 0.9639404333166532,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "pressure",
+            "ranking": [
+              "syn-pressure",
+              "syn-partial",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.028999987989664078,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "partial",
+            "ranking": [
+              "syn-partial",
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.021600048057734966,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "time",
+            "ranking": [
+              "syn-time"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.021999934688210487,
+            "ndcg_at_k": 0.0,
+            "no_match": false,
+            "precision_at_k": 0.0,
+            "query_id": "unsupported-cause",
+            "ranking": [
+              "syn-partial",
+              "syn-pressure"
+            ],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.016000005416572094,
+            "ndcg_at_k": 0.0,
+            "no_match": true,
+            "precision_at_k": 0.0,
+            "query_id": "unrelated",
+            "ranking": [],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "queries": 8,
+        "recall_at_k": 0.6875,
+        "reciprocal_rank": 0.75,
+        "zero_relevance_false_matches": 1
+      },
+      "HYBRID": {
+        "coverage": 0.875,
+        "k": 3,
+        "mean_milliseconds": 0.021424973965622485,
+        "ndcg_at_k": 0.7237718863056517,
+        "no_match_count": 1,
+        "per_query": [
+          {
+            "has_relevance": true,
+            "milliseconds": 0.022000051103532314,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "counter",
+            "ranking": [
+              "syn-counter",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.02219993621110916,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "space",
+            "ranking": [
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.02389994915574789,
+            "ndcg_at_k": 0.8262346571285599,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "shape",
+            "ranking": [
+              "syn-shape",
+              "syn-counter"
+            ],
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.024399952962994576,
+            "ndcg_at_k": 0.9639404333166532,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "pressure",
+            "ranking": [
+              "syn-pressure",
+              "syn-partial",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.02489995677024126,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "partial",
+            "ranking": [
+              "syn-partial",
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.019700033590197563,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "time",
+            "ranking": [
+              "syn-time"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.02059992402791977,
+            "ndcg_at_k": 0.0,
+            "no_match": false,
+            "precision_at_k": 0.0,
+            "query_id": "unsupported-cause",
+            "ranking": [
+              "syn-partial",
+              "syn-pressure"
+            ],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.013699987903237343,
+            "ndcg_at_k": 0.0,
+            "no_match": true,
+            "precision_at_k": 0.0,
+            "query_id": "unrelated",
+            "ranking": [],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "queries": 8,
+        "recall_at_k": 0.6875,
+        "reciprocal_rank": 0.75,
+        "zero_relevance_false_matches": 1
+      },
+      "TFIDF_LEXICAL_VECTOR": {
+        "coverage": 0.875,
+        "k": 3,
+        "mean_milliseconds": 0.02250004035886377,
+        "ndcg_at_k": 0.7237718863056517,
+        "no_match_count": 1,
+        "per_query": [
+          {
+            "has_relevance": true,
+            "milliseconds": 0.02380006480962038,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "counter",
+            "ranking": [
+              "syn-counter",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.023600063286721706,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "space",
+            "ranking": [
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.025300076231360435,
+            "ndcg_at_k": 0.8262346571285599,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "shape",
+            "ranking": [
+              "syn-shape",
+              "syn-counter"
+            ],
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.02550007775425911,
+            "ndcg_at_k": 0.9639404333166532,
+            "no_match": false,
+            "precision_at_k": 0.6666666666666666,
+            "query_id": "pressure",
+            "ranking": [
+              "syn-pressure",
+              "syn-partial",
+              "syn-regain"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.026600086130201817,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "partial",
+            "ranking": [
+              "syn-partial",
+              "syn-space"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": true,
+            "milliseconds": 0.020000035874545574,
+            "ndcg_at_k": 1.0,
+            "no_match": false,
+            "precision_at_k": 0.3333333333333333,
+            "query_id": "time",
+            "ranking": [
+              "syn-time"
+            ],
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.021099927835166454,
+            "ndcg_at_k": 0.0,
+            "no_match": false,
+            "precision_at_k": 0.0,
+            "query_id": "unsupported-cause",
+            "ranking": [
+              "syn-partial",
+              "syn-pressure"
+            ],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          {
+            "has_relevance": false,
+            "milliseconds": 0.01409999094903469,
+            "ndcg_at_k": 0.0,
+            "no_match": true,
+            "precision_at_k": 0.0,
+            "query_id": "unrelated",
+            "ranking": [],
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+          }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "queries": 8,
+        "recall_at_k": 0.6875,
+        "reciprocal_rank": 0.75,
+        "zero_relevance_false_matches": 1
+      }
+    },
+    "judgments": "PREDECLARED_SYNTHETIC_ONLY",
+    "kind": "SYNTHETIC_NOT_ACADEMIC_EVIDENCE",
+    "real_corpus_retrieval_accuracy": "NOT_EVALUATED"
+  }
+}

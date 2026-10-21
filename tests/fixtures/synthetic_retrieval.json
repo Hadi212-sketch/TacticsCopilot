@@ -1,0 +1,24 @@
+{
+  "kind": "SYNTHETIC_NOT_ACADEMIC_EVIDENCE",
+  "label_policy": "Invented examples and graded labels written before execution. Grade 2 directly addresses the artificial topic; grade 1 is related. Unsupported event attribution and astronomy have no relevant document. This is a mechanics fixture, not a research benchmark.",
+  "documents": {
+    "syn-counter": "Counterpressing after possession loss involves immediate attempts to regain possession. Defensive transition decisions depend on nearby support.",
+    "syn-regain": "A counterpressing training exercise asks nearby teammates to support the first pressure after possession loss.",
+    "syn-space": "Spatial positioning and space control depend on player locations and movement assumptions. A convex hull encloses an observed point set.",
+    "syn-shape": "Defensive organization involves spacing between defensive lines. Compactness measures require a clearly defined player cohort.",
+    "syn-pressure": "Pressure is a tactical construct. Nearest defender distance alone cannot establish the absence of pressure.",
+    "syn-partial": "Partial visibility hides unobserved players. An observed defender count is not a whole team count and cannot locate an unseen defender.",
+    "syn-time": "Continuous tracking uses identity linked observations over time. Three event snapshots do not provide continuous tracking.",
+    "syn-kitchen": "A fictional kitchen recipe mixes flour and water before baking bread."
+  },
+  "queries": [
+    {"query_id": "counter", "query": "counterpressing possession loss", "relevance": {"syn-counter": 2, "syn-regain": 2}},
+    {"query_id": "space", "query": "spatial positioning space control", "relevance": {"syn-space": 2}},
+    {"query_id": "shape", "query": "defensive organization spacing compactness", "relevance": {"syn-shape": 2, "syn-space": 1}},
+    {"query_id": "pressure", "query": "pressure nearest defender distance", "relevance": {"syn-pressure": 2, "syn-regain": 1}},
+    {"query_id": "partial", "query": "partial visibility observed count unseen", "relevance": {"syn-partial": 2}},
+    {"query_id": "time", "query": "continuous tracking snapshots", "relevance": {"syn-time": 2}},
+    {"query_id": "unsupported-cause", "query": "which unseen defender caused this goal", "relevance": {}},
+    {"query_id": "unrelated", "query": "quasar spectroscopy redshift", "relevance": {}}
+  ]
+}
