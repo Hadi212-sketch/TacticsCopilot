@@ -64,3 +64,6 @@ id_ed25519
 .DeepEval/
 .trulens/
 .promptfoo/cache/
+
+# Local literature originals, normalized text, chunks and provenance caches
+/.local_corpus/
