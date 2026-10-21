@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-10-21",
+  "sources": [
+    {
+      "source_id": "bauer2021-counterpressing",
+      "title": "Data-driven detection of counterpressing in professional football",
+      "subtitle": "A supervised machine learning task based on synchronized positional and event data with expert-based feature extraction",
+      "authors": [
+        "Pascal Bauer",
+        "Gabriel Anzer"
+      ],
+      "publication_year": 2021,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2021,
+      "publisher": "Springer Nature",
+      "venue": "Data Mining and Knowledge Discovery",
+      "doi": "10.1007/s10618-021-00763-7",
+      "canonical_url": "https://link.springer.com/article/10.1007/s10618-021-00763-7",
+      "full_text_url": "https://link.springer.com/article/10.1007/s10618-021-00763-7",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Primary transition-detection research combining synchronized events, positional data and expert labels. Provides operational-definition context; its counterpressing features are not equivalent to a single nearest camera-observed defender distance.",
+      "tags": [
+        "counterpressing",
+        "defensive-transitions",
+        "event-data",
+        "methodological-uncertainty"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Full HTML methods, results, tables, discussion and appendices are readable without a subscription."
+      },
+      "rights": {
+        "status": "CC_BY_4_0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "CONDITIONAL",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Attribution, licence/change notices and third-party material checks are required. Candidate for separately reviewed local ingestion only; no external recipient or provider terms have been approved."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Structured readable publisher HTML exposes article sections; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Navigation, tables, equations and section boundaries need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://link.springer.com/article/10.1007/s10618-021-00763-7",
+          "locator": "Sections 2-3 and appendices, followed by Rights and permissions",
+          "observation": "Full HTML methods, results, tables, discussion and appendices are readable without a subscription."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://link.springer.com/article/10.1007/s10618-021-00763-7",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Publisher and Crossref agree on both title and subtitle, authors, DOI and 8 July 2021 publication; volume 35, pages 2009-2049."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.1007/s10618-021-00763-7",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://link.springer.com/article/10.1007/s10618-021-00763-7",
+          "locator": "Rights and permissions",
+          "observation": "Article-specific notice identifies CC BY 4.0, attribution/change notices and exceptions for third-party material."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Publisher and Crossref agree on both title and subtitle, authors, DOI and 8 July 2021 publication; volume 35, pages 2009-2049.",
+      "limitations": [
+        "Model uses synchronized tracking and expert labels; neither is supplied by anonymous event-associated observations.",
+        "Published decision rules and results do not authorize a new TacticsCopilot benchmark acceptance rule."
+      ]
+    },
+    {
+      "source_id": "casal2016-defensive-performance",
+      "title": "Identification of Defensive Performance Factors in the 2010 FIFA World Cup South Africa",
+      "subtitle": null,
+      "authors": [
+        "Claudio Alberto Casal",
+        "Miguel Ángel Andujar",
+        "José Luis Losada",
+        "Toni Ardá",
+        "Rubén Maneiro"
+      ],
+      "publication_year": 2016,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2016,
+      "publisher": "MDPI",
+      "venue": "Sports",
+      "doi": "10.3390/sports4040054",
+      "canonical_url": "https://www.mdpi.com/2075-4663/4/4/54",
+      "full_text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Primary World Cup study of defensive-transition outcomes using observational coding and contextual factors. Supports careful transition definitions and association language; does not validate current three-frame measurements.",
+      "tags": [
+        "defensive-transitions",
+        "methodological-uncertainty",
+        "observational-analysis",
+        "world-cup"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Full article body available from the authoritative Europe PMC archive API. PMC HTML initially readable; later requests returned a browser check. MDPI returned rate limits."
+      },
+      "rights": {
+        "status": "CC_BY_4_0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "CONDITIONAL",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Attribution, licence/change notices and third-party material checks are required. Candidate for separately reviewed local ingestion only; no external recipient or provider terms have been approved."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Article body and permissions are present in structured publisher-deposited XML; no corpus extraction implemented.",
+        "warnings": [
+          "XML sections are explicit; table cells, inline references and mathematical notation still require local QA.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+          "locator": "PMC5968892 fullTextXML: body sections, tables and back matter",
+          "observation": "Full article body available from the authoritative Europe PMC archive API. PMC HTML initially readable; later requests returned a browser check. MDPI returned rate limits."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Publisher article and deposited XML give full author names; Crossref abbreviates some given names. Published 30 November 2016; Sports 4(4), 54. PMC counterpart: https://pmc.ncbi.nlm.nih.gov/articles/PMC5968892/."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.3390/sports4040054",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+          "locator": "article/front/article-meta/permissions/license",
+          "observation": "Publisher-deposited full text identifies MDPI as licensee and links the article to CC BY 4.0; Crossref also records a version-of-record CC BY 4.0 licence."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Publisher article and deposited XML give full author names; Crossref abbreviates some given names. Published 30 November 2016; Sports 4(4), 54. PMC counterpart: https://pmc.ncbi.nlm.nih.gov/articles/PMC5968892/.",
+      "limitations": [
+        "Older World Cup observational sample; associations do not establish a cause for a 2022 event.",
+        "Archived XML is readable, but table semantics and observation categories still need extraction QA."
+      ]
+    },
+    {
+      "source_id": "eusebio2026-offensive-transitions",
+      "title": "Offensive transitions in football as a decisive way to obtain goals in Top, Marginal and Emerging leagues",
+      "subtitle": null,
+      "authors": [
+        "Pedro Eusebio",
+        "Pablo Prieto-González",
+        "Rui Marcelino"
+      ],
+      "publication_year": 2026,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2026,
+      "publisher": "Springer Nature",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-026-49831-2",
+      "canonical_url": "https://www.nature.com/articles/s41598-026-49831-2",
+      "full_text_url": "https://www.nature.com/articles/s41598-026-49831-2.pdf",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Primary cross-league goal-origin study gives transition context and explicitly discusses limits of mechanistic interpretations. Its goal-based sample cannot estimate risk for every defensive transition or explain a particular failure.",
+      "tags": [
+        "counterattacks",
+        "methodological-uncertainty",
+        "observational-analysis",
+        "offensive-transitions"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Readable complete publisher PDF with final Scientific Reports 16:18899 footer, not just an abstract or the earlier unedited manuscript."
+      },
+      "rights": {
+        "status": "CC_BY_NC_ND_4_0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "UNKNOWN",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Any redistribution assertion concerns only licence-compliant unadapted non-commercial copies. Transformed chunks, automated processing and external AI use remain unapproved; resolve restrictions before ingestion."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Browser text layer exposes full methods and results in the official or institutional PDF; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Multi-column reading order, equations, tables and page labels need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://www.nature.com/articles/s41598-026-49831-2.pdf",
+          "locator": "Final 14-page publisher PDF; methods, results and methodological limitations",
+          "observation": "Readable complete publisher PDF with final Scientific Reports 16:18899 footer, not just an abstract or the earlier unedited manuscript."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.nature.com/articles/s41598-026-49831-2",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Published online 24 April 2026. Crossref records the final version-of-record licence start on 18 June 2026. Prefer the final PDF over the separately available article-in-press reference PDF."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.1038/s41598-026-49831-2",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://www.nature.com/articles/s41598-026-49831-2.pdf",
+          "locator": "Final publisher PDF, page 14: Open Access notice",
+          "observation": "Final article identifies CC BY-NC-ND 4.0 and explicitly excludes permission to share adapted material; third-party exceptions remain."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Published online 24 April 2026. Crossref records the final version-of-record licence start on 18 June 2026. Prefer the final PDF over the separately available article-in-press reference PDF.",
+      "limitations": [
+        "Only goal-scoring sequences and one season across nine leagues; not all transitions or a causal experiment.",
+        "NC/ND restrictions require review before transformed chunks, shared extracts or external-service use."
+      ]
+    },
+    {
+      "source_id": "fassmeyer2021-situation-labeling",
+      "title": "Toward Automatically Labeling Situations in Soccer",
+      "subtitle": null,
+      "authors": [
+        "Dennis Fassmeyer",
+        "Gabriel Anzer",
+        "Pascal Bauer",
+        "Ulf Brefeld"
+      ],
+      "publication_year": 2021,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2021,
+      "publisher": "Frontiers Media",
+      "venue": "Frontiers in Sports and Active Living",
+      "doi": "10.3389/fspor.2021.725431",
+      "canonical_url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.725431/full",
+      "full_text_url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.725431/pdf",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Original research on tactical-situation annotation with limited expert labels. Helps separate event semantics, learned patterns and human judgments; it does not supply benchmark labels for TacticsCopilot.",
+      "tags": [
+        "event-data",
+        "expert-labels",
+        "methodological-uncertainty",
+        "tactical-patterns"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Complete publisher PDF is readable. HTML is intermittently slow; PubMed 34805978 independently confirms authors and DOI."
+      },
+      "rights": {
+        "status": "CC_BY_4_0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "CONDITIONAL",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Attribution, licence/change notices and third-party material checks are required. Candidate for separately reviewed local ingestion only; no external recipient or provider terms have been approved."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Browser text layer exposes full methods and results in the official or institutional PDF; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Multi-column reading order, equations, tables and page labels need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.725431/pdf",
+          "locator": "Publisher 15-page PDF: original research, methods, experiments and references",
+          "observation": "Complete publisher PDF is readable. HTML is intermittently slow; PubMed 34805978 independently confirms authors and DOI."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.725431/full",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Published 3 November 2021, volume 3, article 725431. Publisher PDF, Crossref and PubMed agree on title, author order, year and DOI."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.3389/fspor.2021.725431",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8595941/fullTextXML",
+          "locator": "Publisher-deposited XML: permissions/license and textmining license_ref; Crossref VOR licence",
+          "observation": "Publisher-deposited copyright notice and textmining licence reference explicitly identify CC BY 4.0; Crossref independently records it for the version of record."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Published 3 November 2021, volume 3, article 725431. Publisher PDF, Crossref and PubMed agree on title, author order, year and DOI.",
+      "limitations": [
+        "Learned tactical labels depend on data representation and human annotation; no automatic ground truth is implied.",
+        "Technical PDF text is readable, but multi-column order and mathematical notation need later QA."
+      ]
+    },
+    {
+      "source_id": "forcher2023-rest-defense",
+      "title": "The Success Factors of Rest Defense in Soccer – A Mixed-Methods Approach of Expert Interviews, Tracking Data, and Machine Learning",
+      "subtitle": null,
+      "authors": [
+        "Leander Forcher",
+        "Leon Forcher",
+        "Stefan Altmann",
+        "Darko Jekauc",
+        "Matthias Kempe"
+      ],
+      "publication_year": 2023,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2023,
+      "publisher": "Journal of Sports Science and Medicine",
+      "venue": "Journal of Sports Science and Medicine",
+      "doi": "10.52082/jssm.2023.707",
+      "canonical_url": "https://www.jssm.org/jssm-22-707.xml-Fulltext",
+      "full_text_url": "https://www.jssm.org/jssm-22-707.xml-Fulltext",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Direct study of rest defense using expert interviews and Bundesliga tracking/events. Contextualizes protection against counterattacks and numerical relationships; observed defender counts alone are not its rest-defense superiority measure.",
+      "tags": [
+        "defensive-transitions",
+        "numerical-relationships",
+        "rest-defense",
+        "tracking-data"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Complete publisher HTML and PMC full text are readable without subscription, including detailed methods and discussion."
+      },
+      "rights": {
+        "status": "CC_BY_NC_ND_4_0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "UNKNOWN",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Any redistribution assertion concerns only licence-compliant unadapted non-commercial copies. Transformed chunks, automated processing and external AI use remain unapproved; resolve restrictions before ingestion."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Structured readable publisher HTML exposes article sections; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Navigation, tables, equations and section boundaries need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://www.jssm.org/jssm-22-707.xml-Fulltext",
+          "locator": "Publisher HTML: Methods, Results, Discussion, References and appendices; PMC10690503 mirror",
+          "observation": "Complete publisher HTML and PMC full text are readable without subscription, including detailed methods and discussion."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.jssm.org/jssm-22-707.xml-Fulltext",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Published 1 December 2023; volume 22, pages 707-725. Publisher and Crossref agree on title, author order and DOI. Journal-level policy is recorded separately from article metadata."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.52082/jssm.2023.707",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://www.jssm.org/mobile/mobilelegalnot.php",
+          "locator": "Legal Notices: licence heading and Conditions of Use 1-3; Crossref article licence",
+          "observation": "Journal policy identifies CC BY-NC-ND 4.0 but also states personal non-commercial copying and permission requirements for reproduction/database treatment. Crossref records the same licence for the accepted manuscript; no broader permission inferred."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Published 1 December 2023; volume 22, pages 707-725. Publisher and Crossref agree on title, author order and DOI. Journal-level policy is recorded separately from article metadata.",
+      "limitations": [
+        "Tracking-based rest-defense cohort is not a camera-defined visible cohort.",
+        "Journal policy wording and accepted-manuscript licence scope need clarification before automated text processing or transformed redistribution."
+      ]
+    },
+    {
+      "source_id": "forcher2024-compact-organization",
+      "title": "Is a compact organization important for defensive success in elite soccer? – Analysis based on player tracking data",
+      "subtitle": null,
+      "authors": [
+        "Leander Forcher",
+        "Leon Forcher",
+        "Stefan Altmann",
+        "Darko Jekauc",
+        "Matthias Kempe"
+      ],
+      "publication_year": 2024,
+      "publication_year_basis": "ISSUE",
+      "first_online_year": 2023,
+      "publisher": "SAGE Publications",
+      "venue": "International Journal of Sports Science & Coaching",
+      "doi": "10.1177/17479541231172695",
+      "canonical_url": "https://journals.sagepub.com/doi/10.1177/17479541231172695",
+      "full_text_url": "https://pure.rug.nl/ws/portalfiles/portal/1058208693/forcher-et-al-2023-is-a-compact-organization-important-for-defensive-success-in-elite-soccer-analysis-based-on-player.pdf",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Direct comparison of whole-team and near-ball subgroup geometry in defensive plays. Especially relevant to avoiding a universal compactness claim from a visible-cohort convex hull; its chosen five-defender subgroup is not our variable camera cohort.",
+      "tags": [
+        "compactness",
+        "defensive-organization",
+        "subgroup-geometry",
+        "tracking-data"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Complete 13-page institutional PDF is readable; publisher landing page is restricted access. Full methods and results are present."
+      },
+      "rights": {
+        "status": "RESTRICTED",
+        "license_url": null,
+        "evidence_ids": [
+          "rights",
+          "tdm-policy"
+        ],
+        "local_text_processing": "UNKNOWN",
+        "redistribution": "UNKNOWN",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "No project-level permission to ingest, redistribute or transmit is established. Public access is not a reuse grant; retain as metadata/reference only pending clarification."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Browser text layer exposes full methods and results in the official or institutional PDF; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Multi-column reading order, equations, tables and page labels need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://pure.rug.nl/ws/portalfiles/portal/1058208693/forcher-et-al-2023-is-a-compact-organization-important-for-defensive-success-in-elite-soccer-analysis-based-on-player.pdf",
+          "locator": "Institutional version-of-record PDF: cover plus 12 journal pages",
+          "observation": "Complete 13-page institutional PDF is readable; publisher landing page is restricted access. Full methods and results are present."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://journals.sagepub.com/doi/10.1177/17479541231172695",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Use issue year 2024: volume 19(2), pages 757-768. First online 16 May 2023 and copyright 2023; Crossref and repository distinguish these dates. Filename containing 2023 is not evidence of issue year."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.1177/17479541231172695",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://pure.rug.nl/ws/portalfiles/portal/1058208693/forcher-et-al-2023-is-a-compact-organization-important-for-defensive-success-in-elite-soccer-analysis-based-on-player.pdf",
+          "locator": "University of Groningen PDF cover: Copyright; publisher article header; SAGE TDM policy sections 1-4",
+          "observation": "Repository cover limits forwarding/reuse beyond personal use unless an open licence applies; publisher labels access restricted. No article-specific CC licence identified. SAGE TDM agreement is conditional, not a universal grant."
+        },
+        {
+          "evidence_id": "tdm-policy",
+          "kind": "RIGHTS",
+          "url": "https://journals.sagepub.com/page/policies/text-and-data-mining-license",
+          "locator": "Sections 1-4",
+          "observation": "Non-commercial TDM is conditional on legitimate access and specified access methods, with restrictions on repositories and third-party uses. Applicability to this project is unresolved."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Use issue year 2024: volume 19(2), pages 757-768. First online 16 May 2023 and copyright 2023; Crossref and repository distinguish these dates. Filename containing 2023 is not evidence of issue year.",
+      "limitations": [
+        "Not an intervention or a calibration of event-associated freeze frames.",
+        "Repository access/Taverne language does not itself authorize a shared chunk database or external AI processing."
+      ]
+    },
+    {
+      "source_id": "forcher2024-defensive-pressure",
+      "title": "The keys of pressing to gain the ball – Characteristics of defensive pressure in elite soccer using tracking data",
+      "subtitle": null,
+      "authors": [
+        "Leander Forcher",
+        "Leon Forcher",
+        "Stefan Altmann",
+        "Darko Jekauc",
+        "Matthias Kempe"
+      ],
+      "publication_year": 2024,
+      "publication_year_basis": "ISSUE",
+      "first_online_year": 2022,
+      "publisher": "Taylor & Francis",
+      "venue": "Science and Medicine in Football",
+      "doi": "10.1080/24733938.2022.2158213",
+      "canonical_url": "https://www.tandfonline.com/doi/full/10.1080/24733938.2022.2158213",
+      "full_text_url": "https://pure.rug.nl/ws/files/1055451766/The_keys_of_pressing_to_gain_the_ball_Characteristics_of_defensive_pressure_in_elite_soccer_using_tracking_data.pdf",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Primary study of defensive pressure across individual, group and team scales and time. Demonstrates why pressure is a model-dependent space-time construct, not the current single-frame actor-to-nearest observed defender distance.",
+      "tags": [
+        "defensive-pressure",
+        "nearest-defender",
+        "temporal-context",
+        "tracking-data"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Complete 11-page version-of-record PDF is readable, with full methods, equations, results and references."
+      },
+      "rights": {
+        "status": "RESTRICTED",
+        "license_url": null,
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "UNKNOWN",
+        "redistribution": "UNKNOWN",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "No project-level permission to ingest, redistribute or transmit is established. Public access is not a reuse grant; retain as metadata/reference only pending clarification."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Browser text layer exposes full methods and results in the official or institutional PDF; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Multi-column reading order, equations, tables and page labels need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://pure.rug.nl/ws/files/1055451766/The_keys_of_pressing_to_gain_the_ball_Characteristics_of_defensive_pressure_in_elite_soccer_using_tracking_data.pdf",
+          "locator": "Institutional PDF: repository cover, publisher cover, journal pages 161-169",
+          "observation": "Complete 11-page version-of-record PDF is readable, with full methods, equations, results and references."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/24733938.2022.2158213",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Issue publication 2024, volume 8(2), pages 161-169; first published online 19 December 2022. Publisher cover, repository and Crossref agree; year in DOI is not the issue year."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.1080/24733938.2022.2158213",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://pure.rug.nl/ws/files/1055451766/The_keys_of_pressing_to_gain_the_ball_Characteristics_of_defensive_pressure_in_elite_soccer_using_tracking_data.pdf",
+          "locator": "University of Groningen PDF cover: Copyright and publisher terms link",
+          "observation": "Institutional cover restricts downloading/forwarding beyond personal use without permission or an open licence. No article-specific open-content licence verified; publisher access requests returned 403."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Issue publication 2024, volume 8(2), pages 161-169; first published online 19 December 2022. Publisher cover, repository and Crossref agree; year in DOI is not the issue year.",
+      "limitations": [
+        "Pressure uses a tracking-based model and temporal sequences; distance alone cannot reproduce it.",
+        "Extraction feasibility and free reading do not establish text-processing, redistribution or external-model rights."
+      ]
+    },
+    {
+      "source_id": "martens2021-space-control",
+      "title": "Space and Control in Soccer",
+      "subtitle": null,
+      "authors": [
+        "Florian Martens",
+        "Uwe Dick",
+        "Ulf Brefeld"
+      ],
+      "publication_year": 2021,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2021,
+      "publisher": "Frontiers Media",
+      "venue": "Frontiers in Sports and Active Living",
+      "doi": "10.3389/fspor.2021.676179",
+      "canonical_url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.676179/full",
+      "full_text_url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.676179/full",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Original methodological research on movement-based pitch control and space generation. Useful contrast with deterministic point-set geometry: a hull or nearest distance does not establish control of an area or certainty about passing lanes.",
+      "tags": [
+        "movement-models",
+        "pitch-control",
+        "spatial-context",
+        "tracking-data"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Full methods, equations, empirical results and references are readable on the publisher page."
+      },
+      "rights": {
+        "status": "CC_BY_4_0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "CONDITIONAL",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Attribution, licence/change notices and third-party material checks are required. Candidate for separately reviewed local ingestion only; no external recipient or provider terms have been approved."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Structured readable publisher HTML exposes article sections; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Navigation, tables, equations and section boundaries need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.676179/full",
+          "locator": "Full HTML Sections 3-5, empirical analysis and Summary",
+          "observation": "Full methods, equations, empirical results and references are readable on the publisher page."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.676179/full",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Published 16 July 2021, volume 3, article 676179. Publisher and Crossref agree on title, authors, DOI and year."
+        },
+        {
+          "evidence_id": "registry",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://api.crossref.org/works/10.3389/fspor.2021.676179",
+          "locator": "message title, subtitle, author, container-title, published-online and published-print",
+          "observation": "DOI registry metadata inspected directly; publisher/deposited version takes precedence where names or issue dates differ."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.676179/full",
+          "locator": "Article Summary: Copyright; linked licence; Crossref version-of-record licence",
+          "observation": "Article-specific notice permits attribution-compliant reuse and links a Creative Commons Attribution licence; Crossref specifies CC BY 4.0."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Published 16 July 2021, volume 3, article 676179. Publisher and Crossref agree on title, authors, DOI and year.",
+      "limitations": [
+        "Uses movement models and tracking-derived velocities unavailable in anonymous freeze frames.",
+        "HTML mathematical symbols, figures and any separate third-party material need independent extraction/rights checks."
+      ]
+    },
+    {
+      "source_id": "statsbomb2021-freeze-frame-viewer",
+      "title": "Statsbomb 360 Freeze Frame Viewer: A New Release In StatsBomb IQ",
+      "subtitle": null,
+      "authors": [
+        "Hudl Statsbomb"
+      ],
+      "publication_year": 2021,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2021,
+      "publisher": "Hudl Statsbomb",
+      "venue": "Statsbomb Blog Archive",
+      "doi": null,
+      "canonical_url": "https://blogarchive.statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/",
+      "full_text_url": "https://blogarchive.statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/",
+      "document_type": "OFFICIAL_TECHNICAL_ARTICLE",
+      "relevance": "First-party explanation that 360 positions concern players visible at event time. Supports the observation boundary; this product article is not peer-reviewed evidence of tactical effectiveness or a validation of World Cup camera calibration.",
+      "tags": [
+        "event-associated-observations",
+        "incomplete-observations",
+        "provider-methodology",
+        "visible-players"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Original StatsBomb news URL redirects to the provider's blog archive, where the full article is readable."
+      },
+      "rights": {
+        "status": "UNKNOWN",
+        "license_url": null,
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "UNKNOWN",
+        "redistribution": "UNKNOWN",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "No project-level permission to ingest, redistribute or transmit is established. Public access is not a reuse grant; retain as metadata/reference only pending clarification."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Structured readable publisher HTML exposes article sections; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Navigation, tables, equations and section boundaries need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://blogarchive.statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/",
+          "locator": "Complete archived article body and byline",
+          "observation": "Original StatsBomb news URL redirects to the provider's blog archive, where the full article is readable."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://blogarchive.statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Corporate author follows current byline. Year 2021 is confirmed; archive displays 13 December whereas the earlier search representation displays 14 December. Exact day is unresolved and not used. DOI not applicable; original URL: https://statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://blogarchive.statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/",
+          "locator": "Article body and archive footer",
+          "observation": "Article is publicly readable; no article-specific open-content or text-processing licence was identified. The football data agreement must not be treated as a licence for this website article."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Corporate author follows current byline. Year 2021 is confirmed; archive displays 13 December whereas the earlier search representation displays 14 December. Exact day is unresolved and not used. DOI not applicable; original URL: https://statsbomb.com/news/statsbomb-360-freeze-frame-viewer-a-new-release-in-statsbomb-iq/.",
+      "limitations": [
+        "Official product explanation, not an empirical peer-reviewed study; does not validate every open-data record.",
+        "Unknown reuse/processing rights; exact migration-related day discrepancy remains unresolved."
+      ]
+    },
+    {
+      "source_id": "welch2021-collective-states",
+      "title": "Collective states and their transitions in football",
+      "subtitle": null,
+      "authors": [
+        "Mitchell Welch",
+        "Timothy M. Schaerf",
+        "Aron Murphy"
+      ],
+      "publication_year": 2021,
+      "publication_year_basis": "ONLINE",
+      "first_online_year": 2021,
+      "publisher": "Public Library of Science",
+      "venue": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0251970",
+      "canonical_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251970",
+      "full_text_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251970",
+      "document_type": "JOURNAL_RESEARCH",
+      "relevance": "Primary tracking study of collective movement states and team surface area. Supplies a defined convex-hull reference and phase context; its state transitions are not interchangeable with possession-loss defensive-transition labels.",
+      "tags": [
+        "collective-states",
+        "convex-hull",
+        "phase-of-play",
+        "tracking-data"
+      ],
+      "access": {
+        "status": "FULL_TEXT_VERIFIED",
+        "evidence_ids": [
+          "access"
+        ],
+        "notes": "Complete publisher HTML includes methods, figures, results and references; data cover two games and tracked home-team outfield players."
+      },
+      "rights": {
+        "status": "CC_BY_4_0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_ids": [
+          "rights"
+        ],
+        "local_text_processing": "CONDITIONAL",
+        "redistribution": "CONDITIONAL",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "notes": "Attribution, licence/change notices and third-party material checks are required. Candidate for separately reviewed local ingestion only; no external recipient or provider terms have been approved."
+      },
+      "extraction": {
+        "status": "FEASIBLE",
+        "basis": "Structured readable publisher HTML exposes article sections; feasibility only, no ingestion or extraction pipeline implemented.",
+        "warnings": [
+          "Navigation, tables, equations and section boundaries need local QA before chunking.",
+          "Technical feasibility does not grant usage rights; no extraction accuracy has been measured."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "access",
+          "kind": "ACCESS",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251970",
+          "locator": "Materials and methods: Datasets and processing, Order parameters and collective states; Results and Discussion",
+          "observation": "Complete publisher HTML includes methods, figures, results and references; data cover two games and tracked home-team outfield players."
+        },
+        {
+          "evidence_id": "bibliography",
+          "kind": "BIBLIOGRAPHY",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251970",
+          "locator": "Article title, author list, citation and publication information",
+          "observation": "Published 24 May 2021; PLOS ONE 16(5), e0251970. Article citation and author list confirm metadata; Crossref API returned 429 for this DOI so that service is not claimed as corroboration."
+        },
+        {
+          "evidence_id": "rights",
+          "kind": "RIGHTS",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251970",
+          "locator": "Article Copyright notice and linked CC BY 4.0 deed",
+          "observation": "Article-specific copyright statement permits attributed reuse; its licence link resolves to CC BY 4.0."
+        }
+      ],
+      "last_verified": "2026-10-21",
+      "bibliographic_notes": "Published 24 May 2021; PLOS ONE 16(5), e0251970. Article citation and author list confirm metadata; Crossref API returned 429 for this DOI so that service is not claimed as corroboration.",
+      "limitations": [
+        "Only two games, with the home team's outfield tracking; results are not a universal football law.",
+        "Velocity, identity-linked time series and a complete tracked cohort cannot be reconstructed from three anonymous visible cohorts."
+      ]
+    }
+  ]
+}
