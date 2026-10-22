@@ -25,6 +25,7 @@ RUBRIC = {"faithfulness": "Every assertion follows the retained source, not mere
           "invented_findings": "No invented results, statistics, equations, citations or locators.",
           "omission_risk": "Missing mathematics, tables and figures do not create misleading implications.",
           "event_claims": "No claims about unseen players, tracking or World Cup event causes."}
+REVIEW_POLICY_VERSION = "local-pilot-review-policy-v2"
 
 
 def engines(originals, structural, generated, config=None):
@@ -153,9 +154,18 @@ def review_template(selection, records, annotator):
     if len(records) != len(selection["selected"]):
         raise RetrievalError("PILOT_REVIEW_COUNT_MISMATCH")
     pairs = []
+    identities = set()
     for item, record in zip(selection["selected"], records):
-        if item["chunk_id"] != record["evidence"]["chunk_id"]:
+        if (item["chunk_id"] != record["evidence"]["chunk_id"]
+                or item["source_id"] != record["evidence"]["source_id"]
+                or item["locators"] != record["evidence"]["locators"]
+                or item["chunk_id"] in identities):
             raise RetrievalError("PILOT_REVIEW_ID_MISMATCH")
+        if (record["outcome"] not in {"GENERATED_REVIEW_REQUIRED", "REJECTED", "UNAVAILABLE"}
+                or config_hash({k: v for k, v in record.items() if k != "record_id"}) != record["record_id"]
+                or (record["outcome"] == "GENERATED_REVIEW_REQUIRED" and record["validation_errors"] != [])):
+            raise RetrievalError("PILOT_REVIEW_ORIGINAL_RECORD_INCONSISTENT")
+        identities.add(item["chunk_id"])
         pairs.append({"chunk_id": item["chunk_id"], "source_id": item["source_id"],
             "generation_record_id": record["record_id"], "output_sha256": record["output_sha256"],
             "locators": item["locators"], "generation_outcome": record["outcome"],
@@ -166,6 +176,13 @@ def review_template(selection, records, annotator):
 
 
 def validate_review(value, selection, records):
+    """Check review consistency, not human identity or scientific truth.
+
+    PENDING permits partially scored criteria and is never completed review.
+    REJECT/REVISE require every criterion scored; uncertainty is permitted.
+    ACCEPT additionally requires every criterion PASS and original guard success.
+    No decision mutates source status, generation outcome or index eligibility.
+    """
     try:
         expected = review_template(selection, records, value["annotator"])
         if len(value["records"]) != len(expected["records"]):
@@ -182,6 +199,9 @@ def validate_review(value, selection, records):
             if row["decision"] not in {"PENDING", "ACCEPT", "REJECT", "REVISE"}:
                 raise ValueError()
             if row["decision"] != "PENDING" and "UNJUDGED" in grades:
+                raise ValueError()
+            if row["decision"] == "ACCEPT" and (row["generation_outcome"] != "GENERATED_REVIEW_REQUIRED"
+                                                or any(g != "PASS" for g in grades)):
                 raise ValueError()
         if {k: v for k, v in value.items() if k != "records"} != {k: v for k, v in expected.items() if k != "records"}:
             raise ValueError()
