@@ -6,6 +6,7 @@ stay internal. Fetching official public source files is not model transmission.
 
 from collections import OrderedDict
 from copy import deepcopy
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from threading import RLock
@@ -61,6 +62,28 @@ def _uuid(value):
             raise ValueError
     except ValueError:
         raise ToolFailure("INVALID_INPUT") from None
+
+
+@dataclass(frozen=True)
+class LocalFootballArtifacts:
+    """HOST ONLY: copied source-bearing inputs, never an MCP response.
+
+    Hashes describe canonical pinned JSON arrays, not raw HTTP response bytes.
+    Nested records are private-operation copies; mutating them cannot change
+    the service cache. Only authenticated_local_artifacts produces this view.
+    """
+    dataset_revision: str
+    events_sha256: str
+    frames_sha256: str
+    events: tuple
+    frames: tuple
+    context: storyboard.SequenceContext | None
+
+
+def canonical_source_sha256(value):
+    """Canonical-record hash AFTER pin comparison; never authentication alone."""
+    return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
 
 
 class FootballTools:
@@ -119,6 +142,59 @@ class FootballTools:
         if len(self._cache) > CACHE_MATCHES:
             self._cache.popitem(last=False)
         return entry
+
+    def authenticated_local_artifacts(self, match_id, *, event_uuids=None, candidate_id=None):
+        """Bounded trusted-host access, NOT registered or reachable via invoke.
+
+        Accept source identifiers only, never proposed records or trust pins.
+        Recompare the entire resident source to the pinned official JSON before
+        taking copies; a modified cache cannot bootstrap its own trust hashes.
+        Reuse the original selector/screener to authenticate candidate context.
+        """
+        _integer(match_id, 1, 99999999)
+        if (event_uuids is None) == (candidate_id is None):
+            raise ToolFailure("INVALID_INPUT")
+        if event_uuids is not None:
+            if type(event_uuids) not in (list, tuple) or not 1 <= len(event_uuids) <= 3:
+                raise ToolFailure("INVALID_INPUT")
+            for uid in event_uuids: _uuid(uid)
+            if len(set(event_uuids)) != len(event_uuids): raise ToolFailure("INVALID_INPUT")
+        else:
+            if not isinstance(candidate_id, str) or len(candidate_id) > 64:
+                raise ToolFailure("INVALID_INPUT")
+            parts = candidate_id.split(":")
+            if len(parts) != 3 or parts[0] != str(match_id) or parts[1] not in ("1","2","3","4"):
+                raise ToolFailure("INVALID_INPUT")
+            _uuid(parts[2])
+        with self._lock:
+            entry = self._load(match_id)
+            original_matches = _pinned_raw("matches/43/106.json")
+            original_events = _pinned_raw(f"events/{match_id}.json")
+            original_frames = _pinned_raw(f"three-sixty/{match_id}.json")
+            if (list(self._metadata().values()) != original_matches
+                    or entry["events"] != [dict(r, match_id=match_id) for r in original_events]
+                    or entry["frames"] != [dict(r, match_id=match_id) for r in original_frames]):
+                raise ToolFailure("SOURCE_INTEGRITY")
+            # Use authoritative arrays, not independently mutable index aliases.
+            events = {e["id"]: e for e in entry["events"]}
+            frames = {f["event_uuid"]: f for f in entry["frames"]}
+            data.join_event_frames(match_id, entry["events"], entry["frames"])
+            context = None
+            if candidate_id is not None:
+                discovery = selection.discover_semantic_candidates(self._match(match_id), entry["events"])
+                candidate = next((r for r in discovery["ledger"] if r["candidate_id"] == candidate_id
+                                  and r["semantic_status"] == "SEMANTIC_CANDIDATE"), None)
+                if candidate is None: raise ToolFailure("CANDIDATE_NOT_FOUND")
+                event_uuids = tuple(candidate[label]["id"] for label in ("T0", "T1", "T2"))
+                strict = spatial.screen_spatial_candidate(match_id, candidate, entry["events"], entry["frames"])
+                context = storyboard.SequenceContext(candidate_id, REVISION, strict["status"], "NOT_SUPPLIED",
+                    tuple(sorted(set(candidate["reasons"] + strict["reasons"]))))
+            if any(uid not in events for uid in event_uuids):
+                raise ToolFailure("EVENT_NOT_FOUND")
+            return LocalFootballArtifacts(REVISION, canonical_source_sha256(original_events),
+                canonical_source_sha256(original_frames),
+                tuple(deepcopy(events[uid]) for uid in event_uuids),
+                tuple(deepcopy(frames.get(uid)) for uid in event_uuids), context)
 
     def find_match(self, query="", match_id=None, limit=10, offset=0):
         _integer(limit, 1, 20); _integer(offset, 0, 64)

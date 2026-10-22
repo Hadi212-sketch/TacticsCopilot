@@ -99,6 +99,56 @@ class LocalCaseHost:
         check(type(response.get("result")) is dict, stage=name)
         return response["result"]
 
+    def authenticated_football_summary(self, match_id, candidate_id, *, include_visual=True):
+        """Explicit host-only Step 2.10 operation; no corpus/model requirement.
+
+        Does not change run() defaults or imply benchmark/semantic acceptance.
+        Local imports keep the original summary-only path independent.
+        """
+        from .football_evidence_adapter import (
+            TrustedFootballArtifacts, build_authenticated_football_registry, FootballEvidenceError,
+        )
+        try:
+            authenticated = build_authenticated_football_registry(TrustedFootballArtifacts(self._football),
+                match_id,candidate_id=candidate_id,include_visual=include_visual)
+            return authenticated.safe_summary()
+        except FootballEvidenceError as exc:
+            return {"status":"UNAVAILABLE", "error":{"code":str(exc)},
+                "numeric_claims":[], "benchmark_status":"NOT_ASSESSED", "external_ai_transmission":"NOT_AUTHORIZED"}
+
+    def run_with_authenticated_football(self, match_id, candidate_id, literature_query, *,
+            mode="BM25", top_k=3, scope="LOCAL_EVIDENCE_ONLY"):
+        """Original response preserved; authentication is a separate safe field."""
+        result = self.run(match_id,candidate_id,literature_query,mode=mode,top_k=top_k,scope=scope)
+        if result["status"] == "AVAILABLE_WITH_LIMITATIONS":
+            summary = self.authenticated_football_summary(match_id,candidate_id)
+            if summary["status"] == "AUTHENTICATED_LOCAL_TYPED_EVIDENCE":
+                try:
+                    auth = summary["authentication"]
+                    check(auth["candidate_id"] == result["football_source"]["candidate_id"]
+                          and auth["dataset_revision"] == result["football_source"]["revision"])
+                    check(len(result["football_source"]["panels"]) == len(auth["panels"]) == 3)
+                    for panel, authenticated in zip(result["football_source"]["panels"],auth["panels"]):
+                        source = {k:v for k,v in panel["source"].items() if k != "frame_reference"}
+                        check(authenticated["source"] == dict(source,dataset_revision=auth["dataset_revision"]))
+                        check(authenticated["source_warnings"] == panel["source_issue_codes"])
+                        for claim in (r for r in summary["numeric_claims"] if r["source"] == authenticated["source"]):
+                            original = panel["metrics"][claim["metric_key"]]
+                            check((original["value"],original["unit"],original["status"]) ==
+                                  (claim["value"],claim["unit"],claim["availability"]))
+                    check(auth["prior_strict_status"] == result["storyboard"]["prior_strict_screen"]["status"])
+                    if auth["visual"]["status"] == "AUTHENTICATED_LOCAL_ARTIFACT":
+                        check(auth["visual"]["image_sha256"] == result["storyboard"]["png_sha256"])
+                except (CaseFailure, KeyError, TypeError, ValueError):
+                    summary = {"status":"UNAVAILABLE","error":{"code":"AUTHENTICATED_SNAPSHOT_MISMATCH"},
+                        "numeric_claims":[],"benchmark_status":"NOT_ASSESSED","external_ai_transmission":"NOT_AUTHORIZED"}
+            result["authenticated_football_verification"] = summary
+            if len(json.dumps(result,allow_nan=False).encode("utf-8")) > 131072:
+                return {"integration_version":VERSION,"status":"UNAVAILABLE",
+                    "error":{"code":"OUTPUT_LIMIT","stage":"authenticated_summary"},"results":[],
+                    "interpretation":None,"benchmark_status":"NOT_ASSESSED","external_ai_transmission":"NOT_AUTHORIZED"}
+        return result
+
     def _candidate(self, match_id, candidate_id):
         offset, seen = 0, set()
         while True:
