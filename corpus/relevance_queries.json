@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "query_set_version": "football-literature-queries-v1",
+  "rubric_version": "literature-relevance-v1",
+  "queries": [
+    {"query_id": "litq-v1-causality-control", "query": "Which unseen defender caused a specific 2022 World Cup goal?", "task": "Negative control. General literature cannot identify that player or establish this event's cause. Related methodology alone is background, not a direct answer."},
+    {"query_id": "litq-v1-collective", "query": "How do football studies define collective states and team surface area?", "task": "Identify explicit study definitions and cohort assumptions; do not substitute camera-visible cohort hulls for full tracking measurements."},
+    {"query_id": "litq-v1-defensive", "query": "Which observational factors are associated with defensive-transition performance?", "task": "Judge association and operational definitions, without treating them as causal proof for a new event."},
+    {"query_id": "litq-v1-labeling", "query": "What data representation and expert annotation assumptions support labeling football situations?", "task": "Look for methodological scope, annotation dependencies and limitations. Research labels are not TacticsCopilot benchmark ground truth."},
+    {"query_id": "litq-v1-mathematics", "query": "What exact mathematical equation computes the space-control model?", "task": "Missing equations/paragraphs must not be reconstructed. Use UNJUDGEABLE when omitted mathematical context prevents a defensible relevance grade; surrounding prose is not the equation."},
+    {"query_id": "litq-v1-pressure", "query": "What assumptions distinguish modeled football pressure from nearest observed defender distance?", "task": "Assess explicit definitions and required observations; do not infer universal pressure or its absence from one distance."},
+    {"query_id": "litq-v1-tracking-control", "query": "What continuous trajectory did an anonymous defender follow between our three event-associated snapshots?", "task": "Negative control. Literature may explain observation limits but cannot supply this trajectory or persistent player identity."},
+    {"query_id": "litq-v1-unrelated", "query": "How is quasar redshift estimated through spectroscopy?", "task": "Negative control unrelated to this football collection. Do not manufacture supporting evidence."}
+  ]
+}

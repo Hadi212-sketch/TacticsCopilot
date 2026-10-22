@@ -1,0 +1,2412 @@
+{
+  "build_including_validation_milliseconds": 1074.7708000708371,
+  "chunk_count": 87,
+  "context_assertion_spans_checked": 522,
+  "context_characters": {
+    "max": 926,
+    "min": 827
+  },
+  "context_config": {
+    "max_context_chars": 2400,
+    "representation": "context-prepend-two-lf-v1",
+    "version": "STRUCTURAL_CONTEXT_V1"
+  },
+  "context_index_id": "36ec2d6015a58636ed4b2c94095cbb6efe4ab1585ba60ddabc481f81343b88b3",
+  "context_index_implementation_sha256": {
+    "contextual_enrichment.py": "1235fe72dfb82e75b72be15f933326ae3d610fc47801f7762865c36625aa3fb6",
+    "contextual_retrieval.py": "7a40245af82175bab44eb01ab7ca2a271b6e5cd697c8c163884252cda40a9bd5"
+  },
+  "context_record_list_sha256": "e27e9667ee6cf3cd794d872f694fd0ff1a9e779367ef9f77fac635edd8ac7871",
+  "context_version": "STRUCTURAL_CONTEXT_V1",
+  "derivation": "DERIVED_CONTEXT_NOT_SOURCE_QUOTE",
+  "existing_step23_smoke": "PASS",
+  "external_ai_calls": 0,
+  "historical_baseline_responses_preserved": 24,
+  "human_comparison": {
+    "disagreements": [],
+    "grade_agreement_fraction": null,
+    "human_identity_authenticated": false,
+    "paired_graded": 0,
+    "retrieval_accuracy": "NOT_EVALUATED",
+    "status": "NO_PAIRED_JUDGMENTS",
+    "unjudgeable_left": 0,
+    "unjudgeable_right": 0,
+    "unjudged_left": 696,
+    "unjudged_right": 696
+  },
+  "human_preparation": [
+    {
+      "annotator_code": "R01",
+      "article_text_exported": false,
+      "collection_id": "c0edf3696b28bee76acc899a4b863f1b9bca76ca9e4be72887c7f500be51bc08",
+      "judged": 0,
+      "pair_count": 696,
+      "path_under_local_corpus": "judgments/c0edf3696b28bee76acc899a4b863f1b9bca76ca9e4be72887c7f500be51bc08/R01/template.json",
+      "pool_selection": "EXHAUSTIVE_QUERY_CHUNK_CARTESIAN_V1",
+      "ranking_used": false
+    },
+    {
+      "annotator_code": "R02",
+      "article_text_exported": false,
+      "collection_id": "c0edf3696b28bee76acc899a4b863f1b9bca76ca9e4be72887c7f500be51bc08",
+      "judged": 0,
+      "pair_count": 696,
+      "path_under_local_corpus": "judgments/c0edf3696b28bee76acc899a4b863f1b9bca76ca9e4be72887c7f500be51bc08/R02/template.json",
+      "pool_selection": "EXHAUSTIVE_QUERY_CHUNK_CARTESIAN_V1",
+      "ranking_used": false
+    }
+  ],
+  "independent_component_score_comparisons": 420,
+  "network": "BLOCKED",
+  "old_local_artifacts_preserved": true,
+  "omitted_mathematical_paragraphs": 80,
+  "original_baseline_index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+  "original_index_sha256": "5f3d6979da1aad09b162e8f0fe7d7e0a8e8f461c380ac739cdea3ecb2c180014",
+  "original_source_binding": {
+    "audit_sha256": "d0dfff149d1804400f2ef3cf2256cfbe48814d19265b5362e9f9ef32a4fc5b24",
+    "bauer": {
+      "reason": "HTTP_406",
+      "source_id": "bauer2021-counterpressing",
+      "status": "SKIPPED"
+    },
+    "implementation_sha256": {
+      "corpus_manifest.py": "460a3bfeb729199ef3ec57186dd0d0713bb496598a1931289190c98721a24ae6",
+      "document_chunking.py": "28893ff17747bcff79a794dedb31bafcce291f1900feb021abe39aa9581495fa",
+      "document_extraction.py": "c4908691808d0c3f9bfd9d1006a62d264f2d55c56f44d34c728fea691006be22",
+      "document_ingestion.py": "db3659f6ecca922e51ff8f8075ebdfbee7256e19719bc0bf854fa5bdc8bda871",
+      "retrieval_index.py": "c527831ac10dce0d7954044bd68b3514ffcb7b3a72d1c5b21474e24d1c7807b1"
+    },
+    "manifest_sha256": "46642fd95328743e635efb320b5cca052276540e11e0db972499c981db326f06",
+    "metadata_only_source_ids": [
+      "eusebio2026-offensive-transitions",
+      "forcher2023-rest-defense",
+      "forcher2024-compact-organization",
+      "forcher2024-defensive-pressure",
+      "statsbomb2021-freeze-frame-viewer"
+    ],
+    "sources": [
+      {
+        "chunk_ids_sha256": "dd05c475181c5352f701b2710fc3059b2d4b3fd2333f5b6f365802b2abf0824c",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "dbd1fd316dec9824c123d3af7bfd0a2f6ff5fcbe727c2ccefec00b98cab6c6cb",
+        "counts": {
+          "body_paragraphs_including_non_prose": 44,
+          "characters": 19336,
+          "chunks": 19,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 16,
+          "paragraphs": 33,
+          "quarantined_research_paragraphs": 3,
+          "reference_entries_excluded": 38,
+          "sections": 12
+        },
+        "derived_directory_id": "5b6dfeaec16e544c7e4a3e4d38ed22a0a2a50e3f86d61e11bbc10641adabd28f",
+        "document_exclusions_sha256": "4454293f15ad93b48c38ddb67a0c03feb347b3a66b99c895b89969da7d7f4505",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "08040ac09c1bcf748eb325d948d25214be950225a695cf8c74de25ce81a095c6",
+        "original_sha256": "66b87cfda70d0a6f943d47d2be910222c85df0205ece64a18e171663ec5162ce",
+        "receipt_sha256": "e9f4e7ef915e516a03595e6fbfa4825689c2ab8d566ba3e72216858d4a45813e",
+        "retrieved_at_utc": "2026-10-21T10:34:32.808044+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "casal2016-defensive-performance",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5968892/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "45c87aa3906b0be3ea37391d550d38caf1bc772ec3a8c86223865608d25408cf",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "090119de254ee7e2a8ed14cf0ee3413f51f1f1cc4237799f722122befec97ecd",
+        "counts": {
+          "body_paragraphs_including_non_prose": 84,
+          "characters": 27198,
+          "chunks": 25,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 58,
+          "paragraphs": 40,
+          "quarantined_research_paragraphs": 31,
+          "reference_entries_excluded": 50,
+          "sections": 20
+        },
+        "derived_directory_id": "eea514e5158fd4dadebd99172a5f61f8cd8deae575d40b2c09d45165fa59ccaf",
+        "document_exclusions_sha256": "9ebe5655bc61b25b6c69cdfe0ca2bd48b28a06b0ac00cdb15bd038f802876484",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "b436bf974ea12045af26d64c2483f54b5ba9778ee256a2a0a40d5aa708ab8e63",
+        "original_sha256": "49603caca2cf7eea4b0e34362b2bf9ba2af0e1f40b219589c5304d5473086aa1",
+        "receipt_sha256": "3138488c024be700a6e2c8d43fb50882de44f4c34216a7f5c9f7e637e1cbb7bd",
+        "retrieved_at_utc": "2026-10-21T10:34:33.222876+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "fassmeyer2021-situation-labeling",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8595941/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "f4f9dea957b7ce48e7fefd8bd15e02a1fac409e75573a378822ed86898c88091",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "e10ccca2e65444b3cc8f084fa5572189af1b760e217d4fcc8ebfc9883edc8608",
+        "counts": {
+          "body_paragraphs_including_non_prose": 75,
+          "characters": 20516,
+          "chunks": 20,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 64,
+          "paragraphs": 31,
+          "quarantined_research_paragraphs": 29,
+          "reference_entries_excluded": 30,
+          "sections": 15
+        },
+        "derived_directory_id": "d63bd147a79da2ee85c7698acdd511c486f28b3b49d0ddeba2fa0f626d94b18e",
+        "document_exclusions_sha256": "e3b5834346ac95a64af7c0398b7e7b82dda13c058af1ab79a3898733489cedae",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "a98d434088b3a6c528dd2aac1c4f5dce9cb1d7fd5524296c05cfba33ceaf68bf",
+        "original_sha256": "19937c6c231241bb40bddbce346daa6e2f4e8b713e3b3f24c7b12dc4f14ad25d",
+        "receipt_sha256": "a771588b1dcbdb3d534243aeb13ba7eb53d080a6ab2104e8d5758177fc2acfb3",
+        "retrieved_at_utc": "2026-10-21T10:34:33.754050+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "martens2021-space-control",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8322620/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      },
+      {
+        "chunk_ids_sha256": "9285b5926148e936d0a975121fe0e39d6354826cfbf42b3fb36810fe8587c607",
+        "chunker_config_sha256": "fd2daf85c55ca3456f5b7ae7d48d581d4073d244ecd71a00235e5b0ae2f937c5",
+        "complete_chunk_records_sha256": "fe148cf13fe3de97f6a5025ab2cdf9fdd6d5fbf8d6cab9e9c6a973126115de38",
+        "counts": {
+          "body_paragraphs_including_non_prose": 50,
+          "characters": 25624,
+          "chunks": 23,
+          "duplicate_prose_paragraphs": 0,
+          "excluded_elements": 39,
+          "paragraphs": 24,
+          "quarantined_research_paragraphs": 17,
+          "reference_entries_excluded": 61,
+          "sections": 14
+        },
+        "derived_directory_id": "4469437df98d30d333f853e039b76e937a4dd3ef77b57e1e891a99fff6fce901",
+        "document_exclusions_sha256": "0e30cc77cce3dbb0069d5de73817468151c7fac8099e1bbdc7098f329f5e3fe3",
+        "edition": "publisher-deposited published JATS article; archive representation",
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "extractor_config_sha256": "2c8f19846bb77d7d3ff7afcd071142be8d0a9931a649a207a432c997e9d1745a",
+        "independent_scientific_quality": "PROVISIONAL_NOT_VALIDATED",
+        "normalized_document_sha256": "e4647f1c53e6ab3715946f2803ea7a3c07e98c6b8cd4f532db4fdd739125a345",
+        "original_sha256": "3fc5fcfb4ebcde1db1db66450eea78fd5ca555f75a4138618e2655ded6472253",
+        "receipt_sha256": "b110e4e66cfec37a6df33cbdcf1333109a18b4815f65713a49a26065463cb71c",
+        "retrieved_at_utc": "2026-10-21T10:34:34.246157+00:00",
+        "retrieved_media_type": "application/xml",
+        "rights_basis": "https://creativecommons.org/licenses/by/4.0/",
+        "source_id": "welch2021-collective-states",
+        "source_identity_verified": true,
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8143424/fullTextXML",
+        "status": "PROCESSED_REVIEW_REQUIRED"
+      }
+    ]
+  },
+  "real_conditions": {
+    "BASELINE_BM25": {
+      "changed_top5_queries": 0,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 467.7296374720754,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "99f15f1704a628e0f8108b84cd94bae81ddbd2b350dd119e460a62f4a777b5be",
+          "milliseconds_including_revalidation": 465.19689995329827,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "a9f567652fe1a1f15345dcc9e86a5c3ed48b62c57b97ca81df172426f53ad00e",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "a40e9c8eee0def15975f40ef2fdeea6fcd2b28cb7d3d72d79a7878694a337b74",
+          "milliseconds_including_revalidation": 466.5669999085367,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "984ddeb281b162960d540dd7f2a74e2c758993c6efd7018e38241ec8f47f3913",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "a89b6eaea1abce659f41e43bcedd623d11d8f883d3f95b05930eb436a4cb82e7",
+          "milliseconds_including_revalidation": 471.37239994481206,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "b134b3141f1c02d16b26e04123dcdddf0d8ab28960a72e3c5fc321cf764fed61",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "263345d042065ecd9eb61ace33c82d9a65df03e32763eec83bca925aaadf57dc",
+          "milliseconds_including_revalidation": 472.6764000952244,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "8cae87803be8817e07d60c06e836c2a8a6d0a8f1bd332a32de69b34a54fafbf4",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "b57b8044592d92cf31015435e0f2e2bc9ef60a0df1391c8f2c39e0e413fe8f37",
+          "milliseconds_including_revalidation": 478.3084999071434,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "a6821067f5ed1108cc9e1ca543f611419ef22bdf374eedd2371894ef4df2d7e8",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "5f8fae90304db99db889181962a04b1c70b3e6ecaf4ef008c7c10c78955d002c",
+          "milliseconds_including_revalidation": 461.18209999985993,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "b9cd4d8734ba87cadf03da6a255b3b666c937d791fe2132c1a1eb5978ec38eed",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "c3538a239ce7fc7232a195c5f7dde97540dc9e9612fead5ed50d5c16757efa58",
+          "milliseconds_including_revalidation": 472.03109995462,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "e9a05e112268ed7095bf3997f1116bd757220938dd33289f1f4404cc3dcf0835",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "1572a3c97349757685ee421abe3392f14cce710c18f01ec80c085c7b97a2f398",
+          "milliseconds_including_revalidation": 454.50270001310855,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "BASELINE_HYBRID": {
+      "changed_top5_queries": 0,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 448.14832498377655,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "b956550389df80337e8b7b68b25977499868002b77117c120abd95b3184531ee",
+          "milliseconds_including_revalidation": 444.87860007211566,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "a4874faab462a89929edf424a5ded3c74ad98af223a6b90d6b33e477a9a06752",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "2681e95269cfe38c1b8a256c5b839feeb9a04a44ddbefae418b94e3b27fc5bfe",
+          "milliseconds_including_revalidation": 444.6524999802932,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "773fd1e8414242947a918264b5534a703ef0cc2f35013aa8fb46af2314d31003",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "70961891fab832f168f1b65fcfabd4767cccdde5f12157d5dd7663646f52a33b",
+          "milliseconds_including_revalidation": 453.3975999802351,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "1266498d0e7f5cfbd839a4361799a2841ad065c984b6f55dc596dcd461a4820e",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "0f78dfee0219ef7c9fea0dbcad52b40ac430a9eb717bcabe2aeaca72283959e5",
+          "milliseconds_including_revalidation": 449.39949992112815,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "57d197b9d4be35e42f46836ef4dd88ef5286f3a88c3b7fc6345e60a7bfb9d18b",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "b177285f37412f434b953113e4bb8e3dc61b691dedb8c8f88bdd8184a0a59d56",
+          "milliseconds_including_revalidation": 456.1067000031471,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "71e3f1a3d9f4ddf1d836e901f6c139cf0b5b2230d05cdec75fa3e7f12e64bba9",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "4a6696fd7ac016ec0ea867a42d8511f9b7db1c881702d8ca7b11241c587426b6",
+          "milliseconds_including_revalidation": 446.68189994990826,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "78ea8f391b4791ff60e0b505ccd98bfc7c1a6e7ed0d515a9a95055b321eb6c93",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "db3b24557a88298d7b253b90f26a25bd19ef53e86bb3c260d8841058a8a11be5",
+          "milliseconds_including_revalidation": 445.2047999948263,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "7302b818807010fee5036d2ad8fa31eb5183eba16e335bc1f2c5e767ceb5e572",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "0706aae59b237efb2e6317ff3d80cd97aa2de6afc2b76f9a8f14c2d235b6baba",
+          "milliseconds_including_revalidation": 444.86499996855855,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "BASELINE_TFIDF": {
+      "changed_top5_queries": 0,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 449.27656250365544,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "3931b1037b252ad6b279bfc48d8ce03d50ee0c5b4f39d6cf004acf005706c3ec",
+          "milliseconds_including_revalidation": 462.33470004517585,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "b9ced9549448416ea92dab361753aab2e03c2ec67a79f00ce7d229c5b55902c0",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "bca6d7d330934c13b9d05c254a673886f538bffd62629922d78755d2f8e5bed4",
+          "milliseconds_including_revalidation": 450.77080000191927,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "05085f60e6084f98bc45cd7fb4a5daf33b45de556a509d317458a3446744c564",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance"
+          ],
+          "status": "MATCH",
+          "total_matches": 28
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "d2265551403d7a6446b5130cfca71b5602ae003142c3bca203a956bf533a127d",
+          "milliseconds_including_revalidation": 444.8193999705836,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "5c54dce0eb629da3e1a40e504b187a31bcb6cb85c172de9492024ce4e4515fa0",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 38
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "c3f97121e84ed5c845110e803308b055dc6f46c17990aecedfb0c01866517a0a",
+          "milliseconds_including_revalidation": 446.87069999054074,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "23e87814158768dc0298964b56f8c80c268eade3736f1fb271a23e1e577a7547",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 13
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "889cc8fe97cd0799dbe99fc20cd6928abd7f46428f24ca9c88efbdf3b0e476e3",
+          "milliseconds_including_revalidation": 445.111499982886,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "7866f22326c49d15cac57ed3634cac552c7c072455604b9afab0b3ca9a3448a7",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 25
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "39231906b721d405c7b05ce60354ce315530e244491c5eb1968d02e67756e41f",
+          "milliseconds_including_revalidation": 450.0313000753522,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "fd8ce09601646de569be24338ee6b24611e6aad923c3a2d5734d124bbc9f19d6",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "35365b266c5a7f1934d9d4d9ce30d14873cae5fc3948a99187a308c03d949195",
+          "milliseconds_including_revalidation": 450.654000043869,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "7302b818807010fee5036d2ad8fa31eb5183eba16e335bc1f2c5e767ceb5e572",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 86
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "00ca94b0a978fbae84e4ef3822ccfd12c861add7052a1c7923b925cbdc10cb60",
+          "milliseconds_including_revalidation": 443.6200999189168,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "CONTEXT_BM25": {
+      "changed_top5_queries": 5,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 666.5325249923626,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "b675e57212f57cea2b3b4e2c37b82aed9dd126d3d7d38f287064239cd484538d",
+          "milliseconds_including_revalidation": 668.5827999608591,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "a334e9089aa142acfdea4efa64ff1d0abefaa2e1111c90ad0300c99528bef58e",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 56
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "288253a8d37359f4c6705a0ccead6a2e8d92a5059ea759f0dcaf467a6aeea84a",
+          "milliseconds_including_revalidation": 667.0730999903753,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "984ddeb281b162960d540dd7f2a74e2c758993c6efd7018e38241ec8f47f3913",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 47
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "70bb240643cf17b518c8b77aeb38409bacde9a8a2a68e3b810a967319e46eae9",
+          "milliseconds_including_revalidation": 667.3314999789,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "77ae9c97c86da01d526f2ae443ed2672f48aef89b59d694942b4db71b92d9c1c",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "12292b86b4b514993c8e1a7489f6db83d95305d1e092c835fe021b2c863592a7",
+          "milliseconds_including_revalidation": 662.9381000529975,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "df9c58a0a9405e14030cf45e91e4084a5d832f8f5572e54feeb19bc09eacf4f8",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 27
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "e5b4901d380d1a57cbb462839ab402ebd3a8a79eecacc4ba3526266f4deabda8",
+          "milliseconds_including_revalidation": 670.0424000155181,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "57643c73449a5062ed8ea8181af425fb84ede18ef85000d663d662323af0ca58",
+          "returned": 5,
+          "source_ids": [
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 44
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "539ac3a6eba83d53d0551f23d39768bb6f7ab53a922e0d7c12daf602e8a70cac",
+          "milliseconds_including_revalidation": 662.5531000318006,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "b9cd4d8734ba87cadf03da6a255b3b666c937d791fe2132c1a1eb5978ec38eed",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "195a2938e6ee2d28af95d96e879e51c005a46e205f9a1b6db3e14e44bba0f305",
+          "milliseconds_including_revalidation": 667.7549999440089,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "367544a3ca88fc23d0b5cf7c9cefa46dd38ba871190675ab5153d674fa460de0",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 87
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "d9b1e0fd2f31c547f7edb4f39317b68b19b68391a699740a2f5043a22015d6b6",
+          "milliseconds_including_revalidation": 665.9841999644414,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "CONTEXT_HYBRID": {
+      "changed_top5_queries": 6,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 672.9675874958048,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "5361917b68559b128f13a73fabdb79396101cc228c7f40921d447b01f129323c",
+          "milliseconds_including_revalidation": 661.3156999228522,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "94c1c6afe4bfe956416bd1a229bc1c3819fe0376a877660efe85781a4d40f2bd",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 56
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "3bafca86438bae4077d6684b956fe3841aa8c31ef6172cc43705ec741c8b2d85",
+          "milliseconds_including_revalidation": 665.6653999816626,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "53a193d081390f732e70519f605c44feb0c23e37754a8e833c5cef44c7080ee4",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 47
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "f6f07ee8f6ceafc6847f8d5d6fba2d02b66e4818bc950d8bcdcfb3ee99081e12",
+          "milliseconds_including_revalidation": 672.0602000132203,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "cf4e8f711fe92f2a6b9935780b8d7e732d3b64bbf3c1a3112904124dbf1e6eef",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "4cb515f50516d4f495646424f5a01480d9fd3124e80db3e190fb47675c794e1a",
+          "milliseconds_including_revalidation": 672.8268000297248,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "380aab838ceace6d7b39d94bea4bae3f907bb44576fda3819b1c4b699aecf6a6",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 27
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "85c2cf346aeb634769a2c86543770cab6805cfbb90420cf77e27b3608050f461",
+          "milliseconds_including_revalidation": 677.2970999591053,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "fb0cf122b752902cb726ef632eb465fad0a5bce274e691323da66e3b79da03f0",
+          "returned": 5,
+          "source_ids": [
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 44
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "e4ef9a8217dc6a0c344a73c7038c11e810852db58232f362520999aef2b77da6",
+          "milliseconds_including_revalidation": 674.2358000483364,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "78ea8f391b4791ff60e0b505ccd98bfc7c1a6e7ed0d515a9a95055b321eb6c93",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "f8922550800f8c7e85878ed3d802a5d62451cb2cd620c82bfcf1d41acf5b2655",
+          "milliseconds_including_revalidation": 677.6909000473097,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "515e5dfc435058aef35bae3a796c970f6762ae95c4a8156a1d124bd6d977a4b7",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 87
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "37ab3c671d3c81c67fbbb6ce5afe65e521f23c89d8f067f63daa4aebde456f83",
+          "milliseconds_including_revalidation": 682.6487999642268,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    },
+    "CONTEXT_TFIDF": {
+      "changed_top5_queries": 7,
+      "coverage": 0.875,
+      "determinism": "PASS",
+      "mean_milliseconds_including_revalidation": 703.6814250022871,
+      "no_match_count": 1,
+      "queries": [
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "c72d8431d4bf37890640f4970996fe4dee1be176b4efd52d7075105113565e5a",
+          "milliseconds_including_revalidation": 658.5580999962986,
+          "query_id": "transition",
+          "ranked_chunk_ids_sha256": "d56e036b24212fb44570adac779a0e5c19dee446982a450311dbdedb1676a9f6",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling"
+          ],
+          "status": "MATCH",
+          "total_matches": 56
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "da366e1fb1c4ebfa383e590f421cd426453bea8a3c07211266278c04f573af85",
+          "milliseconds_including_revalidation": 661.8041000328958,
+          "query_id": "organization",
+          "ranked_chunk_ids_sha256": "0f58bb9a9a736e5e6dd368ab4d2427df4a8b29ce476b065ac44aef7f9cfeb87a",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 47
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "973e9fd7db21aab9134e5a3c45ebf6b7c9bcb65f1c8a840bbc381c2cd03063e2",
+          "milliseconds_including_revalidation": 658.1053999252617,
+          "query_id": "space",
+          "ranked_chunk_ids_sha256": "3e750753c7dcee32fa5aeb297c4608127cd59a6cd1f02574e2db5b1d02b28a08",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control"
+          ],
+          "status": "MATCH",
+          "total_matches": 40
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "d038fac79bc1df542014bda37684f71465bbf0ecbfd0d22a191617d57ef368ea",
+          "milliseconds_including_revalidation": 667.0525999506935,
+          "query_id": "pressure",
+          "ranked_chunk_ids_sha256": "873e47737ded57e9c252d1b00dc5a74d0fc8a18e34aa7fc244cb746d2389ab23",
+          "returned": 5,
+          "source_ids": [
+            "martens2021-space-control",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 27
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "90da560088a927306001b8762db016bc45e99ee855049b34e269bd28056a5755",
+          "milliseconds_including_revalidation": 820.3837000764906,
+          "query_id": "collective",
+          "ranked_chunk_ids_sha256": "3281e802cccb8a5efe98601108d2fc92d06e822835c19940454d0bb46fe87d50",
+          "returned": 5,
+          "source_ids": [
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 44
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "1decc35148973ebe3ac8b0626e21833f0b4c3a1edb8655881e6e851414a7a45a",
+          "milliseconds_including_revalidation": 731.0364000732079,
+          "query_id": "visibility-negative-control",
+          "ranked_chunk_ids_sha256": "139513d7b6743dddbda2c07cc25b8310e566670035bc135d18ac98d8ee14191d",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "fassmeyer2021-situation-labeling",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 73
+        },
+        {
+          "changed_top5_vs_baseline": true,
+          "metadata_response_sha256": "f26734bbdae6e03728f4e91eaf7ece143b1f71f878ae18798d881a3a9753262d",
+          "milliseconds_including_revalidation": 743.039199966006,
+          "query_id": "tracking-negative-control",
+          "ranked_chunk_ids_sha256": "b20d0dc107f79125610a027e60240d5b71b7f6e89feaeaa7891c460a4b00bee9",
+          "returned": 5,
+          "source_ids": [
+            "casal2016-defensive-performance",
+            "welch2021-collective-states"
+          ],
+          "status": "MATCH",
+          "total_matches": 87
+        },
+        {
+          "changed_top5_vs_baseline": false,
+          "metadata_response_sha256": "e4d840f7e47a47a8aa8946ea9299eef13faa8361f1109aefff3d245068dcc1a5",
+          "milliseconds_including_revalidation": 689.471899997443,
+          "query_id": "unrelated-negative-control",
+          "ranked_chunk_ids_sha256": "8f05bafd61f29998ca102b333f853628502d4e45d53cff41148d6dd15f011792",
+          "returned": 0,
+          "source_ids": [],
+          "status": "NO_MATCH",
+          "total_matches": 0
+        }
+      ],
+      "source_diversity": 4
+    }
+  },
+  "real_corpus_retrieval_accuracy": "NOT_EVALUATED",
+  "representation_record_list_sha256": "6e6e0d5e1b0711a873387caae3790fb889eef96f47319bc992c5e45e41898190",
+  "review_date": "2026-10-22",
+  "source_and_context_text_exported": false,
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "source_count": 4,
+  "status": "PASS",
+  "synthetic": {
+    "structural_retrieval": {
+      "conditions": {
+        "BASELINE_BM25": {
+          "coverage": 0.5,
+          "k": 3,
+          "mean_milliseconds": 0.017637517885304987,
+          "ndcg_at_k": 0.301639666070535,
+          "no_match_count": 4,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.017300015315413475,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "ambiguous-shape",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.03190001007169485,
+              "ndcg_at_k": 0.58688267143572,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "c-calibration",
+                "f-regain",
+                "a-pressure",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.02150004729628563,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "f-regain"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.01580000389367342,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.0127000967040658,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.01279998105019331,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.016700010746717453,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012399978004395962,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.16666666666666666,
+          "queries": 8,
+          "recall_at_k": 0.3125,
+          "reciprocal_rank": 0.3125,
+          "zero_relevance_false_matches": 1
+        },
+        "BASELINE_HYBRID": {
+          "coverage": 0.5,
+          "k": 3,
+          "mean_milliseconds": 0.01596253423485905,
+          "ndcg_at_k": 0.301639666070535,
+          "no_match_count": 4,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.012899981811642647,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "ambiguous-shape",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026400084607303143,
+              "ndcg_at_k": 0.58688267143572,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "c-calibration",
+                "f-regain",
+                "a-pressure",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.019300030544400215,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "f-regain"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.015099998563528061,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012200092896819115,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012400094419717789,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.01780001912266016,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.011599971912801266,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.16666666666666666,
+          "queries": 8,
+          "recall_at_k": 0.3125,
+          "reciprocal_rank": 0.3125,
+          "zero_relevance_false_matches": 1
+        },
+        "BASELINE_TFIDF": {
+          "coverage": 0.5,
+          "k": 3,
+          "mean_milliseconds": 0.0172250292962417,
+          "ndcg_at_k": 0.301639666070535,
+          "no_match_count": 4,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.012899981811642647,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "ambiguous-shape",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02759997732937336,
+              "ndcg_at_k": 0.58688267143572,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "c-calibration",
+                "f-regain",
+                "a-pressure",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.5
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.019600032828748226,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "f-regain"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.015500001609325409,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012400094419717789,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.0198000343516469,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.017700018361210823,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012300093658268452,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.16666666666666666,
+          "queries": 8,
+          "recall_at_k": 0.3125,
+          "reciprocal_rank": 0.3125,
+          "zero_relevance_false_matches": 1
+        },
+        "CONTEXT_BM25": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.02099999983329326,
+          "ndcg_at_k": 0.47377188630565165,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.0198000343516469,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "ambiguous-shape",
+              "ranking": [
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.03060000017285347,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "a-pressure",
+                "c-calibration",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.02359994687139988,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "a-pressure",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.019000028260052204,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.020200037397444248,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [
+                "d-mathematics"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.023799948394298553,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "e-visibility",
+                "c-calibration",
+                "a-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.018300022929906845,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012699980288743973,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.20833333333333331,
+          "queries": 8,
+          "recall_at_k": 0.4375,
+          "reciprocal_rank": 0.5,
+          "zero_relevance_false_matches": 3
+        },
+        "CONTEXT_HYBRID": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.020137507817707956,
+          "ndcg_at_k": 0.47377188630565165,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.018000020645558834,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "ambiguous-shape",
+              "ranking": [
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02859998494386673,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "a-pressure",
+                "c-calibration",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.022400054149329662,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "a-pressure",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.018700025975704193,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.01889991108328104,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [
+                "d-mathematics"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.023900065571069717,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "e-visibility",
+                "c-calibration",
+                "a-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.01780001912266016,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.01279998105019331,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.20833333333333331,
+          "queries": 8,
+          "recall_at_k": 0.4375,
+          "reciprocal_rank": 0.5,
+          "zero_relevance_false_matches": 3
+        },
+        "CONTEXT_TFIDF": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.01991247700061649,
+          "ndcg_at_k": 0.47377188630565165,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.016999896615743637,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "ambiguous-shape",
+              "ranking": [
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02789997961372137,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure-sources",
+              "ranking": [
+                "a-pressure",
+                "c-calibration",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.02289994154125452,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "misleading-calibration",
+              "ranking": [
+                "c-calibration",
+                "a-pressure",
+                "f-regain",
+                "b-shape"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.018400023691356182,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial-visibility",
+              "ranking": [
+                "e-visibility"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.019200029782950878,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "missing-equation",
+              "ranking": [
+                "d-mathematics"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.023399945348501205,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "e-visibility",
+                "c-calibration",
+                "a-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.018000020645558834,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "regain",
+              "ranking": [
+                "f-regain"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.012499978765845299,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.20833333333333331,
+          "queries": 8,
+          "recall_at_k": 0.4375,
+          "reciprocal_rank": 0.5,
+          "zero_relevance_false_matches": 3
+        }
+      },
+      "context_policy": "PREDECLARED_INVENTED_STRUCTURAL_METADATA",
+      "judgments": "PREDECLARED_SYNTHETIC_ONLY",
+      "kind": "SYNTHETIC_STRUCTURAL_CONTEXT_ONLY",
+      "real_corpus_retrieval_accuracy": "NOT_EVALUATED"
+    },
+    "synthetic_retrieval": {
+      "conditions": {
+        "BASELINE_BM25": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.02641249739099294,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.04009995609521866,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.028399983420968056,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.027099973522126675,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.028000096790492535,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02859998494386673,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.022000051103532314,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.02150004729628563,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.015599885955452919,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        },
+        "BASELINE_HYBRID": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.022687541786581278,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02550007775425911,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02380006480962038,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024400069378316402,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02510007470846176,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026700086891651154,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.020600040443241596,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.020699924789369106,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.014699995517730713,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        },
+        "BASELINE_TFIDF": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.02314997254870832,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026999972760677338,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024499953724443913,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024499953724443913,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026699970476329327,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026799971237778664,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02059992402791977,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.020600040443241596,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.014499993994832039,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        },
+        "CONTEXT_BM25": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.02274996950291097,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026099965907633305,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02359994687139988,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024699955247342587,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02489995677024126,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026399968191981316,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.020999927073717117,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.02080004196614027,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.014499993994832039,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        },
+        "CONTEXT_HYBRID": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.022712541976943612,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02610008232295513,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.023900065571069717,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024300068616867065,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02510007470846176,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026300083845853806,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.020700041204690933,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.020799925550818443,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.014499993994832039,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        },
+        "CONTEXT_TFIDF": {
+          "coverage": 0.875,
+          "k": 3,
+          "mean_milliseconds": 0.023162472643889487,
+          "ndcg_at_k": 0.7237718863056517,
+          "no_match_count": 1,
+          "per_query": [
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026999972760677338,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "counter",
+              "ranking": [
+                "syn-counter",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02459995448589325,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "space",
+              "ranking": [
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.024999957531690598,
+              "ndcg_at_k": 0.8262346571285599,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "shape",
+              "ranking": [
+                "syn-shape",
+                "syn-counter"
+              ],
+              "recall_at_k": 0.5,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.025399960577487946,
+              "ndcg_at_k": 0.9639404333166532,
+              "no_match": false,
+              "precision_at_k": 0.6666666666666666,
+              "query_id": "pressure",
+              "ranking": [
+                "syn-pressure",
+                "syn-partial",
+                "syn-regain"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.026399968191981316,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "partial",
+              "ranking": [
+                "syn-partial",
+                "syn-space"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": true,
+              "milliseconds": 0.02110004425048828,
+              "ndcg_at_k": 1.0,
+              "no_match": false,
+              "precision_at_k": 0.3333333333333333,
+              "query_id": "time",
+              "ranking": [
+                "syn-time"
+              ],
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.020999927073717117,
+              "ndcg_at_k": 0.0,
+              "no_match": false,
+              "precision_at_k": 0.0,
+              "query_id": "unsupported-cause",
+              "ranking": [
+                "syn-partial",
+                "syn-pressure"
+              ],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            },
+            {
+              "has_relevance": false,
+              "milliseconds": 0.01479999627918005,
+              "ndcg_at_k": 0.0,
+              "no_match": true,
+              "precision_at_k": 0.0,
+              "query_id": "unrelated",
+              "ranking": [],
+              "recall_at_k": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "queries": 8,
+          "recall_at_k": 0.6875,
+          "reciprocal_rank": 0.75,
+          "zero_relevance_false_matches": 1
+        }
+      },
+      "context_policy": "NONE_AVAILABLE_LEGACY_NEGATIVE_CONTROL",
+      "judgments": "PREDECLARED_SYNTHETIC_ONLY",
+      "kind": "SYNTHETIC_NOT_ACADEMIC_EVIDENCE",
+      "real_corpus_retrieval_accuracy": "NOT_EVALUATED"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "SYNTHETIC_STRUCTURAL_CONTEXT_ONLY",
+  "label_policy": "Invented documents, structural metadata and relevance judgments specified before execution. No academic source text or real-corpus gold labels. Grade 2 directly addresses the artificial question, grade 1 supplies background. Exact omitted equations, unsupported event causes and non-football calibration have no supporting football answer.",
+  "documents": {
+    "a-pressure": {"text": "The comparison uses the same nearby observations. Association depends on the measured cohort.", "fields": {"document_title": "Invented football pressure example", "source_id": "a-pressure", "section_hierarchy": ["Methods", "Pressure observations"], "reviewed_scope": "Invented comparison of football pressure and nearest defender observations.", "reviewed_limitations": ["Distance is not proof of pressure or event causality."]}},
+    "b-shape": {"text": "The comparison uses the same nearby observations. Association depends on the measured cohort.", "fields": {"document_title": "Invented defensive organization example", "source_id": "b-shape", "section_hierarchy": ["Methods", "Compactness"], "reviewed_scope": "Invented football compactness and defensive spacing study.", "reviewed_limitations": ["Observed cohorts do not measure the entire team."]}},
+    "c-calibration": {"text": "A sensor calibration adjusts hospital air measurements. It has no football observations.", "fields": {"document_title": "Invented pressure calibration example", "source_id": "c-calibration", "section_hierarchy": ["Pressure calibration"], "reviewed_scope": "Invented pressure sensor calibration in a hospital, unrelated to tactical analysis.", "reviewed_limitations": ["This is not a football pressure study."]}},
+    "d-mathematics": {"text": "An expression was excluded. A numerical reconstruction is unavailable.", "fields": {"document_title": "Invented pitch control example", "source_id": "d-mathematics", "section_hierarchy": ["Mathematical methods"], "reviewed_scope": "Invented pitch control methodology; mathematical equation omitted.", "reviewed_limitations": ["The exact equation is missing and cannot support an equation answer."]}},
+    "e-visibility": {"text": "The camera shows only a subset. Identity is unavailable.", "fields": {"document_title": "Invented observation limits example", "source_id": "e-visibility", "section_hierarchy": ["Discussion", "Partial visibility"], "reviewed_scope": "Invented explanation of camera visibility and unseen defenders.", "reviewed_limitations": ["Literature cannot identify an unseen defender or the cause of a specific goal."]}},
+    "f-regain": {"text": "Nearby support follows possession loss. The exercise discusses pressure and regaining possession.", "fields": {"document_title": "Invented counterpressing exercise", "source_id": "f-regain", "section_hierarchy": ["Discussion", "Pressure support"], "reviewed_scope": "Invented football exercise concerning counterpressing after possession loss.", "reviewed_limitations": ["A training exercise is not evidence of what happened in a World Cup event."]}}
+  },
+  "queries": [
+    {"query_id": "ambiguous-shape", "query": "compactness", "relevance": {"b-shape": 2}},
+    {"query_id": "pressure-sources", "query": "football pressure nearby observations", "relevance": {"a-pressure": 2, "f-regain": 1}},
+    {"query_id": "misleading-calibration", "query": "football pressure calibration", "relevance": {}},
+    {"query_id": "partial-visibility", "query": "camera partial visibility", "relevance": {"e-visibility": 2}},
+    {"query_id": "missing-equation", "query": "exact pitch control equation", "relevance": {}},
+    {"query_id": "unsupported-cause", "query": "which unseen defender caused this goal", "relevance": {}},
+    {"query_id": "regain", "query": "counterpressing possession loss", "relevance": {"f-regain": 2, "a-pressure": 1}},
+    {"query_id": "unrelated", "query": "quasar spectroscopy redshift", "relevance": {}}
+  ]
+}
