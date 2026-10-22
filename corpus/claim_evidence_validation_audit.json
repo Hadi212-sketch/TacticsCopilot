@@ -1,0 +1,126 @@
+{
+  "baseline_index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+  "chunk_count": 87,
+  "current_pilot_index_id": "f3001da00fdbebb0b1bdb178dccba1c4e1a8f5d68305e7355fee3c5f4ee5c600",
+  "dependencies_added": [],
+  "downloads": 0,
+  "existing_step26_cached_smoke": "PASS",
+  "frozen_pilot_rankings_and_scores_preserved": 72,
+  "historical_baseline_responses_preserved": 24,
+  "historical_generations": {
+    "guard_passing": 2,
+    "real": 8,
+    "rejected": 6,
+    "synthetic": 6,
+    "unavailable": 0
+  },
+  "human_context_faithfulness": "NOT_EVALUATED",
+  "human_reviews_completed": 0,
+  "implementation_sha256": {
+    "claim_validation.py": "9417cf2c005ef3745048a3404a0dfb0b1f4d5becf9cd35a296021fdbb08923c1",
+    "evidence_contracts.py": "5fb7fd86bcfa07c6f6a7665d3a185c79361a76f28d85abd653daa2798bab67b2"
+  },
+  "independent_contextual_score_checks_preserved": 420,
+  "network": "BLOCKED",
+  "new_model_generations": 0,
+  "omitted_mathematical_paragraphs": 80,
+  "original_pilot_index_id": "c19fc54db6abef75528bd0b808f5421f50061609ab7db85f22e7c9f4a228b6d8",
+  "prior_local_artifacts_preserved": 125,
+  "prior_local_snapshot_sha256": "a6222e7f33760e3d7b1442719de7891bebfd89b5a837482794aa9dc010e7551d",
+  "real_football_processing": false,
+  "real_retrieval_accuracy": "NOT_EVALUATED",
+  "review_date": "2026-10-22",
+  "semantic_entailment": "NOT_EVALUATED",
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "starting_commit": "1b91e2ca542a1a4a22b1a3c7ad6eca7eaf0260d6",
+  "status": "PASS",
+  "structural_index_id": "36ec2d6015a58636ed4b2c94095cbb6efe4ab1585ba60ddabc481f81343b88b3",
+  "synthetic_football_evidence_only": true,
+  "synthetic_scenarios": [
+    {
+      "actual_status": "VERIFIED_DETERMINISTIC_FACT",
+      "expected_status": "VERIFIED_DETERMINISTIC_FACT",
+      "safe_response_sha256": "8a644d504535de0dcb769b54549c3fadf729f64b2ffabfd142fa3a564f226731",
+      "scenario_id": "observed-defenders-three"
+    },
+    {
+      "actual_status": "CONTRADICTORY_EVIDENCE",
+      "expected_status": "CONTRADICTORY_EVIDENCE",
+      "safe_response_sha256": "ccc41055f0077c99931e65d28b333e5c29cf00487104bc68f0ed9ac6966a866f",
+      "scenario_id": "wrong-value"
+    },
+    {
+      "actual_status": "INSUFFICIENT_EVIDENCE",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "safe_response_sha256": "655a885f71900c74368c7e8aa46f8d3faf3055190485fd63d95ab1e54b6d0b76",
+      "scenario_id": "missing-reference"
+    },
+    {
+      "actual_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "expected_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "safe_response_sha256": "52bff73ac70f652cbeee8280a3f4bcc3a2b9e5465d97fc06a11d329cdfd8eb3f",
+      "scenario_id": "scope-whole_team"
+    },
+    {
+      "actual_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "expected_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "safe_response_sha256": "52bff73ac70f652cbeee8280a3f4bcc3a2b9e5465d97fc06a11d329cdfd8eb3f",
+      "scenario_id": "scope-pressure_or_absence"
+    },
+    {
+      "actual_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "expected_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "safe_response_sha256": "52bff73ac70f652cbeee8280a3f4bcc3a2b9e5465d97fc06a11d329cdfd8eb3f",
+      "scenario_id": "scope-continuous_tracking"
+    },
+    {
+      "actual_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "expected_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "safe_response_sha256": "52bff73ac70f652cbeee8280a3f4bcc3a2b9e5465d97fc06a11d329cdfd8eb3f",
+      "scenario_id": "scope-event_causation"
+    },
+    {
+      "actual_status": "VERIFIED_DETERMINISTIC_FACT",
+      "expected_status": "VERIFIED_DETERMINISTIC_FACT",
+      "safe_response_sha256": "60e545b12529f6a80d0ab63de80dc6d6c3f8ac14cfd20af25c6cc0b7ead6554a",
+      "scenario_id": "genuine-zero"
+    },
+    {
+      "actual_status": "INSUFFICIENT_EVIDENCE",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "safe_response_sha256": "89f6fc1c3128071ec0db7589f9fc6a93e1b36e70a8238fd2b5c86a88821f9d03",
+      "scenario_id": "unavailable-not-zero"
+    },
+    {
+      "actual_status": "TRACEABLE_SEMANTIC_REVIEW_REQUIRED",
+      "expected_status": "TRACEABLE_SEMANTIC_REVIEW_REQUIRED",
+      "safe_response_sha256": "0e52f1eda1fa0d4a2554fb1a021238db494a299c930649d06563d3a73861348d",
+      "scenario_id": "literature-traceability"
+    },
+    {
+      "actual_status": "TRACEABLE_SEMANTIC_REVIEW_REQUIRED",
+      "expected_status": "TRACEABLE_SEMANTIC_REVIEW_REQUIRED",
+      "safe_response_sha256": "0e52f1eda1fa0d4a2554fb1a021238db494a299c930649d06563d3a73861348d",
+      "scenario_id": "irrelevant-but-traceable"
+    },
+    {
+      "actual_status": "INVALID_PROVENANCE",
+      "expected_status": "INVALID_PROVENANCE",
+      "safe_response_sha256": "6acc503314002d5c6ddc0281d3d5271e96d309633a4c12838cd43cf2ce2b34c7",
+      "scenario_id": "fabricated-page"
+    },
+    {
+      "actual_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "expected_status": "UNSUPPORTED_EVIDENCE_SCOPE",
+      "safe_response_sha256": "8e35c24f58f67c96ee2d9ad184b77d8ead56dea33772e04c67e1d5aef051f197",
+      "scenario_id": "rejected-generated-context"
+    }
+  ],
+  "trust_scope": "EXACT_AGREEMENT_WITH_CALLER_TRUSTED_TYPED_RECORDS",
+  "version": "claim-evidence-smoke-v1"
+}
