@@ -1,0 +1,359 @@
+{
+  "article_downloads": 0,
+  "baseline_index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+  "benchmark_status": "NOT_ASSESSED",
+  "corpus_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+  "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "elapsed_seconds_including_literature_reauthentication": 8.875488099991344,
+  "envelope_sha256": "9a7965bcca9e93324a3610508750a5203b3370b0557ff66dbaaa27a4cba48bef",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "football_claim_verdict": null,
+  "football_registry_status": "NOT_CONSTRUCTED_MISSING_AUTHENTICATED_ARTIFACTS",
+  "frozen_real_generations": 8,
+  "full_201_call_smoke_rerun": false,
+  "guard_passing": 2,
+  "hadi_baseline": "250a76f67da148049a3a95528393ce4107ad5a25",
+  "hamzzah_baseline": "11eae960274c2e208d9fce8b9ba07a7478a7147c",
+  "historical_artifacts_unchanged": 137,
+  "historical_inventory_reconciled_not_redownloaded": {
+    "complete": 31,
+    "events": 59869,
+    "frames": 51413,
+    "matches": 15,
+    "semantic": 44
+  },
+  "historical_nonpilot_candidates": 29,
+  "historical_source_anomalies": "UNRESOLVED_UNCHANGED",
+  "historical_strict_pass_reject_review": [
+    4,
+    24,
+    1
+  ],
+  "human_reviews_completed": 0,
+  "images_or_raw_datasets_persisted": 0,
+  "literature_citation_count": 3,
+  "literature_evidence_ids": [
+    "LITERATURE:f05984e3292d7c2ef956329f8084a1582417de182a6e3f8f29bddd4ffbf33c3e",
+    "LITERATURE:fe61a22e1c2aca81cbf7c8acdc063ef459405b3e85584764bbf1737ef08377ad",
+    "LITERATURE:c6316dd6308e448424455af0f7296e474b97045fc4d6a7c64c3c9633610e6c1a"
+  ],
+  "literature_response_hashes_reproduced": 18,
+  "live_match_discovery": {
+    "chronological_triplets": 8,
+    "confirmed_anchors": 112,
+    "ledger_records": 707,
+    "potential_gain_anchors": 315,
+    "potential_gain_anchors_in_scope": 315,
+    "progression_candidates": 79,
+    "reasons": {
+      "DUPLICATE_POSSESSION": 65,
+      "OVERLAPPING_SEQUENCE": 5,
+      "REJECT_NO_GAIN": 60,
+      "REJECT_NO_PROGRESS": 31,
+      "REJECT_NO_TERMINAL": 98,
+      "REJECT_NO_TRIPLET": 3,
+      "REJECT_RESTART": 49,
+      "REVIEW_ANCHOR": 498,
+      "REVIEW_CONTINUITY": 95,
+      "REVIEW_SOURCE": 17
+    },
+    "review_needed_anchors": 486,
+    "statuses": {
+      "REJECT": 210,
+      "REVIEW": 489,
+      "SEMANTIC_CANDIDATE": 3,
+      "SUPPRESSED": 5
+    },
+    "terminal_candidates": 11
+  },
+  "live_match_events": 3582,
+  "live_match_frames": 3174,
+  "merge_commit": "b05f4de31d6d3d5416bbca357c359a76153b24ab",
+  "new_live_match_count": 1,
+  "new_model_generations": 0,
+  "omitted_mathematical_paragraphs": 80,
+  "original_pilot_index_id": "c19fc54db6abef75528bd0b808f5421f50061609ab7db85f22e7c9f4a228b6d8",
+  "panels": [
+    {
+      "label": "T0",
+      "metrics": {
+        "nearest_observed_defender_distance": {
+          "definition": "min over d in D of sqrt((actor.x-d.x)^2+(actor.y-d.y)^2).",
+          "limitations": [
+            "An unseen defender may be closer; distance establishes neither pressure nor its absence."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units",
+          "value": 1.9481340975847372
+        },
+        "observed_defending_cohort_hull_area": {
+          "definition": "area(convex_hull(distinct locations of D)); >=3 distinct positions and area>1e-6 required.",
+          "limitations": [
+            "Not whole-team shape/compactness; the convex hull may bridge unobserved camera regions."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units_squared",
+          "value": 838.066107635337
+        },
+        "observed_defending_outfield_count": {
+          "definition": "|D|, where D is the on-pitch, camera-covered rows with teammate=false and keeper=false.",
+          "limitations": [
+            "Row observations only, not the full defensive team or independently identified players."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "observed_rows",
+          "value": 7
+        }
+      },
+      "source": {
+        "actor_team_id": 941,
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "frame_reference": {
+          "collection": "three-sixty",
+          "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "match_id": 3869117
+        },
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      "warnings": []
+    },
+    {
+      "label": "T1",
+      "metrics": {
+        "nearest_observed_defender_distance": {
+          "definition": "min over d in D of sqrt((actor.x-d.x)^2+(actor.y-d.y)^2).",
+          "limitations": [
+            "An unseen defender may be closer; distance establishes neither pressure nor its absence."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units",
+          "value": 0.7297614024497101
+        },
+        "observed_defending_cohort_hull_area": {
+          "definition": "area(convex_hull(distinct locations of D)); >=3 distinct positions and area>1e-6 required.",
+          "limitations": [
+            "Not whole-team shape/compactness; the convex hull may bridge unobserved camera regions."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units_squared",
+          "value": 87.27933799115961
+        },
+        "observed_defending_outfield_count": {
+          "definition": "|D|, where D is the on-pitch, camera-covered rows with teammate=false and keeper=false.",
+          "limitations": [
+            "Row observations only, not the full defensive team or independently identified players."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "observed_rows",
+          "value": 6
+        }
+      },
+      "source": {
+        "actor_team_id": 941,
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "frame_reference": {
+          "collection": "three-sixty",
+          "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "match_id": 3869117
+        },
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      "warnings": []
+    },
+    {
+      "label": "T2",
+      "metrics": {
+        "nearest_observed_defender_distance": {
+          "definition": "min over d in D of sqrt((actor.x-d.x)^2+(actor.y-d.y)^2).",
+          "limitations": [
+            "An unseen defender may be closer; distance establishes neither pressure nor its absence."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units",
+          "value": 2.911948459637798
+        },
+        "observed_defending_cohort_hull_area": {
+          "definition": "area(convex_hull(distinct locations of D)); >=3 distinct positions and area>1e-6 required.",
+          "limitations": [
+            "Not whole-team shape/compactness; the convex hull may bridge unobserved camera regions."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "StatsBomb_coordinate_units_squared",
+          "value": 111.21261119881156
+        },
+        "observed_defending_outfield_count": {
+          "definition": "|D|, where D is the on-pitch, camera-covered rows with teammate=false and keeper=false.",
+          "limitations": [
+            "Row observations only, not the full defensive team or independently identified players."
+          ],
+          "status": "AVAILABLE",
+          "unavailable_reasons": [],
+          "unit": "observed_rows",
+          "value": 6
+        }
+      },
+      "source": {
+        "actor_team_id": 941,
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "frame_reference": {
+          "collection": "three-sixty",
+          "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+          "match_id": 3869117
+        },
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      },
+      "warnings": []
+    }
+  ],
+  "real_corpus_relevance_accuracy": "NOT_EVALUATED",
+  "rejected": 6,
+  "request_guard_version": "CACHED_BASE_AND_HTTP_TRANSPORT_V2",
+  "scientific_warnings": [
+    "REJECT_COMPARABILITY",
+    "REJECT_GEOMETRY"
+  ],
+  "selection": {
+    "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+    "match_id": 3869117,
+    "panels": {
+      "T0": {
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      "T1": {
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      "T2": {
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      }
+    },
+    "rule": "FIXED_NON_PILOT_MATCH_3869117_EARLIEST_FRAME_COMPLETE_SEMANTIC_CANDIDATE_BY_PERIOD_T0_INDEX_ID_V1"
+  },
+  "semantic_entailment": "NOT_EVALUATED",
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "source_http_transport_gets": 6,
+  "source_requests_including_cache": 8,
+  "status": "PASS_WITH_EXPLICIT_TRUST_LIMITATIONS",
+  "storyboard": {
+    "digest_status": "PRODUCER_REPORTED_LOCAL_RENDER_DIGEST",
+    "hypothetical_panel_local_policy": "NOT_APPLIED",
+    "image_dimensions": [
+      2160,
+      1200
+    ],
+    "image_exported": false,
+    "ordered_panels": [
+      {
+        "label": "T0",
+        "metric_envelope_digest": "e3a5e41bb58a6144e20354b28e4cec078a9b5dc4baae8744c4f5e297a2193127",
+        "source": {
+          "actor_team_id": 941,
+          "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "frame_reference": {
+            "collection": "three-sixty",
+            "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "match_id": 3869117
+          },
+          "index": 636,
+          "match_id": 3869117,
+          "period": 1,
+          "timestamp": "00:16:57.685"
+        }
+      },
+      {
+        "label": "T1",
+        "metric_envelope_digest": "a25bba5508aa2ebc1c493511d3f1ef803b0396ca68fcaa307f28e35c2634fc92",
+        "source": {
+          "actor_team_id": 941,
+          "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "frame_reference": {
+            "collection": "three-sixty",
+            "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "match_id": 3869117
+          },
+          "index": 640,
+          "match_id": 3869117,
+          "period": 1,
+          "timestamp": "00:17:02.760"
+        }
+      },
+      {
+        "label": "T2",
+        "metric_envelope_digest": "97a82cee2ec9d1a9c46bdd76668933739c291313526364b694ce4b321af5e272",
+        "source": {
+          "actor_team_id": 941,
+          "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+          "frame_reference": {
+            "collection": "three-sixty",
+            "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+            "match_id": 3869117
+          },
+          "index": 641,
+          "match_id": 3869117,
+          "period": 1,
+          "timestamp": "00:17:04.371"
+        }
+      }
+    ],
+    "png_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "prior_strict_screen": {
+      "reasons": [
+        "REJECT_COMPARABILITY",
+        "REJECT_GEOMETRY"
+      ],
+      "status": "REJECT"
+    },
+    "rendered_locally": true,
+    "renderer_version": "0.1-storyboard.1",
+    "warnings": [
+      "Separate anonymous snapshots; no tracking or shared player identities.",
+      "Unobserved/excluded players are not absent; no pressure, lane or causal conclusion.",
+      "Benchmark eligibility NOT_ASSESSED; source flags/calibration not independently verified.",
+      "REJECT_COMPARABILITY",
+      "REJECT_GEOMETRY"
+    ]
+  },
+  "structural_index_id": "36ec2d6015a58636ed4b2c94095cbb6efe4ab1585ba60ddabc481f81343b88b3",
+  "unavailable_information": [
+    "AUTHENTICATED_RAW_EVENT_FRAME_DIGESTS_NOT_EXPOSED",
+    "FOOTBALL_EVIDENCE_REGISTRY_NOT_CONSTRUCTED",
+    "FULL_VIEW_AND_CAMERA_PROVENANCE_NOT_EXPOSED",
+    "LITERATURE_SEMANTIC_SUPPORT_NOT_EVALUATED",
+    "PNG_BYTES_AND_FULL_RENDERER_PROVENANCE_NOT_EXPOSED"
+  ],
+  "updated_pilot_index_id": "f3001da00fdbebb0b1bdb178dccba1c4e1a8f5d68305e7355fee3c5f4ee5c600",
+  "version": "local-joint-evidence-v1"
+}
