@@ -1,0 +1,419 @@
+{
+  "adapter_version": "authenticated-literature-adapter-v1",
+  "baseline_commit": "f675de78b11f7f79395d6b765014c559a8ab516a",
+  "baseline_index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+  "bauer": {
+    "reason": "HTTP_406",
+    "source_id": "bauer2021-counterpressing",
+    "status": "SKIPPED"
+  },
+  "corpus_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+  "dependencies_added": [],
+  "derived_contexts_admitted": 0,
+  "downloads": 0,
+  "evidence_records_sha256": "f3a1958ca84e6dcbd2ff2de78fdef568e6c9e2e9cd2339c426037931382aac0c",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "frozen_pilot_rankings_preserved": 72,
+  "historical_baseline_responses_preserved": 24,
+  "historical_generations": {
+    "guard_passing": 2,
+    "real": 8,
+    "rejected": 6,
+    "synthetic": 6,
+    "unavailable": 0
+  },
+  "human_reviews_completed": 0,
+  "implementation_sha256": {
+    "claim_validation.py": "9417cf2c005ef3745048a3404a0dfb0b1f4d5becf9cd35a296021fdbb08923c1",
+    "evidence_contracts.py": "e131e4ec51ce06560b88c25d3b9d8fb8bdf02b2e4259e660ed50b37d121fdf01",
+    "literature_evidence_adapter.py": "14fcef7871f27a014c74fb6e7288a8ca17f2102390cf27420cd1d46fc30a72d2"
+  },
+  "independent_contextual_scores_preserved": 420,
+  "locator_occurrences_checked": 182,
+  "metadata_only_sources_excluded": [
+    "eusebio2026-offensive-transitions",
+    "forcher2023-rest-defense",
+    "forcher2024-compact-organization",
+    "forcher2024-defensive-pressure",
+    "statsbomb2021-freeze-frame-viewer"
+  ],
+  "negative_controls": [
+    {
+      "control": "fabricated-page",
+      "sample": 0,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-fingerprint",
+      "sample": 0,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-chunk",
+      "sample": 0,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "missing-citation",
+      "sample": 0,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "control": "fabricated-page",
+      "sample": 1,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-fingerprint",
+      "sample": 1,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-chunk",
+      "sample": 1,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "missing-citation",
+      "sample": 1,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "control": "fabricated-page",
+      "sample": 2,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-fingerprint",
+      "sample": 2,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-chunk",
+      "sample": 2,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "missing-citation",
+      "sample": 2,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "control": "fabricated-page",
+      "sample": 3,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-fingerprint",
+      "sample": 3,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-chunk",
+      "sample": 3,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "missing-citation",
+      "sample": 3,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "control": "fabricated-page",
+      "sample": 4,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-fingerprint",
+      "sample": 4,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "substituted-chunk",
+      "sample": 4,
+      "status": "INVALID_PROVENANCE"
+    },
+    {
+      "control": "missing-citation",
+      "sample": 4,
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "nested_list_locator_occurrences": 1,
+  "network": "BLOCKED",
+  "new_generations": 0,
+  "omitted_mathematical_paragraphs": 80,
+  "original_chunks_adapted": 87,
+  "original_pilot_index_id": "c19fc54db6abef75528bd0b808f5421f50061609ab7db85f22e7c9f4a228b6d8",
+  "previous_cached_smoke": "PASS",
+  "prior_local_artifacts_preserved": 131,
+  "real_claim_checks": 5,
+  "real_retrieval_accuracy": "NOT_EVALUATED",
+  "review_date": "2026-10-22",
+  "scientific_status": "REVIEW_REQUIRED",
+  "search_conditions": [
+    {
+      "hits": 3,
+      "mode": "BM25",
+      "query_id": "transitions",
+      "safe_response_sha256": "6d26ab83cdc1f98012639502524c8a7a4eddb9fe31a989e8595f567f13788634",
+      "seconds_including_reauthentication": 2.9302155000623316,
+      "sources": [
+        "casal2016-defensive-performance"
+      ],
+      "status": "MATCH",
+      "total_matches": 32
+    },
+    {
+      "hits": 3,
+      "mode": "BM25",
+      "query_id": "labeling",
+      "safe_response_sha256": "434ff661a9e2d4094674a3eb69210429885e79adb68e786690442cac0c663dc5",
+      "seconds_including_reauthentication": 2.7814051000168547,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 15
+    },
+    {
+      "hits": 3,
+      "mode": "BM25",
+      "query_id": "space",
+      "safe_response_sha256": "f43b6a0f96df7cc19d1ec77c31ca7471459d3e6efa53d137a91f221a6e89f242",
+      "seconds_including_reauthentication": 2.135513999965042,
+      "sources": [
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 25
+    },
+    {
+      "hits": 3,
+      "mode": "BM25",
+      "query_id": "collective",
+      "safe_response_sha256": "6367b1c0184bd3b5e23188f3a034801d505e77f9fac1a616feb931015d5cdfd3",
+      "seconds_including_reauthentication": 2.739292100071907,
+      "sources": [
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 17
+    },
+    {
+      "hits": 3,
+      "mode": "BM25",
+      "query_id": "unsupported-tracking",
+      "safe_response_sha256": "477f75895b52d36260e36edf80157471a19e1e4421631c7fcb5b74e08c276ab5",
+      "seconds_including_reauthentication": 2.696690500015393,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 10
+    },
+    {
+      "hits": 0,
+      "mode": "BM25",
+      "query_id": "unrelated-oov",
+      "safe_response_sha256": "260553614b004b76cd5f1bb836423c92482f4b10eb17037f3a1fbd53156e68ec",
+      "seconds_including_reauthentication": 2.185952699976042,
+      "sources": [],
+      "status": "NO_MATCH",
+      "total_matches": 0
+    },
+    {
+      "hits": 3,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "transitions",
+      "safe_response_sha256": "d6b18b2adf58eafac6c11a290a24386af019616c89a68243c5551099f97260da",
+      "seconds_including_reauthentication": 2.1370346000185236,
+      "sources": [
+        "casal2016-defensive-performance"
+      ],
+      "status": "MATCH",
+      "total_matches": 32
+    },
+    {
+      "hits": 3,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "labeling",
+      "safe_response_sha256": "0c4b7ef0dec81e0201a709a50b687541398b539b0c21d5e712ea48d236bc63f2",
+      "seconds_including_reauthentication": 2.2415304000023752,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 15
+    },
+    {
+      "hits": 3,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "space",
+      "safe_response_sha256": "7405c2750af723ce127279dcd0f33de70801398fe1f4ee3494b1a5bb4e59220c",
+      "seconds_including_reauthentication": 2.1529759999830276,
+      "sources": [
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 25
+    },
+    {
+      "hits": 3,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "collective",
+      "safe_response_sha256": "50636e03d2be72e24f0535502a86a90d7b74fdd05b38016063599c480bc8c17d",
+      "seconds_including_reauthentication": 2.180379300029017,
+      "sources": [
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 17
+    },
+    {
+      "hits": 3,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "unsupported-tracking",
+      "safe_response_sha256": "a9f79aa532e74669ec0b18af569c53ece3c66a057afdb497e6c2b5b8c310f6a0",
+      "seconds_including_reauthentication": 2.161463399999775,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 10
+    },
+    {
+      "hits": 0,
+      "mode": "TFIDF_LEXICAL_VECTOR",
+      "query_id": "unrelated-oov",
+      "safe_response_sha256": "46d37d4d39cb626b518b1b8c6b5563ecc7baf8dde9c23f47cd236a838e9b03d2",
+      "seconds_including_reauthentication": 2.1425052999984473,
+      "sources": [],
+      "status": "NO_MATCH",
+      "total_matches": 0
+    },
+    {
+      "hits": 3,
+      "mode": "HYBRID",
+      "query_id": "transitions",
+      "safe_response_sha256": "901769753cbe7e06a672dc0e5bd75a0ed254c4d7e201fe270d621f7f19eea88f",
+      "seconds_including_reauthentication": 2.182346299989149,
+      "sources": [
+        "casal2016-defensive-performance"
+      ],
+      "status": "MATCH",
+      "total_matches": 32
+    },
+    {
+      "hits": 3,
+      "mode": "HYBRID",
+      "query_id": "labeling",
+      "safe_response_sha256": "76b0e8d866c9e4ecdb0332dcc72c38d37b3083da01e67f5e79cd9ee7be756315",
+      "seconds_including_reauthentication": 2.230599800008349,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 15
+    },
+    {
+      "hits": 3,
+      "mode": "HYBRID",
+      "query_id": "space",
+      "safe_response_sha256": "a67d33467986dc332b529a80d7f20ed93ba4381fd6add00a8247b41d3e9b787e",
+      "seconds_including_reauthentication": 2.177218099939637,
+      "sources": [
+        "martens2021-space-control"
+      ],
+      "status": "MATCH",
+      "total_matches": 25
+    },
+    {
+      "hits": 3,
+      "mode": "HYBRID",
+      "query_id": "collective",
+      "safe_response_sha256": "f3c768b7c13d9bb631e0657112cc0d92a6079f270f6f77f4de80a74202630131",
+      "seconds_including_reauthentication": 2.195089500048198,
+      "sources": [
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 17
+    },
+    {
+      "hits": 3,
+      "mode": "HYBRID",
+      "query_id": "unsupported-tracking",
+      "safe_response_sha256": "027398c6a2ff6790c49712a476bfbfe48f0cc6ef0338c79dad55ef24bb916277",
+      "seconds_including_reauthentication": 2.161814199993387,
+      "sources": [
+        "fassmeyer2021-situation-labeling",
+        "welch2021-collective-states"
+      ],
+      "status": "MATCH",
+      "total_matches": 10
+    },
+    {
+      "hits": 0,
+      "mode": "HYBRID",
+      "query_id": "unrelated-oov",
+      "safe_response_sha256": "9eba2850a5112d581f5492904f0c5048ef8f27523db25a6f2e18abc61d8126b6",
+      "seconds_including_reauthentication": 2.05702539999038,
+      "sources": [],
+      "status": "NO_MATCH",
+      "total_matches": 0
+    }
+  ],
+  "search_source_diversity": 4,
+  "semantic_entailment": "NOT_EVALUATED",
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "source_fingerprints": [
+    {
+      "chunk_ids_sha256": "dd05c475181c5352f701b2710fc3059b2d4b3fd2333f5b6f365802b2abf0824c",
+      "complete_chunk_records_sha256": "dbd1fd316dec9824c123d3af7bfd0a2f6ff5fcbe727c2ccefec00b98cab6c6cb",
+      "document_exclusions_sha256": "4454293f15ad93b48c38ddb67a0c03feb347b3a66b99c895b89969da7d7f4505",
+      "normalized_document_sha256": "08040ac09c1bcf748eb325d948d25214be950225a695cf8c74de25ce81a095c6",
+      "original_sha256": "66b87cfda70d0a6f943d47d2be910222c85df0205ece64a18e171663ec5162ce",
+      "source_id": "casal2016-defensive-performance"
+    },
+    {
+      "chunk_ids_sha256": "45c87aa3906b0be3ea37391d550d38caf1bc772ec3a8c86223865608d25408cf",
+      "complete_chunk_records_sha256": "090119de254ee7e2a8ed14cf0ee3413f51f1f1cc4237799f722122befec97ecd",
+      "document_exclusions_sha256": "9ebe5655bc61b25b6c69cdfe0ca2bd48b28a06b0ac00cdb15bd038f802876484",
+      "normalized_document_sha256": "b436bf974ea12045af26d64c2483f54b5ba9778ee256a2a0a40d5aa708ab8e63",
+      "original_sha256": "49603caca2cf7eea4b0e34362b2bf9ba2af0e1f40b219589c5304d5473086aa1",
+      "source_id": "fassmeyer2021-situation-labeling"
+    },
+    {
+      "chunk_ids_sha256": "f4f9dea957b7ce48e7fefd8bd15e02a1fac409e75573a378822ed86898c88091",
+      "complete_chunk_records_sha256": "e10ccca2e65444b3cc8f084fa5572189af1b760e217d4fcc8ebfc9883edc8608",
+      "document_exclusions_sha256": "e3b5834346ac95a64af7c0398b7e7b82dda13c058af1ab79a3898733489cedae",
+      "normalized_document_sha256": "a98d434088b3a6c528dd2aac1c4f5dce9cb1d7fd5524296c05cfba33ceaf68bf",
+      "original_sha256": "19937c6c231241bb40bddbce346daa6e2f4e8b713e3b3f24c7b12dc4f14ad25d",
+      "source_id": "martens2021-space-control"
+    },
+    {
+      "chunk_ids_sha256": "9285b5926148e936d0a975121fe0e39d6354826cfbf42b3fb36810fe8587c607",
+      "complete_chunk_records_sha256": "fe148cf13fe3de97f6a5025ab2cdf9fdd6d5fbf8d6cab9e9c6a973126115de38",
+      "document_exclusions_sha256": "0e30cc77cce3dbb0069d5de73817468151c7fac8099e1bbdc7098f329f5e3fe3",
+      "normalized_document_sha256": "e4647f1c53e6ab3715946f2803ea7a3c07e98c6b8cd4f532db4fdd739125a345",
+      "original_sha256": "3fc5fcfb4ebcde1db1db66450eea78fd5ca555f75a4138618e2655ded6472253",
+      "source_id": "welch2021-collective-states"
+    }
+  ],
+  "status": "PASS",
+  "structural_index_id": "36ec2d6015a58636ed4b2c94095cbb6efe4ab1585ba60ddabc481f81343b88b3",
+  "trusted_pin_map_sha256": "fce5ba2be56ecbee58b06a76addc27cdd773f092201f926ea243dd709ca87875",
+  "trusted_references_checked_in_search": 96,
+  "updated_pilot_index_id": "f3001da00fdbebb0b1bdb178dccba1c4e1a8f5d68305e7355fee3c5f4ee5c600"
+}

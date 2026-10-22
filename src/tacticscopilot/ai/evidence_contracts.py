@@ -114,7 +114,9 @@ def source(value):
 def locator(value):
     closed(value, "format element_path element_id physical_page_index printed_page_label")
     require(value["format"] == "JATS_XML" and value["physical_page_index"] is None and value["printed_page_label"] is None)
-    pattern(value["element_path"], r"article/body/(?:sec\[[1-9]\d*\]/)*(?:sec|p|title)\[[1-9]\d*\]")
+    # jats-body-v1 walks only sec/list/list-item containers. Headings are
+    # emitted only as the first title of a section; membership needs the gate.
+    pattern(value["element_path"], r"article/body/(?:(?:sec|list|list-item)\[[1-9][0-9]*\]/)*(?:(?:sec|p)\[[1-9][0-9]*\]|sec\[[1-9][0-9]*\]/title\[1\])")
     if value["element_id"] is not None: text(value["element_id"], 128)
 
 
