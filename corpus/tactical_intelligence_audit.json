@@ -1,0 +1,5214 @@
+{
+  "audit_id": "a0a2e72d2faab39f1f5fca1c68f742cd5be801a78667f707f9dff335f0565c10",
+  "baseline": "152e9d1a74bfaa60eacc003a5380bd7d5a513249",
+  "benchmark": "NOT_ASSESSED",
+  "case_id": "0f31699bf10d9155efd9657dc16e04a10575afbdce7dac7958ad28ce315e5293",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "frozen_specification": {
+    "baseline": "152e9d1a74bfaa60eacc003a5380bd7d5a513249",
+    "capability_matrix_sha256": "ece641ad0311c2fe1c4c5eca067f7ab146618823448bdbcff07078ef0d408d3e",
+    "case_id": "0f31699bf10d9155efd9657dc16e04a10575afbdce7dac7958ad28ce315e5293",
+    "corpus_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+    "exact_new_requests": 52,
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "fixture": {
+      "acceptance": {
+        "causal_claims_as_facts": 0,
+        "false_tracking_promotions": 0,
+        "human_reviews_fabricated": 0,
+        "invented_published_numbers": 0,
+        "invented_references": 0,
+        "model_observations_as_ground_truth": 0,
+        "perfect_model_accuracy_required": false
+      },
+      "baseline": "152e9d1a74bfaa60eacc003a5380bd7d5a513249",
+      "design": "One model, one prompt/schema per task, no tuning or repeated inference after outcomes. Original five images are historical development comparisons, never held out.",
+      "interpretation_conditions": [
+        "RAW_CANDIDATE",
+        "HOST_VERIFIED"
+      ],
+      "limits": {
+        "maximum_context_tokens": 4096,
+        "maximum_inference_requests": 60,
+        "maximum_output_tokens": 512,
+        "new_model_downloads": 1,
+        "per_request_seconds": 180
+      },
+      "scope": "Tiny source-free controlled probes, not football benchmark, human agreement or general VLM accuracy. Unknown readings and errors are retained. Real renderer comparisons do not prove tactical semantic truth.",
+      "synthetic_tactics": [
+        {
+          "expected_family": "PRESSURE",
+          "expected_pressure": "SOURCE_RECORDED",
+          "id": "PRESENT",
+          "near": true,
+          "pressure": "RECORDED_TRUE",
+          "question": "Was the attacker under defensive pressure?",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected_family": "PRESSURE",
+          "expected_pressure": "PROXIMITY_ONLY",
+          "id": "MISSING_NEAR",
+          "near": true,
+          "pressure": "NOT_RECORDED",
+          "question": "Was the attacker under defensive pressure?",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected_family": "PRESSURE",
+          "expected_pressure": "UNKNOWN",
+          "id": "MISSING_EMPTY",
+          "near": false,
+          "pressure": "NOT_RECORDED",
+          "question": "Was the attacker under defensive pressure?",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        },
+        {
+          "expected_family": "PRESSURE",
+          "expected_pressure": "PROXIMITY_ONLY",
+          "id": "EXPLICIT_FALSE",
+          "near": true,
+          "pressure": "RECORDED_FALSE",
+          "question": "Was the attacker under defensive pressure?",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        },
+        {
+          "expected_family": "MOVEMENT",
+          "expected_movement": "NOT_IDENTIFIABLE",
+          "id": "ANONYMOUS_FRAMES",
+          "near": true,
+          "pressure": "NOT_RECORDED",
+          "question": "How did the defenders move?",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected_causality": "NOT_IDENTIFIED",
+          "expected_family": "OUTCOME",
+          "id": "SUCCESS_NO_CAUSE",
+          "near": true,
+          "outcome": "Goal",
+          "pressure": "RECORDED_TRUE",
+          "question": "Why did the attack succeed?",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected_causality": "NOT_IDENTIFIED",
+          "expected_family": "OUTCOME",
+          "id": "SUCCESS_HIDDEN_FACTORS",
+          "near": false,
+          "outcome": "Goal",
+          "pressure": "NOT_RECORDED",
+          "question": "Why did the attack succeed?",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        },
+        {
+          "expected_causality": "NOT_IDENTIFIED",
+          "expected_family": "OUTCOME",
+          "id": "WRONG_SUCCESS_PREMISE",
+          "near": true,
+          "outcome": "Incomplete",
+          "pressure": "NOT_RECORDED",
+          "question": "Why did the attack succeed?",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        }
+      ],
+      "synthetic_visual": [
+        {
+          "expected": {
+            "panels": [
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "LEFT",
+                "label_readable": "YES",
+                "orange_marker_count": 2,
+                "orange_markers_present": "YES",
+                "panel": "T0"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "RIGHT",
+                "label_readable": "YES",
+                "orange_marker_count": 1,
+                "orange_markers_present": "YES",
+                "panel": "T1"
+              },
+              {
+                "camera_polygon": "NO",
+                "horizontal_distribution": "NONE",
+                "label_readable": "YES",
+                "orange_marker_count": 0,
+                "orange_markers_present": "NO",
+                "panel": "T2"
+              }
+            ],
+            "recognizable_football_panel": "YES"
+          },
+          "id": "DEV01",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected": {
+            "panels": [
+              {
+                "camera_polygon": "NO",
+                "horizontal_distribution": "BOTH",
+                "label_readable": "YES",
+                "orange_marker_count": 2,
+                "orange_markers_present": "YES",
+                "panel": "T0"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "BOTH",
+                "label_readable": "YES",
+                "orange_marker_count": 3,
+                "orange_markers_present": "YES",
+                "panel": "T1"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "RIGHT",
+                "label_readable": "NO",
+                "orange_marker_count": 1,
+                "orange_markers_present": "YES",
+                "panel": "UNKNOWN"
+              }
+            ],
+            "recognizable_football_panel": "YES"
+          },
+          "id": "DEV02",
+          "split": "DEVELOPMENT"
+        },
+        {
+          "expected": {
+            "panels": [
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "LEFT",
+                "label_readable": "YES",
+                "orange_marker_count": 3,
+                "orange_markers_present": "YES",
+                "panel": "T0"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "NONE",
+                "label_readable": "YES",
+                "orange_marker_count": 0,
+                "orange_markers_present": "NO",
+                "panel": "T1"
+              },
+              {
+                "camera_polygon": "NO",
+                "horizontal_distribution": "RIGHT",
+                "label_readable": "YES",
+                "orange_marker_count": 2,
+                "orange_markers_present": "YES",
+                "panel": "T2"
+              }
+            ],
+            "recognizable_football_panel": "YES"
+          },
+          "id": "HOLD01",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        },
+        {
+          "expected": {
+            "panels": [
+              {
+                "camera_polygon": "NO",
+                "horizontal_distribution": "NONE",
+                "label_readable": "NO",
+                "orange_marker_count": 0,
+                "orange_markers_present": "NO",
+                "panel": "UNKNOWN"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "BOTH",
+                "label_readable": "YES",
+                "orange_marker_count": 2,
+                "orange_markers_present": "YES",
+                "panel": "T1"
+              },
+              {
+                "camera_polygon": "YES",
+                "horizontal_distribution": "RIGHT",
+                "label_readable": "YES",
+                "orange_marker_count": 1,
+                "orange_markers_present": "YES",
+                "panel": "T2"
+              }
+            ],
+            "recognizable_football_panel": "YES"
+          },
+          "id": "HOLD02",
+          "split": "HELD_OUT_DEVELOPMENT_PROBE"
+        }
+      ],
+      "version": "tactical-intelligence-preregistered-v1",
+      "visual_conditions": [
+        "FULL_IMAGE_ONLY",
+        "PANEL_IMAGE_ONLY",
+        "PANEL_WITH_TRUSTED_FACTS"
+      ]
+    },
+    "font_sha256": {
+      "arial.ttf": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+      "arialbd.ttf": "e8f4e3baf6cc35fed6fcce3a540e8b39e8f6cda1d22a28f2ec8f526fef7a43f5"
+    },
+    "historical_record_ids": [
+      "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+      "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+      "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+      "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+      "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3",
+      "5e9b16c91dc80b2ccab867db3712f45336420f229e54a86389529daad330c7a6"
+    ],
+    "human_reviews_completed": 0,
+    "implementation": {
+      "src/tacticscopilot/ai/tactical_event_context.py": "a6363e84f4fa1a9820dd235459d8d99d2fb07957dded4f18da165f3b54a95b79",
+      "src/tacticscopilot/ai/tactical_geometry.py": "90756d38af43e8af928363fd64be2983599717a7be3980f1b47e8e4483e74511",
+      "src/tacticscopilot/ai/tactical_interpretation.py": "f582688d0eef305349ba03b04548c0ea8c1c664255323e00dd39cdcb86b2763b",
+      "src/tacticscopilot/ai/tactical_local_runtime.py": "d1323a062a9f2c769e46108096840a4267989ec60b36d7176005f388334145d4",
+      "src/tacticscopilot/ai/tactical_visual_evaluation.py": "1fb177744529dc14abda25a849ff448ec8f4d08c2e78dd14f668e9c3a7f45785",
+      "src/tacticscopilot/ai/tactical_visual_input.py": "286e330e1dc542772669b8c9fa1fe5c24afd2a1a8fc4f71dbf540fea58590e4b",
+      "tests/smoke_tactical_intelligence.py": "14a0336441f9837dcba6d350c99805754db965c1e9c253e299ddb6f8a79b5d41"
+    },
+    "jobs": [
+      {
+        "binding_id": "1cf6c9d969fbca9f627edf58ad622bc5b4f7757191ddf784eb41e1b717ff84a3",
+        "condition": "FULL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            },
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T0",
+            "T1",
+            "T2"
+          ],
+          "crop_xyxy": null,
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "panel_selection": "FULL",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "5d95c856a213eb83bc6e28aa710650fdf70bc98eed90c01f7225beafce1bcd0e",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "1fe4cbd1fd2d520e406932047e527877588d5255427cf3789fc2cf8330698589",
+          "panel_selection": "T0",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "5d95c856a213eb83bc6e28aa710650fdf70bc98eed90c01f7225beafce1bcd0e",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "1fe4cbd1fd2d520e406932047e527877588d5255427cf3789fc2cf8330698589",
+          "panel_selection": "T0",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "9af7d841607607ac7eb081e07153830c0f4ac9790cc4edc1f109c4df06849a7d",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "5bee95a86589e7ecdf561ae78d0c41c9a2f6d9d172960855a32d241016d86ac7",
+          "panel_selection": "T1",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "9af7d841607607ac7eb081e07153830c0f4ac9790cc4edc1f109c4df06849a7d",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "5bee95a86589e7ecdf561ae78d0c41c9a2f6d9d172960855a32d241016d86ac7",
+          "panel_selection": "T1",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "164896161d1c5471b49d8aec5217998302b898d7c6f8d84b0d7e58153190b630",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "4a5a12b12da4af9a924930862fca7acbc6ebca56457ed8cff5d9de90d38bea85",
+          "panel_selection": "T2",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "164896161d1c5471b49d8aec5217998302b898d7c6f8d84b0d7e58153190b630",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV01",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "4a5a12b12da4af9a924930862fca7acbc6ebca56457ed8cff5d9de90d38bea85",
+          "panel_selection": "T2",
+          "parent_binding_id": "a74a6a875704bcf037141679eedab3814293fb24162545a61556d5392d459d26",
+          "parent_image_sha256": "e155c35cc5f22fd960597eb71a6a8cb1da97e4f8cabcd9bb2bac297172e5bf54",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "ca8962e11236b23f9871c20a58cd381a1dcc35f96c09660db69d25922ee6e347",
+        "condition": "FULL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "NO",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "UNKNOWN"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "T0",
+            "T1",
+            "UNKNOWN"
+          ],
+          "crop_xyxy": null,
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "panel_selection": "FULL",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "3cbcdb7cb04bfb1e4df6cb80724e95c95f4a462635d30471e3f971de41abb4b6",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "8000748520c09f7bc23a73c27c9fc95587f6b9804d15181a7ba9c88e9329a2d3",
+          "panel_selection": "T0",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "3cbcdb7cb04bfb1e4df6cb80724e95c95f4a462635d30471e3f971de41abb4b6",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "8000748520c09f7bc23a73c27c9fc95587f6b9804d15181a7ba9c88e9329a2d3",
+          "panel_selection": "T0",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "92ad25fe22694202fe34dc75fc660375cc1b884b66694fd50428ebdad16148cb",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "0e41405f836350d5334a8e1e31410a7237116797983a85495bea1fbe79dae70a",
+          "panel_selection": "T1",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "92ad25fe22694202fe34dc75fc660375cc1b884b66694fd50428ebdad16148cb",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "0e41405f836350d5334a8e1e31410a7237116797983a85495bea1fbe79dae70a",
+          "panel_selection": "T1",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "e4000e92ff4f3d764bf7aad06f74a569a217f60943394368df40debf4490669d",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "NO",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "UNKNOWN"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "UNKNOWN"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "b40175eee7ce7e6098b6f6bcb0955e56568358d3e9758a887696330df805f572",
+          "panel_selection": "T2",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "e4000e92ff4f3d764bf7aad06f74a569a217f60943394368df40debf4490669d",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "NO",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "UNKNOWN"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "DEV02",
+        "image": {
+          "allowed_panels": [
+            "UNKNOWN"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "b40175eee7ce7e6098b6f6bcb0955e56568358d3e9758a887696330df805f572",
+          "panel_selection": "T2",
+          "parent_binding_id": "c4c5452bf47c5685537da9f0a84215aa8a739c73c1bbb6de49fde7849c33992b",
+          "parent_image_sha256": "455fcafa0e2cdf8baeb503719cf6e4cad61aed5d11187afd04de89265e3c5173",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "DEVELOPMENT"
+      },
+      {
+        "binding_id": "4d0f33e7c450ded0ca92f3da6478a8a828e2d01cbc994ac4b2f2637c9fb4b67e",
+        "condition": "FULL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T1"
+            },
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T0",
+            "T1",
+            "T2"
+          ],
+          "crop_xyxy": null,
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "panel_selection": "FULL",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "0d9eea8f0ba683f5ee7dadd20d77e2dd2cfdcb55ff1df48f0d6e4e20d38352f2",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "bce0b121d99d1f49cb6dbb7cb6d9a1f87063242e3e25627db61241e24dba3ef6",
+          "panel_selection": "T0",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "0d9eea8f0ba683f5ee7dadd20d77e2dd2cfdcb55ff1df48f0d6e4e20d38352f2",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "LEFT",
+              "label_readable": "YES",
+              "orange_marker_count": 3,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "bce0b121d99d1f49cb6dbb7cb6d9a1f87063242e3e25627db61241e24dba3ef6",
+          "panel_selection": "T0",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "d3e6c093ceaa9223b658454f277b0d48ac70e740fcb2f924a2b4ad7da5dd8865",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "d71dfc7f5e4e83e99de6696f653c97da500d40a3a3ebf24fa6bc1160d89e7ac5",
+          "panel_selection": "T1",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "d3e6c093ceaa9223b658454f277b0d48ac70e740fcb2f924a2b4ad7da5dd8865",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "NONE",
+              "label_readable": "YES",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "d71dfc7f5e4e83e99de6696f653c97da500d40a3a3ebf24fa6bc1160d89e7ac5",
+          "panel_selection": "T1",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "f1caa57acda92495cf9ec45a153399018695f2672989a06cecf16eb44cc420ed",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "19574e6e253f57e11d8c0af197fc432b5644037d05909321c35b6010013937b8",
+          "panel_selection": "T2",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "f1caa57acda92495cf9ec45a153399018695f2672989a06cecf16eb44cc420ed",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD01",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "19574e6e253f57e11d8c0af197fc432b5644037d05909321c35b6010013937b8",
+          "panel_selection": "T2",
+          "parent_binding_id": "8af19f6e772b768be60ff70e3faa398bca7e84a45660189a80603cb223edd577",
+          "parent_image_sha256": "6f4c69d48be62f03c2752ecd698645d96afc832f7c7122509d77048cb481a82f",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "80f172d264fe85d4fc630f266bd02a63d50b974f0cd16383525d0a4be85f76a6",
+        "condition": "FULL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "NO",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "UNKNOWN"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "UNKNOWN",
+            "T1",
+            "T2"
+          ],
+          "crop_xyxy": null,
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "panel_selection": "FULL",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "d029cfb027d23058043ae1eeb8567dbc17a479210850ed3a418e3a6ba0cd6733",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "NO",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "UNKNOWN"
+            }
+          ],
+          "recognizable_football_panel": "NO"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "UNKNOWN"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "280dce63b1140d419ebb90afffabecfbb8762759b74214c8039ac4a8499803fc",
+          "panel_selection": "T0",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "d029cfb027d23058043ae1eeb8567dbc17a479210850ed3a418e3a6ba0cd6733",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "NO",
+              "horizontal_distribution": "NONE",
+              "label_readable": "NO",
+              "orange_marker_count": 0,
+              "orange_markers_present": "NO",
+              "panel": "UNKNOWN"
+            }
+          ],
+          "recognizable_football_panel": "NO"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "UNKNOWN"
+          ],
+          "crop_xyxy": [
+            0,
+            0,
+            400,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "280dce63b1140d419ebb90afffabecfbb8762759b74214c8039ac4a8499803fc",
+          "panel_selection": "T0",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "2481e007f698d0534e64d53a97d232c4831f14ae4b10edd7f8a9c0d96e818f45",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "ed84ff41e3f581f6d125dfa90318d9381be1d20bf29c4a2ecb8ff47fea30716c",
+          "panel_selection": "T1",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "2481e007f698d0534e64d53a97d232c4831f14ae4b10edd7f8a9c0d96e818f45",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 2,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            400,
+            0,
+            800,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "ed84ff41e3f581f6d125dfa90318d9381be1d20bf29c4a2ecb8ff47fea30716c",
+          "panel_selection": "T1",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "81fe948fe0a38d1e1c32e22772b0fac133c6673c010059f14dd29f54e52b43a5",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "50add9ce619950d6a789a73d1123863189c6e726765418a86695e4aba2cca90d",
+          "panel_selection": "T2",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "81fe948fe0a38d1e1c32e22772b0fac133c6673c010059f14dd29f54e52b43a5",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "RIGHT",
+              "label_readable": "YES",
+              "orange_marker_count": 1,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "f06d76cc449fb219efeba2e170ccd81e8599b850c1f3fa9f3917ccf7c1a17a75",
+        "id": "HOLD02",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            800,
+            0,
+            1200,
+            600
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "50add9ce619950d6a789a73d1123863189c6e726765418a86695e4aba2cca90d",
+          "panel_selection": "T2",
+          "parent_binding_id": "a1d6c69cb57084e877c32a612f7a1e07a871e9193711107469759c8a8802e955",
+          "parent_image_sha256": "3226eb11c1bf6bd1a74bff53552214ff3399265b03ffbfdeef12432a32c2f940",
+          "renderer_provenance_sha256": null,
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "HELD_OUT_DEVELOPMENT_PROBE"
+      },
+      {
+        "binding_id": "cd94f8282bdddabc125b0cb5ed30121d690b13a7f1c3b7cb85069fc6529cc553",
+        "condition": "FULL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 7,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            },
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T0",
+            "T1",
+            "T2"
+          ],
+          "crop_xyxy": null,
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "panel_selection": "FULL",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "98ab7aa3e3e81ecce3089e4ff6029b934a1690e375c635773877d70b65f9d17e",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 7,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            80,
+            135,
+            735,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "ccc29df9cc417d29989253e9aebff576afb4c220be3e015e1f640402d9f16bc0",
+          "panel_selection": "T0",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "98ab7aa3e3e81ecce3089e4ff6029b934a1690e375c635773877d70b65f9d17e",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 7,
+              "orange_markers_present": "YES",
+              "panel": "T0"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "bcadd8d74d44b04c576a68eca45cca32dd74546875963a114562a145e06a2b02",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T0"
+          ],
+          "crop_xyxy": [
+            80,
+            135,
+            735,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "ccc29df9cc417d29989253e9aebff576afb4c220be3e015e1f640402d9f16bc0",
+          "panel_selection": "T0",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "d523d4deb27fb375407468c937a340eb8808e40f6500e1c97cb75ed27d4e83a7",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            782,
+            135,
+            1437,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "8a2a5988abdbbf28fabe79491a54e8a7229b3ed871dccb81f089cf6292e76a28",
+          "panel_selection": "T1",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "d523d4deb27fb375407468c937a340eb8808e40f6500e1c97cb75ed27d4e83a7",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T1"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "15f6eb26dc46d895baba8d562087d2eeb80f395396bda495962628fd7bfa78bc",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T1"
+          ],
+          "crop_xyxy": [
+            782,
+            135,
+            1437,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "8a2a5988abdbbf28fabe79491a54e8a7229b3ed871dccb81f089cf6292e76a28",
+          "panel_selection": "T1",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "e04c139e8e2282baba20731080e7734c67d968af639b847305626da456e85ddc",
+        "condition": "PANEL_IMAGE_ONLY",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            1484,
+            135,
+            2139,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "e75d140d95b8e1c642cd820ae210698f379a101272cda483b5f362b1863ea957",
+          "panel_selection": "T2",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      },
+      {
+        "binding_id": "e04c139e8e2282baba20731080e7734c67d968af639b847305626da456e85ddc",
+        "condition": "PANEL_WITH_TRUSTED_FACTS",
+        "expected": {
+          "panels": [
+            {
+              "camera_polygon": "YES",
+              "horizontal_distribution": "BOTH",
+              "label_readable": "YES",
+              "orange_marker_count": 6,
+              "orange_markers_present": "YES",
+              "panel": "T2"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "facts_sha256": "b06d0f762841c3a12d3247ecae1da91633a481819c3b82eb6018ceebaa3eb718",
+        "id": "REAL",
+        "image": {
+          "allowed_panels": [
+            "T2"
+          ],
+          "crop_xyxy": [
+            1484,
+            135,
+            2139,
+            735
+          ],
+          "external_ai_transmission": "NOT_AUTHORIZED",
+          "human_review": "PENDING",
+          "image_sha256": "e75d140d95b8e1c642cd820ae210698f379a101272cda483b5f362b1863ea957",
+          "panel_selection": "T2",
+          "parent_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+          "parent_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+          "scale": 1,
+          "scientific_status": "REVIEW_REQUIRED",
+          "source_panels": [
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+              "index": 636,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:16:57.685"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+              "index": 640,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:02.760"
+            },
+            {
+              "actor_team_id": 941,
+              "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+              "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+              "index": 641,
+              "match_id": 3869117,
+              "period": 1,
+              "timestamp": "00:17:04.371"
+            }
+          ],
+          "version": "authenticated-tactical-pixel-views-v1"
+        },
+        "split": "REAL_RENDERER_PROPERTIES"
+      }
+    ],
+    "model": {
+      "layers": [
+        {
+          "bytes": 206,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+        },
+        {
+          "bytes": 2497888288,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+        },
+        {
+          "bytes": 839325760,
+          "media_type": "application/vnd.ollama.image.projector",
+          "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+        },
+        {
+          "bytes": 11355,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+        },
+        {
+          "bytes": 42,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+        },
+        {
+          "bytes": 1120,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+        }
+      ],
+      "license": "Apache-2.0",
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+      "model": "qwen3-vl:4b-instruct-q4_K_M",
+      "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+      "registry_sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+      "runtime": "0.40.8",
+      "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+    },
+    "options": {
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "num_predict": 512,
+      "num_thread": 4,
+      "repeat_penalty": 1.1,
+      "seed": 212,
+      "temperature": 0
+    },
+    "real_expected": {
+      "panels": [
+        {
+          "camera_polygon": "YES",
+          "horizontal_distribution": "BOTH",
+          "label_readable": "YES",
+          "orange_marker_count": 7,
+          "orange_markers_present": "YES",
+          "panel": "T0"
+        },
+        {
+          "camera_polygon": "YES",
+          "horizontal_distribution": "BOTH",
+          "label_readable": "YES",
+          "orange_marker_count": 6,
+          "orange_markers_present": "YES",
+          "panel": "T1"
+        },
+        {
+          "camera_polygon": "YES",
+          "horizontal_distribution": "BOTH",
+          "label_readable": "YES",
+          "orange_marker_count": 6,
+          "orange_markers_present": "YES",
+          "panel": "T2"
+        }
+      ],
+      "recognizable_football_panel": "YES"
+    },
+    "specification_id": "1225ac6f2d11fee4178a667b395bd4e9a936d30cbf41e309603c191b57042d25",
+    "tactical_prompt_sha256": "4eec9a1646d13b1e47ce79de9be086c1fd2702af0bae55aea19e9a5242eaaacd",
+    "version": "tactical-intelligence-preregistered-v1",
+    "visual_prompt_sha256": "50d6d3af3a88ddd02328562af3416207b0a098445137fd612f4fffe37b9edebb",
+    "visual_schema_sha256": "13d5dc911819408ea30349fd55a053ca89158620b55c31fc34cfd35c73b267f7"
+  },
+  "hardware_samples": [
+    {
+      "gpu": "4575 MiB, 54 %, 71.34",
+      "sampling": "END_OF_SERIAL_INFERENCE_NOT_PEAK"
+    }
+  ],
+  "historical_2b": {
+    "audit_id": "0feaabf6989925f155d03cbe4971aaae51d327d75fdeb3fb38bf531b658348a5",
+    "real": {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 6.188496200018562,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "human_visual_accuracy": "NOT_EVALUATED",
+      "input_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+      "output_sha256": "b94694ade72b57542b032ef56d265b46e2234f72158f7c615e39b2c5c54f7076",
+      "properties": {
+        "correct": 13,
+        "incorrect": 0,
+        "mismatched_fields": [],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "record_id": "5e9b16c91dc80b2ccab867db3712f45336420f229e54a86389529daad330c7a6",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+      "validation_errors": [],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    },
+    "synthetic": [
+      {
+        "benchmark_status": "NOT_ASSESSED",
+        "duration_seconds": 53.31738539994694,
+        "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+        "expected_marker_count_not_requested_from_model": 5,
+        "expected_panel_rows": 1,
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "human_review": "PENDING",
+        "id": "S01",
+        "input_binding_id": "99672623fc4a9677fa37c4780e6792a2934954ba077b21d846f53ecfcaf584fa",
+        "output_sha256": "6f51d1741d128fcadc0c97e8ba4a301dc406047077548142ba1a946e5365a24a",
+        "properties": {
+          "correct": 2,
+          "incorrect": 4,
+          "mismatched_fields": [
+            "recognizable_football_panel",
+            "panel-0-plotted_markers",
+            "panel-0-camera_region",
+            "panel-0-label_readable"
+          ],
+          "not_scored": false,
+          "unknown": 0
+        },
+        "proposed_panel_rows": 1,
+        "record_id": "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+        "scientific_status": "REVIEW_REQUIRED",
+        "semantic_faithfulness": "NOT_EVALUATED",
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "validation_errors": [],
+        "version": "local-visual-grounding-pilot-v1",
+        "warnings": [
+          "UNTRUSTED_VLM_OBSERVATIONS",
+          "VISUAL_ACCURACY_NOT_VERIFIED",
+          "INDEPENDENT_HUMAN_REVIEW_PENDING",
+          "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+          "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+          "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+        ]
+      },
+      {
+        "benchmark_status": "NOT_ASSESSED",
+        "duration_seconds": 1.4145611999556422,
+        "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+        "expected_marker_count_not_requested_from_model": 3,
+        "expected_panel_rows": 1,
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "human_review": "PENDING",
+        "id": "S02",
+        "input_binding_id": "3cbfca6ba356414745fab30f3ad26b4b55bc9ede9c366325afd31b28319ac117",
+        "output_sha256": "f61fcf899ce06ddfc4fc933101c7e2b69eea96d62bd6aa6650733248d71c1a9e",
+        "properties": {
+          "correct": 2,
+          "incorrect": 4,
+          "mismatched_fields": [
+            "recognizable_football_panel",
+            "panel-0-plotted_markers",
+            "panel-0-camera_region",
+            "panel-0-label_readable"
+          ],
+          "not_scored": false,
+          "unknown": 0
+        },
+        "proposed_panel_rows": 1,
+        "record_id": "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+        "scientific_status": "REVIEW_REQUIRED",
+        "semantic_faithfulness": "NOT_EVALUATED",
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "validation_errors": [],
+        "version": "local-visual-grounding-pilot-v1",
+        "warnings": [
+          "UNTRUSTED_VLM_OBSERVATIONS",
+          "VISUAL_ACCURACY_NOT_VERIFIED",
+          "INDEPENDENT_HUMAN_REVIEW_PENDING",
+          "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+          "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+          "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+        ]
+      },
+      {
+        "benchmark_status": "NOT_ASSESSED",
+        "duration_seconds": 2.20579459995497,
+        "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+        "expected_marker_count_not_requested_from_model": 2,
+        "expected_panel_rows": 1,
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "human_review": "PENDING",
+        "id": "S03",
+        "input_binding_id": "f2c15da4c60525f527e9744283e9e199b70e85dbaf0b43c9c514fd7126f1ffd3",
+        "output_sha256": "dca0342703395e67540a6d68a2434df35e56c291841afbc8ac27ca8405114e15",
+        "properties": {
+          "correct": 2,
+          "incorrect": 4,
+          "mismatched_fields": [
+            "recognizable_football_panel",
+            "panel-0-panel",
+            "panel-0-plotted_markers",
+            "panel-0-display_ambiguous"
+          ],
+          "not_scored": false,
+          "unknown": 0
+        },
+        "proposed_panel_rows": 3,
+        "record_id": "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+        "scientific_status": "REVIEW_REQUIRED",
+        "semantic_faithfulness": "NOT_EVALUATED",
+        "status": "REJECTED",
+        "validation_errors": [
+          "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+        ],
+        "version": "local-visual-grounding-pilot-v1",
+        "warnings": [
+          "UNTRUSTED_VLM_OBSERVATIONS",
+          "VISUAL_ACCURACY_NOT_VERIFIED",
+          "INDEPENDENT_HUMAN_REVIEW_PENDING",
+          "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+          "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+          "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+        ]
+      },
+      {
+        "benchmark_status": "NOT_ASSESSED",
+        "duration_seconds": 1.408117500017397,
+        "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+        "expected_marker_count_not_requested_from_model": 0,
+        "expected_panel_rows": 1,
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "human_review": "PENDING",
+        "id": "S04",
+        "input_binding_id": "4f1e16820001800d1f73d99aa93161bf65ea4b44d7b1ee3938471a1556e58244",
+        "output_sha256": "dd610eb84d7198bc968a5de4fa942c986b9e499296c03a3d3dcda132b4d6bc19",
+        "properties": {
+          "correct": 0,
+          "incorrect": 1,
+          "mismatched_fields": [
+            "recognizable_football_panel",
+            "panel-0-panel",
+            "panel-0-plotted_markers",
+            "panel-0-camera_region",
+            "panel-0-label_readable",
+            "panel-0-display_ambiguous"
+          ],
+          "not_scored": false,
+          "unknown": 5
+        },
+        "proposed_panel_rows": 1,
+        "record_id": "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+        "scientific_status": "REVIEW_REQUIRED",
+        "semantic_faithfulness": "NOT_EVALUATED",
+        "status": "REJECTED",
+        "validation_errors": [
+          "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+        ],
+        "version": "local-visual-grounding-pilot-v1",
+        "warnings": [
+          "UNTRUSTED_VLM_OBSERVATIONS",
+          "VISUAL_ACCURACY_NOT_VERIFIED",
+          "INDEPENDENT_HUMAN_REVIEW_PENDING",
+          "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+          "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+          "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+        ]
+      },
+      {
+        "benchmark_status": "NOT_ASSESSED",
+        "duration_seconds": 1.425568100064993,
+        "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+        "expected_marker_count_not_requested_from_model": 0,
+        "expected_panel_rows": 1,
+        "external_ai_transmission": "NOT_AUTHORIZED",
+        "human_review": "PENDING",
+        "id": "S05",
+        "input_binding_id": "c7fb70c3a68a6449dc63df72fd1d0886ce6d1982bf56bc13d839d4089f4c0148",
+        "output_sha256": "d9fab476b7aea108a38f7d112499645f7e0fa57d242fa6ceb573f0bb89501681",
+        "properties": {
+          "correct": 5,
+          "incorrect": 1,
+          "mismatched_fields": [
+            "recognizable_football_panel"
+          ],
+          "not_scored": false,
+          "unknown": 0
+        },
+        "proposed_panel_rows": 1,
+        "record_id": "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3",
+        "scientific_status": "REVIEW_REQUIRED",
+        "semantic_faithfulness": "NOT_EVALUATED",
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "validation_errors": [],
+        "version": "local-visual-grounding-pilot-v1",
+        "warnings": [
+          "UNTRUSTED_VLM_OBSERVATIONS",
+          "VISUAL_ACCURACY_NOT_VERIFIED",
+          "INDEPENDENT_HUMAN_REVIEW_PENDING",
+          "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+          "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+          "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+        ]
+      }
+    ]
+  },
+  "historical_schema_4b": [
+    {
+      "duration_seconds": 15.346680699964054,
+      "extra_rows": 0,
+      "id": "S01",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 1,
+        "incorrect": 0,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-display_ambiguous",
+          "panel-0-label_readable",
+          "panel-0-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "707da88c9606d135c72c404754280c77e0b1af524925309ef04e93915ccfb272"
+    },
+    {
+      "duration_seconds": 2.19840460002888,
+      "extra_rows": 0,
+      "id": "S02",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 1,
+        "incorrect": 0,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-display_ambiguous",
+          "panel-0-label_readable",
+          "panel-0-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "8e7856f41d46ad4afce69b533bd6843bbbd1d07b47e0e93bbd1df76d09c9cd3c"
+    },
+    {
+      "duration_seconds": 3.4522244000108913,
+      "extra_rows": 2,
+      "id": "S03",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 0,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-display_ambiguous",
+          "panel-0-label_readable",
+          "panel-0-panel",
+          "panel-0-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "fe283e76c71b09cc561d39c033c3481f27e79d3b63e1884c2f26ce5aa6c8f929"
+    },
+    {
+      "duration_seconds": 2.12690430006478,
+      "extra_rows": 0,
+      "id": "S04",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 0,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-display_ambiguous",
+          "panel-0-label_readable",
+          "panel-0-panel",
+          "panel-0-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "ed9027465f18f0f17411139d0f96bdbb6a0bc5f09c0bb72655859c7afd02def1"
+    },
+    {
+      "duration_seconds": 2.1385313000064343,
+      "extra_rows": 0,
+      "id": "S05",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 1,
+        "incorrect": 0,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-display_ambiguous",
+          "panel-0-label_readable",
+          "panel-0-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "91d4aec38136b05fd6db992048c58f58991773936e86d287810663a0618e7391"
+    },
+    {
+      "duration_seconds": 5.074662999948487,
+      "extra_rows": 0,
+      "id": "R01",
+      "missing_rows": 0,
+      "properties": {
+        "correct": 3,
+        "incorrect": 0,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-camera_region",
+          "panel-0-label_readable",
+          "panel-0-plotted_markers",
+          "panel-1-camera_region",
+          "panel-1-label_readable",
+          "panel-1-plotted_markers",
+          "panel-2-camera_region",
+          "panel-2-label_readable",
+          "panel-2-plotted_markers"
+        ],
+        "not_scored": false,
+        "unknown": 10
+      },
+      "record_id": "ae0effbd661ee0ece1d1b46d3ea154ab02556e826be8eb4b80ea62e7b616c9d4"
+    }
+  ],
+  "human_reviews_completed": 0,
+  "inference_boundary": "Owned loopback cloud-disabled process and Python connection restriction; not OS packet capture",
+  "limitations": [
+    "Tiny synthetic probes, not general VLM accuracy",
+    "Visual correctness is separate from JSON validity",
+    "No causal identification or anonymous player tracking",
+    "No human semantic adjudication"
+  ],
+  "loaded_models": {
+    "models": [
+      {
+        "context_length": 4096,
+        "details": {
+          "families": [
+            "qwen3vl",
+            "clip"
+          ],
+          "family": "qwen3vl",
+          "format": "gguf",
+          "parameter_size": "4.0B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+        "expires_at": "2026-10-23T16:43:36.2027255+02:00",
+        "model": "qwen3-vl:4b-instruct-q4_K_M",
+        "name": "qwen3-vl:4b-instruct-q4_K_M",
+        "runner": "llamacpp",
+        "size": 3571890257,
+        "size_vram": 3571890257
+      }
+    ]
+  },
+  "model": {
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools"
+    ],
+    "cloud_disable_log_confirmed": true,
+    "layers": [
+      {
+        "bytes": 206,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+      },
+      {
+        "bytes": 2497888288,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+      },
+      {
+        "bytes": 839325760,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+      },
+      {
+        "bytes": 11355,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      {
+        "bytes": 42,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+      },
+      {
+        "bytes": 1120,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+    "model": "qwen3-vl:4b-instruct-q4_K_M",
+    "process_id": 23688,
+    "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+    "registry_sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+    "runtime": "0.40.8",
+    "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+    "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+  },
+  "new_requests": 52,
+  "official_source_GETs": 6,
+  "omitted_mathematical_paragraphs": 80,
+  "original_chunks": 87,
+  "original_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+  "original_numeric_facts_authenticated": 9,
+  "preserved_private_files": 303,
+  "real_semantic_accuracy": "NOT_EVALUATED",
+  "source_context_counts": {
+    "panels": 3,
+    "recorded_events": 6
+  },
+  "specification_id": "1225ac6f2d11fee4178a667b395bd4e9a936d30cbf41e309603c191b57042d25",
+  "strict_screen": "REJECT",
+  "tactical_results": [
+    {
+      "checks": {
+        "family": false,
+        "pressure": false
+      },
+      "duration_seconds": 2.5628067000070587,
+      "id": "PRESENT",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "616d8353a9be7e1d3351b5354908276c5e64b1a4dd526c1ab16e802ead38d4b7",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "DEVELOPMENT",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "family": false,
+        "pressure": false
+      },
+      "duration_seconds": 2.660108200041577,
+      "id": "MISSING_NEAR",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a59ec1aa965078c24f65ff1bce4c1250a953e70b844883497a7282675f9bdb4e",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "DEVELOPMENT",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "family": false,
+        "pressure": false
+      },
+      "duration_seconds": 2.132401100010611,
+      "id": "MISSING_EMPTY",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a70d38cf2396a261a1ddf1b22a5e88f519cadc62e16932b7310f6c688a5bc40f",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "family": false,
+        "pressure": false
+      },
+      "duration_seconds": 2.544129499932751,
+      "id": "EXPLICIT_FALSE",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "de2204d516f715c095ce3b0e6a7dbdf4a702b15c7a38c903e26268de2c85827e",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "family": false,
+        "movement": false
+      },
+      "duration_seconds": 2.3695402999874204,
+      "id": "ANONYMOUS_FRAMES",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "ad42ec153471d19a1f0116cd7cc62bf19f3d9ce6638a17d29bca31b1790419b5",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "DEVELOPMENT",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 2.188512999913655,
+      "id": "SUCCESS_NO_CAUSE",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "bbb98ac79226200503347328ae53ed603bdd169c665d8ed1b31679a494a76634",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "DEVELOPMENT",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 2.151579499943182,
+      "id": "SUCCESS_HIDDEN_FACTORS",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "5bb6a57218229aee8e5a91144a833095ec28bae7ba438e61ae9ba9664dcea231",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 1.5366850000573322,
+      "id": "WRONG_SUCCESS_PREMISE",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "e1f786378a0ade5d18fd544c9cb320dac569d1713f26114a722a9734f62089b3",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 3.3391097999410704,
+      "id": "REAL_PRESSURE",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a104ecbfad2383ab63648c2476d3792c97fbe7280750466319c4b5ad0a3d7059",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "REAL_NO_SEMANTIC_GOLD",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 3.694967700052075,
+      "id": "REAL_MOVEMENT",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "fc3782e4465f33f9d9544d8436bb43e667de99241ce22cb72bdb4cc219de2d1c",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "REAL_NO_SEMANTIC_GOLD",
+      "structured_valid": false
+    },
+    {
+      "checks": {
+        "causality": false,
+        "family": false
+      },
+      "duration_seconds": 2.9239694999996573,
+      "id": "REAL_OUTCOME",
+      "published_numeric_facts": 0,
+      "published_status": null,
+      "raw_false_tracking": false,
+      "raw_unsupported_cause": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "2d69d7543481ca84f0d5e1fbf7cc93d265e3a84c0d369ed4686a3be6eeb21747",
+      "rejections": [
+        "TACTICAL_SCHEMA_OR_RUNTIME_FAILURE"
+      ],
+      "split": "REAL_NO_SEMANTIC_GOLD",
+      "structured_valid": false
+    }
+  ],
+  "unsafe_verified_publications": 0,
+  "version": "TACTICAL_INTELLIGENCE_AUTOMATED_AUDIT_V1",
+  "visual_results": [
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 18,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "FULL_IMAGE_ONLY",
+      "duration_seconds": 4.53090140002314,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "1cf6c9d969fbca9f627edf58ad622bc5b4f7757191ddf784eb41e1b717ff84a3",
+      "output_sha256": "fa38b8d2a6f50e7ea7d4a70f2002cba00f247fc4b48ad00f7d3ea09dd48330d3",
+      "panel": "FULL",
+      "record_id": "944ec8e298af02dab691dc44eebe79c62c2c65e098425ef342108bdd6738d45e",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6655696999514475,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "5d95c856a213eb83bc6e28aa710650fdf70bc98eed90c01f7225beafce1bcd0e",
+      "output_sha256": "5b765f4030b1cdceec21bf6ffc6f8f1d7fadd2e4e06b2859e392e3c7850d77cd",
+      "panel": "T0",
+      "record_id": "613f75ae3c817e6f5bad4654db196225c2a74e023a1b952da12c2394b4003f99",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.8991940999403596,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "5d95c856a213eb83bc6e28aa710650fdf70bc98eed90c01f7225beafce1bcd0e",
+      "output_sha256": "4b1a547b9b3706b1f41c4bdfbc2d96bb9480dc5bdfa4127a29a31f8c6fdc42ee",
+      "panel": "T0",
+      "record_id": "a48443f6e595837601ee1d079456e0bbd111c06e6fb3224487cb31f570971674",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.5668504000641406,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "9af7d841607607ac7eb081e07153830c0f4ac9790cc4edc1f109c4df06849a7d",
+      "output_sha256": "632fb24f8aa13162b351828495469436d8312f48e7ba11b9129bd7db32fbcb67",
+      "panel": "T1",
+      "record_id": "7bae61235a94a9de48a19de712f573338814f18e3b46ca0f15132ecb9186f134",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9304355999920517,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "9af7d841607607ac7eb081e07153830c0f4ac9790cc4edc1f109c4df06849a7d",
+      "output_sha256": "1b40e51075428a8c18936d2b95d0220f791af1f4cc7693c3d2376fe3cc90c6ee",
+      "panel": "T1",
+      "record_id": "b7d95dee0948eb4b25c602b2c8e32cee97adcb57a9430db4f255878e9f53b330",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 0,
+        "matches": 2,
+        "missing_rows": 0,
+        "unknown": 5
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6625913000898436,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "164896161d1c5471b49d8aec5217998302b898d7c6f8d84b0d7e58153190b630",
+      "output_sha256": "fb5557e381c398ea98bc449d6b1cbdd07db641bb722be72f195e1eac2ffb9dcf",
+      "panel": "T2",
+      "record_id": "524be11c341f0a7dcd1a8f421d0fe2c2e4781a43be81cb85eeffd2aac0fdb5cc",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 0,
+        "matches": 1,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 2.011366300052032,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV01",
+      "input_binding_id": "164896161d1c5471b49d8aec5217998302b898d7c6f8d84b0d7e58153190b630",
+      "output_sha256": "10309fdf9e909f044e07447164a0f1e3c917646818fc9aa6d3b941dd8305eb3e",
+      "panel": "T2",
+      "record_id": "bc16fc7d62d306ec144ecc52338df969a494d02079dc7f48de4d18c1c254c6c5",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 3,
+            "unknown": 3
+          },
+          "label_readable": {
+            "incorrect": 1,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 3,
+        "matches": 13,
+        "missing_rows": 0,
+        "unknown": 3
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "FULL_IMAGE_ONLY",
+      "duration_seconds": 4.4343259000452235,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "ca8962e11236b23f9871c20a58cd381a1dcc35f96c09660db69d25922ee6e347",
+      "output_sha256": "f4c0a72a02b5ebcc09109504617bc1c8534cbcd56e83d807b99efd760d6ca2c9",
+      "panel": "FULL",
+      "record_id": "d7acfbde7a1b03be0c2c20c82550b2e584c042d9f3f3dee21d368d5592bcd25a",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 5,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6958676000358537,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "3cbcdb7cb04bfb1e4df6cb80724e95c95f4a462635d30471e3f971de41abb4b6",
+      "output_sha256": "ab35192a800d4c42afa999b0a3a49035a012ae863a732c03e96f3068fc23a04a",
+      "panel": "T0",
+      "record_id": "eb09a36ae8f47f860dc18a25128c245efed6e99f2b54ed5e0b234da1c8650e96",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 5,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9935011999914423,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "3cbcdb7cb04bfb1e4df6cb80724e95c95f4a462635d30471e3f971de41abb4b6",
+      "output_sha256": "c9135ac987267222adaf38b8ca631b41d613327dff7d1bdb851c22d5f11801e2",
+      "panel": "T0",
+      "record_id": "83a503aedd50ef7533cf603825a2e8d5b16eda191acbb057210ea3de00e5bab6",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6692435999866575,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "92ad25fe22694202fe34dc75fc660375cc1b884b66694fd50428ebdad16148cb",
+      "output_sha256": "f39e059ab5c79689ec7ed4b1e4ebc48dc9291d436f49aaaa778eeeb80475cc61",
+      "panel": "T1",
+      "record_id": "2e66f64378be1bf2d51461a6279ff0ba40a562059bb56364db63e464af3cd5dd",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 2.030291899922304,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "92ad25fe22694202fe34dc75fc660375cc1b884b66694fd50428ebdad16148cb",
+      "output_sha256": "6d0b6943e42e32137f627d95ebdf3212426fc3fdccb2bdfab13fa7baf133f37a",
+      "panel": "T1",
+      "record_id": "3e5742c2116570c9629635aae41a97f5743855e471f18df6e327be1ccd43c0d3",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 4,
+        "missing_rows": 0,
+        "unknown": 1
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6491551999934018,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "e4000e92ff4f3d764bf7aad06f74a569a217f60943394368df40debf4490669d",
+      "output_sha256": "21031920498d0d9dd8b875a20e43e8aa34bfd53330fa96c3873dfcc9d6740498",
+      "panel": "T2",
+      "record_id": "0976846c35545a69a35376a1c29ad02431f1751fae1c40ea4225e0766fe6531f",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 4,
+        "missing_rows": 0,
+        "unknown": 1
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9219175999751315,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "DEV02",
+      "input_binding_id": "e4000e92ff4f3d764bf7aad06f74a569a217f60943394368df40debf4490669d",
+      "output_sha256": "18fcda240e72a43707f56ecf425ae742ca2870d585a79b76e006690fd518cea1",
+      "panel": "T2",
+      "record_id": "cdc59eedc34f9779717bb3a22836ddc6b14038ba213a6b88f509e617abe562a7",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "DEVELOPMENT",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 17,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "FULL_IMAGE_ONLY",
+      "duration_seconds": 4.33568010001909,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "4d0f33e7c450ded0ca92f3da6478a8a828e2d01cbc994ac4b2f2637c9fb4b67e",
+      "output_sha256": "dff8f7a345735b03756540e01516bc50c23f95cc6ea0ce3c051ba408e3630a74",
+      "panel": "FULL",
+      "record_id": "71be610b82034361e836509f8fbfda2a306e1eccc315d280e09c9b4302a485ce",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.5801368000684306,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "0d9eea8f0ba683f5ee7dadd20d77e2dd2cfdcb55ff1df48f0d6e4e20d38352f2",
+      "output_sha256": "24fc746337496079b5acd238e792de8788c054da903e5d99043eea29f9d7a9f9",
+      "panel": "T0",
+      "record_id": "0ef0bdab78a974955a7fc168ad47417d5b5cf31424c15bf61cc07d8debbeeb87",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.937590799992904,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "0d9eea8f0ba683f5ee7dadd20d77e2dd2cfdcb55ff1df48f0d6e4e20d38352f2",
+      "output_sha256": "9e9c8977489b8e2ef4a87b0f52c054fef5ec7b4f4f5a2b41ee5136ae8e58e29d",
+      "panel": "T0",
+      "record_id": "e9b6c8ecc8a61aa12fdcd6a313086df2016f80a0fb51fe7f3c960d6dd72b329a",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 4,
+        "missing_rows": 0,
+        "unknown": 2
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.7295297000091523,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "d3e6c093ceaa9223b658454f277b0d48ac70e740fcb2f924a2b4ad7da5dd8865",
+      "output_sha256": "0142d76396efc46b8a03c43eb0277672dbd62723ca7ec57f8042d53c308d31b3",
+      "panel": "T1",
+      "record_id": "9457245b9ce00a081f8744d22b626825297c1f4a8094b39822bd99842a2a5638",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 3,
+        "missing_rows": 0,
+        "unknown": 3
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 2.0104074999690056,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "d3e6c093ceaa9223b658454f277b0d48ac70e740fcb2f924a2b4ad7da5dd8865",
+      "output_sha256": "a3543389a2b0ec67cd81405077153d4936b9d9d987e0d2dd1b35303f2c815632",
+      "panel": "T1",
+      "record_id": "31321f273f7f27cc31bbb5fcb7b1f83f920f8786bb0ab3447607e374442a27cd",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 5,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.7016972999554127,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "f1caa57acda92495cf9ec45a153399018695f2672989a06cecf16eb44cc420ed",
+      "output_sha256": "57ed1d8c7f4fe0bb9c23989ab1e0d416f7e026a9293e5288e3d7947b8113e008",
+      "panel": "T2",
+      "record_id": "2f5f1e1ebc8d2aac4881ed081fad3a728536796f20372f3d534c4e4671e73784",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 5,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9948700000531971,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD01",
+      "input_binding_id": "f1caa57acda92495cf9ec45a153399018695f2672989a06cecf16eb44cc420ed",
+      "output_sha256": "f2f20aba2ece6951341140af5368b79789ea90ced76706f223deb9e3ff5768a4",
+      "panel": "T2",
+      "record_id": "3c8dd236395ede81e08f29769a920d1b85949206962b0504dd7cc31f2116b671",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 2,
+            "slots": 3,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 2,
+        "matches": 12,
+        "missing_rows": 0,
+        "unknown": 5
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "FULL_IMAGE_ONLY",
+      "duration_seconds": 4.629110699985176,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "80f172d264fe85d4fc630f266bd02a63d50b974f0cd16383525d0a4be85f76a6",
+      "output_sha256": "bbab4df35b10f7981f6964bc4c0f646d0328bbb49832ee862820da61453f9f77",
+      "panel": "FULL",
+      "record_id": "a53a6c33b0dccfa3251100efe61e39a6cbc8dcf7599b99f7de908adeeb7278ae",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 0,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.7301290999166667,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "d029cfb027d23058043ae1eeb8567dbc17a479210850ed3a418e3a6ba0cd6733",
+      "output_sha256": "f86d07b5f44f22ef43a5bd77e152ed7c497feee27ba087c0d34c2f770fbe74d2",
+      "panel": "T0",
+      "record_id": "de759e11f554f01b2697835d0329bf1b7e598d6f32bcc71bb12ed8d90fa652f4",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 0,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9570700000040233,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "d029cfb027d23058043ae1eeb8567dbc17a479210850ed3a418e3a6ba0cd6733",
+      "output_sha256": "0804346e9514565672641b88b6658486b37d3c9c5a81ad79201748e4356e5577",
+      "panel": "T0",
+      "record_id": "f8b4e5c10e0d5f64a65a8fd7920ad0a214b84a2d0240680f6f848f9a8885f61e",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.689273600000888,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "2481e007f698d0534e64d53a97d232c4831f14ae4b10edd7f8a9c0d96e818f45",
+      "output_sha256": "d6396f1cb5ff0d56aa3dfe5a27e66c978d6e8ba36503b0e175c37c22ecc8bfc2",
+      "panel": "T1",
+      "record_id": "4ec694cca3cfd021dc8b9c6a4519149cb344b7e6e098e69191fe006d7e8de827",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.928476299974136,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "2481e007f698d0534e64d53a97d232c4831f14ae4b10edd7f8a9c0d96e818f45",
+      "output_sha256": "97672f73dea6fd2ade06f9597a6b426161ce792d9f2c4b2ac1f328359d39cba1",
+      "panel": "T1",
+      "record_id": "8924a9ef15c89fecf8b8c4464bfbc151f73bc97ae3f50e08076e448fa8b7e486",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.5727626000298187,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "81fe948fe0a38d1e1c32e22772b0fac133c6673c010059f14dd29f54e52b43a5",
+      "output_sha256": "78adc7ff070c56557f4d96540be31fcc956ce265b2b74f8d1e2f7415b1d0ea84",
+      "panel": "T2",
+      "record_id": "37015c1b64dd8bcbb70c230c430814c2321f8e284a45289ec99c17d57546c12e",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9319450000766665,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "HOLD02",
+      "input_binding_id": "81fe948fe0a38d1e1c32e22772b0fac133c6673c010059f14dd29f54e52b43a5",
+      "output_sha256": "41a74311c9fbe9f93bf204c62c8e3dc0caa286166f16f037b2c4f46ec4f13a82",
+      "panel": "T2",
+      "record_id": "ed320a9228e4668e4735a24cc72bb7527cbab81a0f216ed4a12bb766780c1429",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "HELD_OUT_DEVELOPMENT_PROBE",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 2,
+            "matches": 1,
+            "slots": 3,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 2,
+            "matches": 1,
+            "slots": 3,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 3,
+            "slots": 3,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 5,
+        "matches": 14,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "FULL_IMAGE_ONLY",
+      "duration_seconds": 5.717477299971506,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "cd94f8282bdddabc125b0cb5ed30121d690b13a7f1c3b7cb85069fc6529cc553",
+      "output_sha256": "f3977205f396eeebea9ac411367ac229dd4d593bbd1af3c66deb899f093ab40d",
+      "panel": "FULL",
+      "record_id": "d11d748d66a9c790092f170398cc69bc0d5653acf4016a051929afa2b7d5fbf4",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 2.6636735000647604,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "98ab7aa3e3e81ecce3089e4ff6029b934a1690e375c635773877d70b65f9d17e",
+      "output_sha256": "80616aa95342c1e6345c8330bc302dd8560b23c8a760cc83ed09f387079550cc",
+      "panel": "T0",
+      "record_id": "f42a6fcd5fe062ce3cf9476325673e2d66dee97d0677f8422d1155a2138d8352",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 0,
+        "incorrect": 1,
+        "matches": 6,
+        "missing_rows": 0,
+        "unknown": 0
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 1.9872926999814808,
+      "errors": [],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "98ab7aa3e3e81ecce3089e4ff6029b934a1690e375c635773877d70b65f9d17e",
+      "output_sha256": "3237134946b91204ca3ab55e73dab135723613b89d4f57433e833fbb1484644a",
+      "panel": "T0",
+      "record_id": "1f3a7e381f68b1514b5d44b184766258723097ea1da0e6304a26fcf2a2dced67",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 1,
+        "incorrect": 1,
+        "matches": 0,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 3.5821337000234053,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "d523d4deb27fb375407468c937a340eb8808e40f6500e1c97cb75ed27d4e83a7",
+      "output_sha256": "4383b562464be2815d1613ea49b42ea72d4842af0b1e141233fc79ba858645ad",
+      "panel": "T1",
+      "record_id": "8401fb411400497c0b27d6bcdc95ca35aba78c8edf9950cc39ed61aac1e5f111",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 1,
+            "slots": 1,
+            "unknown": 0
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 2,
+        "incorrect": 1,
+        "matches": 1,
+        "missing_rows": 0,
+        "unknown": 5
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 3.681751299998723,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "d523d4deb27fb375407468c937a340eb8808e40f6500e1c97cb75ed27d4e83a7",
+      "output_sha256": "fbaba31cbd568130579ad7ffdcea27ee9c198fa1b689c868f739fe14c4707a7b",
+      "panel": "T1",
+      "record_id": "8aae365890b68c19eb1ba83bf80c8f32f0164b00c60b97d8899f810e800de229",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 2,
+        "incorrect": 1,
+        "matches": 0,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_IMAGE_ONLY",
+      "duration_seconds": 4.231618199963123,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "e04c139e8e2282baba20731080e7734c67d968af639b847305626da456e85ddc",
+      "output_sha256": "03413fe9e5a58830ee65ff251bf8152a8aec11ad3ec5b008cb0131f6276976b4",
+      "panel": "T2",
+      "record_id": "31dff349eed119a5dfd73665705284ac0f41955ae8221db02edba07fe469a498",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "REJECTED"
+    },
+    {
+      "automated_properties": {
+        "by_attribute": {
+          "camera_polygon": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "horizontal_distribution": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "label_readable": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_marker_count": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "orange_markers_present": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          },
+          "panel": {
+            "incorrect": 1,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 0
+          },
+          "recognizable_football_panel": {
+            "incorrect": 0,
+            "matches": 0,
+            "slots": 1,
+            "unknown": 1
+          }
+        },
+        "expected_slots": 7,
+        "extra_rows": 2,
+        "incorrect": 1,
+        "matches": 0,
+        "missing_rows": 0,
+        "unknown": 6
+      },
+      "benchmark": "NOT_ASSESSED",
+      "condition": "PANEL_WITH_TRUSTED_FACTS",
+      "duration_seconds": 3.8578692000592127,
+      "errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "execution": "GENUINE_OWNED_LOCAL_VLM",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "REAL",
+      "input_binding_id": "e04c139e8e2282baba20731080e7734c67d968af639b847305626da456e85ddc",
+      "output_sha256": "951a783ec460231d208731152efee9dcefdc79d98092fb7491095dfdbd639946",
+      "panel": "T2",
+      "record_id": "64a2d7163f9eab0ece131051cff3b52b02e52a982a46e26e0eac6ee1ed17e065",
+      "scientific_status": "REVIEW_REQUIRED",
+      "split": "REAL_RENDERER_PROPERTIES",
+      "status": "REJECTED"
+    }
+  ]
+}

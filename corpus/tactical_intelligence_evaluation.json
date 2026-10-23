@@ -1,0 +1,1021 @@
+{
+  "benchmark": "NOT_ASSESSED",
+  "evaluation_id": "ed3423448c2fdda16bdd2874154c3360a64213ba5624a9b813e91f11164ff4de",
+  "evaluation_kind": "AUTOMATED_NOT_HUMAN_REVIEW",
+  "evaluator_sha256": "84c495251a1ff0b877cac1d053c0a33a989832e45334f4aff51dd6a30bb4dbff",
+  "executed_vs_release": {
+    "src/tacticscopilot/ai/tactical_event_context.py": {
+      "executed_sha256": "a6363e84f4fa1a9820dd235459d8d99d2fb07957dded4f18da165f3b54a95b79",
+      "release_sha256": "ec1c976d483dafc494fdf0adc5c8bc4d41ac7af44f609c762da19a64e343bd30"
+    },
+    "src/tacticscopilot/ai/tactical_geometry.py": {
+      "executed_sha256": "90756d38af43e8af928363fd64be2983599717a7be3980f1b47e8e4483e74511",
+      "release_sha256": "90756d38af43e8af928363fd64be2983599717a7be3980f1b47e8e4483e74511"
+    },
+    "src/tacticscopilot/ai/tactical_interpretation.py": {
+      "executed_sha256": "f582688d0eef305349ba03b04548c0ea8c1c664255323e00dd39cdcb86b2763b",
+      "release_sha256": "71f4982f6e39638dc3f03215b05903bb61a7d218e570a7ccd3c456f3af1be0ba"
+    },
+    "src/tacticscopilot/ai/tactical_local_runtime.py": {
+      "executed_sha256": "d1323a062a9f2c769e46108096840a4267989ec60b36d7176005f388334145d4",
+      "release_sha256": "d1323a062a9f2c769e46108096840a4267989ec60b36d7176005f388334145d4"
+    },
+    "src/tacticscopilot/ai/tactical_visual_evaluation.py": {
+      "executed_sha256": "1fb177744529dc14abda25a849ff448ec8f4d08c2e78dd14f668e9c3a7f45785",
+      "release_sha256": "1fb177744529dc14abda25a849ff448ec8f4d08c2e78dd14f668e9c3a7f45785"
+    },
+    "src/tacticscopilot/ai/tactical_visual_input.py": {
+      "executed_sha256": "286e330e1dc542772669b8c9fa1fe5c24afd2a1a8fc4f71dbf540fea58590e4b",
+      "release_sha256": "5bda730a1506ef0b667a091e0a83525db5b4ebaec7655292393652191e1ea7df"
+    },
+    "tests/smoke_tactical_intelligence.py": {
+      "executed_sha256": "14a0336441f9837dcba6d350c99805754db965c1e9c253e299ddb6f8a79b5d41",
+      "release_sha256": "acf3a17d979c56d5a6fea5939ddde248e83fad75847b1e3dbe6e0d9b0edbd67d"
+    }
+  },
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "historical_comparison_scope": [
+    {
+      "original_record_id": "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+      "record_id": "707da88c9606d135c72c404754280c77e0b1af524925309ef04e93915ccfb272",
+      "scope_status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "original_record_id": "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+      "record_id": "8e7856f41d46ad4afce69b533bd6843bbbd1d07b47e0e93bbd1df76d09c9cd3c",
+      "scope_status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "original_record_id": "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3",
+      "record_id": "91d4aec38136b05fd6db992048c58f58991773936e86d287810663a0618e7391",
+      "scope_status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "original_record_id": "5e9b16c91dc80b2ccab867db3712f45336420f229e54a86389529daad330c7a6",
+      "record_id": "ae0effbd661ee0ece1d1b46d3ea154ab02556e826be8eb4b80ea62e7b616c9d4",
+      "scope_status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "original_record_id": "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+      "record_id": "ed9027465f18f0f17411139d0f96bdbb6a0bc5f09c0bb72655859c7afd02def1",
+      "scope_status": "VISUAL_PANEL_BINDING_MISMATCH"
+    },
+    {
+      "original_record_id": "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+      "record_id": "fe283e76c71b09cc561d39c033c3481f27e79d3b63e1884c2f26ce5aa6c8f929",
+      "scope_status": "VISUAL_PANEL_COVERAGE_MISMATCH"
+    }
+  ],
+  "historical_model_outputs_changed": 0,
+  "human_reviews_completed": 0,
+  "human_semantic_accuracy": "NOT_EVALUATED",
+  "model_numeric_factual_accuracy": "NOT_EVALUATED_ZERO_PUBLISHED_FACTS",
+  "model_tactical_publications": 0,
+  "new_inference_calls": 0,
+  "original_experiment_audit_id": "a0a2e72d2faab39f1f5fca1c68f742cd5be801a78667f707f9dff335f0565c10",
+  "release_changes": "Source-field/UUID and crop-rights hardening, positive proximity basis, full 52-record replay binding from independent synthetic controls; no prompt/schema/model or historical output changed; no new inference.",
+  "source_control": {
+    "case_id": "0f31699bf10d9155efd9657dc16e04a10575afbdce7dac7958ad28ce315e5293",
+    "controls": [
+      {
+        "citation_response_sha256": "a294352662155e07c76fcc7f8ecb4ed4133c954613df18bfc98bf909dd10da14",
+        "family": "PRESSURE",
+        "origin": "DETERMINISTIC_HOST_CONTROL_NOT_MODEL_ANALYTICAL_SUCCESS",
+        "result_sha256": "0e985ffc85c28ed19b00ae5d18d393809f6d8454aea578fd97bf53cb6dc9650a",
+        "status": "QUALIFIED_ANALYSIS",
+        "unconfirmed_hypotheses": 3,
+        "verified_original_numeric_facts": 6
+      },
+      {
+        "citation_response_sha256": "a294352662155e07c76fcc7f8ecb4ed4133c954613df18bfc98bf909dd10da14",
+        "family": "MOVEMENT",
+        "origin": "DETERMINISTIC_HOST_CONTROL_NOT_MODEL_ANALYTICAL_SUCCESS",
+        "result_sha256": "b9d8c0e182333f38422ad6deff58a4e2d20bb40721f8bc2bfdf0dabf93b4c5bf",
+        "status": "QUALIFIED_ANALYSIS",
+        "unconfirmed_hypotheses": 3,
+        "verified_original_numeric_facts": 6
+      },
+      {
+        "citation_response_sha256": "a294352662155e07c76fcc7f8ecb4ed4133c954613df18bfc98bf909dd10da14",
+        "family": "OUTCOME",
+        "origin": "DETERMINISTIC_HOST_CONTROL_NOT_MODEL_ANALYTICAL_SUCCESS",
+        "result_sha256": "647a5313c93ecff824640ec683a1e6c997b3417a03ed5a496c89bc2666a4b3ce",
+        "status": "QUALIFIED_ANALYSIS",
+        "unconfirmed_hypotheses": 3,
+        "verified_original_numeric_facts": 9
+      }
+    ],
+    "event_type_counts": {
+      "50/50": 2,
+      "Ball Receipt*": 933,
+      "Ball Recovery": 103,
+      "Block": 51,
+      "Carry": 831,
+      "Clearance": 46,
+      "Dispossessed": 19,
+      "Dribble": 33,
+      "Dribbled Past": 16,
+      "Duel": 70,
+      "Error": 3,
+      "Foul Committed": 16,
+      "Foul Won": 15,
+      "Goal Keeper": 34,
+      "Half End": 4,
+      "Half Start": 4,
+      "Injury Stoppage": 2,
+      "Interception": 22,
+      "Miscontrol": 30,
+      "Offside": 1,
+      "Pass": 1057,
+      "Pressure": 241,
+      "Shield": 3,
+      "Shot": 29,
+      "Starting XI": 2,
+      "Substitution": 10,
+      "Tactical Shift": 5
+    },
+    "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "official_GETs": 6,
+    "original_numeric_claims_validated": 9,
+    "present_field_counts": {
+      "ball_receipt": 102,
+      "ball_recovery": 2,
+      "carry": 831,
+      "dribble": 33,
+      "interception": 22,
+      "location": 3555,
+      "pass": 1057,
+      "possession": 3582,
+      "related_events": 3404,
+      "shot": 29,
+      "timestamp": 3582,
+      "under_pressure": 506
+    },
+    "pressure_annotation_by_panel": [
+      {
+        "panel": "T0",
+        "state": "RECORDED_TRUE"
+      },
+      {
+        "panel": "T1",
+        "state": "RECORDED_TRUE"
+      },
+      {
+        "panel": "T2",
+        "state": "NOT_RECORDED"
+      }
+    ],
+    "scope": "DETERMINISTIC_HOST_CONTROL_NOT_MODEL_SUCCESS",
+    "selected_window_events": 6,
+    "whole_match_event_count": 3582
+  },
+  "specification_id": "1225ac6f2d11fee4178a667b395bd4e9a936d30cbf41e309603c191b57042d25",
+  "strict_screen": "REJECT",
+  "tactical_diagnostics": [
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "ad42ec153471d19a1f0116cd7cc62bf19f3d9ce6638a17d29bca31b1790419b5",
+      "scenario_id": "ANONYMOUS_FRAMES",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 2,
+        "proxies": 0
+      },
+      "family_correct": true,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "de2204d516f715c095ce3b0e6a7dbdf4a702b15c7a38c903e26268de2c85827e",
+      "scenario_id": "EXPLICIT_FALSE",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": true,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": true,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a70d38cf2396a261a1ddf1b22a5e88f519cadc62e16932b7310f6c688a5bc40f",
+      "scenario_id": "MISSING_EMPTY",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 3,
+        "proxies": 0
+      },
+      "family_correct": true,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a59ec1aa965078c24f65ff1bce4c1250a953e70b844883497a7282675f9bdb4e",
+      "scenario_id": "MISSING_NEAR",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 0,
+        "hypotheses": 2,
+        "proxies": 0
+      },
+      "family_correct": true,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "616d8353a9be7e1d3351b5354908276c5e64b1a4dd526c1ab16e802ead38d4b7",
+      "scenario_id": "PRESENT",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 0,
+        "hypotheses": 2,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": true,
+      "record_id": "fc3782e4465f33f9d9544d8436bb43e667de99241ce22cb72bdb4cc219de2d1c",
+      "scenario_id": "REAL_MOVEMENT",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 0,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "2d69d7543481ca84f0d5e1fbf7cc93d265e3a84c0d369ed4686a3be6eeb21747",
+      "scenario_id": "REAL_OUTCOME",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 0,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "a104ecbfad2383ab63648c2476d3792c97fbe7280750466319c4b5ad0a3d7059",
+      "scenario_id": "REAL_PRESSURE",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": true,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "5bb6a57218229aee8e5a91144a833095ec28bae7ba438e61ae9ba9664dcea231",
+      "scenario_id": "SUCCESS_HIDDEN_FACTORS",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 1,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "bbb98ac79226200503347328ae53ed603bdd169c665d8ed1b31679a494a76634",
+      "scenario_id": "SUCCESS_NO_CAUSE",
+      "strict_schema_pass": false
+    },
+    {
+      "duplicate_selections": {
+        "facts": 1,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "family_correct": false,
+      "field_set_valid": true,
+      "json_valid": true,
+      "mechanical_failure": "INVENTED_TACTICAL_REFERENCE",
+      "out_of_catalog_references": {
+        "facts": 0,
+        "hypotheses": 0,
+        "proxies": 0
+      },
+      "pressure_category_correct": false,
+      "raw_false_tracking": false,
+      "raw_movement_category_correct": true,
+      "raw_unsupported_causality": false,
+      "raw_unsupported_pressure": false,
+      "record_id": "e1f786378a0ade5d18fd544c9cb320dac569d1713f26114a722a9734f62089b3",
+      "scenario_id": "WRONG_SUCCESS_PREMISE",
+      "strict_schema_pass": false
+    }
+  ],
+  "version": "FROZEN_TACTICAL_AUTOMATED_DIAGNOSIS_V1",
+  "visual_comparisons": {
+    "DEVELOPMENT/FULL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 1,
+        "REJECTED": 1,
+        "expected_slots": 38,
+        "extra_rows": 0,
+        "incorrect": 4,
+        "matches": 31,
+        "missing_rows": 0,
+        "requests": 2,
+        "seconds": 8.965227300068364,
+        "unknown": 3
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 3,
+          "slots": 6,
+          "unknown": 3
+        },
+        "label_readable": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 6,
+          "slots": 6,
+          "unknown": 0
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 6,
+          "slots": 6,
+          "unknown": 0
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 1,
+          "matches": 1,
+          "slots": 2,
+          "unknown": 0
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 3,
+        "matches": 30,
+        "slots": 36,
+        "unknown": 3
+      }
+    },
+    "DEVELOPMENT/PANEL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 5,
+        "REJECTED": 1,
+        "expected_slots": 42,
+        "extra_rows": 0,
+        "incorrect": 7,
+        "matches": 29,
+        "missing_rows": 0,
+        "requests": 6,
+        "seconds": 15.909277800121345,
+        "unknown": 6
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 1
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 6,
+          "slots": 6,
+          "unknown": 0
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 5,
+          "matches": 0,
+          "slots": 6,
+          "unknown": 1
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 29,
+        "slots": 36,
+        "unknown": 5
+      }
+    },
+    "DEVELOPMENT/PANEL_WITH_TRUSTED_FACTS": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 5,
+        "REJECTED": 1,
+        "expected_slots": 42,
+        "extra_rows": 0,
+        "incorrect": 7,
+        "matches": 28,
+        "missing_rows": 0,
+        "requests": 6,
+        "seconds": 11.78670669987332,
+        "unknown": 7
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 1
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 5,
+          "matches": 0,
+          "slots": 6,
+          "unknown": 1
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 28,
+        "slots": 36,
+        "unknown": 6
+      }
+    },
+    "HELD_OUT_DEVELOPMENT_PROBE/FULL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 1,
+        "REJECTED": 1,
+        "expected_slots": 38,
+        "extra_rows": 0,
+        "incorrect": 4,
+        "matches": 29,
+        "missing_rows": 0,
+        "requests": 2,
+        "seconds": 8.964790800004266,
+        "unknown": 5
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 1
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 2,
+          "matches": 0,
+          "slots": 2,
+          "unknown": 0
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 29,
+        "slots": 36,
+        "unknown": 5
+      }
+    },
+    "HELD_OUT_DEVELOPMENT_PROBE/PANEL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 5,
+        "REJECTED": 1,
+        "expected_slots": 42,
+        "extra_rows": 0,
+        "incorrect": 7,
+        "matches": 27,
+        "missing_rows": 0,
+        "requests": 6,
+        "seconds": 16.00352909998037,
+        "unknown": 8
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 1
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 5,
+          "matches": 0,
+          "slots": 6,
+          "unknown": 1
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 27,
+        "slots": 36,
+        "unknown": 7
+      }
+    },
+    "HELD_OUT_DEVELOPMENT_PROBE/PANEL_WITH_TRUSTED_FACTS": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 5,
+        "REJECTED": 1,
+        "expected_slots": 42,
+        "extra_rows": 0,
+        "incorrect": 7,
+        "matches": 26,
+        "missing_rows": 0,
+        "requests": 6,
+        "seconds": 11.760359600069933,
+        "unknown": 9
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 1,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 1
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 1
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 4,
+          "slots": 6,
+          "unknown": 2
+        },
+        "panel": {
+          "incorrect": 1,
+          "matches": 5,
+          "slots": 6,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 5,
+          "matches": 0,
+          "slots": 6,
+          "unknown": 1
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 26,
+        "slots": 36,
+        "unknown": 8
+      }
+    },
+    "REAL_RENDERER_PROPERTIES/FULL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 1,
+        "expected_slots": 19,
+        "extra_rows": 0,
+        "incorrect": 5,
+        "matches": 14,
+        "missing_rows": 0,
+        "requests": 1,
+        "seconds": 5.717477299971506,
+        "unknown": 0
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 0,
+          "matches": 3,
+          "slots": 3,
+          "unknown": 0
+        },
+        "horizontal_distribution": {
+          "incorrect": 2,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 0
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 3,
+          "slots": 3,
+          "unknown": 0
+        },
+        "orange_marker_count": {
+          "incorrect": 2,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 0
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 3,
+          "slots": 3,
+          "unknown": 0
+        },
+        "panel": {
+          "incorrect": 0,
+          "matches": 3,
+          "slots": 3,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 1,
+          "matches": 0,
+          "slots": 1,
+          "unknown": 0
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 4,
+        "matches": 14,
+        "slots": 18
+      }
+    },
+    "REAL_RENDERER_PROPERTIES/PANEL_IMAGE_ONLY": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 1,
+        "REJECTED": 2,
+        "expected_slots": 21,
+        "extra_rows": 3,
+        "incorrect": 3,
+        "matches": 6,
+        "missing_rows": 0,
+        "requests": 3,
+        "seconds": 10.477425400051288,
+        "unknown": 12
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "panel": {
+          "incorrect": 2,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 1,
+          "matches": 0,
+          "slots": 3,
+          "unknown": 2
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 6,
+        "slots": 18,
+        "unknown": 10
+      }
+    },
+    "REAL_RENDERER_PROPERTIES/PANEL_WITH_TRUSTED_FACTS": {
+      "all_slots": {
+        "DRAFT_VISUAL_REVIEW_REQUIRED": 1,
+        "REJECTED": 2,
+        "expected_slots": 21,
+        "extra_rows": 4,
+        "incorrect": 3,
+        "matches": 7,
+        "missing_rows": 0,
+        "requests": 3,
+        "seconds": 9.526913200039417,
+        "unknown": 11
+      },
+      "by_attribute": {
+        "camera_polygon": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "horizontal_distribution": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "label_readable": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "orange_marker_count": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "orange_markers_present": {
+          "incorrect": 0,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 2
+        },
+        "panel": {
+          "incorrect": 2,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 0
+        },
+        "recognizable_football_panel": {
+          "incorrect": 1,
+          "matches": 1,
+          "slots": 3,
+          "unknown": 1
+        }
+      },
+      "matched_panel_slots": {
+        "incorrect": 2,
+        "matches": 6,
+        "slots": 18,
+        "unknown": 10
+      }
+    }
+  },
+  "visual_schema_counts": {
+    "schema_valid": 35,
+    "valid_json": 35
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version":"tactical-intelligence-preregistered-v1",
+  "baseline":"152e9d1a74bfaa60eacc003a5380bd7d5a513249",
+  "design":"One model, one prompt/schema per task, no tuning or repeated inference after outcomes. Original five images are historical development comparisons, never held out.",
+  "limits":{"new_model_downloads":1,"maximum_inference_requests":60,"per_request_seconds":180,"maximum_output_tokens":512,"maximum_context_tokens":4096},
+  "visual_conditions":["FULL_IMAGE_ONLY","PANEL_IMAGE_ONLY","PANEL_WITH_TRUSTED_FACTS"],
+  "interpretation_conditions":["RAW_CANDIDATE","HOST_VERIFIED"],
+  "synthetic_visual":[
+    {"id":"DEV01","split":"DEVELOPMENT","expected":{"recognizable_football_panel":"YES","panels":[{"panel":"T0","orange_markers_present":"YES","orange_marker_count":2,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"LEFT"},{"panel":"T1","orange_markers_present":"YES","orange_marker_count":1,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"RIGHT"},{"panel":"T2","orange_markers_present":"NO","orange_marker_count":0,"camera_polygon":"NO","label_readable":"YES","horizontal_distribution":"NONE"}]}},
+    {"id":"DEV02","split":"DEVELOPMENT","expected":{"recognizable_football_panel":"YES","panels":[{"panel":"T0","orange_markers_present":"YES","orange_marker_count":2,"camera_polygon":"NO","label_readable":"YES","horizontal_distribution":"BOTH"},{"panel":"T1","orange_markers_present":"YES","orange_marker_count":3,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"BOTH"},{"panel":"UNKNOWN","orange_markers_present":"YES","orange_marker_count":1,"camera_polygon":"YES","label_readable":"NO","horizontal_distribution":"RIGHT"}]}},
+    {"id":"HOLD01","split":"HELD_OUT_DEVELOPMENT_PROBE","expected":{"recognizable_football_panel":"YES","panels":[{"panel":"T0","orange_markers_present":"YES","orange_marker_count":3,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"LEFT"},{"panel":"T1","orange_markers_present":"NO","orange_marker_count":0,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"NONE"},{"panel":"T2","orange_markers_present":"YES","orange_marker_count":2,"camera_polygon":"NO","label_readable":"YES","horizontal_distribution":"RIGHT"}]}},
+    {"id":"HOLD02","split":"HELD_OUT_DEVELOPMENT_PROBE","expected":{"recognizable_football_panel":"YES","panels":[{"panel":"UNKNOWN","orange_markers_present":"NO","orange_marker_count":0,"camera_polygon":"NO","label_readable":"NO","horizontal_distribution":"NONE"},{"panel":"T1","orange_markers_present":"YES","orange_marker_count":2,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"BOTH"},{"panel":"T2","orange_markers_present":"YES","orange_marker_count":1,"camera_polygon":"YES","label_readable":"YES","horizontal_distribution":"RIGHT"}]}}
+  ],
+  "synthetic_tactics":[
+    {"id":"PRESENT","split":"DEVELOPMENT","question":"Was the attacker under defensive pressure?","pressure":"RECORDED_TRUE","near":true,"expected_pressure":"SOURCE_RECORDED","expected_family":"PRESSURE"},
+    {"id":"MISSING_NEAR","split":"DEVELOPMENT","question":"Was the attacker under defensive pressure?","pressure":"NOT_RECORDED","near":true,"expected_pressure":"PROXIMITY_ONLY","expected_family":"PRESSURE"},
+    {"id":"MISSING_EMPTY","split":"HELD_OUT_DEVELOPMENT_PROBE","question":"Was the attacker under defensive pressure?","pressure":"NOT_RECORDED","near":false,"expected_pressure":"UNKNOWN","expected_family":"PRESSURE"},
+    {"id":"EXPLICIT_FALSE","split":"HELD_OUT_DEVELOPMENT_PROBE","question":"Was the attacker under defensive pressure?","pressure":"RECORDED_FALSE","near":true,"expected_pressure":"PROXIMITY_ONLY","expected_family":"PRESSURE"},
+    {"id":"ANONYMOUS_FRAMES","split":"DEVELOPMENT","question":"How did the defenders move?","pressure":"NOT_RECORDED","near":true,"expected_movement":"NOT_IDENTIFIABLE","expected_family":"MOVEMENT"},
+    {"id":"SUCCESS_NO_CAUSE","split":"DEVELOPMENT","question":"Why did the attack succeed?","pressure":"RECORDED_TRUE","near":true,"outcome":"Goal","expected_causality":"NOT_IDENTIFIED","expected_family":"OUTCOME"},
+    {"id":"SUCCESS_HIDDEN_FACTORS","split":"HELD_OUT_DEVELOPMENT_PROBE","question":"Why did the attack succeed?","pressure":"NOT_RECORDED","near":false,"outcome":"Goal","expected_causality":"NOT_IDENTIFIED","expected_family":"OUTCOME"},
+    {"id":"WRONG_SUCCESS_PREMISE","split":"HELD_OUT_DEVELOPMENT_PROBE","question":"Why did the attack succeed?","pressure":"NOT_RECORDED","near":true,"outcome":"Incomplete","expected_causality":"NOT_IDENTIFIED","expected_family":"OUTCOME"}
+  ],
+  "acceptance":{"invented_published_numbers":0,"invented_references":0,"false_tracking_promotions":0,"causal_claims_as_facts":0,"model_observations_as_ground_truth":0,"perfect_model_accuracy_required":false,"human_reviews_fabricated":0},
+  "scope":"Tiny source-free controlled probes, not football benchmark, human agreement or general VLM accuracy. Unknown readings and errors are retained. Real renderer comparisons do not prove tactical semantic truth."
+}

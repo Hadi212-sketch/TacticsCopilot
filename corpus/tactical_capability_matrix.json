@@ -1,0 +1,22 @@
+{
+  "version": "tactical-capabilities-v1",
+  "baseline": "152e9d1a74bfaa60eacc003a5380bd7d5a513249",
+  "prepared_before_feature_implementation": true,
+  "capabilities": [
+    {"id":"event_identity","class":"AUTHENTICATED_SOURCE_OBSERVATION","authority":"pinned official event JSON equality","available":true,"limit":"Provider identity is not independent annotation correctness."},
+    {"id":"camera_observations","class":"AUTHENTICATED_SOURCE_OBSERVATION","authority":"evidence_view.py and trusted football adapter","available":true,"limit":"Anonymous camera-covered rows only; unobserved is not absent."},
+    {"id":"observed_geometry","class":"DETERMINISTIC_GEOMETRY","authority":"metrics.py plus separate proposed indicators","available":true,"limit":"StatsBomb coordinate units; one observed cohort, not the whole team."},
+    {"id":"pressure_annotation","class":"SOURCE_RECORDED_TACTICAL_EVENT","authority":"explicit under_pressure Boolean or Pressure event in pinned JSON","available":"SOURCE_DEPENDENT","limit":"Missing is UNKNOWN; nearby defender does not prove pressure."},
+    {"id":"actions_and_outcomes","class":"SOURCE_RECORDED_TACTICAL_EVENT","authority":"original typed event, outcome and related-event fields","available":"SOURCE_DEPENDENT","limit":"Source order and explicit relations are distinct; omission is not an invented successful outcome."},
+    {"id":"actor_event_displacement","class":"SOURCE_RECORDED_TACTICAL_EVENT","authority":"known actor event start/end locations for Carry/Pass","available":"SOURCE_DEPENDENT","limit":"Carry describes actor displacement; pass describes ball displacement, not player motion or a continuous path."},
+    {"id":"local_proximity_and_obstruction","class":"DETERMINISTIC_GEOMETRY","authority":"configured radii and finite source pass segment","available":"SOURCE_DEPENDENT","limit":"Defined proxies are not pressure, open lanes or predicted success."},
+    {"id":"accompanying_conditions","class":"EVIDENCE_SUPPORTED_INTERPRETATION_REVIEW_REQUIRED","authority":"authenticated facts plus explicit conditional templates","available":"SOURCE_DEPENDENT","limit":"Interpretation remains review required; literature retrieval is not entailment."},
+    {"id":"possible_contributing_factors","class":"MODEL_GENERATED_HYPOTHESIS","authority":"bounded local candidate proposal with host reference validation","available":"EXPERIMENTAL","limit":"Not a causal finding or verified tactical intention; alternatives required."},
+    {"id":"anonymous_defender_movement","class":"UNSUPPORTED","authority":null,"available":false,"limit":"PLAYER_MOVEMENT_NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE"},
+    {"id":"whole_team_compactness","class":"UNSUPPORTED","authority":null,"available":false,"limit":"Camera cohort does not establish whole-team geometry."},
+    {"id":"causal_success_explanation","class":"UNSUPPORTED","authority":null,"available":false,"limit":"Observed outcomes and accompanying conditions cannot identify causal effects."},
+    {"id":"VLM_semantic_truth","class":"MODEL_GENERATED_HYPOTHESIS","authority":"actual image input, not renderer answers","available":"EXPERIMENTAL","limit":"Authenticated pixels do not authenticate a model description."}
+  ],
+  "audited_modules": ["data/__init__.py","selection.py","spatial.py","evidence_view.py","metrics.py","storyboard.py","mcp_tools.py","integration/football_evidence_adapter.py","ai/evidence_contracts.py","ai/claim_validation.py","ai/literature_evidence_adapter.py","ai/local_grounded_intent.py","ai/local_visual_grounding.py"],
+  "unchanged_boundaries": {"MCP_tools":5,"literature_chunks":87,"omitted_mathematical_paragraphs":80,"frozen_visual_outputs":6,"human_reviews_completed":0,"strict_screen":"REJECT","benchmark":"NOT_ASSESSED","external_ai_transmission":"NOT_AUTHORIZED"}
+}
