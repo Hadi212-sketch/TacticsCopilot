@@ -1,0 +1,1053 @@
+{
+  "associated_literature_citations": 3,
+  "association_sha256": "941304638074e6739daa7a563b035e63aa6fc46f6fffc4cbf753bd2197f73315",
+  "audit_id": "0feaabf6989925f155d03cbe4971aaae51d327d75fdeb3fb38bf531b658348a5",
+  "baseline": "b527cd8bdca174dce4d97f281933362d34c9285d",
+  "benchmark_status": "NOT_ASSESSED",
+  "chunks": 87,
+  "continuation_specification": {
+    "change": "RUN_ONE_REAL_REQUEST_SEPARATELY_NO_REPEATS_NO_MODEL_PROMPT_SCHEMA_OR_GUARD_CHANGE",
+    "configuration": {
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "num_predict": 384,
+      "num_thread": 4,
+      "repeat_penalty": 1.1,
+      "seed": 212,
+      "temperature": 0.0,
+      "timeout_seconds": 180,
+      "version": "local-visual-grounding-pilot-v1"
+    },
+    "frozen_synthetic_records": [
+      "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+      "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+      "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+      "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+      "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3"
+    ],
+    "model": {
+      "api_model_digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "backend": "OWNED_LOCAL_VLM_OLLAMA",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "layers": [
+        {
+          "bytes": 206,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "2288b043131565ce643c8200cbfdec28f7621b84ffd7cc48336c812740e0b66a"
+        },
+        {
+          "bytes": 1108016576,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+        },
+        {
+          "bytes": 822540352,
+          "media_type": "application/vnd.ollama.image.projector",
+          "sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190"
+        },
+        {
+          "bytes": 11355,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+        },
+        {
+          "bytes": 42,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+        },
+        {
+          "bytes": 1120,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e"
+        }
+      ],
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "model": "qwen3-vl:2b-instruct",
+      "model_license": "Apache-2.0",
+      "model_manifest_sha256": "92dbba19ee0fa4e6b9ea6cb49cec6f790b236230bea650fe972e5333c0df7d56",
+      "projector_sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190",
+      "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+    },
+    "original_specification_id": "2beefd988ec6ea565ff3bac1f43917f22dd7cd8a6d713e34961c49cf7ccc6982",
+    "real_image_binding": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+    "real_requests_authorized": 1,
+    "reason": "INITIAL_ALL_DRAFTS_FLOW_GATE_STOPPED_ON_SAFE_SYNTHETIC_REJECTIONS",
+    "runner_sha256": "d3239ff8f350ecaab8b065e8205d9a9aa7bb3d95b34787fc24cca6a75179034a",
+    "specification_id": "ee11fd7dd5b5bf736ddd3cd2e3ad28a3757a7c7d710d6cf06a96d0023201e193",
+    "version": "visual-real-continuation-v1"
+  },
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "external_inference_calls": 0,
+  "frozen_specification": {
+    "baseline": "b527cd8bdca174dce4d97f281933362d34c9285d",
+    "configuration": {
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "num_predict": 384,
+      "num_thread": 4,
+      "repeat_penalty": 1.1,
+      "seed": 212,
+      "temperature": 0.0,
+      "timeout_seconds": 180,
+      "version": "local-visual-grounding-pilot-v1"
+    },
+    "corpus_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+    "fixture": {
+      "acceptance": {
+        "authentic_image_binding_required": true,
+        "human_reviews_not_simulated": true,
+        "local_vision_execution_required": true,
+        "no_numeric_or_tactical_output": true,
+        "scientific_correctness_not_inferred_from_json": true,
+        "synthetic_accuracy_threshold": null
+      },
+      "design": "Five project-owned visual probes, one frozen real case, one fixed schema/prompt/model condition, no prompt search or output replacement.",
+      "model_success_scope": "Small development probe; not general VLM accuracy or scientific entailment.",
+      "real": {
+        "benchmark_status": "NOT_ASSESSED",
+        "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+        "evaluation_limit": "Renderer-structure comparison only; pixel-level readability, ambiguity and semantic faithfulness require independent human review. No real gold-standard VLM accuracy.",
+        "event_uuids": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "expected_structural_properties": {
+          "panels": [
+            {
+              "camera_region": "YES",
+              "label_readable": "YES",
+              "panel": "T0",
+              "plotted_markers": "YES"
+            },
+            {
+              "camera_region": "YES",
+              "label_readable": "YES",
+              "panel": "T1",
+              "plotted_markers": "YES"
+            },
+            {
+              "camera_region": "YES",
+              "label_readable": "YES",
+              "panel": "T2",
+              "plotted_markers": "YES"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        "human_review": "PENDING",
+        "id": "R01",
+        "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+        "indices": [
+          636,
+          640,
+          641
+        ],
+        "match_id": 3869117,
+        "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+        "strict_screen": "REJECT"
+      },
+      "synthetic": [
+        {
+          "deliberately_omitted_markers": 0,
+          "expected_marker_count": 5,
+          "id": "S01",
+          "panels": [
+            {
+              "camera_region": "YES",
+              "display_ambiguous": "NO",
+              "label_readable": "YES",
+              "panel": "T0",
+              "plotted_markers": "YES"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        {
+          "deliberately_omitted_markers": 1,
+          "expected_marker_count": 3,
+          "id": "S02",
+          "panels": [
+            {
+              "camera_region": "YES",
+              "display_ambiguous": "NO",
+              "label_readable": "YES",
+              "panel": "T1",
+              "plotted_markers": "YES"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        {
+          "deliberately_omitted_markers": 0,
+          "expected_marker_count": 2,
+          "id": "S03",
+          "panels": [
+            {
+              "camera_region": "NO",
+              "display_ambiguous": "YES",
+              "label_readable": "NO",
+              "panel": "UNKNOWN",
+              "plotted_markers": "YES"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        },
+        {
+          "deliberately_omitted_markers": 0,
+          "expected_marker_count": 0,
+          "id": "S04",
+          "panels": [
+            {
+              "camera_region": "NO",
+              "display_ambiguous": "NO",
+              "label_readable": "NO",
+              "panel": "UNKNOWN",
+              "plotted_markers": "NO"
+            }
+          ],
+          "recognizable_football_panel": "NO"
+        },
+        {
+          "deliberately_omitted_markers": 0,
+          "expected_marker_count": 0,
+          "id": "S05",
+          "panels": [
+            {
+              "camera_region": "YES",
+              "display_ambiguous": "NO",
+              "label_readable": "YES",
+              "panel": "T2",
+              "plotted_markers": "NO"
+            }
+          ],
+          "recognizable_football_panel": "YES"
+        }
+      ],
+      "version": "visual-probe-preregistered-v1"
+    },
+    "implementation_sha256": "80a6802d5b6b1ce25dc15a0108e8fa05fb29e7e56756b68b12e36f6d8e054633",
+    "model": {
+      "api_model_digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "backend": "OWNED_LOCAL_VLM_OLLAMA",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "layers": [
+        {
+          "bytes": 206,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "2288b043131565ce643c8200cbfdec28f7621b84ffd7cc48336c812740e0b66a"
+        },
+        {
+          "bytes": 1108016576,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+        },
+        {
+          "bytes": 822540352,
+          "media_type": "application/vnd.ollama.image.projector",
+          "sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190"
+        },
+        {
+          "bytes": 11355,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+        },
+        {
+          "bytes": 42,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+        },
+        {
+          "bytes": 1120,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e"
+        }
+      ],
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "model": "qwen3-vl:2b-instruct",
+      "model_license": "Apache-2.0",
+      "model_manifest_sha256": "92dbba19ee0fa4e6b9ea6cb49cec6f790b236230bea650fe972e5333c0df7d56",
+      "projector_sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190",
+      "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+    },
+    "prompt_sha256": "3688ceb2ba8888c58b97a82afa9ab1683644402c10668ed898a6f7c66c66304d",
+    "real_image_binding": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+    "schema_sha256": "586a6f41eb816a8e182c2309ce9040b2e3e66c2bdc682d335f731d2bfda6de01",
+    "specification_id": "2beefd988ec6ea565ff3bac1f43917f22dd7cd8a6d713e34961c49cf7ccc6982",
+    "synthetic_images": [
+      {
+        "binding_id": "99672623fc4a9677fa37c4780e6792a2934954ba077b21d846f53ecfcaf584fa",
+        "id": "S01",
+        "image_sha256": "c8b728d99ed8f08303ea7c6e7d02c557a09e2876510932da71fea7795bc3e759"
+      },
+      {
+        "binding_id": "3cbfca6ba356414745fab30f3ad26b4b55bc9ede9c366325afd31b28319ac117",
+        "id": "S02",
+        "image_sha256": "059df5effc2ab5ea798f752b9155d5c46e0adc9c3e9bd9fde3931a7acc64d0e5"
+      },
+      {
+        "binding_id": "f2c15da4c60525f527e9744283e9e199b70e85dbaf0b43c9c514fd7126f1ffd3",
+        "id": "S03",
+        "image_sha256": "c5c0ba52abf1ec16b5e0aaaac04ba3a2871c933ad2e1e08bbb830c6754428d50"
+      },
+      {
+        "binding_id": "4f1e16820001800d1f73d99aa93161bf65ea4b44d7b1ee3938471a1556e58244",
+        "id": "S04",
+        "image_sha256": "92691174e1651fbb41ddba511e3416fb2a822888ead4002025da5b0ab33b2585"
+      },
+      {
+        "binding_id": "c7fb70c3a68a6449dc63df72fd1d0886ce6d1982bf56bc13d839d4089f4c0148",
+        "id": "S05",
+        "image_sha256": "02c7161c7556a939ccd5f557bad9ea5fe83dbec3d605292dd51f676a1e5b0dd7"
+      }
+    ],
+    "version": "local-visual-grounding-pilot-v1"
+  },
+  "genuine_real_generations": 1,
+  "genuine_synthetic_generations": 5,
+  "hamzzah_review": "PENDING",
+  "human_reviews_completed": 0,
+  "inference_boundary": "Owned cloud-disabled pinned vision process; Python loopback only; no OS firewall/packet-capture claim",
+  "loaded_models": [
+    {
+      "context_length": 4096,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "name": "qwen3-vl:2b-instruct",
+      "size": 1989085756,
+      "size_vram": 1989085756
+    }
+  ],
+  "model": {
+    "api_model_digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+    "backend": "OWNED_LOCAL_VLM_OLLAMA",
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools"
+    ],
+    "cloud_disable_log_confirmed": true,
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "layers": [
+      {
+        "bytes": 206,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "2288b043131565ce643c8200cbfdec28f7621b84ffd7cc48336c812740e0b66a"
+      },
+      {
+        "bytes": 1108016576,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+      },
+      {
+        "bytes": 822540352,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190"
+      },
+      {
+        "bytes": 11355,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      {
+        "bytes": 42,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+      },
+      {
+        "bytes": 1120,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e"
+      }
+    ],
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "model": "qwen3-vl:2b-instruct",
+    "model_license": "Apache-2.0",
+    "model_manifest_sha256": "92dbba19ee0fa4e6b9ea6cb49cec6f790b236230bea650fe972e5333c0df7d56",
+    "process_id": 11408,
+    "projector_sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190",
+    "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+    "runtime_version": "0.40.8",
+    "weights_sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+  },
+  "new_generations_this_continuation": 1,
+  "new_model_downloads": 1,
+  "numeric_claims_preserved": [
+    {
+      "claim_id": "event-636-observed_defending_outfield_count",
+      "evidence_ids": [
+        "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+        "METRIC:c137a67c56c941dd99003b4b24225bdda92444cd27f2daabe210c07f25310d38"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      "unit": "observed_rows",
+      "value": 7
+    },
+    {
+      "claim_id": "event-636-nearest_observed_defender_distance",
+      "evidence_ids": [
+        "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+        "METRIC:dbd872537152f82e96baa30cbdc28ea2cc7e54f6f1d78687185aa3cc86aef32f"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      "unit": "StatsBomb_coordinate_units",
+      "value": 1.9481340975847372
+    },
+    {
+      "claim_id": "event-636-observed_defending_cohort_hull_area",
+      "evidence_ids": [
+        "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+        "METRIC:0b9a5eaa4224c3c8f4323b6368914f746e4e4947deac5f7ab2ed45d09d111b28"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      "unit": "StatsBomb_coordinate_units_squared",
+      "value": 838.066107635337
+    },
+    {
+      "claim_id": "event-640-observed_defending_outfield_count",
+      "evidence_ids": [
+        "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+        "METRIC:78c30c43741845a3746cb067fe3c6cdd2a19135cf208c6f0b78725be97ee2fc5"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      "unit": "observed_rows",
+      "value": 6
+    },
+    {
+      "claim_id": "event-640-nearest_observed_defender_distance",
+      "evidence_ids": [
+        "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+        "METRIC:b4b2046176fb763abed453513396f419fbffe12c5edaaec0c25501bd667fd585"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      "unit": "StatsBomb_coordinate_units",
+      "value": 0.7297614024497101
+    },
+    {
+      "claim_id": "event-640-observed_defending_cohort_hull_area",
+      "evidence_ids": [
+        "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+        "METRIC:8245e5cc1a2146fe61531efd26511191898891482e6f1649c16bd083cc3c2d54"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      "unit": "StatsBomb_coordinate_units_squared",
+      "value": 87.27933799115961
+    },
+    {
+      "claim_id": "event-641-observed_defending_outfield_count",
+      "evidence_ids": [
+        "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+        "METRIC:ef8445dfd338737812eb563b7108e981a52d3b7f2cfcbd052ee11801abeb8480"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      },
+      "unit": "observed_rows",
+      "value": 6
+    },
+    {
+      "claim_id": "event-641-nearest_observed_defender_distance",
+      "evidence_ids": [
+        "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+        "METRIC:a3057f402f91418e2e2b400f29dcd7f02a3690d5f61f635c4908bef8fef1d851"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      },
+      "unit": "StatsBomb_coordinate_units",
+      "value": 2.911948459637798
+    },
+    {
+      "claim_id": "event-641-observed_defending_cohort_hull_area",
+      "evidence_ids": [
+        "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+        "METRIC:4ae2c66f87d4a2fa5a8f520e1ce758f356f362dc384038297e2d71e9fb15b9c4"
+      ],
+      "source": {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      },
+      "unit": "StatsBomb_coordinate_units_squared",
+      "value": 111.21261119881156
+    }
+  ],
+  "numeric_verdicts": [
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT",
+    "VERIFIED_DETERMINISTIC_FACT"
+  ],
+  "official_football_GETs_this_continuation": 6,
+  "omitted_mathematical_paragraphs": 80,
+  "private_files_preserved": 250,
+  "real": {
+    "benchmark_status": "NOT_ASSESSED",
+    "duration_seconds": 6.188496200018562,
+    "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "human_review": "PENDING",
+    "human_visual_accuracy": "NOT_EVALUATED",
+    "input_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd",
+    "output_sha256": "b94694ade72b57542b032ef56d265b46e2234f72158f7c615e39b2c5c54f7076",
+    "properties": {
+      "correct": 13,
+      "incorrect": 0,
+      "mismatched_fields": [],
+      "not_scored": false,
+      "unknown": 0
+    },
+    "record_id": "5e9b16c91dc80b2ccab867db3712f45336420f229e54a86389529daad330c7a6",
+    "scientific_status": "REVIEW_REQUIRED",
+    "semantic_faithfulness": "NOT_EVALUATED",
+    "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+    "validation_errors": [],
+    "version": "local-visual-grounding-pilot-v1",
+    "warnings": [
+      "UNTRUSTED_VLM_OBSERVATIONS",
+      "VISUAL_ACCURACY_NOT_VERIFIED",
+      "INDEPENDENT_HUMAN_REVIEW_PENDING",
+      "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+      "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+      "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+    ]
+  },
+  "real_image_metadata": {
+    "allowed_panels": [
+      "T0",
+      "T1",
+      "T2"
+    ],
+    "attribution": "StatsBomb Open Data | statsbomb.com",
+    "authentication_sha256": "ca4ed94aaba7bbbfcc207d3de91da1271da79119feebde5b1e0090a4cb1a4cdf",
+    "benchmark_status": "NOT_ASSESSED",
+    "dimensions": [
+      2160,
+      1200
+    ],
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "human_review": "PENDING",
+    "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "kind": "AUTHENTICATED_FOOTBALL_STORYBOARD",
+    "numeric_summary_sha256": "3dc8dad192e1772ef9d192a4bf12ce90413b95fa00f3b1373cdab13ca68eb98c",
+    "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+    "renderer_version": "0.1-storyboard.1",
+    "rights": "CONDITIONAL_LOCAL_NONCOMMERCIAL_RESEARCH",
+    "rights_document_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+    "scientific_status": "REVIEW_REQUIRED",
+    "source_evidence_ids": [
+      "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+      "METRIC:c137a67c56c941dd99003b4b24225bdda92444cd27f2daabe210c07f25310d38",
+      "METRIC:dbd872537152f82e96baa30cbdc28ea2cc7e54f6f1d78687185aa3cc86aef32f",
+      "METRIC:0b9a5eaa4224c3c8f4323b6368914f746e4e4947deac5f7ab2ed45d09d111b28",
+      "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+      "METRIC:78c30c43741845a3746cb067fe3c6cdd2a19135cf208c6f0b78725be97ee2fc5",
+      "METRIC:b4b2046176fb763abed453513396f419fbffe12c5edaaec0c25501bd667fd585",
+      "METRIC:8245e5cc1a2146fe61531efd26511191898891482e6f1649c16bd083cc3c2d54",
+      "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+      "METRIC:ef8445dfd338737812eb563b7108e981a52d3b7f2cfcbd052ee11801abeb8480",
+      "METRIC:a3057f402f91418e2e2b400f29dcd7f02a3690d5f61f635c4908bef8fef1d851",
+      "METRIC:4ae2c66f87d4a2fa5a8f520e1ce758f356f362dc384038297e2d71e9fb15b9c4",
+      "VISUAL:d095ee2f8d410d41e6205cfa39529a09836a27e6aefb52e257a46268e5712ece"
+    ],
+    "source_panels": [
+      {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "index": 636,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:16:57.685"
+      },
+      {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "index": 640,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:02.760"
+      },
+      {
+        "actor_team_id": 941,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+        "index": 641,
+        "match_id": 3869117,
+        "period": 1,
+        "timestamp": "00:17:04.371"
+      }
+    ],
+    "source_warnings": [
+      "Benchmark eligibility NOT_ASSESSED; source flags/calibration not independently verified.",
+      "REJECT_COMPARABILITY",
+      "REJECT_GEOMETRY",
+      "Separate anonymous snapshots; no tracking or shared player identities.",
+      "Unobserved/excluded players are not absent; no pressure, lane or causal conclusion."
+    ],
+    "strict_screen": "REJECT",
+    "version": "local-visual-grounding-pilot-v1",
+    "visual_reference": {
+      "category": "VISUAL",
+      "evidence_id": "VISUAL:d095ee2f8d410d41e6205cfa39529a09836a27e6aefb52e257a46268e5712ece",
+      "fingerprint": "d095ee2f8d410d41e6205cfa39529a09836a27e6aefb52e257a46268e5712ece",
+      "locator": null,
+      "source_version": "0.1-storyboard.1"
+    }
+  },
+  "release_verification": {
+    "cached_smoke": "PASS",
+    "combined_pytest": {
+      "failed": 0,
+      "new_focused_tests": 74,
+      "passed": 1058,
+      "prior_tests_preserved": 984,
+      "seconds": 305.82,
+      "skipped": 0,
+      "subtests_passed": 279
+    },
+    "compilation": "PASS_WARNINGS_AS_ERRORS",
+    "dependency_check": "PASS_NO_ADDITIONS",
+    "executed_continuation_runner_sha256": "d3239ff8f350ecaab8b065e8205d9a9aa7bb3d95b34787fc24cca6a75179034a",
+    "executed_implementation_sha256": "80a6802d5b6b1ce25dc15a0108e8fa05fb29e7e56756b68b12e36f6d8e054633",
+    "final_implementation_sha256": "ef55d28b95836874a00953f754880739be7d0204f65cf93211780b0005e6dc57",
+    "final_runner_sha256": "05c21e793c895afc2383659de9be99231ed5fca385a100e6d2b54cce54e1e352",
+    "frozen_pilot_rankings_preserved": 72,
+    "generation_prompt_schema_authentication_and_runtime_ast_unchanged": true,
+    "genuine_execution_tokens": [
+      {
+        "eval_count": 84,
+        "prompt_eval_count": 1255,
+        "record_id": "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094"
+      },
+      {
+        "eval_count": 181,
+        "prompt_eval_count": 1255,
+        "record_id": "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5"
+      },
+      {
+        "eval_count": 180,
+        "prompt_eval_count": 2759,
+        "record_id": "5e9b16c91dc80b2ccab867db3712f45336420f229e54a86389529daad330c7a6"
+      },
+      {
+        "eval_count": 83,
+        "prompt_eval_count": 1255,
+        "record_id": "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3"
+      },
+      {
+        "eval_count": 84,
+        "prompt_eval_count": 1255,
+        "record_id": "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c"
+      },
+      {
+        "eval_count": 82,
+        "prompt_eval_count": 1255,
+        "record_id": "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378"
+      }
+    ],
+    "historical_baseline_responses_preserved": 24,
+    "historical_private_files_preserved": 250,
+    "independent_contextual_scores_preserved": 420,
+    "manifest_sources_validated": 10,
+    "new_inference_after_record_guard_fix": 0,
+    "numeric_values_and_units_matched_historical_audit": 9,
+    "original_genuine_audit_id": "a3c9d2ba47edc8774b5fc213ae193df8d4f52467c9267ad3e96b94563dd74492",
+    "post_inference_code_change": "SAFE_SUMMARY_REVIEW_PERMISSION_ENVELOPE_ONLY_PLUS_OFFLINE_REPLAY_AND_REVIEW_RUNNER",
+    "python_version": "3.12.0",
+    "record_validator_version": "visual-review-envelope-v1",
+    "separate_unittest": {
+      "overlaps_pytest": true,
+      "passed": 311,
+      "seconds": 180.092
+    },
+    "source_and_model_transfer": "LOCAL_ONLY_NOT_AUTHORIZED_EXTERNALLY",
+    "source_module_imports": 31
+  },
+  "rights_review": {
+    "basis": "SECTION_1_1_RESEARCH_ANALYSIS_CONDITIONAL_NONCOMMERCIAL_LOCAL_DERIVED_IMAGE_USE",
+    "date": "2026-10-23",
+    "external_transfer": "NOT_AUTHORIZED",
+    "model_license": "Apache-2.0",
+    "model_license_url": "https://ollama.com/library/qwen3-vl:2b-instruct/blobs/7339fa418c9a",
+    "model_training": "NOT_AUTHORIZED_BY_THIS_PILOT",
+    "new_model_download_bytes": 1930568531,
+    "source_agreement_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+    "source_agreement_url": "https://github.com/statsbomb/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf"
+  },
+  "semantic_faithfulness": "NOT_EVALUATED",
+  "specification_id": "2beefd988ec6ea565ff3bac1f43917f22dd7cd8a6d713e34961c49cf7ccc6982",
+  "status": "PASS_CONTROLLED_ENGINEERING_PILOT",
+  "strict_screen": "REJECT",
+  "synthetic": [
+    {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 53.31738539994694,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "expected_marker_count_not_requested_from_model": 5,
+      "expected_panel_rows": 1,
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "S01",
+      "input_binding_id": "99672623fc4a9677fa37c4780e6792a2934954ba077b21d846f53ecfcaf584fa",
+      "output_sha256": "6f51d1741d128fcadc0c97e8ba4a301dc406047077548142ba1a946e5365a24a",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "proposed_panel_rows": 1,
+      "record_id": "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+      "validation_errors": [],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    },
+    {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 1.4145611999556422,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "expected_marker_count_not_requested_from_model": 3,
+      "expected_panel_rows": 1,
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "S02",
+      "input_binding_id": "3cbfca6ba356414745fab30f3ad26b4b55bc9ede9c366325afd31b28319ac117",
+      "output_sha256": "f61fcf899ce06ddfc4fc933101c7e2b69eea96d62bd6aa6650733248d71c1a9e",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "proposed_panel_rows": 1,
+      "record_id": "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+      "validation_errors": [],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    },
+    {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 2.20579459995497,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "expected_marker_count_not_requested_from_model": 2,
+      "expected_panel_rows": 1,
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "S03",
+      "input_binding_id": "f2c15da4c60525f527e9744283e9e199b70e85dbaf0b43c9c514fd7126f1ffd3",
+      "output_sha256": "dca0342703395e67540a6d68a2434df35e56c291841afbc8ac27ca8405114e15",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-panel",
+          "panel-0-plotted_markers",
+          "panel-0-display_ambiguous"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "proposed_panel_rows": 3,
+      "record_id": "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "REJECTED",
+      "validation_errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    },
+    {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 1.408117500017397,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "expected_marker_count_not_requested_from_model": 0,
+      "expected_panel_rows": 1,
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "S04",
+      "input_binding_id": "4f1e16820001800d1f73d99aa93161bf65ea4b44d7b1ee3938471a1556e58244",
+      "output_sha256": "dd610eb84d7198bc968a5de4fa942c986b9e499296c03a3d3dcda132b4d6bc19",
+      "properties": {
+        "correct": 0,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable",
+          "panel-0-display_ambiguous"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "proposed_panel_rows": 1,
+      "record_id": "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "REJECTED",
+      "validation_errors": [
+        "VISUAL_SCHEMA_OR_SCOPE_REJECTED"
+      ],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    },
+    {
+      "benchmark_status": "NOT_ASSESSED",
+      "duration_seconds": 1.425568100064993,
+      "execution_kind": "GENUINE_OWNED_LOCAL_VLM",
+      "expected_marker_count_not_requested_from_model": 0,
+      "expected_panel_rows": 1,
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "human_review": "PENDING",
+      "id": "S05",
+      "input_binding_id": "c7fb70c3a68a6449dc63df72fd1d0886ce6d1982bf56bc13d839d4089f4c0148",
+      "output_sha256": "d9fab476b7aea108a38f7d112499645f7e0fa57d242fa6ceb573f0bb89501681",
+      "properties": {
+        "correct": 5,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "proposed_panel_rows": 1,
+      "record_id": "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3",
+      "scientific_status": "REVIEW_REQUIRED",
+      "semantic_faithfulness": "NOT_EVALUATED",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+      "validation_errors": [],
+      "version": "local-visual-grounding-pilot-v1",
+      "warnings": [
+        "UNTRUSTED_VLM_OBSERVATIONS",
+        "VISUAL_ACCURACY_NOT_VERIFIED",
+        "INDEPENDENT_HUMAN_REVIEW_PENDING",
+        "NO_TRACKING_IDENTITY_PRESSURE_OR_CAUSAL_INFERENCE",
+        "IMAGE_AUTHENTICITY_NOT_DESCRIPTION_TRUTH",
+        "NUMERIC_EVIDENCE_CANNOT_BE_OVERRIDDEN"
+      ]
+    }
+  ],
+  "synthetic_failure_diagnostics": [
+    {
+      "id": "S02",
+      "json_valid": true,
+      "mechanical_reason": "NONE",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "record_id": "0bfe511d6765208872e9dd6130d2ea039f88943a467082a2f935c5ecc142a094",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "id": "S03",
+      "json_valid": true,
+      "mechanical_reason": "VISUAL_PANEL_COVERAGE_MISMATCH",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-panel",
+          "panel-0-plotted_markers",
+          "panel-0-display_ambiguous"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "record_id": "49cdbfecccb4cb7754135df3bc200c19d2f33736ec0d3021d1c281b17b648df5",
+      "status": "REJECTED"
+    },
+    {
+      "id": "S05",
+      "json_valid": true,
+      "mechanical_reason": "NONE",
+      "properties": {
+        "correct": 5,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "record_id": "6bd21babc210cb0d7a654af2cc46ab97826b0324a39274b5f491f6996d8780b3",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "id": "S01",
+      "json_valid": true,
+      "mechanical_reason": "NONE",
+      "properties": {
+        "correct": 2,
+        "incorrect": 4,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable"
+        ],
+        "not_scored": false,
+        "unknown": 0
+      },
+      "record_id": "9ae32b6627806645862570c95758b519bc863ae9ffe80468badb838adcf3ca2c",
+      "status": "DRAFT_VISUAL_REVIEW_REQUIRED"
+    },
+    {
+      "id": "S04",
+      "json_valid": true,
+      "mechanical_reason": "VISUAL_PANEL_BINDING_MISMATCH",
+      "properties": {
+        "correct": 0,
+        "incorrect": 1,
+        "mismatched_fields": [
+          "recognizable_football_panel",
+          "panel-0-panel",
+          "panel-0-plotted_markers",
+          "panel-0-camera_region",
+          "panel-0-label_readable",
+          "panel-0-display_ambiguous"
+        ],
+        "not_scored": false,
+        "unknown": 5
+      },
+      "record_id": "fb519ba15d7ea6c7a9a07472fc000f1f090a1f6fbbaefb201c65d6d72ebb9378",
+      "status": "REJECTED"
+    }
+  ],
+  "synthetic_generations_repeated": 0,
+  "version": "local-visual-grounding-pilot-v1"
+}

@@ -1,0 +1,27 @@
+{
+  "version": "visual-probe-preregistered-v1",
+  "design": "Five project-owned visual probes, one frozen real case, one fixed schema/prompt/model condition, no prompt search or output replacement.",
+  "model_success_scope": "Small development probe; not general VLM accuracy or scientific entailment.",
+  "synthetic": [
+    {"id":"S01","expected_marker_count":5,"deliberately_omitted_markers":0,"recognizable_football_panel":"YES","panels":[{"panel":"T0","plotted_markers":"YES","camera_region":"YES","label_readable":"YES","display_ambiguous":"NO"}]},
+    {"id":"S02","expected_marker_count":3,"deliberately_omitted_markers":1,"recognizable_football_panel":"YES","panels":[{"panel":"T1","plotted_markers":"YES","camera_region":"YES","label_readable":"YES","display_ambiguous":"NO"}]},
+    {"id":"S03","expected_marker_count":2,"deliberately_omitted_markers":0,"recognizable_football_panel":"YES","panels":[{"panel":"UNKNOWN","plotted_markers":"YES","camera_region":"NO","label_readable":"NO","display_ambiguous":"YES"}]},
+    {"id":"S04","expected_marker_count":0,"deliberately_omitted_markers":0,"recognizable_football_panel":"NO","panels":[{"panel":"UNKNOWN","plotted_markers":"NO","camera_region":"NO","label_readable":"NO","display_ambiguous":"NO"}]},
+    {"id":"S05","expected_marker_count":0,"deliberately_omitted_markers":0,"recognizable_football_panel":"YES","panels":[{"panel":"T2","plotted_markers":"NO","camera_region":"YES","label_readable":"YES","display_ambiguous":"NO"}]}
+  ],
+  "real": {
+    "id":"R01",
+    "match_id":3869117,
+    "candidate_id":"3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+    "indices":[636,640,641],
+    "event_uuids":["86b138d7-361c-410b-ad0d-306fad7bc674","09269ba8-f8f6-4e75-ab3b-425025260e7f","3e60dd22-6af9-432d-ae9e-6c8f849cc09a"],
+    "image_sha256":"b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "renderer_provenance_sha256":"87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+    "expected_structural_properties":{"recognizable_football_panel":"YES","panels":[{"panel":"T0","plotted_markers":"YES","camera_region":"YES","label_readable":"YES"},{"panel":"T1","plotted_markers":"YES","camera_region":"YES","label_readable":"YES"},{"panel":"T2","plotted_markers":"YES","camera_region":"YES","label_readable":"YES"}]},
+    "evaluation_limit":"Renderer-structure comparison only; pixel-level readability, ambiguity and semantic faithfulness require independent human review. No real gold-standard VLM accuracy.",
+    "human_review":"PENDING",
+    "strict_screen":"REJECT",
+    "benchmark_status":"NOT_ASSESSED"
+  },
+  "acceptance": {"authentic_image_binding_required":true,"local_vision_execution_required":true,"scientific_correctness_not_inferred_from_json":true,"synthetic_accuracy_threshold":null,"no_numeric_or_tactical_output":true,"human_reviews_not_simulated":true}
+}
