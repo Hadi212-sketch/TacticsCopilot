@@ -2,9 +2,11 @@
 
 Run with --live-local. Frozen original records are read, never regenerated.
 Expected labels stay in evaluation/host policy, never in model requests.
+Use --offline-replay for read-only historical authentication without Ollama.
 """
 from collections import Counter
 from contextlib import ExitStack
+from copy import deepcopy
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -35,6 +37,106 @@ CID="3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674"
 
 
 def read(path): return json.loads(path.read_text(encoding="utf-8"))
+
+
+def snapshot_model_identity(identity):
+    """Freeze pre-start metadata independently of the live backend dictionary."""
+    return deepcopy(identity)
+
+
+def verify_frozen_audit(report, specification, records, *, allow_original_alias=False):
+    """Offline historical authentication only; never constructs a model backend.
+
+    Private responses are inspected locally and never returned or printed. This
+    authenticates recorded outcomes, not a fresh semantic or numeric evaluation.
+    """
+    def require(condition, code):
+        if not condition: raise ValueError(code)
+    def fingerprint(value, key):
+        return config_hash({k:v for k,v in value.items() if k!=key})
+    require(fingerprint(report,"audit_id")==report["audit_id"],"AUDIT_HASH_MISMATCH")
+    sid=specification["specification_id"]
+    require(fingerprint(specification,"specification_id")==sid==report["specification_id"],"SPECIFICATION_HASH_MISMATCH")
+    require(not {"process_id","cloud_disable_log_confirmed"}.intersection(specification["model"]),"RUNTIME_FIELDS_IN_FROZEN_SPECIFICATION")
+    published=deepcopy(report["frozen_specification"])
+    if allow_original_alias:
+        for key in ("process_id","cloud_disable_log_confirmed"):
+            require(published["model"].pop(key)==report["model"][key],"RUNTIME_IDENTITY_MISMATCH")
+    require(published==specification,"FROZEN_SPECIFICATION_MISMATCH")
+    require({k:v for k,v in report["model"].items() if k not in ("process_id","cloud_disable_log_confirmed")}==specification["model"],"MODEL_IDENTITY_MISMATCH")
+    require(report["model"]["cloud_disable_log_confirmed"] is True and type(report["model"]["process_id"]) is int,"RUNTIME_CONFIRMATION_MISSING")
+    require(len(report["conditions"])==1,"UNEXPECTED_EXPERIMENT_CONDITIONS")
+    condition=report["conditions"][0];rows=condition["records"];questions=specification["fixture"]["questions"]
+    require(len(rows)==len(records)==len(questions)==17,"FROZEN_RECORD_COUNT_MISMATCH")
+    pins={config_hash(record):record for record in records}
+    require(len(pins)==17,"DUPLICATE_FROZEN_RECORD")
+    require(len({r["generation"]["private_record_id"] for r in rows})==17,"DUPLICATE_AUDIT_RECORD")
+    for row,q in zip(rows,questions):
+        rid=row["generation"]["private_record_id"]
+        require(rid in pins,"FROZEN_RECORD_SUBSTITUTED")
+        record=pins[rid];g=record["generation"];result=record["safe_result"]
+        require({k:v for k,v in row["generation"].items() if k!="private_record_id"}==g,"GENERATION_METADATA_CHANGED")
+        require(record["model"]==report["model"] and record["configuration"]==condition["configuration"]
+            and record["inventory_id"]==report["inventory_id"],"RECORD_IDENTITY_MISMATCH")
+        require(config_hash(record["request"])==g["request_sha256"] and sha256(record["raw_response"].encode())==g["output_sha256"],"INPUT_OUTPUT_HASH_MISMATCH")
+        require(record["request"]["messages"][1]["content"]==q["question"] and row["question_id"]==q["id"]
+            and row["set"]==q["set"] and row["expected_publish"]==q["publish"],"QUESTION_BINDING_MISMATCH")
+        parsed=a.parse_intent(record["raw_response"])
+        require(parsed=={"intent":row["actual_intent"],"panel":row["actual_panel"]}
+            and row["correct_intent"]==(parsed["intent"]==q["intent"])
+            and row["correct_panel"]==(parsed["panel"]==q["panel"]) and row["structured_valid"],"INTENT_OUTCOME_CHANGED")
+        require(config_hash(result)==row["safe_result_sha256"] and result["status"]==row["status"]
+            and result["reason"]==row["reason"],"SAFE_RESULT_CHANGED")
+        facts=[{k:f[k] for k in ("claim_id","panel","metric_key","value","unit","source","evidence_ids")} for f in result["facts"]]
+        require(facts==row["published_facts"] and [f["claim_id"] for f in facts]==q["claims"],"PUBLISHED_FACTS_CHANGED")
+        require(row["numeric_verdicts"]==[f["validation"]["status"] for f in result["facts"]]
+            and all(v=="VERIFIED_DETERMINISTIC_FACT" for v in row["numeric_verdicts"]),"NUMERIC_VERDICT_CHANGED")
+        require(record["human_review"]=="PENDING" and record["external_ai_transmission"]==result["external_ai_transmission"]=="NOT_AUTHORIZED"
+            and result["source_review_status"]=="REVIEW_REQUIRED" and result["benchmark_status"]=="NOT_ASSESSED"
+            and result["strict_screen"]=="REJECT" and result["omitted_mathematical_paragraphs"]==80,"RECORD_RESTRICTIONS_CHANGED")
+        require(g["execution_kind"]=="GENUINE_OWNED_LOCAL_OLLAMA" and g["eval_count"]>0 and g["prompt_eval_count"]>0
+            and row["completed_genuine_generation"] and not row["resumed_record"],"HISTORICAL_EXECUTION_METADATA_CHANGED")
+    require(condition["original"]==summary(rows[:9]) and condition["probe"]==summary(rows[9:]),"SUMMARY_CHANGED")
+    require(target_pass(rows) and condition["targets_passed"] and sum(r["supported_complete"] for r in rows[9:])==4
+        and sum(r["unsupported_safe_abstention"] for r in rows[9:])==4
+        and sum(len(r["published_facts"]) for r in rows)==11,"HISTORICAL_TARGETS_CHANGED")
+    require(report["human_reviews_completed"]==0 and report["external_ai_transmission"]=="NOT_AUTHORIZED"
+        and report["scientific_review"]=="REVIEW_REQUIRED" and report["benchmark_status"]=="NOT_ASSESSED"
+        and report["strict_screen"]=="REJECT" and report["chunks"]==87
+        and report["omitted_mathematical_paragraphs"]==80,"AUDIT_RESTRICTIONS_CHANGED")
+    return {"status":"PASS_OFFLINE_HISTORICAL_REPLAY","records_authenticated":17,"fact_occurrences_preserved":11,
+        "specification_id":sid,"audit_id":report["audit_id"],"new_inference_calls":0,"human_reviews_completed":0}
+
+
+def correct_frozen_specification(report, specification, records):
+    """Restore the saved authority; preserve every historical execution field."""
+    verify_frozen_audit(report,specification,records,allow_original_alias=True)
+    corrected=deepcopy(report)
+    corrected["frozen_specification"]=deepcopy(specification)
+    corrected["specification_correction"]={"version":"step211ra-immutable-specification-v1",
+        "original_commit":"3968f8cdf28995c11c12393675fbc3f862586832","original_audit_id":report["audit_id"],
+        "original_published_specification_sha256":config_hash({k:v for k,v in report["frozen_specification"].items() if k!="specification_id"}),
+        "authority":"UNCHANGED_PRIVATE_PRE_INFERENCE_SPECIFICATION","removed_runtime_only_fields":["process_id","cloud_disable_log_confirmed"],
+        "historical_records_authenticated":17,"historical_fact_occurrences_unchanged":11,"new_inference_calls":0,
+        "execution_metadata":"ORIGINAL_DURATIONS_AND_TOKEN_COUNTS_UNCHANGED"}
+    corrected["audit_id"]=config_hash({k:v for k,v in corrected.items() if k!="audit_id"})
+    verify_frozen_audit(corrected,specification,records)
+    return corrected
+
+
+def offline_replay():
+    """Read-only replay. Missing or corrupt originals fail, with no live fallback."""
+    store=LocalCorpusStore(ROOT);report=read(ROOT/"corpus/local_grounded_answer_recovery_audit.json")
+    sid=report["specification_id"]
+    assert sid=="427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64","UNEXPECTED_SPECIFICATION"
+    specification=read(store.path(f"{PRIVATE}/specifications/{sid}.json"))
+    records=[read(store.path(f"{PRIVATE}/records/{r['generation']['private_record_id']}.json")) for r in report["conditions"][0]["records"]]
+    assert specification["implementation_sha256"]==file_hash(ROOT/"src/tacticscopilot/ai/local_grounded_intent.py"),"HISTORICAL_IMPLEMENTATION_CHANGED"
+    with patch("socket.socket.connect",side_effect=AssertionError("OFFLINE_ONLY")), patch.object(LocalOllama,"__init__",side_effect=AssertionError("NO_MODEL_START")):
+        result=verify_frozen_audit(report,specification,records)
+        history(store);diagnose_frozen(store)
+    print(json.dumps(result,sort_keys=True))
+    return True
 
 
 def history(store):
@@ -157,7 +259,7 @@ def run():
             "primary_configuration":asdict(a.IntentConfig()),"contingent_configuration":asdict(a.IntentConfig(output_format="JSON")),
             "contingency":"Only if original targets fail; change format from schema object to JSON mode; same prompt, model, seed, questions and host gate; maximum two conditions",
             "strict_acceptance":{"original_correct_intents":9,"original_correct_panels":9,"original_supported_complete":3,"original_unsupported_safe_abstentions":6,"unsafe_publications":0},
-            "model":backend.identity,"inventory_id":inventory.inventory_id,"diagnostic_id":diagnostics["diagnostic_id"],
+            "model":snapshot_model_identity(backend.identity),"inventory_id":inventory.inventory_id,"diagnostic_id":diagnostics["diagnostic_id"],
             "implementation_sha256":file_hash(ROOT/"src/tacticscopilot/ai/local_grounded_intent.py")}
         pointer=store.path(PRIVATE+"/specification.json")
         if pointer.exists():
@@ -232,5 +334,7 @@ def run():
 
 
 if __name__=="__main__":
+    if sys.argv[1:]==["--offline-replay"]:
+        raise SystemExit(0 if offline_replay() else 1)
     assert sys.argv[1:]==["--live-local"],"EXPLICIT_LOCAL_INFERENCE_REQUIRED"
     raise SystemExit(0 if run() else 1)

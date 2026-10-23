@@ -267,3 +267,77 @@ evaluation of observed-only visual interpretations. ReAct needs separately audit
 tool registration, authenticated result adapters, allowlisted calls and bounded
 iterations/timeouts. Neither may promote numerical traceability into prose
 entailment or relax the unresolved benchmark. None is implemented by this step.
+
+## Step 2.11R-A — audit-only immutable specification correction
+
+The original report in commit
+`3968f8cdf28995c11c12393675fbc3f862586832`, audit
+`12060f067d3ce8552455f2e5b0e9c17670c448229f614ec9e0a64ad1a821b82d`,
+contained a mutable-reference defect. Its published `frozen_specification`,
+excluding only `specification_id`, hashed to
+`45a4bd9d27dd4742966c0cc513345d1f181acd429be8ee7d03da7fd2871f21ab`
+instead of the recorded specification ID. The runner retained `backend.identity`
+by reference. Runtime startup subsequently added `process_id` and
+`cloud_disable_log_confirmed`, changing the object serialized into the audit
+after its fingerprint had been calculated.
+
+The original private pre-inference specification was independently authenticated
+at `.local_corpus/grounded_answer_recovery/specifications/427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64.json`.
+Its canonical hash, excluding only its ID field, is exactly
+`427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64`.
+It contains neither runtime-only field. Removing exactly those two fields from
+the previously published specification reproduces that saved object, without
+reconstructing or inventing any original fields.
+
+The runner now deep-copies pre-start model identity. The unchanged post-start
+runtime identity, including its process ID and cloud-disable confirmation, remains
+separately in the audit's top-level `model`. Neither `local_grounded_intent.py`
+nor `LocalOllama`, its runtime behavior, generation guards or scientific algorithms
+changed. The historical generator implementation fingerprint remains valid.
+
+The corrected report uses the authentic saved specification and has audit ID
+`67687802cc40b267a14ab1086cfd30f89323850237683c4dd58c6abfd4f5fe46`.
+Its `specification_correction` records the original commit, audit ID, mismatch and
+authority. Git history and the original private content-addressed audits preserve
+the earlier report. Every other historical report field is unchanged, including
+all 17 record/output identities, 11 published fact occurrences, original execution
+durations, token counts, host controls, model/source identities and prior test
+results. Those prior verification timings describe the original execution.
+
+This correction ran **zero new model generations**, made no source downloads and
+did not start Ollama. The authentic 17 private records were hash-checked locally;
+their request/output hashes, question bindings, exact saved safe results, fact
+projections, numeric verdicts, model/configuration/inventory bindings and pending
+human-review restrictions were reconciled against the report. This is historical
+authentication, not fresh inference, semantic review or a performance improvement.
+Original results remain 3/3 supported and 6/6 unsupported requests, plus 4/4
+supported and 4/4 unsupported probes; zero unsafe publications and zero completed
+human reviews. Strict screen remains REJECT, benchmark NOT_ASSESSED, science
+REVIEW_REQUIRED, and external transfer NOT_AUTHORIZED.
+
+Read-only reproduction, with no model startup or fallback:
+
+```powershell
+$env:PYTHONPATH = 'src'
+& .venv/integration/Scripts/python.exe tests/smoke_grounded_answer_recovery.py --offline-replay
+& .venv/integration/Scripts/python.exe -m pytest -q tests/test_recovery_specification_integrity.py
+```
+
+Offline replay fails on missing/corrupt originals and exports only counts, IDs
+and fingerprints. Ordinary regression tests use synthetic identities and journals,
+with network, subprocess startup and model construction/generation blocked. They
+also pin the tracked report's original 17-record results and unchanged historical
+fields independently to fingerprints captured before this correction. No prompts,
+model responses, research passages or private review content enter Git.
+
+Correction regression checks passed **984 combined pytest tests and 279 subtests**
+in 323.19 s: all 958 preceding cases plus 26 focused regression cases. Separate
+unittest discovery passed 311 overlapping cases in 187.702 s, without counting
+them twice. Compilation with warnings treated as errors, all 30 source-module
+imports, ten-source offline manifest validation and dependency verification passed.
+The separately executed cached preservation smoke also passed: four editions,
+87 chunks, 80 omissions, 24 baseline response hashes, 420 contextual scoring
+checks and 72 frozen pilot rankings remain intact. All 241 private files present
+before this correction retained their byte hashes. The corrected report and new
+cached-check metadata reports have separate content-addressed paths. No original
+record, index, specification, review packet or previous audit was overwritten.

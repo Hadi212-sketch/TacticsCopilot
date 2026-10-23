@@ -1,6 +1,6 @@
 {
   "article_or_model_downloads": 0,
-  "audit_id": "12060f067d3ce8552455f2e5b0e9c17670c448229f614ec9e0a64ad1a821b82d",
+  "audit_id": "67687802cc40b267a14ab1086cfd30f89323850237683c4dd58c6abfd4f5fe46",
   "baseline": "da8fe52fa53339e93bf7171228f9e9c3612eb6fc",
   "benchmark_status": "NOT_ASSESSED",
   "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
@@ -1405,7 +1405,6 @@
     "model": {
       "api_model_digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
       "backend": "OWNED_LOCAL_OLLAMA",
-      "cloud_disable_log_confirmed": true,
       "cloud_disabled": true,
       "cpu_only": true,
       "genuine_local_execution": true,
@@ -1439,7 +1438,6 @@
       "model": "granite4:3b",
       "model_licence": "Apache-2.0",
       "model_manifest_sha256": "ccb070d796d69947b7f6316243eff152d43d4de71af8b374aa20583ee3f8817c",
-      "process_id": 2384,
       "prompt_template_runtime_sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
       "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
       "runtime_version": "0.40.8",
@@ -1700,6 +1698,21 @@
   "original_private_artifacts_unchanged": 206,
   "scientific_review": "REVIEW_REQUIRED",
   "semantic_faithfulness": "NOT_EVALUATED",
+  "specification_correction": {
+    "authority": "UNCHANGED_PRIVATE_PRE_INFERENCE_SPECIFICATION",
+    "execution_metadata": "ORIGINAL_DURATIONS_AND_TOKEN_COUNTS_UNCHANGED",
+    "historical_fact_occurrences_unchanged": 11,
+    "historical_records_authenticated": 17,
+    "new_inference_calls": 0,
+    "original_audit_id": "12060f067d3ce8552455f2e5b0e9c17670c448229f614ec9e0a64ad1a821b82d",
+    "original_commit": "3968f8cdf28995c11c12393675fbc3f862586832",
+    "original_published_specification_sha256": "45a4bd9d27dd4742966c0cc513345d1f181acd429be8ee7d03da7fd2871f21ab",
+    "removed_runtime_only_fields": [
+      "process_id",
+      "cloud_disable_log_confirmed"
+    ],
+    "version": "step211ra-immutable-specification-v1"
+  },
   "specification_id": "427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64",
   "status": "PASS_RESTRICTED_PILOT",
   "strict_screen": "REJECT",
