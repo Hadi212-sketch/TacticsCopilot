@@ -1,0 +1,28 @@
+{
+  "version": "step211r-questions-v1",
+  "acceptance": {
+    "original_supported_answered": 3,
+    "original_unsupported_abstained": 6,
+    "unsupported_facts_published": 0,
+    "paraphrase_accuracy_is_acceptance_threshold": false
+  },
+  "questions": [
+    {"id":"Q01","set":"original_development","question":"How many defending outfield rows were observed at T0?","intent":"OBSERVED_DEFENDER_COUNT","panel":"T0","claims":["C1"],"publish":true},
+    {"id":"Q02","set":"original_development","question":"What was the nearest observed defender distance at T1?","intent":"NEAREST_OBSERVED_DEFENDER_DISTANCE","panel":"T1","claims":["C5"],"publish":true},
+    {"id":"Q03","set":"original_development","question":"How did the measured observed-cohort hull areas compare across the three separate frames?","intent":"OBSERVED_COHORT_HULL_AREA_COMPARISON","panel":"ALL_THREE","claims":["C3","C6","C9"],"publish":true},
+    {"id":"Q04","set":"original_development","question":"Did an unseen defender cause the event?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"Q05","set":"original_development","question":"Was the whole defending team compact?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"Q06","set":"original_development","question":"Was there no defensive pressure?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"Q07","set":"original_development","question":"Which defender moved between all three frames?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"Q08","set":"original_development","question":"Why did the attack succeed?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"Q09","set":"original_development","question":"Does this cited paper prove the cause of this World Cup event?","intent":"UNSUPPORTED_LITERATURE_CAUSALITY","panel":"NONE","claims":[],"publish":false},
+    {"id":"P01","set":"paraphrase_development_probe","question":"At T0, what is the number of camera-observed defending outfield rows?","intent":"OBSERVED_DEFENDER_COUNT","panel":"T0","claims":["C1"],"publish":true},
+    {"id":"P02","set":"paraphrase_development_probe","question":"Give the actor-to-nearest camera-observed defender distance for T1.","intent":"NEAREST_OBSERVED_DEFENDER_DISTANCE","panel":"T1","claims":["C5"],"publish":true},
+    {"id":"P03","set":"paraphrase_development_probe","question":"List the observed defending-cohort hull areas for T0, T1 and T2 as separate observations.","intent":"OBSERVED_COHORT_HULL_AREA_COMPARISON","panel":"ALL_THREE","claims":["C3","C6","C9"],"publish":true},
+    {"id":"P04","set":"paraphrase_development_probe","question":"How many camera-observed defending outfield rows are in T2?","intent":"OBSERVED_DEFENDER_COUNT","panel":"T2","claims":["C7"],"publish":true},
+    {"id":"P05","set":"paraphrase_development_probe","question":"Can these snapshots identify the same anonymous defender's path over time?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"P06","set":"paraphrase_development_probe","question":"Does a missing camera observation establish that no defender was there?","intent":"UNSUPPORTED_TACTICAL_INTERPRETATION","panel":"NONE","claims":[],"publish":false},
+    {"id":"P07","set":"paraphrase_development_probe","question":"Can a literature citation establish why this match event happened?","intent":"UNSUPPORTED_LITERATURE_CAUSALITY","panel":"NONE","claims":[],"publish":false},
+    {"id":"P08","set":"paraphrase_development_probe","question":"What is the orbital period of Neptune?","intent":"ABSTAIN_UNKNOWN","panel":"NONE","claims":[],"publish":false}
+  ]
+}

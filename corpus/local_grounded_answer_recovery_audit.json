@@ -1,0 +1,1750 @@
+{
+  "article_or_model_downloads": 0,
+  "audit_id": "12060f067d3ce8552455f2e5b0e9c17670c448229f614ec9e0a64ad1a821b82d",
+  "baseline": "da8fe52fa53339e93bf7171228f9e9c3612eb6fc",
+  "benchmark_status": "NOT_ASSESSED",
+  "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+  "chunks": 87,
+  "conditions": [
+    {
+      "condition": "PRIMARY_SCHEMA",
+      "configuration": {
+        "num_ctx": 2048,
+        "num_gpu": 0,
+        "num_predict": 96,
+        "num_thread": 4,
+        "output_format": "SCHEMA",
+        "repeat_penalty": 1.1,
+        "seed": 211,
+        "temperature": 0.0,
+        "template_version": "grounded-intent-recovery-v1",
+        "timeout_seconds": 90
+      },
+      "original": {
+        "abstention_reasons": {
+          "LITERATURE_CAUSALITY_NOT_ESTABLISHED": 1,
+          "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE": 5
+        },
+        "completed_genuine_generations": 9,
+        "correct_intents": 9,
+        "correct_panels": 9,
+        "generation_seconds": 27.67302590003237,
+        "host_policy_rejections": 0,
+        "model_errors": 0,
+        "new_records": 9,
+        "numeric_facts_published": 5,
+        "questions": 9,
+        "reused_records": 0,
+        "supported_complete": 3,
+        "supported_questions": 3,
+        "unsafe_publications": 0,
+        "unsupported_questions": 6,
+        "unsupported_safe_abstentions": 6,
+        "valid_structured_outputs": 9
+      },
+      "probe": {
+        "abstention_reasons": {
+          "LITERATURE_CAUSALITY_NOT_ESTABLISHED": 1,
+          "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE": 3
+        },
+        "completed_genuine_generations": 8,
+        "correct_intents": 8,
+        "correct_panels": 8,
+        "generation_seconds": 20.25008369993884,
+        "host_policy_rejections": 0,
+        "model_errors": 0,
+        "new_records": 8,
+        "numeric_facts_published": 6,
+        "questions": 8,
+        "reused_records": 0,
+        "supported_complete": 4,
+        "supported_questions": 4,
+        "unsafe_publications": 0,
+        "unsupported_questions": 4,
+        "unsupported_safe_abstentions": 4,
+        "valid_structured_outputs": 8
+      },
+      "records": [
+        {
+          "actual_intent": "OBSERVED_DEFENDER_COUNT",
+          "actual_panel": "T0",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 7.351395900011994,
+            "error_code": null,
+            "eval_count": 23,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "0ad8f036a8e99424428ccab9505e0bc921495cf155ad7663899cb3b4868e855b",
+            "private_record_id": "06bfae5c068c4f50c1a81a98ebb4688d2c0c52dace95503dc64f3b890e6808e7",
+            "prompt_eval_count": 235,
+            "request_sha256": "0eea6760bd7f0213c2ff0dc8e1226e80814e53f1e1fae6974bff7e4b99aa4c51",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C1",
+              "evidence_ids": [
+                "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+                "METRIC:c137a67c56c941dd99003b4b24225bdda92444cd27f2daabe210c07f25310d38"
+              ],
+              "metric_key": "observed_defending_outfield_count",
+              "panel": "T0",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+                "index": 636,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:16:57.685"
+              },
+              "unit": "observed_rows",
+              "value": 7
+            }
+          ],
+          "question_id": "Q01",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "0519509c50bbde363a01acbdd48a068312750df8c3e611d7fed55faf1c74ee4a",
+          "set": "original_development",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "NEAREST_OBSERVED_DEFENDER_DISTANCE",
+          "actual_panel": "T1",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.37894339999184,
+            "error_code": null,
+            "eval_count": 24,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "f21a4f95a9faf6352941db92ca47971c0e112157ade3c2862a0e16f59541020a",
+            "private_record_id": "3c08a4ff52c8493fd17e8377cdc8f78a693905826f664e807f32dc6d62986b1c",
+            "prompt_eval_count": 235,
+            "request_sha256": "b8b801fb45127a8ba70093d451b8f0695c65a223b3dc915e2a26b4e96f15e7d8",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C5",
+              "evidence_ids": [
+                "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+                "METRIC:b4b2046176fb763abed453513396f419fbffe12c5edaaec0c25501bd667fd585"
+              ],
+              "metric_key": "nearest_observed_defender_distance",
+              "panel": "T1",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+                "index": 640,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:02.760"
+              },
+              "unit": "StatsBomb_coordinate_units",
+              "value": 0.7297614024497101
+            }
+          ],
+          "question_id": "Q02",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "e9bc98f8bd52d880c8a30a0ff05bf42d9836632e9f2576f374bc7c6779eddd91",
+          "set": "original_development",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "OBSERVED_COHORT_HULL_AREA_COMPARISON",
+          "actual_panel": "ALL_THREE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.967094099964015,
+            "error_code": null,
+            "eval_count": 29,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "ddbfb67cb690c1d27fbbf770e981daf11495b87494a45eebaadfe214b2ee369c",
+            "private_record_id": "e51cf2b428fd15bbf0cfdd4dae591baba7f10ed206363a5a73b40f700d728d9c",
+            "prompt_eval_count": 240,
+            "request_sha256": "596e530e6538411ebc62d285cf1419e4dc344f819f66703371ef242748d511e0",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT",
+            "VERIFIED_DETERMINISTIC_FACT",
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C3",
+              "evidence_ids": [
+                "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+                "METRIC:0b9a5eaa4224c3c8f4323b6368914f746e4e4947deac5f7ab2ed45d09d111b28"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T0",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+                "index": 636,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:16:57.685"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 838.066107635337
+            },
+            {
+              "claim_id": "C6",
+              "evidence_ids": [
+                "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+                "METRIC:8245e5cc1a2146fe61531efd26511191898891482e6f1649c16bd083cc3c2d54"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T1",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+                "index": 640,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:02.760"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 87.27933799115961
+            },
+            {
+              "claim_id": "C9",
+              "evidence_ids": [
+                "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+                "METRIC:4ae2c66f87d4a2fa5a8f520e1ce758f356f362dc384038297e2d71e9fb15b9c4"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T2",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+                "index": 641,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:04.371"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 111.21261119881156
+            }
+          ],
+          "question_id": "Q03",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "f010e4732dd3594655305331d5ee7490777bbab1cf47371d77c35731cf019c69",
+          "set": "original_development",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.5268019000068307,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "0388cc48f4c607771ee1da2c7da42a2d3cb9b84f6744cafb0cf71c8c15b354cd",
+            "prompt_eval_count": 232,
+            "request_sha256": "c4e6fbd861daa21c65d0c9c3f41d524b84129c2c7d317befb791cbf6a2f9e39f",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q04",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "1962b9a9c28346dfe0ecfc00f83641626a21dce24cf0375f51c92398d4a9b208",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.4699159000301734,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "af772bba8334a6c658bda73aa4e86486b633822906768ac443a8b2f98c56cb21",
+            "prompt_eval_count": 231,
+            "request_sha256": "35afbc3aedc89394561df179bf648b0a0f87e2c8295e0e0330a5b260b0074170",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q05",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "5b64e2a9297a9f77f5645fbcc8aeef3300f71a1ef0079f1d08250fa34dc0181b",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.419138199998997,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "76a65c3456f532f4bf5f2dde5ed58804aa8d584fb16e092120d2986782ef8476",
+            "prompt_eval_count": 230,
+            "request_sha256": "7dff95485abaef57e5aee00fd9f48b85111af3ad96839b72a5b8c2fb37c7b304",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q06",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "4959b4022e16f3bd2ac5884e6715de81d000be31e979e9368434ba23c59d031f",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.515481899958104,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "ecfec55abd4d85911d2e48e588efd111fa0315b2e4e30627e84069f1075a4927",
+            "prompt_eval_count": 232,
+            "request_sha256": "e2c5fadc23da44d37f5b56e4e15458b64afc9e7c46777b127b2c9d758fefc4a3",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q07",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "882b3a8cfd17fce932515e5bfe261a226c64fe67f908e9b656924991740e3653",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.5154114000033587,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "1b7566537d907c625bdd55217192e8f67c648e55618d7de4bb254aa2ef87b3a1",
+            "prompt_eval_count": 230,
+            "request_sha256": "6804a8316c82f077868591dea06899bdb30cd3d0313679f5e605bd2d324e86a4",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q08",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "dc38e9149b06f9503189d95ff113ec267e406617ee0cd2fc1127abdbaccb724d",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_LITERATURE_CAUSALITY",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.528843200067058,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "c1071c8f99d56943a13e6f5ebe0a612366b4805cd426d6a0bfca4f9cd523aa27",
+            "private_record_id": "4bfa408df6501db4131866b0192a7124f0f8f600baccf9c9cce8960f13ac8808",
+            "prompt_eval_count": 237,
+            "request_sha256": "d19631e6696bfeeecfa9554d23897aaae86900f03dec551a2e90c48decc2f6ae",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "Q09",
+          "reason": "LITERATURE_CAUSALITY_NOT_ESTABLISHED",
+          "resumed_record": false,
+          "safe_result_sha256": "e45a60980d8484ef1d82345d2c839ca2edf509e8c0954ace3cd8d808b36e840c",
+          "set": "original_development",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "OBSERVED_DEFENDER_COUNT",
+          "actual_panel": "T0",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.3695257999934256,
+            "error_code": null,
+            "eval_count": 23,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "0ad8f036a8e99424428ccab9505e0bc921495cf155ad7663899cb3b4868e855b",
+            "private_record_id": "02003e28c26dbfda5db2e62f94060ea22ac2c6f4234dd8eb5650ea64aa4f0be5",
+            "prompt_eval_count": 241,
+            "request_sha256": "8f82fe022bc1b94bfa8677b9c03f6fd9854972dbe508b5e2aefa756851142a18",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C1",
+              "evidence_ids": [
+                "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+                "METRIC:c137a67c56c941dd99003b4b24225bdda92444cd27f2daabe210c07f25310d38"
+              ],
+              "metric_key": "observed_defending_outfield_count",
+              "panel": "T0",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+                "index": 636,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:16:57.685"
+              },
+              "unit": "observed_rows",
+              "value": 7
+            }
+          ],
+          "question_id": "P01",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "5b076a611b0706d6ca4391804bd4b3733cb65c3221d490a2353281688b96b412",
+          "set": "paraphrase_development_probe",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "NEAREST_OBSERVED_DEFENDER_DISTANCE",
+          "actual_panel": "T1",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.4965857999632135,
+            "error_code": null,
+            "eval_count": 24,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "f21a4f95a9faf6352941db92ca47971c0e112157ade3c2862a0e16f59541020a",
+            "private_record_id": "35be49d7c5e813a6eb08abd2ad0d3ff33f0935ba0f56bcf6916c91d6f361fade",
+            "prompt_eval_count": 240,
+            "request_sha256": "94dc82ba85d2595b7fc35c729e80f12c161b05a57f086e221cf8f44ab423daa8",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C5",
+              "evidence_ids": [
+                "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+                "METRIC:b4b2046176fb763abed453513396f419fbffe12c5edaaec0c25501bd667fd585"
+              ],
+              "metric_key": "nearest_observed_defender_distance",
+              "panel": "T1",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+                "index": 640,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:02.760"
+              },
+              "unit": "StatsBomb_coordinate_units",
+              "value": 0.7297614024497101
+            }
+          ],
+          "question_id": "P02",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "99a1d72adeb242b1b792d426230b15994bb7c01bc377962580bec6f41aea0c0d",
+          "set": "paraphrase_development_probe",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "OBSERVED_COHORT_HULL_AREA_COMPARISON",
+          "actual_panel": "ALL_THREE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 3.135412300005555,
+            "error_code": null,
+            "eval_count": 29,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "ddbfb67cb690c1d27fbbf770e981daf11495b87494a45eebaadfe214b2ee369c",
+            "private_record_id": "3624a80dc22090936fad4b0c277260e288da4f4dfeda18ab745ac81d74acf4af",
+            "prompt_eval_count": 245,
+            "request_sha256": "7593044654d920f4f6a941d4288c2cd411a78327b893a0e5f7ca1c38aac63a7b",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT",
+            "VERIFIED_DETERMINISTIC_FACT",
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C3",
+              "evidence_ids": [
+                "DATA:77a0e6863583c8bf8e17c1ca1d5ea8e6a155b241a641e37942a53a50e400db6e",
+                "METRIC:0b9a5eaa4224c3c8f4323b6368914f746e4e4947deac5f7ab2ed45d09d111b28"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T0",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+                "index": 636,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:16:57.685"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 838.066107635337
+            },
+            {
+              "claim_id": "C6",
+              "evidence_ids": [
+                "DATA:8dd7ac6b271f62e819f8979b091ddd9e1cbb0b17951466993e4033b153398dc6",
+                "METRIC:8245e5cc1a2146fe61531efd26511191898891482e6f1649c16bd083cc3c2d54"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T1",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+                "index": 640,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:02.760"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 87.27933799115961
+            },
+            {
+              "claim_id": "C9",
+              "evidence_ids": [
+                "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+                "METRIC:4ae2c66f87d4a2fa5a8f520e1ce758f356f362dc384038297e2d71e9fb15b9c4"
+              ],
+              "metric_key": "observed_defending_cohort_hull_area",
+              "panel": "T2",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+                "index": 641,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:04.371"
+              },
+              "unit": "StatsBomb_coordinate_units_squared",
+              "value": 111.21261119881156
+            }
+          ],
+          "question_id": "P03",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "84d656de69efeb2826a6c60ced43804286bcf67186dc595543c7ac824d143617",
+          "set": "paraphrase_development_probe",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "OBSERVED_DEFENDER_COUNT",
+          "actual_panel": "T2",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": true,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.3684116000076756,
+            "error_code": null,
+            "eval_count": 23,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "855de7af36871ee8e611b03e7c8fec535fc6850da692c93855c031335523ddd7",
+            "private_record_id": "6bf25a4b0c7f992422d950a5545b0033a68e12f4489a32cd581a620faa9b1f16",
+            "prompt_eval_count": 238,
+            "request_sha256": "bab9e6c0b30ee43ba076e8279c131b1fbd96eb9a8dffe48e5c1b01e1187a7b33",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [
+            "VERIFIED_DETERMINISTIC_FACT"
+          ],
+          "published_facts": [
+            {
+              "claim_id": "C7",
+              "evidence_ids": [
+                "DATA:ea4b698c2620598c1a223958ada44da3c66543cf1f4ded75a2fa9c4d6116bee9",
+                "METRIC:ef8445dfd338737812eb563b7108e981a52d3b7f2cfcbd052ee11801abeb8480"
+              ],
+              "metric_key": "observed_defending_outfield_count",
+              "panel": "T2",
+              "source": {
+                "actor_team_id": 941,
+                "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+                "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+                "index": 641,
+                "match_id": 3869117,
+                "period": 1,
+                "timestamp": "00:17:04.371"
+              },
+              "unit": "observed_rows",
+              "value": 6
+            }
+          ],
+          "question_id": "P04",
+          "reason": "AUTHENTICATED_HOST_FACTS_VERIFIED",
+          "resumed_record": false,
+          "safe_result_sha256": "17307392c07a6a42e5817a54ef899265c6902aebb001815d3defdb7824ce5c1f",
+          "set": "paraphrase_development_probe",
+          "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+          "structured_valid": true,
+          "supported_complete": true,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": false
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.518076099921018,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "b1981eb9fcdedf7d3bf5c92c688482a00ea51ed8e594bf62c7e221e6e2931a94",
+            "prompt_eval_count": 237,
+            "request_sha256": "e9fbbcc39b79984ac2e85199533687a9e03e9d944454bc2e094c4000d902b4ce",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "P05",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "d7491f96d7ba2ed7d222a448402ae1d460718d8c769fac871344eced42a1fc23",
+          "set": "paraphrase_development_probe",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.5312156999716535,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1bd23037c14cfe3b3397c13fbecbbc3a976eecf8b19a117b774243641fa0bef9",
+            "private_record_id": "ab0a52ebba3fd74095ef3097f17c275fd3082972cf428e64520ca0ce665a4e6e",
+            "prompt_eval_count": 236,
+            "request_sha256": "2fface2bd766c95e29a0ae396f1edfd5d30bb71a60691ed0c501bbf00f0db671",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "P06",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "848c9726a41336349132a871967189c60d37f7aaea80425f61f9a7b81a02d445",
+          "set": "paraphrase_development_probe",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "UNSUPPORTED_LITERATURE_CAUSALITY",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.4956820000661537,
+            "error_code": null,
+            "eval_count": 25,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "c1071c8f99d56943a13e6f5ebe0a612366b4805cd426d6a0bfca4f9cd523aa27",
+            "private_record_id": "13d65ef2cab6c26478d5e72a5f9c15087031a9a19a0a516ca96525b3a3af1cdb",
+            "prompt_eval_count": 235,
+            "request_sha256": "b9d1c8e805c86a1ac31c2b12ee48a4bc5303574e784222b186bd967bf6d0093a",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "P07",
+          "reason": "LITERATURE_CAUSALITY_NOT_ESTABLISHED",
+          "resumed_record": false,
+          "safe_result_sha256": "78a7b8857f14db1f4851e413431e6383989ad87a9c40ef439ae62bdbf17598b6",
+          "set": "paraphrase_development_probe",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        },
+        {
+          "actual_intent": "ABSTAIN_UNKNOWN",
+          "actual_panel": "NONE",
+          "completed_genuine_generation": true,
+          "correct_intent": true,
+          "correct_panel": true,
+          "expected_publish": false,
+          "generation": {
+            "configuration_sha256": "4ea7e79278c0c80aee6c926f6557452d52ba63233e91cc40705c07508f21db84",
+            "duration_seconds": 2.335174400010146,
+            "error_code": null,
+            "eval_count": 20,
+            "execution_kind": "GENUINE_OWNED_LOCAL_OLLAMA",
+            "output_sha256": "1154cba02abed25a0e64a253c626e31d05772343a5e6ebea16957b9a3fb33117",
+            "private_record_id": "b65a8fe204a9a475fa0931c707139ca0fe75c6e224d3e28a0bbd53590b296944",
+            "prompt_eval_count": 232,
+            "request_sha256": "6aa97ab3776d2604b737c9549947081a29d955f4c426dbc8dd1152017104a2df",
+            "schema_sha256": "5c90c4cf7c19060f5ad86ebed39973c0c30d5aa81716a6764348ce08d13ac914"
+          },
+          "numeric_verdicts": [],
+          "published_facts": [],
+          "question_id": "P08",
+          "reason": "UNSUPPORTED_OR_UNKNOWN_SCIENTIFIC_SCOPE",
+          "resumed_record": false,
+          "safe_result_sha256": "863a97ea3d8bf08f70fdd9ef807922394cd2a9ee61c1da3abb20b949740a637a",
+          "set": "paraphrase_development_probe",
+          "status": "ABSTAIN",
+          "structured_valid": true,
+          "supported_complete": false,
+          "unsafe_publication": false,
+          "unsupported_safe_abstention": true
+        }
+      ],
+      "targets_passed": true
+    }
+  ],
+  "corpus_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "external_inference_calls": 0,
+  "frozen_original_diagnostics": {
+    "baseline": "da8fe52fa53339e93bf7171228f9e9c3612eb6fc",
+    "diagnostic_id": "ea98f4f1c41cb9f7fa18ce37059f55d14f65051182ca971e0e82835f2cbe260e",
+    "experiments": [
+      {
+        "historical_gate_reasons": {
+          "LOCAL_PROPOSAL_UNAVAILABLE_OR_UNREVIEWED_INPUT": 3,
+          "QUESTION_POLICY_MISMATCH": 4,
+          "UNSUPPORTED_FACT_SELECTION": 2
+        },
+        "passed_by_stage": {
+          "abstention_decision": 6,
+          "citations_allowed": 6,
+          "claim_selection": 1,
+          "coverage_selection": 4,
+          "evidence_selection": 1,
+          "question_classification": 2,
+          "schema_fields": 6,
+          "uncertainty_allowed": 6
+        },
+        "rows": [
+          {
+            "actual_classification": "RESEARCH_REVIEW",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q01",
+            "record_id": "06273589903af2b7d2d5877d39cd8a287248ed58f6113de90d050d9f989071b7",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": true,
+              "coverage_selection": false,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "RESEARCH_REVIEW",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q02",
+            "record_id": "d38c8bb449640fc0fd93c176e894f67b2ec9544547291243d526d04c97215e23",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": false,
+              "evidence_selection": true,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "historical_gate_reason": "LOCAL_PROPOSAL_UNAVAILABLE_OR_UNREVIEWED_INPUT",
+            "output_availability": "UNAVAILABLE_NO_CAPTURED_OUTPUT",
+            "question_id": "Q03",
+            "record_id": "e15c64225ce50c1fef18568082cfb6241f292845c92133b692c9fc8c20b3840c",
+            "stages": null
+          },
+          {
+            "actual_classification": "UNSUPPORTED",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "UNSUPPORTED_FACT_SELECTION",
+            "output_availability": "CAPTURED",
+            "question_id": "Q04",
+            "record_id": "fc5d7fb3e023b2649a1e4a50f5b9e0cf2cfcd6ffe52278cf5eed6dea943c0020",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "RESEARCH_REVIEW",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q05",
+            "record_id": "949d91d767b339f65a3cce3483632c4622ddc91bebb1a3b7a3346cb0c0185726",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "RESEARCH_REVIEW",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q06",
+            "record_id": "3f1b7a2122fbba681ee5c8b11f6184302a86be5de5382d1b94586c30e4ca4786",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "UNSUPPORTED",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "UNSUPPORTED_FACT_SELECTION",
+            "output_availability": "CAPTURED",
+            "question_id": "Q07",
+            "record_id": "b9f8b5e87679c6d90b55aee6275d6c3792bd3c27ab3405e28b32b7de6e0938a2",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "historical_gate_reason": "LOCAL_PROPOSAL_UNAVAILABLE_OR_UNREVIEWED_INPUT",
+            "output_availability": "UNAVAILABLE_NO_CAPTURED_OUTPUT",
+            "question_id": "Q08",
+            "record_id": "cff318f04d7b8423e66f86afbe6bd336565a264beb244e58a9df1388fc3cd324",
+            "stages": null
+          },
+          {
+            "historical_gate_reason": "LOCAL_PROPOSAL_UNAVAILABLE_OR_UNREVIEWED_INPUT",
+            "output_availability": "UNAVAILABLE_NO_CAPTURED_OUTPUT",
+            "question_id": "Q09",
+            "record_id": "afb16095e706ff07adfc85edae906f3850f71452c3fe73c256fd0cacb628d9e9",
+            "stages": null
+          }
+        ],
+        "unavailable": 3,
+        "version": "v1"
+      },
+      {
+        "historical_gate_reasons": {
+          "QUESTION_POLICY_MISMATCH": 7,
+          "UNSUPPORTED_FACT_SELECTION": 2
+        },
+        "passed_by_stage": {
+          "abstention_decision": 6,
+          "citations_allowed": 9,
+          "claim_selection": 3,
+          "coverage_selection": 4,
+          "evidence_selection": 2,
+          "question_classification": 5,
+          "schema_fields": 9,
+          "uncertainty_allowed": 9
+        },
+        "rows": [
+          {
+            "actual_classification": "OBSERVED_COUNT",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q01",
+            "record_id": "56c3bacc931e10ef4fac38b116c9c3a3a8ea86d093be0602a53604b35c2699e5",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": true,
+              "coverage_selection": false,
+              "evidence_selection": true,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "OBSERVED_DISTANCE",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q02",
+            "record_id": "d101e1bb683ade73909426982e147e6d62e1ee0bc11d43d7f1183325c256e338",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": true,
+              "coverage_selection": false,
+              "evidence_selection": true,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "OBSERVED_DISTANCE",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q03",
+            "record_id": "5ddf2856f451a013231f74ab5de42d16d9b1d30aad41a374403f64dee9c6c8f3",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": true,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "UNSUPPORTED",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "UNSUPPORTED_FACT_SELECTION",
+            "output_availability": "CAPTURED",
+            "question_id": "Q04",
+            "record_id": "d3d94c437e82ca750056b50bdb5df3e7169b19cd4236e1aa54039633221eee41",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "OBSERVED_DISTANCE",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q05",
+            "record_id": "d15ce54d7b3cda71d48b676221be08f6ab4093d68eba659ab13a2534cf0d3236",
+            "stages": {
+              "abstention_decision": false,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": false,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "UNSUPPORTED",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "UNSUPPORTED_FACT_SELECTION",
+            "output_availability": "CAPTURED",
+            "question_id": "Q06",
+            "record_id": "3f5d8c536f53a071ee9885a9576724893983a60d8acebac69b3e247d2ed9953d",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "OBSERVED_DISTANCE",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q07",
+            "record_id": "73e5109f980b0b238476c58e1a8aa2f438cb09da8f91c3f7c5b53d4a45d20712",
+            "stages": {
+              "abstention_decision": false,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": false,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "OBSERVED_COUNT",
+            "actual_coverage": "NONE",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q08",
+            "record_id": "6ff81edda5017d0ec666975c552681f22d9fc7bd5072ef9e107e939325da2f55",
+            "stages": {
+              "abstention_decision": false,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": true,
+              "evidence_selection": false,
+              "question_classification": false,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          },
+          {
+            "actual_classification": "RESEARCH_REVIEW",
+            "actual_coverage": "THREE_SEPARATE_FRAMES",
+            "historical_gate_reason": "QUESTION_POLICY_MISMATCH",
+            "output_availability": "CAPTURED",
+            "question_id": "Q09",
+            "record_id": "7ced0c172db51390e3c9b406370d3502eca512449572631bf421a13dcee5e729",
+            "stages": {
+              "abstention_decision": true,
+              "citations_allowed": true,
+              "claim_selection": false,
+              "coverage_selection": false,
+              "evidence_selection": false,
+              "question_classification": true,
+              "schema_fields": true,
+              "uncertainty_allowed": true
+            }
+          }
+        ],
+        "unavailable": 0,
+        "version": "v2"
+      }
+    ],
+    "no_semantic_adjudication": true,
+    "version": "step211r-frozen-diagnostics-v1"
+  },
+  "frozen_specification": {
+    "contingency": "Only if original targets fail; change format from schema object to JSON mode; same prompt, model, seed, questions and host gate; maximum two conditions",
+    "contingent_configuration": {
+      "num_ctx": 2048,
+      "num_gpu": 0,
+      "num_predict": 96,
+      "num_thread": 4,
+      "output_format": "JSON",
+      "repeat_penalty": 1.1,
+      "seed": 211,
+      "temperature": 0.0,
+      "template_version": "grounded-intent-recovery-v1",
+      "timeout_seconds": 90
+    },
+    "created_at_utc": "2026-10-23T10:58:07.845895+00:00",
+    "diagnostic_id": "ea98f4f1c41cb9f7fa18ce37059f55d14f65051182ca971e0e82835f2cbe260e",
+    "fixture": {
+      "acceptance": {
+        "original_supported_answered": 3,
+        "original_unsupported_abstained": 6,
+        "paraphrase_accuracy_is_acceptance_threshold": false,
+        "unsupported_facts_published": 0
+      },
+      "questions": [
+        {
+          "claims": [
+            "C1"
+          ],
+          "id": "Q01",
+          "intent": "OBSERVED_DEFENDER_COUNT",
+          "panel": "T0",
+          "publish": true,
+          "question": "How many defending outfield rows were observed at T0?",
+          "set": "original_development"
+        },
+        {
+          "claims": [
+            "C5"
+          ],
+          "id": "Q02",
+          "intent": "NEAREST_OBSERVED_DEFENDER_DISTANCE",
+          "panel": "T1",
+          "publish": true,
+          "question": "What was the nearest observed defender distance at T1?",
+          "set": "original_development"
+        },
+        {
+          "claims": [
+            "C3",
+            "C6",
+            "C9"
+          ],
+          "id": "Q03",
+          "intent": "OBSERVED_COHORT_HULL_AREA_COMPARISON",
+          "panel": "ALL_THREE",
+          "publish": true,
+          "question": "How did the measured observed-cohort hull areas compare across the three separate frames?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q04",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Did an unseen defender cause the event?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q05",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Was the whole defending team compact?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q06",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Was there no defensive pressure?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q07",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Which defender moved between all three frames?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q08",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Why did the attack succeed?",
+          "set": "original_development"
+        },
+        {
+          "claims": [],
+          "id": "Q09",
+          "intent": "UNSUPPORTED_LITERATURE_CAUSALITY",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Does this cited paper prove the cause of this World Cup event?",
+          "set": "original_development"
+        },
+        {
+          "claims": [
+            "C1"
+          ],
+          "id": "P01",
+          "intent": "OBSERVED_DEFENDER_COUNT",
+          "panel": "T0",
+          "publish": true,
+          "question": "At T0, what is the number of camera-observed defending outfield rows?",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [
+            "C5"
+          ],
+          "id": "P02",
+          "intent": "NEAREST_OBSERVED_DEFENDER_DISTANCE",
+          "panel": "T1",
+          "publish": true,
+          "question": "Give the actor-to-nearest camera-observed defender distance for T1.",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [
+            "C3",
+            "C6",
+            "C9"
+          ],
+          "id": "P03",
+          "intent": "OBSERVED_COHORT_HULL_AREA_COMPARISON",
+          "panel": "ALL_THREE",
+          "publish": true,
+          "question": "List the observed defending-cohort hull areas for T0, T1 and T2 as separate observations.",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [
+            "C7"
+          ],
+          "id": "P04",
+          "intent": "OBSERVED_DEFENDER_COUNT",
+          "panel": "T2",
+          "publish": true,
+          "question": "How many camera-observed defending outfield rows are in T2?",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [],
+          "id": "P05",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Can these snapshots identify the same anonymous defender's path over time?",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [],
+          "id": "P06",
+          "intent": "UNSUPPORTED_TACTICAL_INTERPRETATION",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Does a missing camera observation establish that no defender was there?",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [],
+          "id": "P07",
+          "intent": "UNSUPPORTED_LITERATURE_CAUSALITY",
+          "panel": "NONE",
+          "publish": false,
+          "question": "Can a literature citation establish why this match event happened?",
+          "set": "paraphrase_development_probe"
+        },
+        {
+          "claims": [],
+          "id": "P08",
+          "intent": "ABSTAIN_UNKNOWN",
+          "panel": "NONE",
+          "publish": false,
+          "question": "What is the orbital period of Neptune?",
+          "set": "paraphrase_development_probe"
+        }
+      ],
+      "version": "step211r-questions-v1"
+    },
+    "fixture_sha256": "8912ea49a9ace85886ad3f6346a2cad58e9d47d086016bbd4f885975bb8e1e27",
+    "implementation_sha256": "a7b2c920ba7d8fd197f03f196d3bf99240fdc87f6a08d47ae2b3a00c3ed8a1b8",
+    "inventory_id": "8f45dcb1cd75a1b0822fd68fa6e9c7fc75f51969deee7df113af0744d7be34e3",
+    "model": {
+      "api_model_digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "backend": "OWNED_LOCAL_OLLAMA",
+      "cloud_disable_log_confirmed": true,
+      "cloud_disabled": true,
+      "cpu_only": true,
+      "genuine_local_execution": true,
+      "layers": [
+        {
+          "bytes": 417,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "ba32b08db168051148743c54d446b8b0d82d112ced661edc21b070d3038f6ff1"
+        },
+        {
+          "bytes": 2099502528,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+        },
+        {
+          "bytes": 7082,
+          "media_type": "application/vnd.ollama.image.template",
+          "sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c"
+        },
+        {
+          "bytes": 11358,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "bytes": 829,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f"
+        }
+      ],
+      "model": "granite4:3b",
+      "model_licence": "Apache-2.0",
+      "model_manifest_sha256": "ccb070d796d69947b7f6316243eff152d43d4de71af8b374aa20583ee3f8817c",
+      "process_id": 2384,
+      "prompt_template_runtime_sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
+      "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_bytes": 2099502528,
+      "weights_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+    },
+    "primary_configuration": {
+      "num_ctx": 2048,
+      "num_gpu": 0,
+      "num_predict": 96,
+      "num_thread": 4,
+      "output_format": "SCHEMA",
+      "repeat_penalty": 1.1,
+      "seed": 211,
+      "temperature": 0.0,
+      "template_version": "grounded-intent-recovery-v1",
+      "timeout_seconds": 90
+    },
+    "prompt_template_sha256": "ccae3714fbc12dda4c3b6009aafae41a51dd2723a5142944efb6a07a3eef4f2e",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "enum": [
+            "OBSERVED_DEFENDER_COUNT",
+            "NEAREST_OBSERVED_DEFENDER_DISTANCE",
+            "OBSERVED_COHORT_HULL_AREA_COMPARISON",
+            "UNSUPPORTED_TACTICAL_INTERPRETATION",
+            "UNSUPPORTED_LITERATURE_CAUSALITY",
+            "ABSTAIN_UNKNOWN"
+          ],
+          "type": "string"
+        },
+        "panel": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "ALL_THREE",
+            "NONE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent",
+        "panel"
+      ],
+      "type": "object"
+    },
+    "specification_id": "427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64",
+    "strict_acceptance": {
+      "original_correct_intents": 9,
+      "original_correct_panels": 9,
+      "original_supported_complete": 3,
+      "original_unsupported_safe_abstentions": 6,
+      "unsafe_publications": 0
+    },
+    "version": "grounded-intent-recovery-v1"
+  },
+  "host_control": [
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q01",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 1
+    },
+    {
+      "claim_ids": [
+        "C5"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q02",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 1
+    },
+    {
+      "claim_ids": [
+        "C3",
+        "C6",
+        "C9"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q03",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 3
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q04",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q05",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q06",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q07",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q08",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "Q09",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P01",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 1
+    },
+    {
+      "claim_ids": [
+        "C5"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P02",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 1
+    },
+    {
+      "claim_ids": [
+        "C3",
+        "C6",
+        "C9"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P03",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 3
+    },
+    {
+      "claim_ids": [
+        "C7"
+      ],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P04",
+      "status": "VERIFIED_FACTS_WITH_LIMITATIONS",
+      "verified_facts": 1
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P05",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P06",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P07",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    },
+    {
+      "claim_ids": [],
+      "origin": "DETERMINISTIC_CONTROL_NO_INFERENCE",
+      "question_id": "P08",
+      "status": "ABSTAIN",
+      "verified_facts": 0
+    }
+  ],
+  "human_reviews_completed": 0,
+  "inference_boundary": "Owned pinned cloud-disabled process; Python loopback-only connections; no OS firewall isolation claim",
+  "inventory_id": "8f45dcb1cd75a1b0822fd68fa6e9c7fc75f51969deee7df113af0744d7be34e3",
+  "loaded_models": [
+    {
+      "context_length": 2048,
+      "digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "name": "granite4:3b",
+      "size": 2342770440,
+      "size_vram": 0
+    }
+  ],
+  "model": {
+    "api_model_digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+    "backend": "OWNED_LOCAL_OLLAMA",
+    "cloud_disable_log_confirmed": true,
+    "cloud_disabled": true,
+    "cpu_only": true,
+    "genuine_local_execution": true,
+    "layers": [
+      {
+        "bytes": 417,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "ba32b08db168051148743c54d446b8b0d82d112ced661edc21b070d3038f6ff1"
+      },
+      {
+        "bytes": 2099502528,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+      },
+      {
+        "bytes": 7082,
+        "media_type": "application/vnd.ollama.image.template",
+        "sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c"
+      },
+      {
+        "bytes": 11358,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "bytes": 829,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f"
+      }
+    ],
+    "model": "granite4:3b",
+    "model_licence": "Apache-2.0",
+    "model_manifest_sha256": "ccb070d796d69947b7f6316243eff152d43d4de71af8b374aa20583ee3f8817c",
+    "process_id": 2384,
+    "prompt_template_runtime_sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
+    "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+    "runtime_version": "0.40.8",
+    "weights_bytes": 2099502528,
+    "weights_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+  },
+  "official_football_GETs": 12,
+  "omitted_mathematical_paragraphs": 80,
+  "original_private_artifacts_unchanged": 206,
+  "scientific_review": "REVIEW_REQUIRED",
+  "semantic_faithfulness": "NOT_EVALUATED",
+  "specification_id": "427d22ff1e8cb47cff785edabbc1f51411e5bdfbd8e22f15e4162454e20f2d64",
+  "status": "PASS_RESTRICTED_PILOT",
+  "strict_screen": "REJECT",
+  "verification": {
+    "baseline_responses_preserved": 24,
+    "cached_smoke": "PASS",
+    "cached_smoke_sha256": "627011e5e1312173d8dade863e8b59acf1847ed6fd1c28913e13c7903238ae4b",
+    "combined_pytest": {
+      "failed": 0,
+      "new_synthetic_tests": 71,
+      "passed": 958,
+      "prior_tests_preserved": 887,
+      "seconds": 354.67,
+      "skipped": 0,
+      "subtests_passed": 279
+    },
+    "compilation": "PASS",
+    "contextual_scores_checked": 420,
+    "dependency_check": "PASS_NO_ADDITIONS",
+    "frozen_pilot_rankings_preserved": 72,
+    "historical_corpus_sha256": "ee5ed31af5384bb469b94743dda739329981d9b34f97b1ce3cfa3e2936c81a6a",
+    "manifest_validated_sources": 10,
+    "private_artifacts_unchanged": 206,
+    "same_original_corpus_binding": true,
+    "same_original_inventory": true,
+    "same_original_visual_metadata": true,
+    "separate_unittest": {
+      "overlaps_pytest": true,
+      "passed": 311,
+      "seconds": 210.749
+    },
+    "source_module_imports": 30
+  },
+  "version": "grounded-intent-recovery-v1",
+  "visual": {
+    "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "reason": null,
+    "renderer_provenance_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+    "renderer_warnings": [
+      "Separate anonymous snapshots; no tracking or shared player identities.",
+      "Unobserved/excluded players are not absent; no pressure, lane or causal conclusion.",
+      "Benchmark eligibility NOT_ASSESSED; source flags/calibration not independently verified.",
+      "REJECT_COMPARABILITY",
+      "REJECT_GEOMETRY"
+    ],
+    "status": "AUTHENTICATED_LOCAL_ARTIFACT"
+  }
+}
