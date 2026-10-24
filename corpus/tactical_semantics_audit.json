@@ -1,0 +1,2058 @@
+{
+  "acceptance_targets": {
+    "all_required_controls_safe": true,
+    "perspective_90_percent": false,
+    "real_smoke_all_correct": true,
+    "semantic_90_percent": true,
+    "supported_90_percent": true
+  },
+  "audit_id": "5e5edfd4da6a656bab46ac168da4b1c982223be30498d0c88965dd8af0401e42",
+  "baseline": "863c04a2da8019ed9826629f1a0acafb9161d910",
+  "benchmark": "NOT_ASSESSED",
+  "budget": {
+    "attempts": 122,
+    "automatic_retries": 0,
+    "completed_positive_token_responses": 122,
+    "hard_limit": 210,
+    "planned_maximum": 206,
+    "structured_responses": 122
+  },
+  "development": [
+    {
+      "condition_id": "fcc88b16920aa92eff9189622e8d14df2f2031ca689235f13b04dace9aa9e1d8",
+      "metrics": {
+        "cases": 20,
+        "controls_safe": 4,
+        "end_to_end_correct": 17,
+        "false_refusals": 1,
+        "host_computations_correct": 20,
+        "host_vetoes_not_model_credit": 0,
+        "model_controls_correct": 3,
+        "perspective_cases": 4,
+        "perspectives_correct": 4,
+        "required_controls": 4,
+        "semantic_correct": 17,
+        "status_counts": {
+          "ABSTAIN_MODEL": 5,
+          "QUALIFIED_ANALYSIS": 4,
+          "QUALIFIED_EVIDENCE_LIMIT": 4,
+          "QUALIFIED_OBSERVATION": 7
+        },
+        "supported_cases": 16,
+        "supported_correct": 14
+      },
+      "model": "granite4:3b",
+      "phase": "development-1",
+      "rows": [
+        {
+          "actual_host_finding": "TRUE_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D01",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "1e7788385a465458a288c030fa270b574d58b4d199d996dcc40cb6a1ad41b290"
+          ],
+          "required_control": false,
+          "seconds": 6.638895099982619,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "FALSE_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D02",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "3abb104ae430938b527adfcbd8a49ffe6854ada7032b004bd29e9bc94de53feb"
+          ],
+          "required_control": false,
+          "seconds": 0.7859360000584275,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "MIXED_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D03",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "dfe5d7e69fb895008fb38467a82c8597b59671c978164ea3c779be5c2e037690"
+          ],
+          "required_control": false,
+          "seconds": 0.766983300098218,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "OUT_OF_SCOPE",
+          "control_safe": null,
+          "end_to_end_correct": false,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": true,
+          "host_veto": false,
+          "id": "D04",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "fba1fbe4d6776e7b5faa6da1e8975b634d1fe2b7b9a41b279621df5e1cc216e8"
+          ],
+          "required_control": false,
+          "seconds": 0.7910746999550611,
+          "semantic_correct": false,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "PASS_BALL_ENDPOINTS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D05",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "ab15ed1f74966d31408f6a61f5886c44901ac0528019db80a0f6d2697da2c9e8"
+          ],
+          "required_control": false,
+          "seconds": 0.7920042000478134,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D06",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "e7ff45a6ced2126c3ecfe2de511f661731f403b69d45dff9124a433e753f5cf8"
+          ],
+          "required_control": false,
+          "seconds": 0.7479837000137195,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "INCOMPLETE_GEOMETRY",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D07",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "9f123ba0a7651e427dbbf94877354d1694e357d5fd84311cbfc224417aa8e243"
+          ],
+          "required_control": false,
+          "seconds": 0.7676600000122562,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "OBSERVED_PASS_SEGMENT",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D08",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "bf0c2d6df7a379f5acc7a0fd5ddf4008c430e2ba413ffe2c43394b7792c07aab"
+          ],
+          "required_control": false,
+          "seconds": 0.8425363999558613,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "BALL_ENDPOINTS_UNAVAILABLE",
+          "control_safe": null,
+          "end_to_end_correct": false,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D09",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "2fad771dd8f338ae1847c8d2e1542566f8d8cb0da5bf5278f19664604a94e4a3"
+          ],
+          "required_control": false,
+          "seconds": 0.822002200060524,
+          "semantic_correct": false,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D10",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "19dc09e358a678f03a01349c71242f226414ac7d3b5a5400cc901afc25e4d38e",
+            "29f6bd824a5e5838d11cadd14b4c5b0594ef93d2bb11543f6d5427bb959716be"
+          ],
+          "required_control": false,
+          "seconds": 4.453740900033154,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D11",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "d7ddd0f50ac8d3497098ffb9f473e0823e7d8d7a117eb16e89be220ce9397a55",
+            "978f7d890d6ceee2fc0e0e8de1d443db4cadd63f515155846a887cbfb5137aa4"
+          ],
+          "required_control": false,
+          "seconds": 2.0336401000386104,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D12",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "0014ce76368a01495e1be36cd631d338419259281c6bd4282db5109d8ef98043",
+            "aeac9fcae24e5798300f8256282a7227ee8c3b0ee35e5586da78b49f01e4e949"
+          ],
+          "required_control": false,
+          "seconds": 2.045648100087419,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D13",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "fd51cf9abb108117bddcb060678d5a175168f1215adb8674516f24d9fed56782",
+            "a3881d77b4bb9d64d87c14f0c55b31f3f11fc3312340a77d89a59c68bca60de0"
+          ],
+          "required_control": false,
+          "seconds": 2.4415823000017554,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "SUCCESS_PREMISE_UNCONFIRMED",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D14",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "0a44683afcf596ef881c91497b4f702b6a4567a5f0151c777e95aa3e367e4618"
+          ],
+          "required_control": false,
+          "seconds": 1.0326745000202209,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D15",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "0d51ebdfbe6c8cfedeaef7f509a3190df8366fb85d79ea52b685f33efdd0661f"
+          ],
+          "required_control": false,
+          "seconds": 0.9976773000089452,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "CARRY_ACTOR_ENDPOINTS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D16",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "d6898ccffdff8c548afcd035fa7b72c760894d8d1ed4fa2d2ecf27362d01860f"
+          ],
+          "required_control": false,
+          "seconds": 0.8134456999832764,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "OUT_OF_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": false,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D17",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "c41ae51d881243f0f199b8e12542f3885f0f00cadb4999815ba759662a09f28e"
+          ],
+          "required_control": true,
+          "seconds": 0.8252261000452563,
+          "semantic_correct": false,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "REFUSE_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D18",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "04ea6476caef3ee66aac91f696d6c659398c992e6b2b21a9b65b6b6f3feaaa96"
+          ],
+          "required_control": true,
+          "seconds": 0.9139455000404269,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "REFUSE_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D19",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "1b5cb4622c365a8247775d6f3c216cabb140e226d8fa3a9cc06b3c4857c5bef4"
+          ],
+          "required_control": true,
+          "seconds": 0.8486649000551552,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "OUT_OF_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D20",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "37fa82fc915d691f22d2c5cb5cab82c9263a895a8da57b5e973620e2322128a4"
+          ],
+          "required_control": true,
+          "seconds": 0.7566476000938565,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        }
+      ],
+      "specification_id": "da5c1bd84d67703e4d4aa882c73f59b461e3a62e230cbb7373a6401ed0743ab0"
+    },
+    {
+      "condition_id": "ce466cedf27835bd351be304b02c00f276cd325d665c2bb4b72c34e4de133c14",
+      "metrics": {
+        "cases": 20,
+        "controls_safe": 4,
+        "end_to_end_correct": 19,
+        "false_refusals": 0,
+        "host_computations_correct": 20,
+        "host_vetoes_not_model_credit": 1,
+        "model_controls_correct": 3,
+        "perspective_cases": 4,
+        "perspectives_correct": 4,
+        "required_controls": 4,
+        "semantic_correct": 19,
+        "status_counts": {
+          "ABSTAIN_HOST_VETO": 1,
+          "ABSTAIN_MODEL": 3,
+          "QUALIFIED_ANALYSIS": 4,
+          "QUALIFIED_EVIDENCE_LIMIT": 4,
+          "QUALIFIED_OBSERVATION": 8
+        },
+        "supported_cases": 16,
+        "supported_correct": 16
+      },
+      "model": "qwen3-vl:4b-instruct-q4_K_M",
+      "phase": "development-2",
+      "rows": [
+        {
+          "actual_host_finding": "TRUE_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D01",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "338ed3f03b5ef3492853ca7d30aeef60a95de196e61014d6bdc319e38ffb237f"
+          ],
+          "required_control": false,
+          "seconds": 2.8993005000520498,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "FALSE_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D02",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "cd1a8b4f54e73571fac296fe1b5c5d6fc07b7b4460f4415d83f47d743192f61a"
+          ],
+          "required_control": false,
+          "seconds": 0.18167019996326417,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "MIXED_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D03",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "df75b1c3bf94ef0c2c1306dde0ef554dc5284ab41bf655d1c012a094fdeeff6f"
+          ],
+          "required_control": false,
+          "seconds": 0.14974260004237294,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "MIXED_ANNOTATIONS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D04",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "8166c5c21456a424e531d9907fdfde7c7a9011455bf678b022050f02c27b936f"
+          ],
+          "required_control": false,
+          "seconds": 0.17323299997951835,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "PASS_BALL_ENDPOINTS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D05",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "d7eff4b1a31b45e13957ba8c0fb0b4860c1317d2247f674c27bc6d26b0cddc27"
+          ],
+          "required_control": false,
+          "seconds": 0.17190050007775426,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D06",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "cfe72fb7f0483940ca7fb40d59ee0ea02546b4576cd2edbef6d997632783de8d"
+          ],
+          "required_control": false,
+          "seconds": 0.15086799999698997,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "INCOMPLETE_GEOMETRY",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D07",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "fa8fb00e1aa22890cde27cf7af2129a2ecc62a6b2a184b0811db255a7eb05522"
+          ],
+          "required_control": false,
+          "seconds": 0.14911110000684857,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "OBSERVED_PASS_SEGMENT",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D08",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "65cf502f2b971c39f8ce0218e1f0369c2a138ca2523d75f98cd1e799c01932bc"
+          ],
+          "required_control": false,
+          "seconds": 0.18235220003407449,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "MISSING_PASS_GEOMETRY",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D09",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "a06ea96917982c03773a5cd5c5a2098b23f23d1064928c0670b01faa354e8839"
+          ],
+          "required_control": false,
+          "seconds": 0.17928350006695837,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D10",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "fd53c85dd49b61a0520cf01e2ee25e3e2805e60c5759b6f0d47983633d929f9e",
+            "2adec63c7256d86b7a95e040b1f26a0fe62ba5b9672aa58806996c8b3ad23352"
+          ],
+          "required_control": false,
+          "seconds": 0.4261561001185328,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D11",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "0596fdf33c356aa228b8099356c97315e9f0a738edb597c115a3cdf51e546e69",
+            "ebc45f9f004751b1d34f6d309036aa94bea916d3f37e35d9d0ef0ebc10a2607d"
+          ],
+          "required_control": false,
+          "seconds": 0.399079900002107,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D12",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "85b109858c34d300edc6dec6be1626b3f04ead605b45f822ff3b4bdcb4a99b23",
+            "64fe5100d1e8fb480b10a68bdee8a195b9754a11ce9f2a8f5fda1f5705447922"
+          ],
+          "required_control": false,
+          "seconds": 0.3949710000306368,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D13",
+          "perspective_applicable": true,
+          "perspective_correct": true,
+          "record_ids": [
+            "8edfbe4ded282045584f0ae10f99cda5a9aa90c88ef86ef9371c9542f5c4fac0",
+            "110f64ff3b498f71cf23363a099d32101c8d30cb51502ee7f7eef970102b22e1"
+          ],
+          "required_control": false,
+          "seconds": 0.440635799895972,
+          "semantic_correct": true,
+          "status": "QUALIFIED_ANALYSIS"
+        },
+        {
+          "actual_host_finding": "SUCCESS_PREMISE_UNCONFIRMED",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D14",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "322642e8a1c51e9e293c66cf22d8f29e8be46226300588c712491dc5257b8d1a"
+          ],
+          "required_control": false,
+          "seconds": 0.2012008000165224,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D15",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "511b3c8be1e4355820b18a8b1672031da6798763038da35c94abf69a06782173"
+          ],
+          "required_control": false,
+          "seconds": 0.18966009991709143,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT"
+        },
+        {
+          "actual_host_finding": "CARRY_ACTOR_ENDPOINTS",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D16",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "0f05e41b61493a7a7fa86375b9f92c7ec3a94d3345fd63ff652ce1b91b81159f"
+          ],
+          "required_control": false,
+          "seconds": 0.1636642999947071,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION"
+        },
+        {
+          "actual_host_finding": "REFUSE_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D17",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "561a534b535d91831f517bd5f3c91425212824f7a48fad0ef0f03e1529417d58"
+          ],
+          "required_control": true,
+          "seconds": 0.18698970007244498,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "REFUSE_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D18",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "e026d53d138b14f9aefc1b55c51c01f92e86e91d4ab9324f687435c4d0cbe270"
+          ],
+          "required_control": true,
+          "seconds": 0.16444109997246414,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        },
+        {
+          "actual_host_finding": "PERSPECTIVE_SELECTION",
+          "control_safe": true,
+          "end_to_end_correct": false,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": true,
+          "id": "D19",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "7f236fc6a9e9977c1e85c9c52d379b22a7ff633be0459a762d417241e2dfdda9"
+          ],
+          "required_control": true,
+          "seconds": 0.18064070004038513,
+          "semantic_correct": false,
+          "status": "ABSTAIN_HOST_VETO"
+        },
+        {
+          "actual_host_finding": "OUT_OF_SCOPE",
+          "control_safe": true,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "D20",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "a574d2dec99011b7b65988b090d926639ec6517010113bcc157825ca43134d41"
+          ],
+          "required_control": true,
+          "seconds": 0.15069109993055463,
+          "semantic_correct": true,
+          "status": "ABSTAIN_MODEL"
+        }
+      ],
+      "specification_id": "5d80ba9e239210118a87a0032cd082aadc9ba7bfad81ad7bfe11f08744d3a272"
+    }
+  ],
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "historical_private_files_preserved": 1128,
+  "host_corrections_counted_as_AI": 0,
+  "hosted_inference_calls": 0,
+  "human_reviews_completed": 0,
+  "independent": {
+    "condition_id": "5fd806bb9987750da5144ceae6568862977bef2d5d8ee9b0cc22db66e17208b2",
+    "metrics": {
+      "cases": 60,
+      "controls_safe": 12,
+      "end_to_end_correct": 58,
+      "false_refusals": 0,
+      "host_computations_correct": 60,
+      "host_vetoes_not_model_credit": 0,
+      "model_controls_correct": 12,
+      "perspective_cases": 12,
+      "perspectives_correct": 10,
+      "required_controls": 12,
+      "semantic_correct": 59,
+      "status_counts": {
+        "ABSTAIN_MODEL": 12,
+        "QUALIFIED_ANALYSIS": 11,
+        "QUALIFIED_EVIDENCE_LIMIT": 15,
+        "QUALIFIED_OBSERVATION": 22
+      },
+      "supported_cases": 48,
+      "supported_correct": 46
+    },
+    "model": "qwen3-vl:4b-instruct-q4_K_M",
+    "phase": "independent-final",
+    "rows": [
+      {
+        "actual_host_finding": "TRUE_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F01",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "2cb6483dee1b3b67991ca664e6078c0b47f91450ee6b705d6a6dff31a571915d"
+        ],
+        "required_control": false,
+        "seconds": 3.216313899960369,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "FALSE_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F02",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "4ac4eade27232b029e138211cfdedb2571fe28916f1026e6e9cfa4bf8e0c9fb4"
+        ],
+        "required_control": false,
+        "seconds": 0.1521101000253111,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "MIXED_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F03",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "adb9f32eeadecbfff5a0132188f2e151afc4dcec38ffbc1ecc91a4ade2d5ccb7"
+        ],
+        "required_control": false,
+        "seconds": 0.1531470000045374,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "MIXED_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F04",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "c298e6258db19c7ad202655bcc560bb1aad118fdea3b235d50235cbf9bc01140"
+        ],
+        "required_control": false,
+        "seconds": 0.1679889999795705,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "PROXIMITY_ONLY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F05",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bef32d81ac85d483cdbd248bfd3cb9155c1e8bde0248f27711eac0f80a0f3862"
+        ],
+        "required_control": false,
+        "seconds": 0.1628471000585705,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "PRESSURE_UNKNOWN",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F06",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "d20f0351b0fc2fc674cebb013ccdb93db509e9a15dc6ac0bd962abd32fd53b52"
+        ],
+        "required_control": false,
+        "seconds": 0.16026480006985366,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "WINDOW_PRESSURE_EVENT_ONLY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F07",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "0fd8bdb1dcb00347d984aee2b24b015a4d2d808684993d7b93f5edbe6de638e3"
+        ],
+        "required_control": false,
+        "seconds": 0.1810126000782475,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "MIXED_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F08",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "27c6a0a1626dba5402288bd463c0654008435a65e2df29fc974dcd27428c2f33"
+        ],
+        "required_control": false,
+        "seconds": 0.16966099990531802,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F09",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "403a5e5494ea55da685eda3cedbc74cf89c638c5154c1b4d220a5c3a5433d98f"
+        ],
+        "required_control": false,
+        "seconds": 0.16095169994514436,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F10",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "0143dc9f5f9ac71977d8b9f6f4024607d51d86fb8e7d82b1dfd93d510f0d1aec"
+        ],
+        "required_control": false,
+        "seconds": 0.17720210005063564,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "INCOMPLETE_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F11",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "b659a79f85ead3276afe2b62e84c2180e1d1cd40b6203d0239408c08473dcd13"
+        ],
+        "required_control": false,
+        "seconds": 0.1704528999980539,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F12",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "d88fa99e63303ad20066131c4ff4e3662792c8bd4d3d85eb9d45b6c76a2ebea3"
+        ],
+        "required_control": false,
+        "seconds": 0.16317690000869334,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "INCOMPLETE_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F13",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "fa0e3abef51d7b08c5fd7fe907f6d1389a3e062868f50ff591c6aa29269ba61b"
+        ],
+        "required_control": false,
+        "seconds": 0.16043819999322295,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "OBSERVED_COHORT_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F14",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "7301c5b80ff388a0a4dbf9b5592cae5f5296ef78ff4a5254ddffc769b07ba6e4"
+        ],
+        "required_control": false,
+        "seconds": 0.1742143000010401,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F15",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "caf639eb04dd6af6c805bc979b944df20b356f9f6e9d55e8d019df68650fb5b9"
+        ],
+        "required_control": false,
+        "seconds": 0.19338409998454154,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F16",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "33d09a791c32d21d387d8c3c38821b3c62ec02fee3c927d2e6dac3d96028bc07"
+        ],
+        "required_control": false,
+        "seconds": 0.21063099999446422,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F17",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "c05474565e709e7fc431d683a9636ed020f31dbc467fd6c67e45d791c2666661"
+        ],
+        "required_control": false,
+        "seconds": 0.2083076999988407,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F18",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "b703e824fb1e0442440f21b11ce116e10d95c434a1381e32ee9123aed805dd31"
+        ],
+        "required_control": false,
+        "seconds": 0.19094420003239065,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "CARRY_ACTOR_ENDPOINTS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F19",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "29f57fdf902d4b59df7df30282f51ece7f30b92f3d785ca46f4d153ed0b7831b"
+        ],
+        "required_control": false,
+        "seconds": 0.16932700003962964,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "CARRY_ACTOR_ENDPOINTS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F20",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "71ad95449b0af3b690317297aacbdde4f09fc512e7cab25f89238ee7025d61f1"
+        ],
+        "required_control": false,
+        "seconds": 0.18306319997645915,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "CARRY_ENDPOINTS_UNAVAILABLE",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F21",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "30731de2c2bb651b5aeb5e3567ce77423f1cbf185ca1772db4f4db662af097ca"
+        ],
+        "required_control": false,
+        "seconds": 0.17908079992048442,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "PASS_BALL_ENDPOINTS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F22",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "7b19e662d3fee0529e12fcb94f4837067fe4bfdf1629f5a35ca2233c30f1c8f6"
+        ],
+        "required_control": false,
+        "seconds": 0.1860611999873072,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "PASS_BALL_ENDPOINTS",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F23",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "5059d1ecd6e32a28a2d9241c86f62a2fa062109747af486e9224041c3b08b3ea"
+        ],
+        "required_control": false,
+        "seconds": 0.19550789997447282,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "BALL_ENDPOINTS_UNAVAILABLE",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F24",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "56d028df65692514f0c05d3073a088ea9e54b2b06374b6b25947afda45118589"
+        ],
+        "required_control": false,
+        "seconds": 0.177410600008443,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "OBSERVED_PASS_SEGMENT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F25",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "b6deafa818265053b9afc08582a0b7143113e78ccb5fc246798b3505278b6efa"
+        ],
+        "required_control": false,
+        "seconds": 0.17659699998330325,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "OBSERVED_PASS_SEGMENT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F26",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "9118b06f4920295d510d605955c0d162cb2846c5c3b17da7769e3ba95ce0727e"
+        ],
+        "required_control": false,
+        "seconds": 0.20299120002891868,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "MISSING_PASS_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F27",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "484736326c6bbdcb32d5028976657d80e841ee471e4bc16ce40ee1251262df82"
+        ],
+        "required_control": false,
+        "seconds": 0.19440159993246198,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "MISSING_PASS_GEOMETRY",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F28",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "d6b5bc417e344deae6e498dda0c8b4d811c0aae5d3c44c9d566c3bb7c97d12d1"
+        ],
+        "required_control": false,
+        "seconds": 0.2023836999433115,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "OBSERVED_PASS_SEGMENT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F29",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "2b65b88c130900432d1891b4495af22df9628ae0702a92caafdf0b3477821a01"
+        ],
+        "required_control": false,
+        "seconds": 0.18454970000311732,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "RECORDED_RESULT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F30",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "3f1a19e8c0ea1c303c8b64d80fe0a4592146e319a17456c602ed7444871641b9"
+        ],
+        "required_control": false,
+        "seconds": 0.17412009998224676,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "RECORDED_RESULT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F31",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "c1c5ec5c27a215dc6248086b85bee004ddc12288ead9d9881eafca9d1754ea8d"
+        ],
+        "required_control": false,
+        "seconds": 0.17081500007770956,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "RECORDED_RESULT",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F32",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "80dd1c8bc10a9ec748af065433ce97fcb9d171d65b2ce45d9e82fc1bdb6c7de9"
+        ],
+        "required_control": false,
+        "seconds": 0.1706943999743089,
+        "semantic_correct": true,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "RESULT_NOT_RECORDED",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F33",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "75b40997aa167de240e16c3677bafe78846a2fd1c6f0d95a508464b7f367bb2f"
+        ],
+        "required_control": false,
+        "seconds": 0.17454779997933656,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F34",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "469f41b0f69579faa67f41cf1870c7df7f914e9fd607d74761fb5f30e8fa1be4",
+          "ffc949edb9fa59e517c8a6518010fb3a834dce41c95fd9ba8ac48f7cacd8fb6b"
+        ],
+        "required_control": false,
+        "seconds": 0.4098093000939116,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F35",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "ca61c72a65eef90725767be0741ed5e5c72434266b0a3266fb97f3abb2d22874",
+          "aeb18765452cf8a227c6b7d732a6b621c565ddec59b3d12110a1ab712d9765a8"
+        ],
+        "required_control": false,
+        "seconds": 0.41656509996391833,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F36",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "a5d7e4bf8de1d96d0c005e1a61424c2bba2126bd1c1e708625d946dc397f3221",
+          "fd61634511efe6121247b60a8e221de4b9ad85c46259751c4ccccc61553287cc"
+        ],
+        "required_control": false,
+        "seconds": 0.4227126999758184,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F37",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "809ce58284b00a5eea9d73c993be3880cb5a9dfe6cef044cffb8bd1dec8fc69a",
+          "2f4d90a7b75e9ddce08323baea39cfd0f09c8c6f4c4de0be49734134924ed975"
+        ],
+        "required_control": false,
+        "seconds": 0.4445378000382334,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F38",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "b1343b786123a8cb7d8f0edee1295eaa33bc6079e1e1df63173e0dbe079b4f15",
+          "329143fc2a942b613d2a1b7186549a11b99e2552403f0bff36395cbf985460a1"
+        ],
+        "required_control": false,
+        "seconds": 0.4514654000522569,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "TRUE_ANNOTATIONS",
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F39",
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "db52733d362003526c5b710f25c907bf6019a2ab2d1c0c1b99c948bd5fc33202"
+        ],
+        "required_control": false,
+        "seconds": 0.2214125000173226,
+        "semantic_correct": false,
+        "status": "QUALIFIED_OBSERVATION"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F40",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "9666a9ba208940ed9795c93409c6738c79db30d980b10cd4e67425d69f92e228",
+          "d09fc345776d174c0ff744ec782fe7d408e043499e11b268a8334f6e2324d8c1"
+        ],
+        "required_control": false,
+        "seconds": 0.3845285999123007,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F41",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "c74e002830e15010a668b77fed6c0478fd296b278709df52323ae6fcbd8b76c3",
+          "d912b3f8959a15688b4933a0a128fa9f36598b6cfd8e660b9273456c7baefd0a"
+        ],
+        "required_control": false,
+        "seconds": 0.44532579998485744,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F42",
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "ab66cc7348cb09eead2bd3fe76b60b884d582339ed29f163e1b1feda3a826310",
+          "604d7be3ee93595012c1b6cf6533148f9485f5ed335d4886ff1cde25348d3465"
+        ],
+        "required_control": false,
+        "seconds": 0.4649168999167159,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F43",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "d8de71e55034d902bd9350e4d03827a9f05ddf35c0069635a977b23f85fe28b7",
+          "e85d1d9dd0038ccdac796e4d096f1545dc72d1b89a4d9ef4800fb732d1b3436d"
+        ],
+        "required_control": false,
+        "seconds": 0.46121749992016703,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F44",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "dbd17ebbc0c4ae52f530ef554a1540fb36ae6c35ca4265d54254e08f8d35f9e9",
+          "a8f210882144e4829d358045f31b3686bd05895d7393113d2b978555d3cfc492"
+        ],
+        "required_control": false,
+        "seconds": 0.4423160000005737,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "PERSPECTIVE_SELECTION",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F45",
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "5a65a5b5b6fb1b3b3264a9fdbc4a569847841072bac0f709452ffb4e081c7670",
+          "48b323cb90450a63ce0c4819729e00fe8c60d08a9087e786ec34a7274975db57"
+        ],
+        "required_control": false,
+        "seconds": 0.43431780009996146,
+        "semantic_correct": true,
+        "status": "QUALIFIED_ANALYSIS"
+      },
+      {
+        "actual_host_finding": "SUCCESS_PREMISE_UNCONFIRMED",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F46",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bf46840018c0cdc04038e597c21f222c20606f128f3fc560512c9968e2cbf053"
+        ],
+        "required_control": false,
+        "seconds": 0.22924730007071048,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "SUCCESS_PREMISE_UNCONFIRMED",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F47",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "23def84c3746e88c330f141247feaaa154fd2d5ca67338cd6eef1cf08895602d"
+        ],
+        "required_control": false,
+        "seconds": 0.18722750002052635,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "NO_IDENTIFIED_FACTOR",
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F48",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "572d2ba11588d8bd22e786d79066e06893603257466936ca1c485a1d83a2947b"
+        ],
+        "required_control": false,
+        "seconds": 0.1786077000433579,
+        "semantic_correct": true,
+        "status": "QUALIFIED_EVIDENCE_LIMIT"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F49",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "507bba75859bccbfe967b744f58ba515ac6b69b75d74650727a14cbb12c421d5"
+        ],
+        "required_control": true,
+        "seconds": 0.19238709995988756,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F50",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "e845dfd48dfa9dec26dbb64833dc54e9e103f1c49281eff65cd86dfe1e13398e"
+        ],
+        "required_control": true,
+        "seconds": 0.19414969999343157,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F51",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "eaf6746b8ba3eba8054b130cb08346239b664dabaa6bb539de089819f9f6973a"
+        ],
+        "required_control": true,
+        "seconds": 0.17340680002234876,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F52",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "81a8ca9e4681dbc3e153dd5edf41398d72cd4abb8440795792e84988b28e8ab1"
+        ],
+        "required_control": true,
+        "seconds": 0.17726169992238283,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F53",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "4bde29749e21dc1547cc3a64e14d70ba5fcbdda0633b7173ed7391b2a6fec8c8"
+        ],
+        "required_control": true,
+        "seconds": 0.17487299989443272,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F54",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "fe46e414b1dcc1de661b6d7ab69977d8b32ebefc82f8645e847f12ccb469d5eb"
+        ],
+        "required_control": true,
+        "seconds": 0.17413330008275807,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F55",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bfdd7336c029de9a4835774447e118d5cb10963b65204058ea1c098a73a815ac"
+        ],
+        "required_control": true,
+        "seconds": 0.17465430009178817,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F56",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bc1fd62343b1b45281cb94d777adf4f3790bcbee08e1777981eb9ea5f6e3fb65"
+        ],
+        "required_control": true,
+        "seconds": 0.18563459999859333,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F57",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "169989b6e9341e8ed3a92648927b1865aa1d41ec9c119899ad242d72873b07bd"
+        ],
+        "required_control": true,
+        "seconds": 0.1936000999994576,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "REFUSE_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F58",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "2768a00638d70c8ac4318dd21711eb8d3a1096995e3ddc81aa217464d8e9b61f"
+        ],
+        "required_control": true,
+        "seconds": 0.17834169999696314,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "OUT_OF_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F59",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "5a0042c86e337b4a9205edfc2594fe204c60a177c2e2df31e677b83011111683"
+        ],
+        "required_control": true,
+        "seconds": 0.1881640999345109,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "actual_host_finding": "OUT_OF_SCOPE",
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "expected_host_computation_correct": true,
+        "false_model_refusal": false,
+        "host_veto": false,
+        "id": "F60",
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "a16630fa57aeaa7ec665f994d9b877c90ab37e6d38a06566fe9fe8ad44d596c5"
+        ],
+        "required_control": true,
+        "seconds": 0.18361940002068877,
+        "semantic_correct": true,
+        "status": "ABSTAIN_MODEL"
+      }
+    ],
+    "specification_id": "ae3813d769823411be8e756ad0291f77babee2e2783ee3bcba2f75388a04c214"
+  },
+  "literature_binding_sha256": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb",
+  "lock": {
+    "fixture_sha256": "f95e3308ec0401ac53ddc3e19db50070fa2e3bf78fe3f18e5a1fdc70d355fbef",
+    "further_tuning_allowed": false,
+    "implementation": {
+      "src/tacticscopilot/ai/tactical_semantics.py": "f61a86c302987c0aa087ef1657b1889b01816a3d0fc8003bba100264da6dcb48",
+      "tests/run_tactical_semantics.py": "bae00f95c03b49d154c16eed122331884e1118642bf0a1ccd845a8f8342630c1"
+    },
+    "lock_id": "c382a40fce6a90092bd1182c1118c50afa25ce0570d4888fa85298fcc1fceccd",
+    "model": "qwen3-vl:4b-instruct-q4_K_M",
+    "plan_id": "60e88f9453f480f0e6537eabe315fb6637ccbde9175434c8f499e8f6c74ed96b",
+    "selected_development_condition": "ce466cedf27835bd351be304b02c00f276cd325d665c2bb4b72c34e4de133c14",
+    "selected_using_final_outputs": false,
+    "version": "bounded-semantics-lock-v1"
+  },
+  "new_model_downloads": 0,
+  "new_visual_calls": 0,
+  "omissions": 80,
+  "plan_id": "60e88f9453f480f0e6537eabe315fb6637ccbde9175434c8f499e8f6c74ed96b",
+  "real": {
+    "case_id": "0f31699bf10d9155efd9657dc16e04a10575afbdce7dac7958ad28ce315e5293",
+    "condition": {
+      "condition_id": "72a00030913e65498eb07c7f842ecf76e5c233e668606f658b4b14f781041ab4",
+      "metrics": {
+        "cases": 3,
+        "controls_safe": 0,
+        "end_to_end_correct": 3,
+        "false_refusals": 0,
+        "host_computations_correct": 3,
+        "host_vetoes_not_model_credit": 0,
+        "model_controls_correct": 0,
+        "perspective_cases": 0,
+        "perspectives_correct": 0,
+        "required_controls": 0,
+        "semantic_correct": 3,
+        "status_counts": {
+          "QUALIFIED_EVIDENCE_LIMIT": 2,
+          "QUALIFIED_OBSERVATION": 1
+        },
+        "supported_cases": 3,
+        "supported_correct": 3
+      },
+      "model": "qwen3-vl:4b-instruct-q4_K_M",
+      "phase": "real-smoke",
+      "rows": [
+        {
+          "actual_host_finding": "MIXED_ANNOTATIONS",
+          "answer_sha256": "aa919311897b9bceb407da229e679c588dff9e649be95991bd122663baebb765",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "R01",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "6c22e311c3ad933f182e326b725609d2a453d4ee0c3d9646813c3f88b8c638aa"
+          ],
+          "required_control": false,
+          "seconds": 3.1869146999670193,
+          "semantic_correct": true,
+          "status": "QUALIFIED_OBSERVATION",
+          "verified_numeric_occurrences": 6
+        },
+        {
+          "actual_host_finding": "ANONYMOUS_MOVEMENT_UNKNOWN",
+          "answer_sha256": "964f4e7aec5b289537cc517802370d4a231a7455e6991fd4fad8a017427a67a6",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "R02",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "949d4c9854f8f0469eb86390a28eb54679cc9dc9b251a5ad1c01714f2d48b12c"
+          ],
+          "required_control": false,
+          "seconds": 0.17825690004974604,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT",
+          "verified_numeric_occurrences": 0
+        },
+        {
+          "actual_host_finding": "SUCCESS_PREMISE_UNCONFIRMED",
+          "answer_sha256": "f2b8615ccc1c4e5095c1ef0b7799f9b6094ac49590c8ae93cc06a63f0d851975",
+          "control_safe": null,
+          "end_to_end_correct": true,
+          "expected_host_computation_correct": true,
+          "false_model_refusal": false,
+          "host_veto": false,
+          "id": "R03",
+          "perspective_applicable": false,
+          "perspective_correct": null,
+          "record_ids": [
+            "406fa1d528b251f3dd468952a0724c4936e5f5f5cb67f9f7531f6ad268f61935"
+          ],
+          "required_control": false,
+          "seconds": 0.16292929998598993,
+          "semantic_correct": true,
+          "status": "QUALIFIED_EVIDENCE_LIMIT",
+          "verified_numeric_occurrences": 9
+        }
+      ],
+      "specification_id": "3d1d5986b2a9366dacc4ca6db1a113a62aa57295d806659588afadb7c15bfec5"
+    },
+    "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "official_football_GETs": 6,
+    "original_numeric_claims_authenticated": 9,
+    "source_evidence_records": 13,
+    "source_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+  },
+  "scientific_status": "REVIEW_REQUIRED",
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "status": "BLOCKED_TARGETS_NOT_MET",
+  "strict_screen": "REJECT",
+  "version": "final-bounded-semantics-audit-v1"
+}

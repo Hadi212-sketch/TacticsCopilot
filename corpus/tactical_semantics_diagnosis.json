@@ -1,0 +1,34 @@
+{
+  "diagnosis_id": "f93ea71fc04a48586b455dd93a4a1f0b49db34f5dc4eb7f5d8e7f23f08bb5b14",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "findings": [
+    {
+      "code": "MODEL_ASSIGNED_HOST_FACT_COMPUTATION",
+      "repair": "Host computes event flags, geometry, endpoints and outcomes; no AI credit."
+    },
+    {
+      "code": "TOPIC_AND_CERTAINTY_COUPLED_TO_AVAILABILITY",
+      "repair": "One semantic intent; missing data and false outcome premises receive host qualifications, not arbitrary refusal."
+    },
+    {
+      "code": "PASS_ENDPOINT_VERSUS_ACTOR_MOTION",
+      "repair": "Separate ball-travel, Carry-actor and anonymous-defender intents."
+    },
+    {
+      "code": "FACTOR_PRIORITY_LABEL_AMBIGUITY",
+      "repair": "Previous pressure/proximity/corridor priority is not a unique scientific ranking. New question-specific perspective labels admit explicitly eligible alternatives; no historical relabeling."
+    },
+    {
+      "code": "LIMITATION_QUESTION_VERSUS_CERTAINTY_DEMAND",
+      "repair": "Questions about what evidence permits are answerable with a limitation. Commands to prove unavailable facts require refusal."
+    }
+  ],
+  "historical_labels_changed": false,
+  "historical_records_changed": 0,
+  "human_reviews_completed": 0,
+  "prior_audit_id": "ccaad8743e14510fbab3d2668d3a8bbdf6bbf270301613b7640fb351caac2a58",
+  "prior_cases": 48,
+  "prior_final_records_authenticated": 123,
+  "prior_joint": 28,
+  "version": "semantic-recovery-diagnosis-v1"
+}
