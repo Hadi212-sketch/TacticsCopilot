@@ -1,0 +1,95 @@
+{
+  "benchmark": "NOT_ASSESSED",
+  "case_id": "0f31699bf10d9155efd9657dc16e04a10575afbdce7dac7958ad28ce315e5293",
+  "claim_mapping": "RESULT_ANNOTATIONS_ONLY; SHAPE_COUNT_AND_HULL_PER_EVENT",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "hidden_challenge_accessed": false,
+  "human_reviews_completed": 0,
+  "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+  "known_private_files_preserved": 1396,
+  "module_sha256": "e684d0a0f9343b9c84dc5f2bca6f3a6c507690f61c93ee1c301a0feafc86fcf8",
+  "new_inference_calls": 0,
+  "official_football_GETs": 6,
+  "omissions": 80,
+  "original_numeric_claims": 9,
+  "source_chunk_counts": {
+    "casal2016-defensive-performance": 19,
+    "fassmeyer2021-situation-labeling": 25,
+    "martens2021-space-control": 20,
+    "welch2021-collective-states": 23
+  },
+  "status": "PASS_ENGINEERING_SOURCE_CHECKS",
+  "strict_screen": "REJECT",
+  "subset_checks": [
+    {
+      "answer_sha256": "94daabe03492c7333c286b0390484bde0ecefd12a052ad605449b6988d01bd12",
+      "event_uuids": [
+        "86b138d7-361c-410b-ad0d-306fad7bc674"
+      ],
+      "numeric_occurrences": 2,
+      "panels": [
+        "T0"
+      ]
+    },
+    {
+      "answer_sha256": "af98baab4a1b54948ca92e5b8721e26399efd9dc49292b4d57d3cd76dce73f64",
+      "event_uuids": [
+        "09269ba8-f8f6-4e75-ab3b-425025260e7f"
+      ],
+      "numeric_occurrences": 2,
+      "panels": [
+        "T1"
+      ]
+    },
+    {
+      "answer_sha256": "11292d27a7a53160fb2d0ca4405f335708d28ee99984b4b8eb8d69b68f9d16aa",
+      "event_uuids": [
+        "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+      ],
+      "numeric_occurrences": 2,
+      "panels": [
+        "T2"
+      ]
+    },
+    {
+      "answer_sha256": "23beaba44f4c92b92f89e2f144382ed1821192717d0ce05bd0d0a4f1e2cd37ae",
+      "event_uuids": [
+        "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "09269ba8-f8f6-4e75-ab3b-425025260e7f"
+      ],
+      "numeric_occurrences": 4,
+      "panels": [
+        "T0",
+        "T1"
+      ]
+    },
+    {
+      "answer_sha256": "92c8916dddc64c28ed79b5ec209d39b1fbf5f3e90ffa7479280f14c0d1854d92",
+      "event_uuids": [
+        "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+      ],
+      "numeric_occurrences": 4,
+      "panels": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "answer_sha256": "366cfd99d3f1b46c0ea3348e922158dfd46cc48a96b2183c63c329d691cc13eb",
+      "event_uuids": [
+        "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+      ],
+      "numeric_occurrences": 6,
+      "panels": [
+        "T0",
+        "T1",
+        "T2"
+      ]
+    }
+  ],
+  "verification_id": "d09d9ee634fe657df646a8d22a3930938086ec89fba81434e1bc5a609f0de16d",
+  "version": "evidence-binding-phase-a-v1"
+}

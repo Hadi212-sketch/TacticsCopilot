@@ -1,0 +1,19 @@
+{
+  "audit_id": "72d0684a0bda251519f131fa7119ad058a9ca7a91370069a3cb80ee52ec585b9",
+  "executed_binding_sha256": "15d7b431bb941b54706e78cbf71359042a8d3eeefa169d152d77261c9180dc11",
+  "executed_model_and_runner_unchanged": true,
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "frozen_predictions_and_scores_unchanged": true,
+  "hidden_challenge_accessed": false,
+  "human_reviews_completed": 0,
+  "known_private_files_preserved": 1396,
+  "model_attempts_authenticated": 51,
+  "new_inference_calls": 0,
+  "release_binding_sha256": "e684d0a0f9343b9c84dc5f2bca6f3a6c507690f61c93ee1c301a0feafc86fcf8",
+  "release_source_verification_id": "d09d9ee634fe657df646a8d22a3930938086ec89fba81434e1bc5a609f0de16d",
+  "released_host_version": "event-scoped-evidence-v2.1",
+  "replayer_sha256": "87305e0a3c9d6dcc8baeeceef14aa7d00fde6a8c61b27076a3e953ab302e1071",
+  "status": "PASS_EXECUTED_AUTHENTICITY_AND_RELEASE_HOST_COMPATIBILITY",
+  "verification_id": "78df9910f06a226759f77c28c137ed804e32b454f8cfe1b65456b2f6ecfc5999",
+  "version": "executed-versus-release-binding-verification-v1"
+}
