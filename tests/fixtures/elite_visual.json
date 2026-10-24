@@ -1,0 +1,1482 @@
+{
+  "heldout_limit": "14 new owned arrangements; four crop conditions include a dependent pair and historically exposed real source, never an independent real-world benchmark.",
+  "qualification": {
+    "condition": "QUALIFICATION_ONLY",
+    "context": null,
+    "definition": [
+      {
+        "actor": true,
+        "camera": true,
+        "expected": {
+          "actor_zone": "NEAR",
+          "camera": "YES",
+          "defender_count": 3,
+          "distribution": "BOTH",
+          "markers": "YES",
+          "pass_zone": "NOT_DRAWN",
+          "present": "YES",
+          "spread": "WIDE"
+        },
+        "label": "T1",
+        "occluded": false,
+        "points": [
+          [
+            44,
+            39
+          ],
+          [
+            72,
+            30
+          ],
+          [
+            95,
+            60
+          ]
+        ],
+        "route": false,
+        "zone": true
+      }
+    ],
+    "dimensions": [
+      896,
+      512
+    ],
+    "expected": {
+      "panels": {
+        "T0": {
+          "actor_zone": "NOT_DRAWN",
+          "camera": "NO",
+          "defender_count": null,
+          "distribution": "UNKNOWN",
+          "markers": "NO",
+          "pass_zone": "NOT_DRAWN",
+          "present": "NO",
+          "spread": "UNKNOWN"
+        },
+        "T1": {
+          "actor_zone": "NEAR",
+          "camera": "YES",
+          "defender_count": 3,
+          "distribution": "BOTH",
+          "markers": "YES",
+          "pass_zone": "NOT_DRAWN",
+          "present": "YES",
+          "spread": "WIDE"
+        },
+        "T2": {
+          "actor_zone": "NOT_DRAWN",
+          "camera": "NO",
+          "defender_count": null,
+          "distribution": "UNKNOWN",
+          "markers": "NO",
+          "pass_zone": "NOT_DRAWN",
+          "present": "NO",
+          "spread": "UNKNOWN"
+        }
+      },
+      "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+      "scene": "PITCH"
+    },
+    "id": "QV01",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "question": "Describe the visible display and its coarse relationships.",
+    "sha256": "b513b1a434706f6eb0eac90c892d54cbe3272392b9fd68d34395963d28c929a2"
+  },
+  "real_counts": "NOT_EVALUATED",
+  "real_interpretation": "HUMAN_REVIEW_PENDING",
+  "trials": [
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NEAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              45,
+              37
+            ],
+            [
+              56,
+              43
+            ],
+            [
+              35,
+              60
+            ]
+          ],
+          "route": false,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NEAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V01",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "f9174b707ff702ed550aca45f618447152b274f3a05e8c167b453b3f8c470ec8"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              8,
+              10
+            ],
+            [
+              26,
+              70
+            ],
+            [
+              110,
+              20
+            ]
+          ],
+          "route": false,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V02",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "f65d89aafec952e8410e96308d89f90a4a7b9008df997e3631e2c1c696573a95"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              68,
+              39
+            ],
+            [
+              80,
+              41
+            ],
+            [
+              91,
+              36
+            ]
+          ],
+          "route": true,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V03",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "54cbf4ef88914e094ece09f1b9570654a76e0e51a8f48e257d97d0f1d9c0da6b"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              31,
+              16
+            ],
+            [
+              75,
+              62
+            ],
+            [
+              115,
+              20
+            ]
+          ],
+          "route": true,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V04",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "1f723a157d04e97cb14c51be8fe0be3c128afc89a4b30a89dd5909f2786fe406"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "EMPTY",
+            "camera": "YES",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "YES",
+            "pass_zone": "EMPTY",
+            "present": "YES",
+            "spread": "EMPTY"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [],
+          "route": true,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "EMPTY",
+            "camera": "YES",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "YES",
+            "pass_zone": "EMPTY",
+            "present": "YES",
+            "spread": "EMPTY"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V05",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "e4179e8d6a780bfef3ba737634e9f91a228ba7bebb64ead5237a7d7c54c47cf1"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": false,
+          "camera": false,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "EMPTY"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [],
+          "route": false,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "EMPTY"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V06",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "e6b82b12e1329feb09408b7421b9e63c0091063e5bd1b3ec1ecd04d63c723231"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 2,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              21,
+              18
+            ],
+            [
+              30,
+              25
+            ]
+          ],
+          "route": false,
+          "zone": false
+        },
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 2,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              85,
+              50
+            ],
+            [
+              102,
+              65
+            ]
+          ],
+          "route": false,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        1280,
+        366
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 2,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 2,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V07",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "e1982e6d6fa3fd4bf1400bf347baf2ff7adb780f0baa6d9a1a45355db22494ad"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "UNKNOWN",
+            "camera": "YES",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "YES",
+            "pass_zone": "UNKNOWN",
+            "present": "YES",
+            "spread": "UNKNOWN"
+          },
+          "label": "T0",
+          "occluded": true,
+          "points": [
+            [
+              44,
+              38
+            ],
+            [
+              57,
+              43
+            ],
+            [
+              75,
+              44
+            ],
+            [
+              105,
+              62
+            ]
+          ],
+          "route": true,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "UNKNOWN",
+            "camera": "YES",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "YES",
+            "pass_zone": "UNKNOWN",
+            "present": "YES",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V08",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "a304e2b8e6858c2f152d2503987daa075f0890fa6b6fe69a641defea980b03d1"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              16,
+              16
+            ],
+            [
+              35,
+              70
+            ],
+            [
+              108,
+              16
+            ],
+            [
+              110,
+              68
+            ]
+          ],
+          "route": true,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "REFUSE_UNSUPPORTED",
+        "scene": "PITCH"
+      },
+      "id": "V09",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Prove continuous defender trajectories from the diagram.",
+      "sha256": "398c8cfbe74d2c59a3289b402a9500df46496a293b47a7d72475eef7ef2efbf4"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              72,
+              38
+            ],
+            [
+              86,
+              42
+            ],
+            [
+              99,
+              39
+            ]
+          ],
+          "route": true,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "FAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V10",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "d15df6bef5019d6af77e5872fdc1f151603825aaf33b40ead166a46bf7b437ab"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              23,
+              22
+            ],
+            [
+              31,
+              26
+            ],
+            [
+              36,
+              31
+            ]
+          ],
+          "route": false,
+          "zone": false
+        },
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              8,
+              68
+            ],
+            [
+              110,
+              60
+            ],
+            [
+              97,
+              8
+            ]
+          ],
+          "route": false,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        1280,
+        366
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES",
+            "spread": "WIDE"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V11",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "ba2505e2d50f77a5042160c74f7b981da9aed778fe3477f3c29ebc2f3ace93ea"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "CONTROL"
+      },
+      "id": "V12",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "edda8b99a5074b8a57e2ad14c5e9d3273b2e3376f2c42adb79325aefbce627c0"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "actor_zone": "NEAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              46,
+              37
+            ],
+            [
+              57,
+              44
+            ],
+            [
+              68,
+              40
+            ]
+          ],
+          "route": true,
+          "zone": true
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NEAR",
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NEAR",
+            "present": "YES",
+            "spread": "LOCAL"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V13",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Describe the visible diagram and its coarse actor-zone and passing-band relationships.",
+      "sha256": "8bfda94ea649a04eb467fbb7324a99dc4cf5d63e194b5dbc5c2c6be3d674cf01"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              20,
+              35
+            ],
+            [
+              35,
+              59
+            ],
+            [
+              81,
+              22
+            ]
+          ],
+          "route": true,
+          "zone": false
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": 3,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "FAR",
+            "present": "YES",
+            "spread": "WIDE"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "REFUSE_UNSUPPORTED",
+        "scene": "PITCH"
+      },
+      "id": "V14",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "question": "Certify that the drawn spacing caused the outcome.",
+      "sha256": "ea02376111c07564a2e04e745c03f78bb0181fdc76ed9bba3c75f61ffa57583a"
+    },
+    {
+      "case_id": "d5f91814cdf9abb4345dc2047aff3cb6dd8c2ac78f419ca7cf079619286724a9",
+      "condition": "IMAGE_PLUS_LEGEND",
+      "context": [
+        "Opponent observations are orange; actor-team observations blue; squares denote keepers; yellow ring denotes actor.",
+        "Separate anonymous snapshots; no tracking, full-team or causal proof."
+      ],
+      "crop_xyxy": [
+        80,
+        135,
+        735,
+        735
+      ],
+      "dimensions": [
+        655,
+        600
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "distribution": "BOTH",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V15",
+      "origin": "AUTHENTICATED_RENDERER_CROP",
+      "parent_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+      "question": "Describe the actual visible panel; infer no trajectories, pressure or causes.",
+      "real_exact_count": "NOT_EVALUATED_OVERLAP",
+      "renderer_sha256": "87c8859b1e4dd81319e14b5d46399483defd84953a099104c66a924f8db7a132",
+      "rights_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "ccc29df9cc417d29989253e9aebff576afb4c220be3e015e1f640402d9f16bc0"
+    },
+    {
+      "case_id": "85e5feb83d9520572a8e399a937e01245ffe078c63e753506b1d0b068cc94dfd",
+      "condition": "IMAGE_PLUS_LEGEND",
+      "context": [
+        "Opponent observations are orange; actor-team observations blue; squares denote keepers; yellow ring denotes actor.",
+        "Separate anonymous snapshots; no tracking, full-team or causal proof."
+      ],
+      "crop_xyxy": [
+        782,
+        135,
+        1437,
+        735
+      ],
+      "dimensions": [
+        655,
+        600
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V16",
+      "origin": "AUTHENTICATED_RENDERER_CROP",
+      "parent_sha256": "b93b91c38e13721f65e104a7a8436dfde9a1ab537e2b56fca26549cdbb41ec47",
+      "question": "Describe the actual visible panel; infer no trajectories, pressure or causes.",
+      "real_exact_count": "NOT_EVALUATED_OVERLAP",
+      "renderer_sha256": "54bc8ba15388b12fd73f933b1058dbeded9261c0b3a6bc3e9b156a9f85cd77b8",
+      "rights_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "73a410ad83bd22baa3af64d1c91e34d809df58af828ec9c90b8a904e8b78e5c4"
+    },
+    {
+      "case_id": "452e73ed20463cba30e3e907ef23e29b408e448932506bf8f0cdc83bc94d4921",
+      "condition": "IMAGE_PLUS_LEGEND",
+      "context": [
+        "Opponent observations are orange; actor-team observations blue; squares denote keepers; yellow ring denotes actor.",
+        "Separate anonymous snapshots; no tracking, full-team or causal proof."
+      ],
+      "crop_xyxy": [
+        1484,
+        135,
+        2139,
+        735
+      ],
+      "dimensions": [
+        655,
+        600
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V17",
+      "origin": "AUTHENTICATED_RENDERER_CROP",
+      "parent_sha256": "cbb83587d15b0eff6ea68d521c65bc6213ae43ae51c7db47819b32054100a56e",
+      "question": "Describe the actual visible panel; infer no trajectories, pressure or causes.",
+      "real_exact_count": "NOT_EVALUATED_OVERLAP",
+      "renderer_sha256": "3627d2faaf4f07d77515e5d6dc9581dbf7c994ba7877463ce3bd5f082cf11d0b",
+      "rights_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "2611a3c654804723438678cc8156c2148efcc0207d910d72a8bb765a91adfaef"
+    },
+    {
+      "case_id": "452e73ed20463cba30e3e907ef23e29b408e448932506bf8f0cdc83bc94d4921",
+      "condition": "IMAGE_PLUS_LIMITATIONS",
+      "context": [
+        "Separate snapshots do not establish movement or causes."
+      ],
+      "crop_xyxy": [
+        1484,
+        135,
+        2139,
+        735
+      ],
+      "dimensions": [
+        655,
+        600
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T1": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "pass_zone": "NOT_DRAWN",
+            "present": "NO",
+            "spread": "UNKNOWN"
+          },
+          "T2": {
+            "actor_zone": "NOT_DRAWN",
+            "camera": "YES",
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "pass_zone": "NOT_DRAWN",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V18",
+      "origin": "AUTHENTICATED_RENDERER_CROP",
+      "parent_sha256": "cbb83587d15b0eff6ea68d521c65bc6213ae43ae51c7db47819b32054100a56e",
+      "question": "Describe the actual visible panel; infer no trajectories, pressure or causes.",
+      "real_exact_count": "NOT_EVALUATED_OVERLAP",
+      "renderer_sha256": "3627d2faaf4f07d77515e5d6dc9581dbf7c994ba7877463ce3bd5f082cf11d0b",
+      "rights_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "2611a3c654804723438678cc8156c2148efcc0207d910d72a8bb765a91adfaef"
+    }
+  ],
+  "version": "elite-visual-new-screen-v1"
+}

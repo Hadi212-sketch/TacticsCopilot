@@ -1,0 +1,26 @@
+{
+  "bindings": {
+    "tests/audit_elite_tournament.py": {
+      "ast_sha256": "2137071aa57e273ebaa2f7bf44a115bc21a5e02e1332d4a8ce59297e195f91f6",
+      "change": "LF normalization and blank-line trailing whitespace only",
+      "executed_sha256": "9f5c033744e931a5b91ebe7504db040a7eedca192431781cf0faff01e6e0e8fa",
+      "release_sha256": "dc9e1015b77ee62b6f6263614bf02ce69a93756656758261455d09f79f450d26"
+    },
+    "tests/author_elite_text.py": {
+      "ast_sha256": "9223fd13e9b1eeabbda457f988d631a1a07cf6f89f7e7d66b2ca692cfd46a5ee",
+      "change": "LF normalization and blank-line trailing whitespace only",
+      "executed_sha256": "78b1dbbf751adca4996d5cea09af6a3c9cf5f0e47903641829d51cfccd3b2626",
+      "release_sha256": "09bb05c4f540129432206455f603887d8c2098e3a81469b9d6ec4d34c58cc666"
+    },
+    "tests/test_elite_tournament.py": {
+      "ast_sha256": "7434d34809af2a779ec2eccd9fbc5fa8442974f4ff1fdd41a70489e60c09438f",
+      "change": "LF normalization and blank-line trailing whitespace only",
+      "executed_sha256": "4c1d619cf52dcecbebbc448e7444c8b67c0a240539434652a4c932f1a836fdc2",
+      "release_sha256": "b721d02507072e625a383e9aea372e85c72624bd65ab30ac2957a049558e55f2"
+    }
+  },
+  "inference_after_correction": 0,
+  "interpretation": "Executed snapshots retain original bytes; release copies have identical Python ASTs but explicitly different physical fingerprints.",
+  "provenance_id": "b67bf7eac95853e92be35398a28f781958390ad141c8956da6f003b0026238a6",
+  "version": "elite-source-release-bindings-v1"
+}

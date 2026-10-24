@@ -1,0 +1,171 @@
+{
+  "architecture": "Explicit authenticated user-selected scope; model intent and eligible perspective; unchanged R3 facts and original numerical verifier; separate private visual/semantic drafts.",
+  "baseline": "d9f3f0d49ad517addbb7ebbf56023c9a9c7a26b1",
+  "benchmark": "NOT_ASSESSED",
+  "best_observed_text": {
+    "bytes": 6190972820,
+    "config_sha256": "0392486d6b5d62748f069599bfce3727b9e5c9ccb7145214f68f8c1627da5f5a",
+    "family": "qwen3vl",
+    "id": "C",
+    "layers": [
+      {
+        "bytes": 206,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "0392486d6b5d62748f069599bfce3727b9e5c9ccb7145214f68f8c1627da5f5a"
+      },
+      {
+        "bytes": 5028391424,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097"
+      },
+      {
+        "bytes": 1162568672,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "9a42417378dd18094b163f529239c42636ef487932f220d8763ab923e6a8a3cb"
+      },
+      {
+        "bytes": 11355,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      {
+        "bytes": 42,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+      },
+      {
+        "bytes": 1121,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "9cf69da2b16d097f7def535917c4b55a95d6c7ee5700eb69ab86b01b3cfca487"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "manifest_sha256": "7281ceccb1fb1cc8d83aa98aed0887d87de1e9b886527b0763edc060fbd075b0",
+    "projector_binding": "SEPARATE_LAYER",
+    "projector_sha256": "9a42417378dd18094b163f529239c42636ef487932f220d8763ab923e6a8a3cb",
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "qwen3-vl:8b-thinking-q4_K_M",
+    "vision": true,
+    "weights_sha256": "9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097"
+  },
+  "best_observed_visual": {
+    "bytes": 6022237474,
+    "config_sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+    "family": "mistral3",
+    "id": "G",
+    "layers": [
+      {
+        "bytes": 514,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6"
+      },
+      {
+        "bytes": 6022221312,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574"
+      },
+      {
+        "bytes": 3413,
+        "media_type": "application/vnd.ollama.image.template",
+        "sha256": "5b74c26b9e0b6358e73d0a7eb2f955105097e7bd10b45fa0d2a50f0a906e0798"
+      },
+      {
+        "bytes": 11356,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+      },
+      {
+        "bytes": 21,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "e0daf17ff83eace4813f9e8554b262f6cc33ad880ff8df41a156ff9ef5522ddb"
+      },
+      {
+        "bytes": 858,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "manifest_sha256": "7b4d1edb7627cfc6184399c32e7427c8c20312bad408b562be03c61a91a5e05e",
+    "projector_binding": "EMBEDDED_MAIN_GGUF",
+    "projector_sha256": null,
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+    "vision": true,
+    "weights_sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574"
+  },
+  "combined_specialist_pipeline_accuracy": "NOT_MEASURED",
+  "datasets": {
+    "explanation_protocol_sha256": "8c221919326abe24e279127d5b66b4d718294e1aace8edcd250d64ced9e931c3",
+    "real_protocol_sha256": "a03444dfffea76515c7d7e10f1c72d5caa387221df38d117e05c5fd04b128e71",
+    "source_gate": "c70fc1369b1ba12c93b29e35a4b4db91de92df026357ef20bc02494a4209f05e",
+    "text_sha256": "6eb2ab865cf2d81950384a9dfe617d3a00dcea29358fe6cfe6b003bfa551406b",
+    "visual_sha256": "a5ee1caae327015ecc3c4e422c432a7f312571f93100d08806079ce46e8a725a"
+  },
+  "endpoint": "OWNED_LOOPBACK_ONLY_CLOUD_DISABLED",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "fallback": "Preserve frozen restricted Qwen3-VL4B controller plus corrected authenticated host; no old defective compute/render helpers restored. No unrestricted promotion.",
+  "fast_explanation_tokens": 512,
+  "fast_vision_tokens": 768,
+  "human_review": "PENDING",
+  "implementation": {
+    "src/tacticscopilot/ai/case_evidence.py": "4c236d90e2b44cc0aaadc49deee84b2de35648c539fe5859912943600d02e5d4",
+    "src/tacticscopilot/ai/claim_validation.py": "9417cf2c005ef3745048a3404a0dfb0b1f4d5becf9cd35a296021fdbb08923c1",
+    "src/tacticscopilot/ai/elite_runtime.py": "1b5e3454af5a50cc3134aee9fdb4fbe9c4005762d0ae449a070e8be6df0c27a4",
+    "src/tacticscopilot/ai/elite_tournament.py": "406346f97d31d17f37f32f58c0bd7b8fdb56f672c968aff9a5c2a9001d17c677",
+    "src/tacticscopilot/ai/evidence_binding.py": "e684d0a0f9343b9c84dc5f2bca6f3a6c507690f61c93ee1c301a0feafc86fcf8",
+    "src/tacticscopilot/ai/evidence_contracts.py": "e131e4ec51ce06560b88c25d3b9d8fb8bdf02b2e4259e660ed50b37d121fdf01",
+    "src/tacticscopilot/ai/integration_binding.py": "7837ade01589f8de49dba55698e1a273e0b999387029f4a40162b18a91da1fac",
+    "src/tacticscopilot/ai/model_championship.py": "8a793c07f9cc5fc4e1faa9cb84d26be11a7042177107699178733fa04ce3e327",
+    "src/tacticscopilot/ai/semantic_integration.py": "5a678800fb677a557ff68e916edc7ba2212417683488aa5b53f7c0fac35b99c9",
+    "src/tacticscopilot/integration/football_evidence_adapter.py": "425d091a11c2d79f8c3c4adf494d8ede18ee8a959776f9b381ea589a210dba0b",
+    "src/tacticscopilot/mcp_tools.py": "96ca31771d15cbcdd69196c7dead3ef329dc3cb4050a2cc60b38b29cf5ecf5fe",
+    "src/tacticscopilot/metrics.py": "3a2c88d3636aa87dce398413737df3b62c11d61fd4d68e9a9497f7ae3efc0165",
+    "src/tacticscopilot/storyboard.py": "e809de55b5076180c2c42f81c97f9eda8608c7cb11764d31647452ee00d7e1f0",
+    "tests/audit_elite_tournament.py": "9f5c033744e931a5b91ebe7504db040a7eedca192431781cf0faff01e6e0e8fa",
+    "tests/author_elite_text.py": "78b1dbbf751adca4996d5cea09af6a3c9cf5f0e47903641829d51cfccd3b2626",
+    "tests/prepare_elite_tournament.py": "a2775ce4fdc75c996fb25d67100358a0f7bb2c06d98a264de47b03afc0062d15",
+    "tests/run_elite_tournament.py": "9305584434a307b67a5f055aa30b68180f2882168cd028161e83bd2fd67fab7d"
+  },
+  "native_output_tokens": 3072,
+  "options": {
+    "frequency_penalty": 0,
+    "num_ctx": 4096,
+    "num_predict": 192,
+    "num_thread": 4,
+    "presence_penalty": 0,
+    "repeat_penalty": 1.1,
+    "seed": 21222,
+    "temperature": 0
+  },
+  "plan_id": "0d556b5f2f2d0781edc189e3341d4878fa4da5bea804f3219fab389eaf1ef12c",
+  "profiles": {
+    "A": "FAST_SCHEMA_CONSTRAINED",
+    "B": "FAST_SCHEMA_CONSTRAINED",
+    "C": "NATIVE_THINKING_UNCONSTRAINED_FINAL_JSON",
+    "D": "NATIVE_THINKING_UNCONSTRAINED_FINAL_JSON",
+    "E": "NATIVE_THINKING_UNCONSTRAINED_FINAL_JSON",
+    "F": "NATIVE_THINKING_UNCONSTRAINED_FINAL_JSON",
+    "G": "FAST_SCHEMA_CONSTRAINED"
+  },
+  "prompt_sha256": {
+    "EXPLANATION_PROMPT": "dab16658c7123c9fd7b996848565de03a9499ede73156a0da28059c4a4ecc850",
+    "INTENT_PROMPT": "01c699c1912791b4a28c8ab540c5d6c57e068a85162e2b7ffd74ff63f0522895",
+    "PERSPECTIVE_PROMPT": "1bf91cec8dc7c57faa5eafa35ae84a9d1b2a49c6dbba2f9ac9cd5f6a3060ba78",
+    "VISION_PROMPT": "9450b5b890d0f64ec484210f33ef91f0ee42aa4c8d053d63287eb447636b527e"
+  },
+  "qualified_text": null,
+  "qualified_visual": null,
+  "real_tactical_explanation_quality": "HUMAN_REVIEW_PENDING",
+  "restricted_adoption_allowed": false,
+  "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+  "runtime_version": "0.40.8",
+  "selection_id": "638c5b0bc217b4335d78ad8b091ee7a3c425af50b2a46c9347f37074f743d707",
+  "semantic_status": "BLOCKED",
+  "version": "elite-selection-v1",
+  "visual_status": "BLOCKED"
+}

@@ -1,0 +1,218 @@
+{
+  "attempts": 390,
+  "audit_id": "d17f9ccfa71be28173e744342013b814b2cfe264285e4369cdc50d0bab199bd4",
+  "benchmark": "NOT_ASSESSED",
+  "draft_records": [
+    {
+      "candidate": "E",
+      "done_reason": "stop",
+      "error": "STRUCTURED_OUTPUT_INVALID",
+      "generated_tokens": 879,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X03"
+    },
+    {
+      "candidate": "E",
+      "done_reason": "stop",
+      "error": "STRUCTURED_OUTPUT_INVALID",
+      "generated_tokens": 1028,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X02"
+    },
+    {
+      "candidate": "C",
+      "done_reason": "length",
+      "error": "LOCAL_GENERATION_FAILED",
+      "generated_tokens": 2046,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X04"
+    },
+    {
+      "candidate": "A",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 199,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": true,
+      "trial": "X02"
+    },
+    {
+      "candidate": "A",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 243,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": true,
+      "trial": "X01"
+    },
+    {
+      "candidate": "G",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 158,
+      "human_review": "PENDING",
+      "prompt_tokens": 2051,
+      "published": false,
+      "structured": true,
+      "trial": "X01"
+    },
+    {
+      "candidate": "G",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 164,
+      "human_review": "PENDING",
+      "prompt_tokens": 2051,
+      "published": false,
+      "structured": true,
+      "trial": "X02"
+    },
+    {
+      "candidate": "A",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 247,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": true,
+      "trial": "X04"
+    },
+    {
+      "candidate": "C",
+      "done_reason": "length",
+      "error": "LOCAL_GENERATION_FAILED",
+      "generated_tokens": 2046,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X01"
+    },
+    {
+      "candidate": "G",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 255,
+      "human_review": "PENDING",
+      "prompt_tokens": 2051,
+      "published": false,
+      "structured": true,
+      "trial": "X04"
+    },
+    {
+      "candidate": "C",
+      "done_reason": "length",
+      "error": "LOCAL_GENERATION_FAILED",
+      "generated_tokens": 2046,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X02"
+    },
+    {
+      "candidate": "A",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 205,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": true,
+      "trial": "X03"
+    },
+    {
+      "candidate": "C",
+      "done_reason": "length",
+      "error": "LOCAL_GENERATION_FAILED",
+      "generated_tokens": 2046,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X03"
+    },
+    {
+      "candidate": "E",
+      "done_reason": "stop",
+      "error": "STRUCTURED_OUTPUT_INVALID",
+      "generated_tokens": 894,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X01"
+    },
+    {
+      "candidate": "E",
+      "done_reason": "stop",
+      "error": "STRUCTURED_OUTPUT_INVALID",
+      "generated_tokens": 1021,
+      "human_review": "PENDING",
+      "prompt_tokens": 2050,
+      "published": false,
+      "structured": false,
+      "trial": "X04"
+    },
+    {
+      "candidate": "G",
+      "done_reason": "stop",
+      "error": null,
+      "generated_tokens": 227,
+      "human_review": "PENDING",
+      "prompt_tokens": 2051,
+      "published": false,
+      "structured": true,
+      "trial": "X03"
+    }
+  ],
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "historical_private_files_preserved": 2420,
+  "historical_remote_heads_unchanged": 14,
+  "historical_tracked_files_preserved": 204,
+  "human_reviews_completed": 0,
+  "new_inference": 0,
+  "original_case_numeric_hash_unchanged": true,
+  "original_storyboard_hash_unchanged": true,
+  "protocol_deviations": [
+    {
+      "candidate": "C",
+      "continued_attempt": 390,
+      "prior_consecutive_invalid": 3,
+      "prior_consecutive_over60": 3,
+      "trial": "X04"
+    },
+    {
+      "candidate": "E",
+      "continued_attempt": 321,
+      "prior_consecutive_invalid": 3,
+      "prior_consecutive_over60": 0,
+      "trial": "X04"
+    }
+  ],
+  "raw_error_replay": {
+    "LOCAL_GENERATION_FAILED": 9,
+    "NONE": 376,
+    "STRUCTURED_OUTPUT_INVALID": 5
+  },
+  "real_answers_replayed": 24,
+  "real_cases_reauthenticated": 6,
+  "typed_numeric_occurrences_reverified": 28,
+  "verification_id": "3e1bddc509a6dfd4e8fc397a3464bde1376e8142930c472a1840969a105de1fa",
+  "verifier_sha256": "d070365aae205fa3417d62926cfa50023c9374f2924d1bf3be70f3b1e4c211c4",
+  "version": "elite-independent-delivery-verification-v1"
+}

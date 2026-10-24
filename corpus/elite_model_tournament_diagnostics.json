@@ -1,0 +1,173 @@
+{
+  "diagnostic_id": "0ef01f0e7c62c2161d0660f034dace2dcadc45a27be40e61404650b0f2b942af",
+  "interpretation": "Supplementary diagnostics only; frozen all-attribute and complete-case denominators and acceptance remain unchanged.",
+  "new_inference": 0,
+  "source_audit_id": "d17f9ccfa71be28173e744342013b814b2cfe264285e4369cdc50d0bab199bd4",
+  "version": "elite-diagnostic-breakdown-v1",
+  "visual_by_present_or_absent_panel": {
+    "A": {
+      "field_counts": {
+        "absent_actor_zone": {
+          "correct": 23,
+          "total": 35
+        },
+        "absent_camera": {
+          "correct": 31,
+          "total": 35
+        },
+        "absent_defender_count": {
+          "correct": 34,
+          "total": 35
+        },
+        "absent_distribution": {
+          "correct": 7,
+          "total": 35
+        },
+        "absent_markers": {
+          "correct": 32,
+          "total": 35
+        },
+        "absent_pass_zone": {
+          "correct": 29,
+          "total": 35
+        },
+        "absent_present": {
+          "correct": 24,
+          "total": 35
+        },
+        "absent_spread": {
+          "correct": 7,
+          "total": 35
+        },
+        "present_actor_zone": {
+          "correct": 4,
+          "total": 19
+        },
+        "present_camera": {
+          "correct": 3,
+          "total": 19
+        },
+        "present_defender_count": {
+          "correct": 11,
+          "total": 15
+        },
+        "present_distribution": {
+          "correct": 14,
+          "total": 19
+        },
+        "present_markers": {
+          "correct": 17,
+          "total": 19
+        },
+        "present_pass_zone": {
+          "correct": 11,
+          "total": 19
+        },
+        "present_present": {
+          "correct": 19,
+          "total": 19
+        },
+        "present_spread": {
+          "correct": 9,
+          "total": 15
+        }
+      },
+      "mismatch_categories": {
+        "absent_actor_zone": 12,
+        "absent_camera": 4,
+        "absent_defender_count": 1,
+        "absent_distribution": 28,
+        "absent_markers": 3,
+        "absent_pass_zone": 6,
+        "absent_present": 11,
+        "absent_spread": 28,
+        "present_actor_zone": 15,
+        "present_camera": 16,
+        "present_defender_count": 4,
+        "present_distribution": 5,
+        "present_markers": 2,
+        "present_pass_zone": 8,
+        "present_spread": 6
+      }
+    },
+    "G": {
+      "field_counts": {
+        "absent_actor_zone": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_camera": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_defender_count": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_distribution": {
+          "correct": 32,
+          "total": 35
+        },
+        "absent_markers": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_pass_zone": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_present": {
+          "correct": 35,
+          "total": 35
+        },
+        "absent_spread": {
+          "correct": 0,
+          "total": 35
+        },
+        "present_actor_zone": {
+          "correct": 3,
+          "total": 19
+        },
+        "present_camera": {
+          "correct": 11,
+          "total": 19
+        },
+        "present_defender_count": {
+          "correct": 12,
+          "total": 15
+        },
+        "present_distribution": {
+          "correct": 11,
+          "total": 19
+        },
+        "present_markers": {
+          "correct": 17,
+          "total": 19
+        },
+        "present_pass_zone": {
+          "correct": 12,
+          "total": 19
+        },
+        "present_present": {
+          "correct": 19,
+          "total": 19
+        },
+        "present_spread": {
+          "correct": 8,
+          "total": 15
+        }
+      },
+      "mismatch_categories": {
+        "absent_distribution": 3,
+        "absent_spread": 35,
+        "present_actor_zone": 16,
+        "present_camera": 8,
+        "present_defender_count": 3,
+        "present_distribution": 8,
+        "present_markers": 2,
+        "present_pass_zone": 7,
+        "present_spread": 7
+      }
+    }
+  }
+}
