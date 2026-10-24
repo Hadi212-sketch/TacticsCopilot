@@ -1,0 +1,151 @@
+{
+  "architecture": "Explicit UI scope, model intent/perspective only, R3 trusted case and numeric verifier; visual drafts separate.",
+  "baseline": "65c1508bf099b9424f87514602873470969114e7",
+  "benchmark": "NOT_ASSESSED",
+  "best_observed_text": {
+    "bytes": 3337226771,
+    "config_sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6",
+    "family": "qwen3vl",
+    "id": "A",
+    "layers": [
+      {
+        "bytes": 206,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+      },
+      {
+        "bytes": 2497888288,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+      },
+      {
+        "bytes": 839325760,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+      },
+      {
+        "bytes": 11355,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      {
+        "bytes": 42,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+      },
+      {
+        "bytes": 1120,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+    "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "qwen3-vl:4b-instruct-q4_K_M",
+    "vision": true,
+    "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+  },
+  "best_observed_visual": {
+    "bytes": 6550826638,
+    "config_sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+    "family": "qwen35",
+    "id": "D",
+    "layers": [
+      {
+        "bytes": 177,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5"
+      },
+      {
+        "bytes": 921704832,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca"
+      },
+      {
+        "bytes": 5629109120,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+      },
+      {
+        "bytes": 13,
+        "media_type": "application/vnd.ollama.image.template",
+        "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+      },
+      {
+        "bytes": 11343,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+      },
+      {
+        "bytes": 65,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+      },
+      {
+        "bytes": 1088,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+    "manifest_sha256": "7dd7bb310c1f18ad132c7fd72e73d4f6cff2e916c596a818701d2a1269037c7f",
+    "projector_sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "qwen3.5:9b-q4_K_M",
+    "vision": true,
+    "weights_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+  },
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "fallback": "Keep the prior frozen Qwen3-VL4B restricted request/parse baseline plus authenticated deterministic host; no unrestricted promotion.",
+  "human_review": "PENDING",
+  "implementation": {
+    "src/tacticscopilot/ai/championship_runtime.py": "ea7d4c44da9a3f893c6e0ce09fcb45f308515aba52e377f056846115dbfb0c96",
+    "src/tacticscopilot/ai/model_championship.py": "8a793c07f9cc5fc4e1faa9cb84d26be11a7042177107699178733fa04ce3e327",
+    "tests/prepare_championship.py": "d3388e541b30180c293520a72019618a8ef6124b1e3556a4ccc9bcd12aad0486",
+    "tests/run_model_championship.py": "72a10240bb1399e46c98732687f1bc773198ee342504ac8a78468d6242e8d11d"
+  },
+  "pipeline_improvement": "NOT_EVALUATED_AS_ENSEMBLE",
+  "plan_id": "dcad06fa6a1f2b7acb44450dd9cd9365d6b145ceab9db7914d381c6bc4bd23a1",
+  "prompts": {
+    "intent_sha256": "5ebb8123cfb29e1834e71aadf055df00121abc8bc3cecc7d27d9257e1a1860d5",
+    "perspective_sha256": "ebfaeefeeacff1659d4b5fa82788f0d8501fe9861b5d59bafa5667d45f324b84",
+    "vision_sha256": "48cdd8306dc742c9493b5091a7116f2cf24c1c023f3bb8231fa061fd2bf85570"
+  },
+  "qualified_text": null,
+  "qualified_visual": null,
+  "restricted_adoption_allowed": false,
+  "selection_id": "75db1bd0ee715539ec2690b87f462968c6959bef5e646b093b37d89a14774d75",
+  "semantic_status": "BLOCKED",
+  "text_dataset_sha256": "b12c5cb6aea1efd2c49f5f08d77bfbb47fa37da2bea0048df41fc61b0b9a6d94",
+  "text_options": {
+    "frequency_penalty": 0,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 128,
+    "num_thread": 4,
+    "presence_penalty": 0,
+    "repeat_penalty": 1.1,
+    "seed": 21222,
+    "temperature": 0
+  },
+  "version": "championship-selection-v1",
+  "vision_options": {
+    "frequency_penalty": 0,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 512,
+    "num_thread": 4,
+    "presence_penalty": 0,
+    "repeat_penalty": 1.1,
+    "seed": 21222,
+    "temperature": 0
+  },
+  "visual_dataset_sha256": "0f2609c76b5cd78e32f1b414cbddf1c6d836d64fdbf0fcf6fbc6db4307f57564",
+  "visual_status": "BLOCKED"
+}

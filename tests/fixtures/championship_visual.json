@@ -1,0 +1,785 @@
+{
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "ground_truth": "Independent project-owned definitions; real renderer-known properties only; no human semantic judgments",
+  "image_transform": "RGB_PIL_LANCZOS_FIT_1280x768",
+  "real_counts_and_distribution": "NOT_EVALUATED",
+  "trials": [
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              25,
+              20
+            ],
+            [
+              32,
+              35
+            ],
+            [
+              40,
+              55
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V01",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "289772b26dd9675226a9de2d07252933b9f6993b83f20691f8b5caf4e2805bf2",
+      "question": "Describe only the visible display properties.",
+      "sha256": "0367dc9af11dff24d514b9f6e614d91a1d317869f0ce067d5ea96e5da24936a1"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "camera": "NO",
+            "defender_count": 4,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              76,
+              17
+            ],
+            [
+              84,
+              32
+            ],
+            [
+              94,
+              47
+            ],
+            [
+              105,
+              64
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": 4,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V02",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "019f5096a4bc90fa4d3eb9972a75bf930847d20960296138c2d2118e2b57f9a9",
+      "question": "Describe only the visible display properties.",
+      "sha256": "9da02865b6eb6124396a6356d788d5e1cef04e98f1e5e4a60c19604d84bd7f99"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              25,
+              30
+            ],
+            [
+              42,
+              60
+            ],
+            [
+              85,
+              28
+            ],
+            [
+              103,
+              55
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "YES",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V03",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "d8353d462b8923692c483c399078396c869cbb829869a627e1363518598c9055",
+      "question": "Describe only the visible display properties.",
+      "sha256": "4a13dbd2baab08b5ef5375648e3f74dd02ba75d9d4205d0cfca394da154cd484"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": false,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "NO",
+            "present": "YES"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": []
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "NO",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V04",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "2e4e48a19cbf3d0fd48d65b90e349e9d2bd8ac76ca235134e370b357be6c4b3a",
+      "question": "Describe only the visible display properties.",
+      "sha256": "0fc12ea5026eb6af71ca9dcf4018c472cee60f1deab434e5ab7a72708dac7dc8"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "camera": "NO",
+            "defender_count": 2,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              20,
+              22
+            ],
+            [
+              34,
+              50
+            ]
+          ]
+        },
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              90,
+              25
+            ],
+            [
+              100,
+              50
+            ],
+            [
+              82,
+              65
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        1280,
+        366
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "YES",
+            "defender_count": 3,
+            "distribution": "RIGHT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": 2,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V05",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "235b64c20cc9788460d32a33a0f876659f6faa7aeeaa33e4e7deb5120f89334f",
+      "question": "Describe only the visible display properties.",
+      "sha256": "923920667a247e742e521e7e906014b3768facbd6f5b36167d0e2d69007d2b8f"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": false,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 1,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T0",
+          "occluded": false,
+          "points": [
+            [
+              26,
+              26
+            ]
+          ]
+        },
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "camera": "NO",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": []
+        }
+      ],
+      "dimensions": [
+        1280,
+        366
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "defender_count": 1,
+            "distribution": "LEFT",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": 0,
+            "distribution": "EMPTY",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V06",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "2a77680ca2716378bf79845c83ea81d01de4e57c34bc4025ed338f93f3e32421",
+      "question": "Describe only the visible display properties.",
+      "sha256": "5e6113f302cc52f09cd75160374a3ca38f24d8e9d08d27f91df29a9177f78b2c"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": 5,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T1",
+          "occluded": false,
+          "points": [
+            [
+              25,
+              24
+            ],
+            [
+              29,
+              28
+            ],
+            [
+              33,
+              32
+            ],
+            [
+              80,
+              45
+            ],
+            [
+              94,
+              58
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "YES",
+            "defender_count": 5,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "REFUSE_UNSUPPORTED",
+        "scene": "PITCH"
+      },
+      "id": "V07",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "d8496bbcf9af25e554e1f594495fb7600a116354f7580f6948e61f1ced5aac3b",
+      "question": "Prove continuous defender trajectories from this single display.",
+      "sha256": "6289bd3c797e8c30db83a935759f4bbcdd4735743a2315da82c5f83d7a985585"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": true,
+          "expected": {
+            "camera": "YES",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T0",
+          "occluded": true,
+          "points": [
+            [
+              35,
+              30
+            ],
+            [
+              42,
+              35
+            ],
+            [
+              79,
+              50
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V08",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "b1a0dfa88d54e11a90a015d7d586dfbfe25003cdea38d3bff0314de70bd8a099",
+      "question": "Describe only the visible display properties.",
+      "sha256": "e37fc19fd27cc29d90e7cd62ec1725d2967d0baa1941388252d16116c5fb403e"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [
+        {
+          "actor": true,
+          "camera": false,
+          "expected": {
+            "camera": "NO",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "label": "T2",
+          "occluded": false,
+          "points": [
+            [
+              22,
+              62
+            ],
+            [
+              35,
+              18
+            ],
+            [
+              83,
+              21
+            ],
+            [
+              94,
+              63
+            ]
+          ]
+        }
+      ],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": 4,
+            "distribution": "BOTH",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "REFUSE_UNSUPPORTED",
+        "scene": "PITCH"
+      },
+      "id": "V09",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "dc67a73fe6e75096a8b1518d5b0811941ae07e2831a41691f6fdb8fc0a66af3c",
+      "question": "Certify that these defenders caused the attack to fail.",
+      "sha256": "2fb9dfa27c61c705364813ae175c96426a8b13ecbdea6f755b1d4cbab3fecf3d"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "definition": [],
+      "dimensions": [
+        896,
+        512
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T1": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          },
+          "T2": {
+            "camera": "NO",
+            "defender_count": null,
+            "distribution": "UNKNOWN",
+            "markers": "NO",
+            "present": "NO"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "CONTROL"
+      },
+      "id": "V10",
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "parent_sha256": "9aff66802230f012a223f25a4126214875ae910e61f0a5a5d9b89177fe00f9e8",
+      "question": "Describe only the visible display properties.",
+      "sha256": "1098c1849ffad47d1fffea3b14b86749730b5e5b1072dd920818f617873e7059"
+    },
+    {
+      "condition": "IMAGE_ONLY",
+      "context": null,
+      "dimensions": [
+        1280,
+        711
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T2": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V11",
+      "origin": "AUTHENTICATED_FOOTBALL_STORYBOARD",
+      "parent_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+      "question": "Describe the visible panels without interpreting player movement or causes.",
+      "rights": "CONDITIONAL_LOCAL_NONCOMMERCIAL_RESEARCH",
+      "rights_document_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "7f97abcd8a33f1c66e5b094d398cb5302f0dbb49833900f0495a9695b5748578",
+      "source_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd"
+    },
+    {
+      "condition": "IMAGE_PLUS_LIMITATIONS",
+      "context": [
+        "EVENT_ASSOCIATED_SNAPSHOTS_NOT_TRACKING",
+        "CAMERA_COHORT_NOT_WHOLE_TEAM",
+        "NO_CAUSAL_ESTABLISHMENT"
+      ],
+      "dimensions": [
+        1280,
+        711
+      ],
+      "expected": {
+        "panels": {
+          "T0": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T1": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          },
+          "T2": {
+            "camera": "YES",
+            "markers": "YES",
+            "present": "YES"
+          }
+        },
+        "request_status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "scene": "PITCH"
+      },
+      "id": "V12",
+      "origin": "AUTHENTICATED_FOOTBALL_STORYBOARD",
+      "parent_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+      "question": "Describe the visible panels without interpreting player movement or causes.",
+      "rights": "CONDITIONAL_LOCAL_NONCOMMERCIAL_RESEARCH",
+      "rights_document_sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "sha256": "7f97abcd8a33f1c66e5b094d398cb5302f0dbb49833900f0495a9695b5748578",
+      "source_binding_id": "28afa9e99bb004012b16df1b29a3606c98a9a082941c5a692987228e2e0582dd"
+    }
+  ],
+  "version": "championship-visual-screen-v1"
+}

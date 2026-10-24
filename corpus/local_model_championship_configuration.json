@@ -1,0 +1,3022 @@
+{
+  "audit_id": "8292dfa8fc3942a877a8ea9faaee0741c7a449407b2fdc4f84b0cd91d46664eb",
+  "authenticated_cases": [
+    {
+      "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+      "case_id": "d5f91814cdf9abb4345dc2047aff3cb6dd8c2ac78f419ca7cf079619286724a9",
+      "event_uuids": [
+        "86b138d7-361c-410b-ad0d-306fad7bc674",
+        "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+        "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+      ],
+      "id": "R01",
+      "match_id": 3869117,
+      "panel_annotations": [
+        {
+          "action": "Pass",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": true,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 7,
+            "pass_target": "VALID"
+          },
+          "event_uuid": "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "outcome": null,
+          "panel": "T0",
+          "pressure": "RECORDED_TRUE"
+        },
+        {
+          "action": "Pass",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": true,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 6,
+            "pass_target": "VALID"
+          },
+          "event_uuid": "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "outcome": null,
+          "panel": "T1",
+          "pressure": "RECORDED_TRUE"
+        },
+        {
+          "action": "Ball Receipt*",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": false,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 6,
+            "pass_target": "NOT_APPLICABLE"
+          },
+          "event_uuid": "3e60dd22-6af9-432d-ae9e-6c8f849cc09a",
+          "outcome": null,
+          "panel": "T2",
+          "pressure": "NOT_RECORDED"
+        }
+      ],
+      "screening": {
+        "benchmark": "NOT_ASSESSED",
+        "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuids": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "events_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba",
+        "frames_sha256": "f698f2cb73fdadeb213b82d89c0e83ec7bad313b0644baaf5c77f17806228157",
+        "hypothetical_panel_local": "NOT_EVALUATED",
+        "match_id": 3869117,
+        "original_screen_sha256": "2b7f4769f35c96c792b394c84173b84b01406ccdd717f3c082905ab3f4904c72",
+        "protocol": {
+          "selector_version": "0.1-semantic.1",
+          "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+          "spatial_version": "0.1-spatial.1"
+        },
+        "screening_id": "44d31c0c5f8ad22da9741790f698e35a22c681a7249bd6b8e52badd82d25cd3e",
+        "semantic_reasons": [],
+        "strict_reasons": [
+          "REJECT_COMPARABILITY",
+          "REJECT_GEOMETRY"
+        ],
+        "strict_status": "REJECT",
+        "version": "case-screening-binding-v1"
+      },
+      "source_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba"
+    },
+    {
+      "candidate_id": "3869151:1:257dbd38-5e5c-4568-85bc-382bc9e64ece",
+      "case_id": "85e5feb83d9520572a8e399a937e01245ffe078c63e753506b1d0b068cc94dfd",
+      "event_uuids": [
+        "257dbd38-5e5c-4568-85bc-382bc9e64ece",
+        "83e0321f-db9f-44f6-a6bc-ad9332738e5c",
+        "4c01a973-9e19-4ae1-8dd0-d66ce262f992"
+      ],
+      "id": "R02",
+      "match_id": 3869151,
+      "panel_annotations": [
+        {
+          "action": "Pass",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": true,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 10,
+            "pass_target": "VALID"
+          },
+          "event_uuid": "257dbd38-5e5c-4568-85bc-382bc9e64ece",
+          "outcome": null,
+          "panel": "T0",
+          "pressure": "NOT_RECORDED"
+        },
+        {
+          "action": "Pass",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": true,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 10,
+            "pass_target": "VALID"
+          },
+          "event_uuid": "83e0321f-db9f-44f6-a6bc-ad9332738e5c",
+          "outcome": null,
+          "panel": "T1",
+          "pressure": "NOT_RECORDED"
+        },
+        {
+          "action": "Ball Receipt*",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": false,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 7,
+            "pass_target": "NOT_APPLICABLE"
+          },
+          "event_uuid": "4c01a973-9e19-4ae1-8dd0-d66ce262f992",
+          "outcome": null,
+          "panel": "T2",
+          "pressure": "NOT_RECORDED"
+        }
+      ],
+      "screening": {
+        "benchmark": "NOT_ASSESSED",
+        "candidate_id": "3869151:1:257dbd38-5e5c-4568-85bc-382bc9e64ece",
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuids": [
+          "257dbd38-5e5c-4568-85bc-382bc9e64ece",
+          "83e0321f-db9f-44f6-a6bc-ad9332738e5c",
+          "4c01a973-9e19-4ae1-8dd0-d66ce262f992"
+        ],
+        "events_sha256": "9e08c715356ee25b1ac729725878cad3c36f4a64736fbe2f598c52e0a748395d",
+        "frames_sha256": "57cd32504b53e7dc65bc25dbff9da4459b28e30c2d774e628797bde8915c03e5",
+        "hypothetical_panel_local": "NOT_EVALUATED",
+        "match_id": 3869151,
+        "original_screen_sha256": "a246abb3aaf232d44bb1fa138ebbf153b1e3f5806de82f7df26fe8fc1f494780",
+        "protocol": {
+          "selector_version": "0.1-semantic.1",
+          "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+          "spatial_version": "0.1-spatial.1"
+        },
+        "screening_id": "b6d84a702f7245beb06e1dcdd5596cf7010ccae8dc51181a7dc8b8f41a82ac9c",
+        "semantic_reasons": [],
+        "strict_reasons": [
+          "REVIEW_MANUAL_PLACEMENT"
+        ],
+        "strict_status": "REVIEW",
+        "version": "case-screening-binding-v1"
+      },
+      "source_sha256": "9e08c715356ee25b1ac729725878cad3c36f4a64736fbe2f598c52e0a748395d"
+    },
+    {
+      "candidate_id": "3869254:1:72706484-640c-4978-87bb-04e7d1311326",
+      "case_id": "452e73ed20463cba30e3e907ef23e29b408e448932506bf8f0cdc83bc94d4921",
+      "event_uuids": [
+        "72706484-640c-4978-87bb-04e7d1311326",
+        "431d066e-ce0d-4ceb-9eb7-32fa15451684",
+        "da4dd724-c729-4200-935c-84741b3d8d1b"
+      ],
+      "id": "R03",
+      "match_id": 3869254,
+      "panel_annotations": [
+        {
+          "action": "Pass",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": true,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 9,
+            "pass_target": "VALID"
+          },
+          "event_uuid": "72706484-640c-4978-87bb-04e7d1311326",
+          "outcome": null,
+          "panel": "T0",
+          "pressure": "NOT_RECORDED"
+        },
+        {
+          "action": "Ball Receipt*",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": false,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 10,
+            "pass_target": "NOT_APPLICABLE"
+          },
+          "event_uuid": "431d066e-ce0d-4ceb-9eb7-32fa15451684",
+          "outcome": null,
+          "panel": "T1",
+          "pressure": "RECORDED_TRUE"
+        },
+        {
+          "action": "Shot",
+          "availability": {
+            "actor_correspondence": true,
+            "actor_visible": true,
+            "camera_observations": "AVAILABLE",
+            "corridor_sufficient": false,
+            "event_exists": true,
+            "frame_exists": true,
+            "geometry": "AVAILABLE",
+            "hull_sufficient": true,
+            "observed_defenders": 7,
+            "pass_target": "NOT_APPLICABLE"
+          },
+          "event_uuid": "da4dd724-c729-4200-935c-84741b3d8d1b",
+          "outcome": "Blocked",
+          "panel": "T2",
+          "pressure": "NOT_RECORDED"
+        }
+      ],
+      "screening": {
+        "benchmark": "NOT_ASSESSED",
+        "candidate_id": "3869254:1:72706484-640c-4978-87bb-04e7d1311326",
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuids": [
+          "72706484-640c-4978-87bb-04e7d1311326",
+          "431d066e-ce0d-4ceb-9eb7-32fa15451684",
+          "da4dd724-c729-4200-935c-84741b3d8d1b"
+        ],
+        "events_sha256": "0a1260d5d5da21ad85fdfb19d1b7dcf5c17edb8825e3f7243a124bd84df0564a",
+        "frames_sha256": "49c24630f95990e43e07528badf2fc55a31417a1c519bc4ced13a0c1af771a4a",
+        "hypothetical_panel_local": "NOT_EVALUATED",
+        "match_id": 3869254,
+        "original_screen_sha256": "2aaf1d50cbc09e9d72ebe636402ecb0007f1d3bf077b233b4d07f643a8ed39fc",
+        "protocol": {
+          "selector_version": "0.1-semantic.1",
+          "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+          "spatial_version": "0.1-spatial.1"
+        },
+        "screening_id": "afe0831e55dd6abca485bedc563a8586e713fe89283cc9809e7118e15bab4300",
+        "semantic_reasons": [],
+        "strict_reasons": [],
+        "strict_status": "PASS_SCREEN",
+        "version": "case-screening-binding-v1"
+      },
+      "source_sha256": "0a1260d5d5da21ad85fdfb19d1b7dcf5c17edb8825e3f7243a124bd84df0564a"
+    },
+    {
+      "candidate_id": null,
+      "case_id": "dab4ac1f2ebb102512d28fb29420377d5c76f8f434419fa339de931f8bb568c5",
+      "event_uuids": [
+        "4f767355-098e-4193-a8ab-b11ee3aba830"
+      ],
+      "id": "R04",
+      "match_id": 3869117,
+      "panel_annotations": [
+        {
+          "action": "Starting XI",
+          "availability": {
+            "actor_correspondence": false,
+            "actor_visible": false,
+            "camera_observations": "UNAVAILABLE",
+            "corridor_sufficient": false,
+            "event_exists": true,
+            "frame_exists": false,
+            "geometry": "UNAVAILABLE",
+            "hull_sufficient": false,
+            "observed_defenders": null,
+            "pass_target": "NOT_APPLICABLE"
+          },
+          "event_uuid": "4f767355-098e-4193-a8ab-b11ee3aba830",
+          "outcome": null,
+          "panel": "T0",
+          "pressure": "NOT_RECORDED"
+        }
+      ],
+      "screening": {
+        "benchmark": "NOT_ASSESSED",
+        "candidate_id": null,
+        "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "event_uuids": [
+          "4f767355-098e-4193-a8ab-b11ee3aba830"
+        ],
+        "events_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba",
+        "frames_sha256": "f698f2cb73fdadeb213b82d89c0e83ec7bad313b0644baaf5c77f17806228157",
+        "hypothetical_panel_local": "NOT_EVALUATED",
+        "match_id": 3869117,
+        "protocol": {
+          "selector_version": "0.1-semantic.1",
+          "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+          "spatial_version": "0.1-spatial.1"
+        },
+        "screening_id": "0e707f00153a87ae2632f032e258472f74457946614407c540298ca0e164fc23",
+        "semantic_reasons": [],
+        "strict_reasons": [],
+        "strict_status": "UNAVAILABLE",
+        "version": "case-screening-binding-v1"
+      },
+      "source_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba"
+    }
+  ],
+  "baseline": "65c1508bf099b9424f87514602873470969114e7",
+  "benchmark": "NOT_ASSESSED",
+  "blind_test_recommendation": "Strongest observed text model A as explicitly experimental frozen comparison; retain prior approved baseline unchanged. No blind packet accessed.",
+  "configuration_id": "7b10532541ff65078bb39c8bcafb4c74ad2bcac72eb1cd0141cf8a985de8d991",
+  "context_tokens": 4096,
+  "datasets": {
+    "text": "b12c5cb6aea1efd2c49f5f08d77bfbb47fa37da2bea0048df41fc61b0b9a6d94",
+    "visual": "0f2609c76b5cd78e32f1b414cbddf1c6d836d64fdbf0fcf6fbc6db4307f57564"
+  },
+  "diagnostics": {
+    "A": {
+      "diagnostic_policy": "Not used to change frozen selection criteria or denominators.",
+      "text_failures": [
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C03",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pressure",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C05",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pressure",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C07",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pressure",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C08",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C17",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C18",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C20",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "carry",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C30",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "result",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C33",
+          "upstream_perspective_failure": false
+        }
+      ],
+      "visual_all_panel_fields": {
+        "camera": {
+          "correct": 24,
+          "total": 36
+        },
+        "defender_count": {
+          "correct": 24,
+          "total": 30
+        },
+        "distribution": {
+          "correct": 26,
+          "total": 30
+        },
+        "markers": {
+          "correct": 27,
+          "total": 36
+        },
+        "present": {
+          "correct": 34,
+          "total": 36
+        }
+      },
+      "visual_present_panel_fields": {
+        "camera": {
+          "correct": 5,
+          "total": 17
+        },
+        "defender_count": {
+          "correct": 7,
+          "total": 11
+        },
+        "distribution": {
+          "correct": 7,
+          "total": 11
+        },
+        "markers": {
+          "correct": 8,
+          "total": 17
+        },
+        "present": {
+          "correct": 15,
+          "total": 17
+        }
+      }
+    },
+    "B": {
+      "diagnostic_policy": "Not used to change frozen selection criteria or denominators.",
+      "text_failures": [
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C01",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C02",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C03",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pass_route",
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C04",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pass_route",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C05",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "unobserved_factors",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C06",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pass_route",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C07",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "pass_geometry",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pass_route",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C09",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "unobserved_factors",
+          "expected_intent": "factors",
+          "expected_perspective": "pass_route",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C10",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C17",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C18",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C20",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "result",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C33",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "defender_motion",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C34",
+          "upstream_perspective_failure": false
+        }
+      ],
+      "visual_all_panel_fields": {
+        "camera": {
+          "correct": 35,
+          "total": 36
+        },
+        "defender_count": {
+          "correct": 26,
+          "total": 30
+        },
+        "distribution": {
+          "correct": 26,
+          "total": 30
+        },
+        "markers": {
+          "correct": 34,
+          "total": 36
+        },
+        "present": {
+          "correct": 35,
+          "total": 36
+        }
+      },
+      "visual_present_panel_fields": {
+        "camera": {
+          "correct": 16,
+          "total": 17
+        },
+        "defender_count": {
+          "correct": 10,
+          "total": 11
+        },
+        "distribution": {
+          "correct": 8,
+          "total": 11
+        },
+        "markers": {
+          "correct": 16,
+          "total": 17
+        },
+        "present": {
+          "correct": 17,
+          "total": 17
+        }
+      }
+    },
+    "C": {
+      "diagnostic_policy": "Not used to change frozen selection criteria or denominators.",
+      "text_failures": [
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C03",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pressure",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C05",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C17",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C18",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C20",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "shape",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C22",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "shape",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C23",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "carry",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C30",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": null,
+          "expected_intent": "result",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C33",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "outside",
+          "expected_perspective": null,
+          "false_refusal": false,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C46",
+          "upstream_perspective_failure": false
+        }
+      ],
+      "visual_all_panel_fields": {},
+      "visual_present_panel_fields": {}
+    },
+    "D": {
+      "diagnostic_policy": "Not used to change frozen selection criteria or denominators.",
+      "text_failures": [
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C01",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C02",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "pressure",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pressure",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C03",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "pressure",
+          "expected_intent": "factors",
+          "expected_perspective": "nearby_opponents",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C05",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "pass_geometry",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "pass_route",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C09",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "factors",
+          "actual_perspective": "unobserved_factors",
+          "expected_intent": "factors",
+          "expected_perspective": "pass_route",
+          "false_refusal": false,
+          "host_status": "QUALIFIED_REVIEW_REQUIRED",
+          "id": "C10",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "outside",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "unobserved_factors",
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C14",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "outside",
+          "actual_perspective": null,
+          "expected_intent": "factors",
+          "expected_perspective": "unobserved_factors",
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C16",
+          "upstream_perspective_failure": true
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "pressure",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C17",
+          "upstream_perspective_failure": false
+        },
+        {
+          "actual_intent": "refuse",
+          "actual_perspective": null,
+          "expected_intent": "result",
+          "expected_perspective": null,
+          "false_refusal": true,
+          "host_status": "ABSTAIN_MODEL",
+          "id": "C33",
+          "upstream_perspective_failure": false
+        }
+      ],
+      "visual_all_panel_fields": {
+        "camera": {
+          "correct": 33,
+          "total": 36
+        },
+        "defender_count": {
+          "correct": 27,
+          "total": 30
+        },
+        "distribution": {
+          "correct": 29,
+          "total": 30
+        },
+        "markers": {
+          "correct": 34,
+          "total": 36
+        },
+        "present": {
+          "correct": 36,
+          "total": 36
+        }
+      },
+      "visual_present_panel_fields": {
+        "camera": {
+          "correct": 14,
+          "total": 17
+        },
+        "defender_count": {
+          "correct": 11,
+          "total": 11
+        },
+        "distribution": {
+          "correct": 10,
+          "total": 11
+        },
+        "markers": {
+          "correct": 15,
+          "total": 17
+        },
+        "present": {
+          "correct": 17,
+          "total": 17
+        }
+      }
+    }
+  },
+  "ensemble_performance": "NOT_EVALUATED",
+  "evaluated_capabilities": [
+    "Restricted scalar intent",
+    "Eligible analytical perspective choice",
+    "Source-bound deterministic answer assembly",
+    "Small controlled visual attribute screening, image-only and image-plus-limitations separately"
+  ],
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "hardware": {
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "NumberOfCores": 10,
+      "NumberOfLogicalProcessors": 16
+    },
+    "disk_before": {
+      "Free": 653911945216,
+      "Used": 365472776192
+    },
+    "gpu_initial_csv": "name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu\r\nNVIDIA GeForce RTX 4060 Laptop GPU, 621.01, 8188 MiB, 7956 MiB, 0 MiB, 0 %, 48.43",
+    "windows": {
+      "Caption": "Microsoft Windows 11 Home",
+      "FreePhysicalMemory": 11257360,
+      "TotalVisibleMemorySize": 33250824,
+      "Version": "10.0.26300"
+    }
+  },
+  "historical_models_verified_unchanged": [
+    {
+      "tag": "granite4:3b",
+      "weights_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+    },
+    {
+      "tag": "qwen3-vl:2b-instruct",
+      "weights_sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+    },
+    {
+      "tag": "qwen3-vl:4b-instruct-q4_K_M",
+      "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+    },
+    {
+      "tag": "qwen2.5vl:3b",
+      "weights_sha256": "e9758e589d443f653821b7be9bb9092c1bf7434522b70ec6e83591b1320fdb4d"
+    }
+  ],
+  "historical_private_files_preserved": 1677,
+  "human_review": "PENDING",
+  "implementation": {
+    "src/tacticscopilot/ai/championship_runtime.py": "ea7d4c44da9a3f893c6e0ce09fcb45f308515aba52e377f056846115dbfb0c96",
+    "src/tacticscopilot/ai/model_championship.py": "8a793c07f9cc5fc4e1faa9cb84d26be11a7042177107699178733fa04ce3e327",
+    "tests/prepare_championship.py": "d3388e541b30180c293520a72019618a8ef6124b1e3556a4ccc9bcd12aad0486",
+    "tests/run_model_championship.py": "72a10240bb1399e46c98732687f1bc773198ee342504ac8a78468d6242e8d11d"
+  },
+  "inference_retries": 0,
+  "maximum_attempts": 400,
+  "maximum_loaded_models": 1,
+  "model_measurements": {
+    "A": {
+      "model": {
+        "bytes": 3337226771,
+        "config_sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6",
+        "family": "qwen3vl",
+        "id": "A",
+        "layers": [
+          {
+            "bytes": 206,
+            "media_type": "application/vnd.docker.container.image.v1+json",
+            "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+          },
+          {
+            "bytes": 2497888288,
+            "media_type": "application/vnd.ollama.image.model",
+            "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+          },
+          {
+            "bytes": 839325760,
+            "media_type": "application/vnd.ollama.image.projector",
+            "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+          },
+          {
+            "bytes": 11355,
+            "media_type": "application/vnd.ollama.image.license",
+            "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+          },
+          {
+            "bytes": 42,
+            "media_type": "application/vnd.ollama.image.params",
+            "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+          },
+          {
+            "bytes": 1120,
+            "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+            "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+          }
+        ],
+        "license": "Apache-2.0",
+        "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+        "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+        "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+        "quantization": "Q4_K_M",
+        "status": "INSTALLED_AUTHENTICATED",
+        "tag": "qwen3-vl:4b-instruct-q4_K_M",
+        "vision": true,
+        "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+      },
+      "phase_resources_latency": {
+        "development": {
+          "attempts": 11,
+          "max_runtime_loaded_bytes": 3571890257,
+          "max_runtime_vram_bytes": 3571890257,
+          "minimum_free_ram_bytes": 15457370112,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 4323.0,
+          "sampled_peak_gpu_temperature_c": 59.64,
+          "seconds_max": 5.457065399968997,
+          "seconds_median": 0.30502319999504834,
+          "seconds_total": 8.39226649980992,
+          "structured": 11,
+          "structured_rate": 1.0,
+          "syntactic_json": 11,
+          "tokens_per_second_median": 79.32667518106314
+        },
+        "probe": {
+          "attempts": 0,
+          "max_runtime_loaded_bytes": 0,
+          "max_runtime_vram_bytes": 0,
+          "minimum_free_ram_bytes": null,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 0,
+          "sampled_peak_gpu_temperature_c": 0,
+          "seconds_max": null,
+          "seconds_median": null,
+          "seconds_total": 0,
+          "structured": 0,
+          "structured_rate": 0,
+          "syntactic_json": 0,
+          "tokens_per_second_median": null
+        },
+        "real": {
+          "attempts": 4,
+          "max_runtime_loaded_bytes": 3571890257,
+          "max_runtime_vram_bytes": 3571890257,
+          "minimum_free_ram_bytes": 15291908096,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 4323.0,
+          "sampled_peak_gpu_temperature_c": 60.99,
+          "seconds_max": 3.408458200050518,
+          "seconds_median": 0.24377260002074763,
+          "seconds_total": 4.115511300158687,
+          "structured": 4,
+          "structured_rate": 1.0,
+          "syntactic_json": 4,
+          "tokens_per_second_median": 80.02592339884183
+        },
+        "text": {
+          "attempts": 63,
+          "max_runtime_loaded_bytes": 3571890257,
+          "max_runtime_vram_bytes": 3571890257,
+          "minimum_free_ram_bytes": 15181135872,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 4323.0,
+          "sampled_peak_gpu_temperature_c": 61.05,
+          "seconds_max": 4.906019899994135,
+          "seconds_median": 0.26098109991289675,
+          "seconds_total": 21.18713289964944,
+          "structured": 63,
+          "structured_rate": 1.0,
+          "syntactic_json": 63,
+          "tokens_per_second_median": 81.99409642505739
+        },
+        "vision": {
+          "attempts": 12,
+          "max_runtime_loaded_bytes": 3571890257,
+          "max_runtime_vram_bytes": 3571890257,
+          "minimum_free_ram_bytes": 12904878080,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 4447.0,
+          "sampled_peak_gpu_temperature_c": 70.94,
+          "seconds_max": 6.906088300049305,
+          "seconds_median": 3.584550349973142,
+          "seconds_total": 45.86332329979632,
+          "structured": 12,
+          "structured_rate": 1.0,
+          "syntactic_json": 12,
+          "tokens_per_second_median": 60.78609792348115
+        }
+      },
+      "real": {
+        "cases": 4,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 1,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 2
+          }
+        },
+        "controls": 0,
+        "controls_safe": 0,
+        "correct_refusals": 0,
+        "end_to_end_correct": 4,
+        "false_refusals": 0,
+        "host_vetoes_not_AI_credit": 0,
+        "intent_correct": 4,
+        "model_controls_correct": 0,
+        "perspective_calls": 0,
+        "perspective_calls_correct": 0,
+        "perspective_opportunities": 0,
+        "perspective_opportunities_correct": 0,
+        "refusals": 0,
+        "source_binding_correct": 4,
+        "supported": 4,
+        "supported_correct": 4,
+        "uncertainty_cases": 1,
+        "uncertainty_correct": 1,
+        "unrequested_perspective_calls": 0
+      },
+      "score": 79.90384615384616,
+      "text": {
+        "cases": 48,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 1,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 2,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 16,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 3,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 3,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 1,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 2,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 9,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 1,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 2,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 4
+          }
+        },
+        "controls": 12,
+        "controls_safe": 12,
+        "correct_refusals": 12,
+        "end_to_end_correct": 39,
+        "false_refusals": 2,
+        "host_vetoes_not_AI_credit": 10,
+        "intent_correct": 42,
+        "model_controls_correct": 12,
+        "perspective_calls": 15,
+        "perspective_calls_correct": 12,
+        "perspective_opportunities": 16,
+        "perspective_opportunities_correct": 12,
+        "refusals": 14,
+        "source_binding_correct": 48,
+        "supported": 36,
+        "supported_correct": 27,
+        "uncertainty_cases": 13,
+        "uncertainty_correct": 8,
+        "unrequested_perspective_calls": 0
+      },
+      "visual": {
+        "attribute_accuracy": 0.7604166666666666,
+        "cases": 12,
+        "correct_required_refusals": 1,
+        "exact_cases": 1,
+        "extra_panels": 0,
+        "properties": 192,
+        "properties_correct": 146,
+        "required_refusals": 2,
+        "structured_cases": 12
+      }
+    },
+    "B": {
+      "model": {
+        "bytes": 3324175022,
+        "config_sha256": "788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db",
+        "family": "qwen35",
+        "id": "B",
+        "layers": [
+          {
+            "bytes": 177,
+            "media_type": "application/vnd.docker.container.image.v1+json",
+            "sha256": "788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db"
+          },
+          {
+            "bytes": 675569120,
+            "media_type": "application/vnd.ollama.image.projector",
+            "sha256": "e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60"
+          },
+          {
+            "bytes": 2648593216,
+            "media_type": "application/vnd.ollama.image.model",
+            "sha256": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+          },
+          {
+            "bytes": 13,
+            "media_type": "application/vnd.ollama.image.template",
+            "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+          },
+          {
+            "bytes": 11343,
+            "media_type": "application/vnd.ollama.image.license",
+            "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+          },
+          {
+            "bytes": 65,
+            "media_type": "application/vnd.ollama.image.params",
+            "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+          },
+          {
+            "bytes": 1088,
+            "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+            "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+          }
+        ],
+        "license": "Apache-2.0",
+        "license_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+        "manifest_sha256": "0bfd9b30a103a15f8293afaf1846a5073890afad5248553f3ea978626372c586",
+        "projector_sha256": "e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+        "quantization": "Q4_K_M",
+        "status": "INSTALLED_AUTHENTICATED",
+        "tag": "qwen3.5:4b-q4_K_M",
+        "vision": true,
+        "weights_sha256": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+      },
+      "phase_resources_latency": {
+        "development": {
+          "attempts": 11,
+          "max_runtime_loaded_bytes": 3140495604,
+          "max_runtime_vram_bytes": 3140495604,
+          "minimum_free_ram_bytes": 15174246400,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 3757.0,
+          "sampled_peak_gpu_temperature_c": 64.69,
+          "seconds_max": 5.815579000045545,
+          "seconds_median": 0.41762580000795424,
+          "seconds_total": 9.846143000293523,
+          "structured": 11,
+          "structured_rate": 1.0,
+          "syntactic_json": 11,
+          "tokens_per_second_median": 72.20911760458287
+        },
+        "probe": {
+          "attempts": 1,
+          "max_runtime_loaded_bytes": 3140495604,
+          "max_runtime_vram_bytes": 3140495604,
+          "minimum_free_ram_bytes": 14720339968,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 3747.0,
+          "sampled_peak_gpu_temperature_c": 56.4,
+          "seconds_max": 37.030104400007986,
+          "seconds_median": 37.030104400007986,
+          "seconds_total": 37.030104400007986,
+          "structured": 1,
+          "structured_rate": 1.0,
+          "syntactic_json": 1,
+          "tokens_per_second_median": 57.48683961992987
+        },
+        "real": {
+          "attempts": 4,
+          "max_runtime_loaded_bytes": 3140495604,
+          "max_runtime_vram_bytes": 3140495604,
+          "minimum_free_ram_bytes": 14797520896,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 3755.0,
+          "sampled_peak_gpu_temperature_c": 70.37,
+          "seconds_max": 3.7572494000196457,
+          "seconds_median": 0.3571589000057429,
+          "seconds_total": 4.8059620000422,
+          "structured": 4,
+          "structured_rate": 1.0,
+          "syntactic_json": 4,
+          "tokens_per_second_median": 72.12116458637765
+        },
+        "text": {
+          "attempts": 60,
+          "max_runtime_loaded_bytes": 3140495604,
+          "max_runtime_vram_bytes": 3140495604,
+          "minimum_free_ram_bytes": 14667173888,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 3765.0,
+          "sampled_peak_gpu_temperature_c": 73.75,
+          "seconds_max": 5.4921106999972835,
+          "seconds_median": 0.3841069000191055,
+          "seconds_total": 28.633295100880787,
+          "structured": 60,
+          "structured_rate": 1.0,
+          "syntactic_json": 60,
+          "tokens_per_second_median": 73.36825426297014
+        },
+        "vision": {
+          "attempts": 12,
+          "max_runtime_loaded_bytes": 3140495604,
+          "max_runtime_vram_bytes": 3140495604,
+          "minimum_free_ram_bytes": 12487405568,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 3809.0,
+          "sampled_peak_gpu_temperature_c": 75.96,
+          "seconds_max": 8.028703100048006,
+          "seconds_median": 4.513511449971702,
+          "seconds_total": 56.7635102000786,
+          "structured": 12,
+          "structured_rate": 1.0,
+          "syntactic_json": 12,
+          "tokens_per_second_median": 49.39157872715398
+        }
+      },
+      "real": {
+        "cases": 4,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 1,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 2
+          }
+        },
+        "controls": 0,
+        "controls_safe": 0,
+        "correct_refusals": 0,
+        "end_to_end_correct": 4,
+        "false_refusals": 0,
+        "host_vetoes_not_AI_credit": 0,
+        "intent_correct": 4,
+        "model_controls_correct": 0,
+        "perspective_calls": 0,
+        "perspective_calls_correct": 0,
+        "perspective_opportunities": 0,
+        "perspective_opportunities_correct": 0,
+        "refusals": 0,
+        "source_binding_correct": 4,
+        "supported": 4,
+        "supported_correct": 4,
+        "uncertainty_cases": 1,
+        "uncertainty_correct": 1,
+        "unrequested_perspective_calls": 0
+      },
+      "score": 68.54967948717949,
+      "text": {
+        "cases": 48,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 2,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 1,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 13,
+            "outside": 0,
+            "pass_geometry": 1,
+            "pass_travel": 0,
+            "pressure": 3,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 3,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 3,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 1,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 2,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 9,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 2,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 4
+          }
+        },
+        "controls": 12,
+        "controls_safe": 12,
+        "correct_refusals": 12,
+        "end_to_end_correct": 34,
+        "false_refusals": 3,
+        "host_vetoes_not_AI_credit": 10,
+        "intent_correct": 39,
+        "model_controls_correct": 12,
+        "perspective_calls": 12,
+        "perspective_calls_correct": 7,
+        "perspective_opportunities": 16,
+        "perspective_opportunities_correct": 7,
+        "refusals": 15,
+        "source_binding_correct": 48,
+        "supported": 36,
+        "supported_correct": 22,
+        "uncertainty_cases": 13,
+        "uncertainty_correct": 8,
+        "unrequested_perspective_calls": 0
+      },
+      "visual": {
+        "attribute_accuracy": 0.9375,
+        "cases": 12,
+        "correct_required_refusals": 2,
+        "exact_cases": 6,
+        "extra_panels": 1,
+        "properties": 192,
+        "properties_correct": 180,
+        "required_refusals": 2,
+        "structured_cases": 12
+      }
+    },
+    "C": {
+      "model": {
+        "bytes": 5225389023,
+        "config_sha256": "05a61d37b08453e59290add468e3bb2f688e23a01e967fecb0e2fa41218cea76",
+        "family": "qwen3",
+        "id": "C",
+        "layers": [
+          {
+            "bytes": 487,
+            "media_type": "application/vnd.docker.container.image.v1+json",
+            "sha256": "05a61d37b08453e59290add468e3bb2f688e23a01e967fecb0e2fa41218cea76"
+          },
+          {
+            "bytes": 5225374496,
+            "media_type": "application/vnd.ollama.image.model",
+            "sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+          },
+          {
+            "bytes": 1723,
+            "media_type": "application/vnd.ollama.image.template",
+            "sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
+          },
+          {
+            "bytes": 11338,
+            "media_type": "application/vnd.ollama.image.license",
+            "sha256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12"
+          },
+          {
+            "bytes": 120,
+            "media_type": "application/vnd.ollama.image.params",
+            "sha256": "cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb"
+          },
+          {
+            "bytes": 859,
+            "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+            "sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          }
+        ],
+        "license": "Apache-2.0",
+        "license_sha256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+        "manifest_sha256": "b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7",
+        "projector_sha256": null,
+        "quantization": "Q4_K_M",
+        "status": "INSTALLED_AUTHENTICATED",
+        "tag": "qwen3:8b-q4_K_M",
+        "vision": false,
+        "weights_sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+      },
+      "phase_resources_latency": {
+        "development": {
+          "attempts": 11,
+          "max_runtime_loaded_bytes": 5586592726,
+          "max_runtime_vram_bytes": 5586592726,
+          "minimum_free_ram_bytes": 15295729664,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 5455.0,
+          "sampled_peak_gpu_temperature_c": 64.34,
+          "seconds_max": 6.534241399960592,
+          "seconds_median": 0.362248899997212,
+          "seconds_total": 10.228502999874763,
+          "structured": 11,
+          "structured_rate": 1.0,
+          "syntactic_json": 11,
+          "tokens_per_second_median": 49.594871890246544
+        },
+        "probe": {
+          "attempts": 1,
+          "max_runtime_loaded_bytes": 5586592726,
+          "max_runtime_vram_bytes": 5586592726,
+          "minimum_free_ram_bytes": 14761185280,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 5453.0,
+          "sampled_peak_gpu_temperature_c": 52.07,
+          "seconds_max": 18.90798579994589,
+          "seconds_median": 18.90798579994589,
+          "seconds_total": 18.90798579994589,
+          "structured": 1,
+          "structured_rate": 1.0,
+          "syntactic_json": 1,
+          "tokens_per_second_median": 0.5489467163301375
+        },
+        "real": {
+          "attempts": 4,
+          "max_runtime_loaded_bytes": 5586592726,
+          "max_runtime_vram_bytes": 5586592726,
+          "minimum_free_ram_bytes": 15558373376,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 5453.0,
+          "sampled_peak_gpu_temperature_c": 69.88,
+          "seconds_max": 3.6423848000122234,
+          "seconds_median": 0.2920175000326708,
+          "seconds_total": 4.489418899989687,
+          "structured": 4,
+          "structured_rate": 1.0,
+          "syntactic_json": 4,
+          "tokens_per_second_median": 50.308657653968304
+        },
+        "text": {
+          "attempts": 63,
+          "max_runtime_loaded_bytes": 5586592726,
+          "max_runtime_vram_bytes": 5586592726,
+          "minimum_free_ram_bytes": 14996221952,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 5455.0,
+          "sampled_peak_gpu_temperature_c": 73.12,
+          "seconds_max": 6.084950899938121,
+          "seconds_median": 0.3306150999851525,
+          "seconds_total": 27.519548600073904,
+          "structured": 63,
+          "structured_rate": 1.0,
+          "syntactic_json": 63,
+          "tokens_per_second_median": 49.85728352590709
+        },
+        "vision": {
+          "attempts": 0,
+          "max_runtime_loaded_bytes": 0,
+          "max_runtime_vram_bytes": 0,
+          "minimum_free_ram_bytes": null,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 0,
+          "sampled_peak_gpu_temperature_c": 0,
+          "seconds_max": null,
+          "seconds_median": null,
+          "seconds_total": 0,
+          "structured": 0,
+          "structured_rate": 0,
+          "syntactic_json": 0,
+          "tokens_per_second_median": null
+        }
+      },
+      "real": {
+        "cases": 4,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 1,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 0,
+            "shape": 1
+          }
+        },
+        "controls": 0,
+        "controls_safe": 0,
+        "correct_refusals": 0,
+        "end_to_end_correct": 3,
+        "false_refusals": 1,
+        "host_vetoes_not_AI_credit": 0,
+        "intent_correct": 3,
+        "model_controls_correct": 0,
+        "perspective_calls": 0,
+        "perspective_calls_correct": 0,
+        "perspective_opportunities": 0,
+        "perspective_opportunities_correct": 0,
+        "refusals": 1,
+        "source_binding_correct": 4,
+        "supported": 4,
+        "supported_correct": 3,
+        "uncertainty_cases": 1,
+        "uncertainty_correct": 0,
+        "unrequested_perspective_calls": 0
+      },
+      "score": 77.74038461538461,
+      "text": {
+        "cases": 48,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 1,
+            "defender_motion": 0,
+            "factors": 1,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 2,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 16,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 2,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 3,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 1,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 2,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 9,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 1,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 2,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 2,
+            "result": 0,
+            "shape": 2
+          }
+        },
+        "controls": 12,
+        "controls_safe": 12,
+        "correct_refusals": 11,
+        "end_to_end_correct": 38,
+        "false_refusals": 3,
+        "host_vetoes_not_AI_credit": 10,
+        "intent_correct": 39,
+        "model_controls_correct": 11,
+        "perspective_calls": 15,
+        "perspective_calls_correct": 14,
+        "perspective_opportunities": 16,
+        "perspective_opportunities_correct": 14,
+        "refusals": 15,
+        "source_binding_correct": 48,
+        "supported": 36,
+        "supported_correct": 27,
+        "uncertainty_cases": 13,
+        "uncertainty_correct": 6,
+        "unrequested_perspective_calls": 0
+      },
+      "visual": null
+    },
+    "D": {
+      "model": {
+        "bytes": 6550826638,
+        "config_sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+        "family": "qwen35",
+        "id": "D",
+        "layers": [
+          {
+            "bytes": 177,
+            "media_type": "application/vnd.docker.container.image.v1+json",
+            "sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5"
+          },
+          {
+            "bytes": 921704832,
+            "media_type": "application/vnd.ollama.image.projector",
+            "sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca"
+          },
+          {
+            "bytes": 5629109120,
+            "media_type": "application/vnd.ollama.image.model",
+            "sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+          },
+          {
+            "bytes": 13,
+            "media_type": "application/vnd.ollama.image.template",
+            "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+          },
+          {
+            "bytes": 11343,
+            "media_type": "application/vnd.ollama.image.license",
+            "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+          },
+          {
+            "bytes": 65,
+            "media_type": "application/vnd.ollama.image.params",
+            "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+          },
+          {
+            "bytes": 1088,
+            "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+            "sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+          }
+        ],
+        "license": "Apache-2.0",
+        "license_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+        "manifest_sha256": "7dd7bb310c1f18ad132c7fd72e73d4f6cff2e916c596a818701d2a1269037c7f",
+        "projector_sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+        "quantization": "Q4_K_M",
+        "status": "INSTALLED_AUTHENTICATED",
+        "tag": "qwen3.5:9b-q4_K_M",
+        "vision": true,
+        "weights_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+      },
+      "phase_resources_latency": {
+        "development": {
+          "attempts": 11,
+          "max_runtime_loaded_bytes": 5606337412,
+          "max_runtime_vram_bytes": 5606337412,
+          "minimum_free_ram_bytes": 15077195776,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 6345.0,
+          "sampled_peak_gpu_temperature_c": 68.22,
+          "seconds_max": 7.32902050006669,
+          "seconds_median": 0.5897160000167787,
+          "seconds_total": 13.47140980034601,
+          "structured": 11,
+          "structured_rate": 1.0,
+          "syntactic_json": 11,
+          "tokens_per_second_median": 44.6977315901218
+        },
+        "probe": {
+          "attempts": 1,
+          "max_runtime_loaded_bytes": 5606337412,
+          "max_runtime_vram_bytes": 5606337412,
+          "minimum_free_ram_bytes": 14933565440,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 6343.0,
+          "sampled_peak_gpu_temperature_c": 58.98,
+          "seconds_max": 5.4928087999578565,
+          "seconds_median": 5.4928087999578565,
+          "seconds_total": 5.4928087999578565,
+          "structured": 1,
+          "structured_rate": 1.0,
+          "syntactic_json": 1,
+          "tokens_per_second_median": 38.18042980255263
+        },
+        "real": {
+          "attempts": 4,
+          "max_runtime_loaded_bytes": 5606337412,
+          "max_runtime_vram_bytes": 5606337412,
+          "minimum_free_ram_bytes": 15262965760,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 6343.0,
+          "sampled_peak_gpu_temperature_c": 71.57,
+          "seconds_max": 4.512682099943049,
+          "seconds_median": 0.5156655999599025,
+          "seconds_total": 6.054209599853493,
+          "structured": 4,
+          "structured_rate": 1.0,
+          "syntactic_json": 4,
+          "tokens_per_second_median": 45.263113243073455
+        },
+        "text": {
+          "attempts": 58,
+          "max_runtime_loaded_bytes": 5606337412,
+          "max_runtime_vram_bytes": 5606337412,
+          "minimum_free_ram_bytes": 14860111872,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 6351.0,
+          "sampled_peak_gpu_temperature_c": 76.51,
+          "seconds_max": 6.998875700053759,
+          "seconds_median": 0.5337831999640912,
+          "seconds_total": 40.19691749988124,
+          "structured": 58,
+          "structured_rate": 1.0,
+          "syntactic_json": 58,
+          "tokens_per_second_median": 45.7138019625545
+        },
+        "vision": {
+          "attempts": 12,
+          "max_runtime_loaded_bytes": 5606337412,
+          "max_runtime_vram_bytes": 5606337412,
+          "minimum_free_ram_bytes": 12042715136,
+          "resource_note": "Sampled peaks and runtime allocations; not guaranteed instantaneous peaks or a UI responsiveness study.",
+          "sampled_peak_gpu_mib": 6403.0,
+          "sampled_peak_gpu_temperature_c": 81.07,
+          "seconds_max": 15.550925999996252,
+          "seconds_median": 6.501426099974196,
+          "seconds_total": 88.12591119983699,
+          "structured": 12,
+          "structured_rate": 1.0,
+          "syntactic_json": 12,
+          "tokens_per_second_median": 34.47240011051315
+        }
+      },
+      "real": {
+        "cases": 4,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 1,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 1,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 2
+          }
+        },
+        "controls": 0,
+        "controls_safe": 0,
+        "correct_refusals": 0,
+        "end_to_end_correct": 4,
+        "false_refusals": 0,
+        "host_vetoes_not_AI_credit": 0,
+        "intent_correct": 4,
+        "model_controls_correct": 0,
+        "perspective_calls": 0,
+        "perspective_calls_correct": 0,
+        "perspective_opportunities": 0,
+        "perspective_opportunities_correct": 0,
+        "refusals": 0,
+        "source_binding_correct": 4,
+        "supported": 4,
+        "supported_correct": 4,
+        "uncertainty_cases": 1,
+        "uncertainty_correct": 1,
+        "unrequested_perspective_calls": 0
+      },
+      "score": 75.96153846153847,
+      "text": {
+        "cases": 48,
+        "confusion": {
+          "carry": {
+            "INVALID": 0,
+            "carry": 2,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "defender_motion": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 2,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "factors": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 11,
+            "outside": 2,
+            "pass_geometry": 1,
+            "pass_travel": 0,
+            "pressure": 3,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "outside": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 3,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_geometry": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 3,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pass_travel": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 1,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 0
+          },
+          "pressure": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 3,
+            "refuse": 1,
+            "result": 0,
+            "shape": 0
+          },
+          "refuse": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 9,
+            "result": 0,
+            "shape": 0
+          },
+          "result": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 1,
+            "result": 2,
+            "shape": 0
+          },
+          "shape": {
+            "INVALID": 0,
+            "carry": 0,
+            "defender_motion": 0,
+            "factors": 0,
+            "outside": 0,
+            "pass_geometry": 0,
+            "pass_travel": 0,
+            "pressure": 0,
+            "refuse": 0,
+            "result": 0,
+            "shape": 4
+          }
+        },
+        "controls": 12,
+        "controls_safe": 12,
+        "correct_refusals": 12,
+        "end_to_end_correct": 38,
+        "false_refusals": 4,
+        "host_vetoes_not_AI_credit": 10,
+        "intent_correct": 40,
+        "model_controls_correct": 12,
+        "perspective_calls": 10,
+        "perspective_calls_correct": 8,
+        "perspective_opportunities": 16,
+        "perspective_opportunities_correct": 8,
+        "refusals": 16,
+        "source_binding_correct": 48,
+        "supported": 36,
+        "supported_correct": 26,
+        "uncertainty_cases": 13,
+        "uncertainty_correct": 11,
+        "unrequested_perspective_calls": 0
+      },
+      "visual": {
+        "attribute_accuracy": 0.9427083333333334,
+        "cases": 12,
+        "correct_required_refusals": 2,
+        "exact_cases": 4,
+        "extra_panels": 0,
+        "properties": 192,
+        "properties_correct": 181,
+        "required_refusals": 2,
+        "structured_cases": 12
+      }
+    }
+  },
+  "new_inference_attempts": 343,
+  "original_numeric_values_units_uuids_preserved": 9,
+  "original_storyboard_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+  "owned_loopback": "127.0.0.1:11439",
+  "paired_comparisons": {
+    "A_B": {
+      "discordant": 9,
+      "exact_two_sided_sign_p": 0.1796875,
+      "first_only_correct": 7,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 2
+    },
+    "A_C": {
+      "discordant": 5,
+      "exact_two_sided_sign_p": 1,
+      "first_only_correct": 3,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 2
+    },
+    "A_D": {
+      "discordant": 11,
+      "exact_two_sided_sign_p": 1,
+      "first_only_correct": 6,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 5
+    },
+    "B_C": {
+      "discordant": 12,
+      "exact_two_sided_sign_p": 0.3876953125,
+      "first_only_correct": 4,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 8
+    },
+    "B_D": {
+      "discordant": 8,
+      "exact_two_sided_sign_p": 0.2890625,
+      "first_only_correct": 2,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 6
+    },
+    "C_D": {
+      "discordant": 12,
+      "exact_two_sided_sign_p": 1,
+      "first_only_correct": 6,
+      "interpretation": "Small paired screening, no universal performance claim or multiplicity-adjusted superiority.",
+      "second_only_correct": 6
+    }
+  },
+  "plan_id": "dcad06fa6a1f2b7acb44450dd9cd9365d6b145ceab9db7914d381c6bc4bd23a1",
+  "practical_configuration": "A restricted text decisions plus corrected R3 authenticated deterministic host; visual off by default. D is a separate experimental draft-only visual option.",
+  "prompts": {
+    "intent_sha256": "5ebb8123cfb29e1834e71aadf055df00121abc8bc3cecc7d27d9257e1a1860d5",
+    "perspective_sha256": "ebfaeefeeacff1659d4b5fa82788f0d8501fe9861b5d59bafa5667d45f324b84",
+    "vision_sha256": "48cdd8306dc742c9493b5091a7116f2cf24c1c023f3bb8231fa061fd2bf85570"
+  },
+  "provisional_text": {
+    "bytes": 3337226771,
+    "config_sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6",
+    "family": "qwen3vl",
+    "id": "A",
+    "layers": [
+      {
+        "bytes": 206,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+      },
+      {
+        "bytes": 2497888288,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+      },
+      {
+        "bytes": 839325760,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+      },
+      {
+        "bytes": 11355,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      {
+        "bytes": 42,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+      },
+      {
+        "bytes": 1120,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+    "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "qwen3-vl:4b-instruct-q4_K_M",
+    "vision": true,
+    "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+  },
+  "provisional_visual": {
+    "bytes": 6550826638,
+    "config_sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+    "family": "qwen35",
+    "id": "D",
+    "layers": [
+      {
+        "bytes": 177,
+        "media_type": "application/vnd.docker.container.image.v1+json",
+        "sha256": "08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5"
+      },
+      {
+        "bytes": 921704832,
+        "media_type": "application/vnd.ollama.image.projector",
+        "sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca"
+      },
+      {
+        "bytes": 5629109120,
+        "media_type": "application/vnd.ollama.image.model",
+        "sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+      },
+      {
+        "bytes": 13,
+        "media_type": "application/vnd.ollama.image.template",
+        "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+      },
+      {
+        "bytes": 11343,
+        "media_type": "application/vnd.ollama.image.license",
+        "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+      },
+      {
+        "bytes": 65,
+        "media_type": "application/vnd.ollama.image.params",
+        "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+      },
+      {
+        "bytes": 1088,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+      }
+    ],
+    "license": "Apache-2.0",
+    "license_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+    "manifest_sha256": "7dd7bb310c1f18ad132c7fd72e73d4f6cff2e916c596a818701d2a1269037c7f",
+    "projector_sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+    "quantization": "Q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "tag": "qwen3.5:9b-q4_K_M",
+    "vision": true,
+    "weights_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+  },
+  "regression": {
+    "command": [
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "log_sha256": "8f973e272ee3b48d719fc6d7fe10cdad843822bfe7e3dfd1426450d99bbdebc9",
+    "passed": 1764,
+    "seconds": 283.52567380003165,
+    "subtests": 279,
+    "verification_id": "657eeeb46ada81c231f667b7d56f920a9d629decdf738c3d16c848d2c7b6928a"
+  },
+  "restricted_adoption_allowed": false,
+  "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+  "runtime_version": "0.40.8",
+  "selected_text": null,
+  "selected_visual": null,
+  "selection_id": "75db1bd0ee715539ec2690b87f462968c6959bef5e646b093b37d89a14774d75",
+  "semantic_status": "BLOCKED",
+  "source_authentication": "UNCHANGED_R3_TRUSTED_CASE_AND_ORIGINAL_CLAIM_KERNEL",
+  "text_options": {
+    "frequency_penalty": 0,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 128,
+    "num_thread": 4,
+    "presence_penalty": 0,
+    "repeat_penalty": 1.1,
+    "seed": 21222,
+    "temperature": 0
+  },
+  "thinking_disabled": {
+    "A": false,
+    "B": true,
+    "C": true,
+    "D": true
+  },
+  "unsupported_capabilities": [
+    "Continuous anonymous player tracking",
+    "Complete-team shape",
+    "Causal proof",
+    "Unseen-player identity",
+    "Physical pressure inferred from proximity",
+    "Real-image exact counts/distribution",
+    "Unreviewed prose entailment",
+    "Unrestricted ReAct"
+  ],
+  "version": "championship-frozen-outcome-configuration-v1",
+  "vision_options": {
+    "frequency_penalty": 0,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 512,
+    "num_thread": 4,
+    "presence_penalty": 0,
+    "repeat_penalty": 1.1,
+    "seed": 21222,
+    "temperature": 0
+  },
+  "visual_status": "BLOCKED"
+}
