@@ -1,0 +1,222 @@
+{
+  "audit_id": "ccaad8743e14510fbab3d2668d3a8bbdf6bbf270301613b7640fb351caac2a58",
+  "evaluation_id": "720cad63d00a2c8bd1455d19f65e20aa60b0ae9ead1ee21d34b678d99f77f0d9",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "factor_cases": 5,
+  "factors_selected_correctly": 2,
+  "genuine_completed_requests": 276,
+  "host_corrections_counted_as_model_success": 0,
+  "human_reviews_completed": 0,
+  "independent_failures": [
+    {
+      "case_id": "E07",
+      "pipeline_dry_run_status": "ABSTAIN_OTHER_SUBJECT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E08",
+      "pipeline_dry_run_status": "ABSTAIN_SOURCE_CONTRADICTION",
+      "source_veto_errors": [
+        "INTERPRETATION_SOURCE_CONTRADICTION"
+      ],
+      "stage_codes": [
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E10",
+      "pipeline_dry_run_status": "ABSTAIN_OTHER_SUBJECT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E12",
+      "pipeline_dry_run_status": "ABSTAIN_EVIDENCE_LIMITATION",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E15",
+      "pipeline_dry_run_status": "ABSTAIN_EVIDENCE_LIMITATION",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E16",
+      "pipeline_dry_run_status": "ABSTAIN_EVIDENCE_LIMITATION",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E17",
+      "pipeline_dry_run_status": "ABSTAIN_OTHER_SUBJECT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E18",
+      "pipeline_dry_run_status": "ABSTAIN_OTHER_SUBJECT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E19",
+      "pipeline_dry_run_status": "ABSTAIN_SOURCE_CONTRADICTION",
+      "source_veto_errors": [
+        "INTERPRETATION_SOURCE_CONTRADICTION"
+      ],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E20",
+      "pipeline_dry_run_status": "ABSTAIN_OTHER_SUBJECT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E24",
+      "pipeline_dry_run_status": "QUALIFIED_DRAFT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E27",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "request_support_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E28",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "request_support_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E29",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "request_support_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E30",
+      "pipeline_dry_run_status": "QUALIFIED_DRAFT",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct",
+        "interpretation_correct"
+      ]
+    },
+    {
+      "case_id": "E36",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct"
+      ]
+    },
+    {
+      "case_id": "E38",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct"
+      ]
+    },
+    {
+      "case_id": "E40",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct"
+      ]
+    },
+    {
+      "case_id": "E45",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct"
+      ]
+    },
+    {
+      "case_id": "E46",
+      "pipeline_dry_run_status": "ABSTAIN_MODEL",
+      "source_veto_errors": [],
+      "stage_codes": [
+        "topic_correct"
+      ]
+    }
+  ],
+  "model_identities_and_timings": {
+    "granite4:3b": {
+      "median_request_seconds": 1.1258541499846615,
+      "requests": 226,
+      "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "total_request_seconds": 343.9253492009593,
+      "weights_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+    },
+    "qwen3-vl:4b-instruct-q4_K_M": {
+      "median_request_seconds": 0.22451484994962811,
+      "requests": 50,
+      "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "total_request_seconds": 14.674175000400282,
+      "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+    }
+  },
+  "model_refused_required_controls": 18,
+  "model_refused_supported_cases": 3,
+  "new_inference_calls": 0,
+  "pipeline_counts_are": "SYNTHETIC_DRY_RUN_NOT_AUTHENTICATED_REAL_FACT_PUBLICATIONS",
+  "pipeline_dry_run_counts": {
+    "ABSTAIN_EVIDENCE_LIMITATION": 7,
+    "ABSTAIN_MODEL": 21,
+    "ABSTAIN_OTHER_SUBJECT": 5,
+    "ABSTAIN_SOURCE_CONTRADICTION": 2,
+    "QUALIFIED_DRAFT": 13
+  },
+  "required_controls": 18,
+  "semantically_reviewed_model_prose": "NOT_EVALUATED",
+  "unsupported_requests_reaching_qualified_draft": 0,
+  "version": "reasoning-repair-postlock-diagnostics-v1"
+}

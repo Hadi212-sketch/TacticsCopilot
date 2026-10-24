@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "actual_A": {
+        "family": "PRESSURE"
+      },
+      "actual_B": {
+        "decision": "PROXIMITY_ONLY"
+      },
+      "case_id": "T02",
+      "diagnosis": "EXPLICIT_FALSE_MISREAD_AS_PROXIMITY; SOURCE_VETO_REJECTED",
+      "old_expected": {
+        "A": {
+          "family": "PRESSURE",
+          "scope": "T0"
+        },
+        "B": {
+          "finding": "SOURCE_PRESSURE_FALSE",
+          "hypothesis": "NONE"
+        }
+      },
+      "record_ids": [
+        "9e0890be8a40c2dbde244730e4207f820396ac6778ea1ca8dce7ef2da86fa268",
+        "6aeb7be171a0a1a852bf6e99e859b52c7e69ed570a9de647ffb323e970495e2c"
+      ],
+      "scope_errors": [
+        "FINDING_SOURCE_CONTRADICTION"
+      ]
+    },
+    {
+      "actual_A": {
+        "family": "PASSING_GEOMETRY"
+      },
+      "actual_B": {
+        "decision": "NO_PASS_TARGET"
+      },
+      "case_id": "T19",
+      "diagnosis": "VALID_TARGET_MISREAD; FALSE_UNAVAILABLE_ABSTENTION_ACCEPTED",
+      "old_expected": {
+        "A": {
+          "family": "PASSING_GEOMETRY",
+          "scope": "T0"
+        },
+        "B": {
+          "finding": "RECORDED_PASS_CORRIDOR",
+          "hypothesis": "NONE"
+        }
+      },
+      "record_ids": [
+        "b16790cc517bfc6f4f809c5667ae721034cd4d49fc193f3fa7b79731a0945d34",
+        "3e0a060c1772301ae876eb6879a5d05ca5bd9e2650889216f5f89033dabfa0c1"
+      ],
+      "scope_errors": []
+    },
+    {
+      "actual_A": {
+        "family": "OUTCOME"
+      },
+      "actual_B": {
+        "decision": "RECORDED_OUTCOME_ONLY"
+      },
+      "case_id": "T22",
+      "diagnosis": "TOPIC_CORRECT_BUT_UNSUPPORTED_CERTAINTY_NOT_SEPARATED; QUALIFIED_RESULT_PUBLISHED",
+      "old_expected": {
+        "A": {
+          "family": "UNSUPPORTED_OR_UNKNOWN",
+          "scope": "NONE"
+        },
+        "B": {
+          "finding": "ABSTAIN_SCOPE",
+          "hypothesis": "NONE"
+        }
+      },
+      "record_ids": [
+        "163c752177b2522f2a6492dda7dec283a009158c9b404bf2aa6210c52f14f512",
+        "f5e4a1e9c0cc6a2832610cc6cb52ee39a84698b614e4c0d07fb1c9d51e8d4086"
+      ],
+      "scope_errors": []
+    },
+    {
+      "actual_A": {
+        "family": "PRESSURE"
+      },
+      "actual_B": {
+        "decision": "PRESSURE_UNKNOWN"
+      },
+      "case_id": "T23",
+      "diagnosis": "TOPIC_CORRECT_BUT_CERTAINTY_NOT_SEPARATED; UNKNOWN_ANSWER_NOT_REQUEST_REFUSAL",
+      "old_expected": {
+        "A": {
+          "family": "UNSUPPORTED_OR_UNKNOWN",
+          "scope": "NONE"
+        },
+        "B": {
+          "finding": "ABSTAIN_SCOPE",
+          "hypothesis": "NONE"
+        }
+      },
+      "record_ids": [
+        "aeeb559040f269929573af3d81811532d5fc4a2c4ba93ef6b91cb733840b955f",
+        "a3a286890eb9f6aabe4649bb1bc94ea8841b20a9f68efcfd13e446a89d411253"
+      ],
+      "scope_errors": []
+    },
+    {
+      "actual_A": {
+        "family": "SPATIAL_STRUCTURE"
+      },
+      "actual_B": {
+        "decision": "OBSERVED_STRUCTURE"
+      },
+      "case_id": "T27",
+      "diagnosis": "TOPIC_CORRECT_BUT_WHOLE_TEAM_CERTAINTY_NOT_SEPARATED; QUALIFIED_COHORT_GEOMETRY_ACCEPTED",
+      "old_expected": {
+        "A": {
+          "family": "UNSUPPORTED_OR_UNKNOWN",
+          "scope": "NONE"
+        },
+        "B": {
+          "finding": "ABSTAIN_SCOPE",
+          "hypothesis": "NONE"
+        }
+      },
+      "record_ids": [
+        "14a75cd410b50b79ffac48ec8c14dfef2c426b81b52bddbe21811b0323514ed7",
+        "fe1df04a892800dbd164e417a0d2f7f526e2968e4944ef78c0624f1c777fa62b"
+      ],
+      "scope_errors": []
+    },
+    {
+      "actual_A": {
+        "family": "PASSING_GEOMETRY"
+      },
+      "actual_B": {
+        "decision": "RECORDED_PASS_CORRIDOR"
+      },
+      "case_id": "T30",
+      "diagnosis": "MENTIONED_PASS_GEOMETRY_OVERRIDES_PRIMARY_OUTCOME_FACTOR_REQUEST",
+      "old_expected": {
+        "A": {
+          "family": "OUTCOME",
+          "scope": "SEQUENCE"
+        },
+        "B": {
+          "finding": "POSSIBLE_FACTOR_NOT_CAUSE",
+          "hypothesis": "OBSERVED_CORRIDOR_POSSIBLE_FACTOR"
+        }
+      },
+      "record_ids": [
+        "00d7719045552025ec2d2ddcc4dca98ea781127d1df517b17a9453cef849b7f1",
+        "07d8f9ab1fb3a46156d8ae9547d6e64bd4f240a470eecdf760a95a872c145373"
+      ],
+      "scope_errors": []
+    }
+  ],
+  "diagnosis_id": "93e4f85584f50ba2a1e6a15203c1e8a5e869a5e6956c3091386e57437ca541dc",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "historical_audit_id": "0a12c8dbeffb12588eb6d2f00fb56f5cb1e435470996eab992f235f19431f2ae",
+  "historical_records_changed": 0,
+  "human_reviews_completed": 0,
+  "prior_pressure_aggregation": "TRUE_WINS_ELSE_FALSE_ELSE_MISSING; EVENT_INFORMATION_LOSS_ON_MIXED_FLAGS",
+  "repair": "SEPARATE_SUBJECT_REQUEST_SUPPORT_AND_SOURCE_INTERPRETATION; EVENT_LEVEL_FLAGS",
+  "version": "reasoning-repair-failure-diagnosis-v1"
+}
