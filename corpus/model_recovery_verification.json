@@ -1,0 +1,230 @@
+{
+  "all_review_statuses": "PENDING",
+  "audit_id": "0a12c8dbeffb12588eb6d2f00fb56f5cb1e435470996eab992f235f19431f2ae",
+  "benchmark": "NOT_ASSESSED",
+  "completed_local_requests_authenticated": 299,
+  "condition_count": 12,
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "historical_private_files_preserved": 412,
+  "independent_scope_rejections": {
+    "FINDING_SOURCE_CONTRADICTION": 1
+  },
+  "independent_visual_field_scores": {
+    "camera_boundary": {
+      "correct": 9,
+      "total": 26
+    },
+    "distribution": {
+      "correct": 16,
+      "total": 26
+    },
+    "opponents": {
+      "correct": 23,
+      "total": 26
+    },
+    "panel": {
+      "correct": 22,
+      "total": 26
+    },
+    "panel_count": {
+      "correct": 24,
+      "total": 26
+    },
+    "pitch": {
+      "correct": 26,
+      "total": 26
+    }
+  },
+  "lock_id": "f8130aff3dff86659957eb78034bb836e84704223d154bbf0f07472ed9be70a5",
+  "model_identities": {
+    "granite4:3b": {
+      "api_model_digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "backend": "OWNED_LOCAL_OLLAMA",
+      "cloud_disabled": true,
+      "cpu_only": true,
+      "genuine_local_execution": true,
+      "layers": [
+        {
+          "bytes": 417,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "ba32b08db168051148743c54d446b8b0d82d112ced661edc21b070d3038f6ff1"
+        },
+        {
+          "bytes": 2099502528,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+        },
+        {
+          "bytes": 7082,
+          "media_type": "application/vnd.ollama.image.template",
+          "sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c"
+        },
+        {
+          "bytes": 11358,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "bytes": 829,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f"
+        }
+      ],
+      "model": "granite4:3b",
+      "model_licence": "Apache-2.0",
+      "model_manifest_sha256": "ccb070d796d69947b7f6316243eff152d43d4de71af8b374aa20583ee3f8817c",
+      "prompt_template_runtime_sha256": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
+      "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_bytes": 2099502528,
+      "weights_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0"
+    },
+    "qwen2.5vl:3b": {
+      "api_model_digest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+      "layers": [
+        {
+          "bytes": 567,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "97a23b280c2ebb5f368f1d9eef57c1924b234e7f92e2dca7f3f38d960e9331bd"
+        },
+        {
+          "bytes": 3200614720,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "e9758e589d443f653821b7be9bb9092c1bf7434522b70ec6e83591b1320fdb4d"
+        },
+        {
+          "bytes": 487,
+          "media_type": "application/vnd.ollama.image.template",
+          "sha256": "a242d8dfdc8f8c2b0586ee85fba70adb408fb633aba2836fe1b05f2c46631474"
+        },
+        {
+          "bytes": 28,
+          "media_type": "application/vnd.ollama.image.system",
+          "sha256": "75357d685f238b6afd7738be9786fdafde641eb6ca9a3be7471939715a68a4de"
+        },
+        {
+          "bytes": 11343,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        {
+          "bytes": 23,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "52d2a7aa3a380c606bd1cd3d6f777a9c65a1c77c2e0cb091eed2968a5ef04dc3"
+        },
+        {
+          "bytes": 1002,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1"
+        }
+      ],
+      "license": "Apache-2.0",
+      "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "manifest_sha256": "85ba0d3634ea7ffa04c0d5d39d7830c94a69c5c63fdb5e4bf1af6251440aae96",
+      "model": "qwen2.5vl:3b",
+      "projector": "INTEGRATED_VISION_IN_PINNED_GGUF_NO_SEPARATE_PROJECTOR_LAYER",
+      "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_sha256": "e9758e589d443f653821b7be9bb9092c1bf7434522b70ec6e83591b1320fdb4d"
+    },
+    "qwen3-vl:2b-instruct": {
+      "api_model_digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "backend": "OWNED_LOCAL_VLM_OLLAMA",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "layers": [
+        {
+          "bytes": 206,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "2288b043131565ce643c8200cbfdec28f7621b84ffd7cc48336c812740e0b66a"
+        },
+        {
+          "bytes": 1108016576,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+        },
+        {
+          "bytes": 822540352,
+          "media_type": "application/vnd.ollama.image.projector",
+          "sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190"
+        },
+        {
+          "bytes": 11355,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+        },
+        {
+          "bytes": 42,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+        },
+        {
+          "bytes": 1120,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e"
+        }
+      ],
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "model": "qwen3-vl:2b-instruct",
+      "model_license": "Apache-2.0",
+      "model_manifest_sha256": "92dbba19ee0fa4e6b9ea6cb49cec6f790b236230bea650fe972e5333c0df7d56",
+      "projector_sha256": "4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190",
+      "runtime_executable_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "runtime_version": "0.40.8",
+      "weights_sha256": "bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99"
+    },
+    "qwen3-vl:4b-instruct-q4_K_M": {
+      "layers": [
+        {
+          "bytes": 206,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "a67151e7009487ea73bb4377d878c1e3d89f19c8ae05422d76e86935e3273fa6"
+        },
+        {
+          "bytes": 2497888288,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+        },
+        {
+          "bytes": 839325760,
+          "media_type": "application/vnd.ollama.image.projector",
+          "sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363"
+        },
+        {
+          "bytes": 11355,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+        },
+        {
+          "bytes": 42,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2"
+        },
+        {
+          "bytes": 1120,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
+        }
+      ],
+      "license": "Apache-2.0",
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+      "model": "qwen3-vl:4b-instruct-q4_K_M",
+      "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+      "registry_sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+      "runtime": "0.40.8",
+      "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+      "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+    }
+  },
+  "new_downloads": 0,
+  "new_inference_calls": 0,
+  "plan_id": "ec51c0a82024ce27974965841fbc3b8e708a9124f19f403462c412324f0117b8",
+  "real_numeric_facts_independently_matched": 6,
+  "replayer_sha256": "18b570b298306d8ac71abbf101e528e791d1d319979c1a6e546d793f51b9a7f3",
+  "status": "PASS_FROZEN_INTEGRITY_NOT_MODEL_ACCEPTANCE",
+  "strict_screen": "REJECT",
+  "verification_id": "bf4a55ba22e8706eea9a426ed116989f3311c98c0b38ea1ba91422ba70997767",
+  "version": "MODEL_RECOVERY_OFFLINE_VERIFICATION_V1",
+  "visual_scope_accepted_outputs": 21,
+  "visual_scope_rejected_outputs": 5
+}

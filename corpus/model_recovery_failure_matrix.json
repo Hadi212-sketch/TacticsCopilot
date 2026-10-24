@@ -1,0 +1,21 @@
+{
+  "version":"model-recovery-failure-classification-v1",
+  "baseline":"73ddb86aa6420e332a6e93efc37fe3c32262e15e",
+  "authenticated_records":52,
+  "private_diagnosis_id":"bcc2fa83834380470b18ebe3ebb09c6c816b1992b8707c32bb4f63c73ef7e338",
+  "findings":[
+    {"stage":"JSON_SYNTAX","confirmed":"All eleven tactical responses were JSON objects with the expected eight fields.","repair":"Do not confuse JSON validity with correct decisions."},
+    {"stage":"SELECTION_UNIQUENESS","confirmed":"All eleven repeated selections. No reference was outside its catalog.","repair":"Remove simultaneous arrays; host resolves authenticated IDs from scalar decisions."},
+    {"stage":"QUESTION_UNDERSTANDING","confirmed":"Only four of eleven raw question families matched, all pressure development cases.","repair":"Separate family/scope classification from source interpretation; compare three installed models."},
+    {"stage":"EVIDENCE_AND_HYPOTHESIS_SCOPE","confirmed":"Diagnostic deduplication alone leaves ten of eleven proposals failing scope or question guards. This diagnostic does not authorize a historical record.","repair":"One finding and one explicitly conditional hypothesis, independently evaluated and source checked."},
+    {"stage":"PROMPT_SCHEMA_GROUNDING","confirmed":"None of the 52 requests included its schema in the prompt. Complex constrained output does not teach field semantics.","repair":"Compact definitions plus schema in the prompt; bounded SCHEMA versus JSON decoding comparison.","causal_status":"PLAUSIBLE_CONTRIBUTOR_NOT_PROVEN_CAUSE"},
+    {"stage":"PIXEL_TRANSPORT","confirmed":"All 41 image requests contain authenticated decodable PNG bytes and positive vision-token evidence.","repair":"Keep actual pixels; no evidence of missing image input."},
+    {"stage":"IMAGE_LAYOUT","confirmed":"Single-panel crops still permitted arrays of up to three panels. Crops fabricated extra panels and lost shared legend context.","repair":"Flat one-panel contract, fixed independently authenticated segmentation, separately score multi-panel recognition and ambiguous labels."},
+    {"stage":"VISUAL_UNCERTAINTY","confirmed":"4B historical-task property matches regressed to 3/30 synthetic and 3/13 real, with many UNKNOWN outputs.","repair":"Focused visual task; generic field definitions and explicit uncertain cases; unknowns remain in denominator.","causal_status":"PROMPT_DECODING_AND_MODEL_EFFECTS_NOT_YET_ISOLATED"},
+    {"stage":"MODEL_RENDERING","confirmed":"Saved show metadata reports qwen3-vl-instruct native renderer/parser, requires 0.30.0, runtime 0.40.8. The template field is a placeholder and is not proof of lost system/image instructions.","repair":"Record actual renderer and token evidence; no unverified runtime-fault claim."},
+    {"stage":"PERCEPTION_LIMITS","confirmed":"Overlapping rows are not necessarily individually separable glyphs; renderer counts are not human perceptual judgments.","repair":"Independent synthetic visible-attribute labels, ambiguous/occluded controls, pixel verification reported separately from VLM."}
+  ],
+  "historical_records_modified":0,
+  "human_reviews_completed":0,
+  "external_ai_transmission":"NOT_AUTHORIZED"
+}
