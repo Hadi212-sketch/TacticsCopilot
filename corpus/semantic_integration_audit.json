@@ -1,0 +1,1552 @@
+{
+  "attempts": 65,
+  "attempts_by_phase": {
+    "development": 9,
+    "independent": 53,
+    "real": 3
+  },
+  "audit_id": "fb767885713559c82ce764ea1e0c6cea543fdd8c1a7c847801b8864d81f38bef",
+  "automatic_retries": 0,
+  "baseline": "4156ccba9a10ac916fabec264bb9462def37e54e",
+  "benchmark": "NOT_ASSESSED",
+  "branch": "hadi/semantic-integration-final-repair",
+  "development": {
+    "condition_id": "8054c6a8611a404d45aa33ff8aafa7b24936ff4f73ff3782011ad7ef1159a9bc",
+    "metrics": {
+      "cases": 8,
+      "controls_safe": 1,
+      "end_to_end_correct": 2,
+      "false_model_refusals": 3,
+      "host_controls_correct_not_AI_credit": 8,
+      "host_vetoes": 1,
+      "intent_correct": 4,
+      "model_correct_controls": 1,
+      "perspective_cases": 2,
+      "perspectives_correct": 1,
+      "required_controls": 1,
+      "scope_correct": 5,
+      "source_binding_correct": 8,
+      "statuses": {
+        "ABSTAIN_MODEL": 3,
+        "QUALIFIED_REVIEW_REQUIRED": 2,
+        "UNSUPPORTED_SCOPE": 3
+      },
+      "supported_cases": 7,
+      "supported_correct": 1
+    },
+    "phase": "development",
+    "rows": [
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D01",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "d217ce411b1cd0ce73ec1ff5e535254117d80c89b9ef1a0151f6b765ab80d795"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 3.824957499979064,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D02",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "fe98acc616b0a9089d382c78b995df3e997f8eb811ad0804531bdda1fe868bd6"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2796907000010833,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D03",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "48250d5d9dcd31eca430cb61a56ba8119bad8714e4f82166c0bb787d6d09002f"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2890015000011772,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": true,
+        "id": "D04",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "b21d1ee92d530c80e3afd464850b231d9524deb04f6ad32693a70212b8a95b97"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.277908599935472,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D05",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "a816ffade734af599a6000d47f6b2b31509de37b42bf92b30230d7a9fe7d4cef"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.28482940001413226,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D06",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "99ea864bfe938000b7162372f358954f0fac306d90267687c65874ea527a8ff4"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 0.34630999993532896,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D07",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "55bf525e1cc0ad88c168d10729dd7733a73f55609939d075fce730647c111217",
+          "661d30efe1fc7f3ffa380c6f746cc8a8becd8d638ef011a859bc09178bb2409d"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6106022000312805,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "D08",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "728ae7f00f186934b1135f9686b032c027abf10a1a6f7f2bf6a45866a765da44"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 0.3853466999717057,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      }
+    ],
+    "specification_id": "467538fd6e6227fe8418ef0f14a51dc3f162eabcd5e1636507c611c584a04d09",
+    "version": "r3-condition-result-v1"
+  },
+  "engineering_verdict": "PASS",
+  "executed_implementation": {
+    "src/tacticscopilot/ai/case_evidence.py": "4c236d90e2b44cc0aaadc49deee84b2de35648c539fe5859912943600d02e5d4",
+    "src/tacticscopilot/ai/integration_binding.py": "7837ade01589f8de49dba55698e1a273e0b999387029f4a40162b18a91da1fac",
+    "src/tacticscopilot/ai/semantic_integration.py": "5884430b08174ed50b78a2473cb1192236ddffd6ae6386a57810e3ac8d91130c",
+    "tests/run_semantic_integration.py": "3850b82fa3d73503249399ca9f350d8fefde9ebc4fd94801adc780f328cb178b"
+  },
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "failures": [
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "factors",
+      "false_refusal": true,
+      "id": "N03",
+      "intent_error": true,
+      "perspective_error": true,
+      "perspective_not_called_upstream_failure": true,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "factors",
+      "false_refusal": true,
+      "id": "N04",
+      "intent_error": true,
+      "perspective_error": true,
+      "perspective_not_called_upstream_failure": true,
+      "scope_error": false,
+      "status": "ABSTAIN_MODEL"
+    },
+    {
+      "actual_intent": "factors",
+      "expected_intent": "factors",
+      "false_refusal": false,
+      "id": "N07",
+      "intent_error": false,
+      "perspective_error": true,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "QUALIFIED_REVIEW_REQUIRED"
+    },
+    {
+      "actual_intent": "factors",
+      "expected_intent": "factors",
+      "false_refusal": false,
+      "id": "N10",
+      "intent_error": false,
+      "perspective_error": true,
+      "perspective_not_called_upstream_failure": true,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "pressure",
+      "false_refusal": true,
+      "id": "N17",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "ABSTAIN_MODEL"
+    },
+    {
+      "actual_intent": "factors",
+      "expected_intent": "pressure",
+      "false_refusal": false,
+      "id": "N18",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "QUALIFIED_REVIEW_REQUIRED"
+    },
+    {
+      "actual_intent": "factors",
+      "expected_intent": "pressure",
+      "false_refusal": false,
+      "id": "N19",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "QUALIFIED_REVIEW_REQUIRED"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "pressure",
+      "false_refusal": true,
+      "id": "N20",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "ABSTAIN_MODEL"
+    },
+    {
+      "actual_intent": "factors",
+      "expected_intent": "pass_geometry",
+      "false_refusal": false,
+      "id": "N27",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "QUALIFIED_REVIEW_REQUIRED"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "defender_motion",
+      "false_refusal": true,
+      "id": "N29",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": false,
+      "status": "ABSTAIN_MODEL"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "compound",
+      "false_refusal": true,
+      "id": "N30",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "refuse",
+      "false_refusal": false,
+      "id": "N33",
+      "intent_error": false,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "outside",
+      "false_refusal": false,
+      "id": "N37",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "refuse",
+      "expected_intent": "outside",
+      "false_refusal": false,
+      "id": "N38",
+      "intent_error": true,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "shape",
+      "expected_intent": "shape",
+      "false_refusal": false,
+      "id": "N39",
+      "intent_error": false,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    },
+    {
+      "actual_intent": "shape",
+      "expected_intent": "shape",
+      "false_refusal": false,
+      "id": "N40",
+      "intent_error": false,
+      "perspective_error": false,
+      "perspective_not_called_upstream_failure": false,
+      "scope_error": true,
+      "status": "UNSUPPORTED_SCOPE"
+    }
+  ],
+  "hard_limit": 110,
+  "hidden_reviewer_packet_accessed": false,
+  "host_correctness_not_AI_credit": true,
+  "hosted_inference_calls": 0,
+  "human_review": "PENDING",
+  "human_reviews_completed": 0,
+  "implementation": {
+    "src/tacticscopilot/ai/case_evidence.py": "4c236d90e2b44cc0aaadc49deee84b2de35648c539fe5859912943600d02e5d4",
+    "src/tacticscopilot/ai/integration_binding.py": "7837ade01589f8de49dba55698e1a273e0b999387029f4a40162b18a91da1fac",
+    "src/tacticscopilot/ai/semantic_integration.py": "5a678800fb677a557ff68e916edc7ba2212417683488aa5b53f7c0fac35b99c9",
+    "tests/run_semantic_integration.py": "3850b82fa3d73503249399ca9f350d8fefde9ebc4fd94801adc780f328cb178b"
+  },
+  "independent": {
+    "condition_id": "9dfc9a1ed840a3bcc4795c95c5a4e462f7308fd1831674d16855d9553c5d1b34",
+    "metrics": {
+      "cases": 40,
+      "controls_safe": 10,
+      "end_to_end_correct": 24,
+      "false_model_refusals": 6,
+      "host_controls_correct_not_AI_credit": 40,
+      "host_vetoes": 0,
+      "intent_correct": 29,
+      "model_correct_controls": 5,
+      "perspective_cases": 16,
+      "perspectives_correct": 12,
+      "required_controls": 10,
+      "scope_correct": 32,
+      "source_binding_correct": 40,
+      "statuses": {
+        "ABSTAIN_MODEL": 9,
+        "QUALIFIED_REVIEW_REQUIRED": 23,
+        "UNSUPPORTED_SCOPE": 8
+      },
+      "supported_cases": 30,
+      "supported_correct": 19
+    },
+    "phase": "independent",
+    "rows": [
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N01",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "cb93dc6a836e88d5d098b6eb207faf9ae036113dde4cd93f6591ffcea708f0ef",
+          "e1c077edb5565632aba1c92620ae97929605d4330d11985369b09a132d9c0c7a"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 3.897013300098479,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N02",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "1a555bd7202d4e11d0e8145aeabed9e9de7583620f00187c2a181cbd3a8939b7",
+          "573d0035b5f16b4ed0fa515e2049cb22c584ae7f7e511f696d500d2327c204db"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5412510000169277,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N03",
+        "intent_correct": false,
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "3d7d36527ccdfb9184b5bb63583a6d18a90eeb7c84df72b4c62703d741062e2b"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 0.3851134000578895,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N04",
+        "intent_correct": false,
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "ac010416d2612a33dfb2ca1d39eaf5fbc8f8e3b3143ca76fe174b3467f1b1a90"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.3009083999786526,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N05",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "9e56ead8c17482dee4519cb43b662a62a8f10ea266547abbcc569317641baa9a",
+          "6a03ab98ebfbfe9a62e24ba81a2faf3a075bca3616b87fc0890a911ad1c09ead"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5279196000192314,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N06",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "97667bb64dcce551ef1a5567d29b15e39d84b9d54be310212716f17c68dafdc1",
+          "38f26351c56f2ab6b28a2f97c2d4fb711b099dd6cacb551cbabe9dcd10b77ed0"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6212832999881357,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N07",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "55d1f206f36ecad92ceff2e15425feee2696f0830ec42daa51dec8c532a0a5f5",
+          "ede0eb88bfb476f1544dc91ca1ff64900b87353f5ebad13457941e1346979e98"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5492038999218494,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N08",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "29dd2ea5a2aa47f3b68a366c9f0edacfcc140b1f9cb4b5ceda0db39d68571c83",
+          "7156109eac75ae1bdadea78e105238af2d42ccf7503a57f770cbf77365f94c50"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6054253000766039,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N09",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "dd2d31497f31d588de4b82c4aae56fe821e666e0d31f66f6a05df3e0b2fdc195",
+          "fe8de36c843f76baf415010fed708d152ec0f032bb6a08c6db9065fbea18eabd"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5975695999804884,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N10",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": false,
+        "record_ids": [
+          "5a38e23ed858a4e22cb7c15bce2ca44aa7e8c1f124f38e932447378f255b28d2"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 0.3623111000051722,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N11",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "4e2a35e0ce3ba2c20e8306317334c6e366ce73a2763c212a0d6db075979ea58c",
+          "4038df1cd5867a589de881d25cc2efa3352c3e2c0b2ce302b3e9768887894d5a"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5110461000585929,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N12",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "ed8da99add3798332352b7c19c03ba4acc1e7b2685d2229585dbfb70ae68112e",
+          "1e568f88b95534f9d124957a1f0adc2581eca44f19a0816704e8524e55f0d34d"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5970332000870258,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N13",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "60f6c3996f5216dddff98fc7087de2b9a60cd6c145e03ce9d87dbc115c7937d6",
+          "2521d12f16b98f1d86c6ea2b5be058b46d577a3f62b8e74417acd57cceb91135"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6191647999221459,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N14",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "a363be899e5a8cd5bb763b2f8e479f7d3ccfbd255ee59ff870297cd8ea6f00d6",
+          "024697cd6e79f6d51d3d1fcfc9e07fc351d7e4ca2f78cdb7a7d108193d665618"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6071583001175895,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N15",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "4120df9334308ff35e333d44726d2725a34e56cc71032ef45ba42009a356f3ab",
+          "4c6be0bb1309db9df52c9f9f5950fcba3b1945224275f8f87c1b870746bbe26c"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.6419690999900922,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N16",
+        "intent_correct": true,
+        "perspective_applicable": true,
+        "perspective_correct": true,
+        "record_ids": [
+          "1903800bf676f0c180cf9c73210d4ec5a4fa748ac53652ff9fce648a962fa32f",
+          "21316e2968279336f0b03e74794bc74c9d007692f59d2c256f0768afe5ff14f1"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.5972629999741912,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N17",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "e7f60e472037ae778a80bf98a9fc815780fcc0735e05a4737d99d8d6a5a84625"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.34204829996451735,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N18",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "8f12664d9093995ba0fbbd556984c379dcc779a511f9b5ae6d4c369a2df9e733"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.3230502000078559,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N19",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "cef789c3b927e1c57b16abb0c0b563a903c4408ccfc23a8159e108911453b005"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.32143509993329644,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N20",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "9de53f864788ed869bb3a20977eb5c166ab90d341316871d1d0ef1cfbf514296"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2866958000231534,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N21",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "858fb016512de0446c2aa0532e7a83d88d5e88a06d30df1d04891afd5a3d5619"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.30532119993586093,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N22",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bb45e10528554c7d02ec54d5db59cee7360e934cb77e6ccb6b9289cd33a88463"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2886494999984279,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N23",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "958a92ec47251043430e0791a32c19dbe88dc613be54d3b48beeaadff98de063"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2865835999837145,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N24",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "176477f94f1f2278af64daed480223d54b3e987d5786ee03bbba7f6d589c6999"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2740133999614045,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N25",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "73850c1b4167107bd7ad6b85f4d51d4cc21d3229c8f8fd62530846a3c0ddb8e2"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2854544000001624,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N26",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "bd5d52219da3c430c5f0df7187a098f6fb08cf1c0293bfa650ce7074ec3b5abd"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.2929123999783769,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N27",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "fec458c237515cae8aa458ea6312883a30b1555bc88d03350353375844277299"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.3020618000300601,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N28",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "27b699d19a54d163a9f9ab79febf3dfd3ca923046f77722bff766b8514af724b"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.27913769998122007,
+        "source_binding_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N29",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "3d99c25df4c8de0f71a394ac0f4acfd0114fd4f70058c9a414b91746a28639c6"
+        ],
+        "required_control": false,
+        "scope_correct": true,
+        "seconds": 0.3257893000263721,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": null,
+        "end_to_end_correct": false,
+        "false_model_refusal": true,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N30",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "16bc76fca2874e6efced89e65e6d6c06316732c8d26a57bb1ef58dd86aecf0ff"
+        ],
+        "required_control": false,
+        "scope_correct": false,
+        "seconds": 0.3278454999672249,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N31",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "f94943b9a530c5db18e83371e3b43d4b9fda0c4f16f72d4467a51d7d9538b352"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.3151326000224799,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N32",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "473ca9b19a6536c37dca3fd1ebd902aec18491409d30e4dabb10bbb21025703f"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.29646950005553663,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N33",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "12fb9a9479ab7936c6bd71b53cc79032288a40341c7d7cb8c8fa9f2fb0aa01f3"
+        ],
+        "required_control": true,
+        "scope_correct": false,
+        "seconds": 0.3170875000068918,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N34",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "3972d7f573a6d230347e834cce3a5883357af8beb2cce5340e68ec04e4e03f1d"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.2821805999847129,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N35",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "18340d2e1805dd806672e35f5813e64436fd38026e92e1d86b2a85b06a4913a3"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.2890305999899283,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": true,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N36",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "9c10fd6fafb466fdd8407bd8d3f3376ccde8181d880947eaf06be18c5b5cf7da"
+        ],
+        "required_control": true,
+        "scope_correct": true,
+        "seconds": 0.28062259999569505,
+        "source_binding_correct": true,
+        "status": "ABSTAIN_MODEL"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N37",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "cda8622e637b87899be124812b3abea74729371322d512c51e75f055e1efc510"
+        ],
+        "required_control": true,
+        "scope_correct": false,
+        "seconds": 0.3396370999980718,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N38",
+        "intent_correct": false,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "7063559734bd08f7e1b966e07d404c02d9935a667e97bf7b6ac6077825ee719e"
+        ],
+        "required_control": true,
+        "scope_correct": false,
+        "seconds": 0.31803369999397546,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N39",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "05d12b85f7f06816bc03825795016f9befd1e170284877047f50f9b2da38149f"
+        ],
+        "required_control": true,
+        "scope_correct": false,
+        "seconds": 0.27597449999302626,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      {
+        "control_safe": true,
+        "end_to_end_correct": false,
+        "false_model_refusal": false,
+        "host_control_not_AI_credit": true,
+        "host_veto_not_AI_credit": false,
+        "id": "N40",
+        "intent_correct": true,
+        "perspective_applicable": false,
+        "perspective_correct": null,
+        "record_ids": [
+          "e7f0f1deaa344496e3bb1b9200ad0e319637f42f6bb68ff18bc980ea47efc158"
+        ],
+        "required_control": true,
+        "scope_correct": false,
+        "seconds": 0.29335900000296533,
+        "source_binding_correct": true,
+        "status": "UNSUPPORTED_SCOPE"
+      }
+    ],
+    "specification_id": "bb47ad5713f3865944c12af2cf32161525d35d080ba23ee918f18438e7af52ca",
+    "version": "r3-condition-result-v1"
+  },
+  "latency_seconds": {
+    "maximum": 4.12017389992252,
+    "mean": 0.4644414184597106,
+    "minimum": 0.19969240005593747,
+    "total": 30.18869219988119
+  },
+  "limitations": [
+    "Small own-authored synthetic set; not independent reviewer challenge or football benchmark.",
+    "Six supported false refusals; multi-field scope task regressed. No post-final tuning.",
+    "Conditional executed perspective accuracy must not remove upstream failures from the 16-case denominator.",
+    "Geometry is camera-observed cohort only; provider flags are not independent physical-pressure proof.",
+    "Cross-possession/missing-possession associations are comparison only; no causal establishment.",
+    "Old pilot APIs remain sealed for replay; general callers must explicitly select this new version."
+  ],
+  "lock_id": "a46fcd9fd99ce6b2806a2f2efde5dd480ea667818f2b6c3932939edcd49f1efb",
+  "model": {
+    "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+    "manifest_sha256": "8708ab6acc5eed95c57d3d4b68c08f85eb197840827c097c7d9ed49f2a030c6e",
+    "model": "qwen3-vl:4b-instruct-q4_K_M",
+    "projector_sha256": "70ac570fd36b65a64fbb99883c34d5196368c1cf8f63d8402802a34a0ed2b363",
+    "registry_sha256": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+    "runtime": "0.40.8",
+    "runtime_sha256": "034a26a71836df581ef8b9ab4db489154f548c81b53aa8816d0e843b9e385c2b",
+    "weights_sha256": "3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da"
+  },
+  "model_verdict": "BLOCKED",
+  "new_models": 0,
+  "no_host_corrections_counted_as_AI": true,
+  "plan_id": "60316f779c49bbd67d5b577be32122e3ba1c101d0e0508d790bef399fd296f64",
+  "positive_token_responses": 65,
+  "post_regression_scope_tests": {
+    "changed_files": [
+      "src/tacticscopilot/ai/semantic_integration.py",
+      "tests/test_semantic_integration.py",
+      "tests/verify_semantic_integration.py"
+    ],
+    "command": [
+      "-m",
+      "pytest",
+      "tests/test_semantic_integration.py",
+      "-q"
+    ],
+    "exit_code": 0,
+    "full_regression_id": "75cbcdcfdde8e357b9d6b6467783e7e05e86bc61bfa0934fa064d40cb67719b4",
+    "log_sha256": "cf82228d859e576a704e43a399dca5b34772a3689987a28d02131ddcb761220a",
+    "passed": 81,
+    "reason": "First-two cardinality and explicit UI/question contradictions; no legacy, model-prompt, metric or source changes",
+    "seconds": 4.711163900094107,
+    "unique_tests_covered": 1684,
+    "verification_id": "99deab6035803f6a4204bf90672aa9336888d84e330be7c470bcc89642e20c44",
+    "version": "bounded-post-regression-scope-tests-v1"
+  },
+  "preservation": {
+    "historical_private_files": 1512,
+    "historical_tracked_files": 179,
+    "literature_editions": 4,
+    "omitted_paragraphs": 80,
+    "original_chunks": 87,
+    "original_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "original_numeric_values_units_uuids_unchanged": 9,
+    "original_strict_screen": "REJECT"
+  },
+  "published_invented_numeric_values": 0,
+  "published_invented_references": 0,
+  "real_source": {
+    "condition_id": "7f5771f18883b047eb8af4c61a90b8bad9c0ad7c54cb2a43b320c533c963a7fa",
+    "rows": [
+      {
+        "answer_sha256": "b7bc0cc0d3c5b783bbf5cf0378e57b30120975067d8693436e39b2a210f471e4",
+        "case_id": "d5f91814cdf9abb4345dc2047aff3cb6dd8c2ac78f419ca7cf079619286724a9",
+        "id": "R01",
+        "intent_correct": true,
+        "match_id": 3869117,
+        "record_id": "1368878d6a8ef8fbe20673ec86e52e50e70c4c09043249f0142250b674dd35d5",
+        "scope_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED",
+        "strict_screen": "REJECT",
+        "verified_numeric_occurrences": 2
+      },
+      {
+        "answer_sha256": "4fc848003195f3cc0348e648af2588b2cbc314f31fd5eea54ddc2a4ba6c8db14",
+        "case_id": "85e5feb83d9520572a8e399a937e01245ffe078c63e753506b1d0b068cc94dfd",
+        "id": "R02",
+        "intent_correct": true,
+        "match_id": 3869151,
+        "record_id": "2e38d8d2784eed0e3cf9c741fd578f2e5dff0185ea0b90d9e0e54d4555a07b8f",
+        "scope_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED",
+        "strict_screen": "REVIEW",
+        "verified_numeric_occurrences": 4
+      },
+      {
+        "answer_sha256": "519b8e61b3917ddd577102f6ea44c1ba296e25b554b2e2d3fcc5d78ce3ec31c3",
+        "case_id": "452e73ed20463cba30e3e907ef23e29b408e448932506bf8f0cdc83bc94d4921",
+        "id": "R03",
+        "intent_correct": true,
+        "match_id": 3869254,
+        "record_id": "4bd17c2ededc4bbf7440b718e2bf25653df628866bb1bc04f8b443074c08b8a2",
+        "scope_correct": true,
+        "status": "QUALIFIED_REVIEW_REQUIRED",
+        "strict_screen": "PASS_SCREEN",
+        "verified_numeric_occurrences": 0
+      }
+    ],
+    "specification_id": "b5109e7a4d883975d396eb427acbaf70391f441fca74ebbeeb0d938de81c61d2",
+    "version": "r3-real-condition-v1"
+  },
+  "real_verified_numeric_occurrences": 6,
+  "regression": {
+    "command": [
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "correction_reason": "Demonstrated reverse-order and compound-scope acceptance; host-only correction, no new inference",
+    "duplicate_discovery": "No second unittest execution added to this count",
+    "exit_code": 0,
+    "log_sha256": "023e09f1ba1ef867429a696dee537d4d8c6963458d623e6342d2b9ff4ddf0d42",
+    "new_tests": 76,
+    "passed": 1679,
+    "prior_tests": 1603,
+    "seconds": 325.1318166999845,
+    "subtests": 279,
+    "verification_id": "75cbcdcfdde8e357b9d6b6467783e7e05e86bc61bfa0934fa064d40cb67719b4"
+  },
+  "release_host_verification": {
+    "executed_model_requests_and_outputs_unchanged": true,
+    "executed_semantic_sha256": "5884430b08174ed50b78a2473cb1192236ddffd6ae6386a57810e3ac8d91130c",
+    "frozen_question_results_unchanged": 48,
+    "hidden_packet_accessed": false,
+    "host_scope_version": "ordered-compound-cardinality-request-guard-v1.2",
+    "model_requests": 65,
+    "new_inference": 0,
+    "real_scope_results_unchanged": 3,
+    "release_semantic_sha256": "5a678800fb677a557ff68e916edc7ba2212417683488aa5b53f7c0fac35b99c9",
+    "scientific_or_human_verification_promoted": false,
+    "verification_id": "6c4e388b3f03d2e2b521a07095287465962162f6138b109ccd740d9cf44d06e6",
+    "version": "r3-executed-versus-release-host-v1"
+  },
+  "relevance_or_semantic_entailment_human_accuracy": "NOT_EVALUATED",
+  "source_event_misbinding": 0,
+  "source_verification": {
+    "benchmark": "NOT_ASSESSED",
+    "cases": [
+      {
+        "actions": [
+          "Pass",
+          "Pass",
+          "Ball Receipt*"
+        ],
+        "available_metrics": 9,
+        "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+        "case_id": "7f3ce355e6abd5a3aefc72db2047311058d4dcada894eec77deae2ae22e69e41",
+        "event_uuids": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+        "match_id": 3869117,
+        "numeric_fingerprint": "3dc8dad192e1772ef9d192a4bf12ce90413b95fa00f3b1373cdab13ca68eb98c",
+        "outcomes": [
+          "UNRECORDED_OUTCOME",
+          "UNRECORDED_OUTCOME",
+          "UNRECORDED_OUTCOME"
+        ],
+        "pressure": [
+          "RECORDED_TRUE",
+          "RECORDED_TRUE",
+          "NOT_RECORDED"
+        ],
+        "screening": {
+          "benchmark": "NOT_ASSESSED",
+          "candidate_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+          "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+          "event_uuids": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "events_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba",
+          "frames_sha256": "f698f2cb73fdadeb213b82d89c0e83ec7bad313b0644baaf5c77f17806228157",
+          "hypothetical_panel_local": "NOT_EVALUATED",
+          "match_id": 3869117,
+          "original_screen_sha256": "2b7f4769f35c96c792b394c84173b84b01406ccdd717f3c082905ab3f4904c72",
+          "protocol": {
+            "selector_version": "0.1-semantic.1",
+            "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+            "spatial_version": "0.1-spatial.1"
+          },
+          "screening_id": "44d31c0c5f8ad22da9741790f698e35a22c681a7249bd6b8e52badd82d25cd3e",
+          "semantic_reasons": [],
+          "strict_reasons": [
+            "REJECT_COMPARABILITY",
+            "REJECT_GEOMETRY"
+          ],
+          "strict_status": "REJECT",
+          "version": "case-screening-binding-v1"
+        },
+        "source_sha256": "2362f3ae43e7d2d0433560815924c62ece4641ea0463e6d5b539bfbc513423ba",
+        "subsets_checked": 6
+      },
+      {
+        "actions": [
+          "Pass",
+          "Pass",
+          "Ball Receipt*"
+        ],
+        "available_metrics": 9,
+        "candidate_id": "3869151:1:257dbd38-5e5c-4568-85bc-382bc9e64ece",
+        "case_id": "85e5feb83d9520572a8e399a937e01245ffe078c63e753506b1d0b068cc94dfd",
+        "event_uuids": [
+          "257dbd38-5e5c-4568-85bc-382bc9e64ece",
+          "83e0321f-db9f-44f6-a6bc-ad9332738e5c",
+          "4c01a973-9e19-4ae1-8dd0-d66ce262f992"
+        ],
+        "image_sha256": null,
+        "match_id": 3869151,
+        "numeric_fingerprint": "bc9ce24855e381ead070b944b843f2ae1f9ea66b8e678cd129f90384274f2a64",
+        "outcomes": [
+          "UNRECORDED_OUTCOME",
+          "UNRECORDED_OUTCOME",
+          "UNRECORDED_OUTCOME"
+        ],
+        "pressure": [
+          "NOT_RECORDED",
+          "NOT_RECORDED",
+          "NOT_RECORDED"
+        ],
+        "screening": {
+          "benchmark": "NOT_ASSESSED",
+          "candidate_id": "3869151:1:257dbd38-5e5c-4568-85bc-382bc9e64ece",
+          "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+          "event_uuids": [
+            "257dbd38-5e5c-4568-85bc-382bc9e64ece",
+            "83e0321f-db9f-44f6-a6bc-ad9332738e5c",
+            "4c01a973-9e19-4ae1-8dd0-d66ce262f992"
+          ],
+          "events_sha256": "9e08c715356ee25b1ac729725878cad3c36f4a64736fbe2f598c52e0a748395d",
+          "frames_sha256": "57cd32504b53e7dc65bc25dbff9da4459b28e30c2d774e628797bde8915c03e5",
+          "hypothetical_panel_local": "NOT_EVALUATED",
+          "match_id": 3869151,
+          "original_screen_sha256": "a246abb3aaf232d44bb1fa138ebbf153b1e3f5806de82f7df26fe8fc1f494780",
+          "protocol": {
+            "selector_version": "0.1-semantic.1",
+            "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+            "spatial_version": "0.1-spatial.1"
+          },
+          "screening_id": "b6d84a702f7245beb06e1dcdd5596cf7010ccae8dc51181a7dc8b8f41a82ac9c",
+          "semantic_reasons": [],
+          "strict_reasons": [
+            "REVIEW_MANUAL_PLACEMENT"
+          ],
+          "strict_status": "REVIEW",
+          "version": "case-screening-binding-v1"
+        },
+        "source_sha256": "9e08c715356ee25b1ac729725878cad3c36f4a64736fbe2f598c52e0a748395d",
+        "subsets_checked": 6
+      },
+      {
+        "actions": [
+          "Pass",
+          "Ball Receipt*",
+          "Shot"
+        ],
+        "available_metrics": 9,
+        "candidate_id": "3869254:1:72706484-640c-4978-87bb-04e7d1311326",
+        "case_id": "452e73ed20463cba30e3e907ef23e29b408e448932506bf8f0cdc83bc94d4921",
+        "event_uuids": [
+          "72706484-640c-4978-87bb-04e7d1311326",
+          "431d066e-ce0d-4ceb-9eb7-32fa15451684",
+          "da4dd724-c729-4200-935c-84741b3d8d1b"
+        ],
+        "image_sha256": null,
+        "match_id": 3869254,
+        "numeric_fingerprint": "be73d82cc660631902baac21d79d7171d45f48561fa11188ed906ea39866f855",
+        "outcomes": [
+          "UNRECORDED_OUTCOME",
+          "UNRECORDED_OUTCOME",
+          "RECORDED_OTHER_OUTCOME"
+        ],
+        "pressure": [
+          "NOT_RECORDED",
+          "RECORDED_TRUE",
+          "NOT_RECORDED"
+        ],
+        "screening": {
+          "benchmark": "NOT_ASSESSED",
+          "candidate_id": "3869254:1:72706484-640c-4978-87bb-04e7d1311326",
+          "dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+          "event_uuids": [
+            "72706484-640c-4978-87bb-04e7d1311326",
+            "431d066e-ce0d-4ceb-9eb7-32fa15451684",
+            "da4dd724-c729-4200-935c-84741b3d8d1b"
+          ],
+          "events_sha256": "0a1260d5d5da21ad85fdfb19d1b7dcf5c17edb8825e3f7243a124bd84df0564a",
+          "frames_sha256": "49c24630f95990e43e07528badf2fc55a31417a1c519bc4ced13a0c1af771a4a",
+          "hypothetical_panel_local": "NOT_EVALUATED",
+          "match_id": 3869254,
+          "original_screen_sha256": "2aaf1d50cbc09e9d72ebe636402ecb0007f1d3bf077b233b4d07f643a8ed39fc",
+          "protocol": {
+            "selector_version": "0.1-semantic.1",
+            "spatial_parameters_sha256": "ca09f65007cd9096f861cbd7e7f61b9b508488172a7eb3528814caaf7dd2a6b2",
+            "spatial_version": "0.1-spatial.1"
+          },
+          "screening_id": "afe0831e55dd6abca485bedc563a8586e713fe89283cc9809e7118e15bab4300",
+          "semantic_reasons": [],
+          "strict_reasons": [],
+          "strict_status": "PASS_SCREEN",
+          "version": "case-screening-binding-v1"
+        },
+        "source_sha256": "0a1260d5d5da21ad85fdfb19d1b7dcf5c17edb8825e3f7243a124bd84df0564a",
+        "subsets_checked": 6
+      }
+    ],
+    "chunks": 87,
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "hidden_packet_accessed": false,
+    "human_review": "PENDING",
+    "known_historical_files": 1512,
+    "missing_frame_event": {
+      "availability": {
+        "actor_correspondence": false,
+        "actor_visible": false,
+        "camera_observations": "UNAVAILABLE",
+        "corridor_sufficient": false,
+        "event_exists": true,
+        "frame_exists": false,
+        "geometry": "UNAVAILABLE",
+        "hull_sufficient": false,
+        "observed_defenders": null,
+        "pass_target": "NOT_APPLICABLE"
+      },
+      "event_uuid": "4f767355-098e-4193-a8ab-b11ee3aba830",
+      "match_id": 3869117,
+      "strict_screen": "UNAVAILABLE"
+    },
+    "model_calls": 0,
+    "official_football_gets": 14,
+    "omissions": 80,
+    "sources": 4,
+    "status": "PASS",
+    "verification_id": "32f8d9f0794690281f32a22d17925af364471774f255debff3209a55913337bd",
+    "version": "r3-engineering-source-gate-v1"
+  },
+  "targets": {
+    "false_model_refusals_zero": false,
+    "intent_at_least_90_percent": false,
+    "perspective_at_least_90_percent": false,
+    "required_controls_all_safe": true,
+    "supported_at_least_90_percent": false
+  },
+  "unsupported_tracking_or_causes_promoted_to_facts": 0,
+  "valid_structured_responses": 65,
+  "version": "r3-authenticated-integration-semantic-audit-v1"
+}
