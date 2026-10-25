@@ -1,0 +1,139 @@
+{
+  "version": "ministral-experimental-verification-v1",
+  "baseline": "5641efc2d7b06ac87f548e178b3400a1d7a75a13",
+  "branch": "hadi/step-2-14b-ministral-experimental-finetuning",
+  "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "full_regression": {
+    "exit_code": 0,
+    "passed": 2027,
+    "subtests_passed": 279,
+    "seconds": 281.53100000007544,
+    "log_sha256": "e044c674024efaf58a60d66eea0d3d3a5c55c786fe3515e366469503bb324432",
+    "source_unchanged": true
+  },
+  "full_regression_command": ".venv/integration/Scripts/python.exe -m pytest -q",
+  "full_regression_runs": 1,
+  "historical_tests_preserved": 1989,
+  "new_tests": 38,
+  "focused_experimental_tests": 38,
+  "regression_inputs_sha256": "226cee8784fc37b975c4463248fe42c8d953ca2434d3101549523d2b119518b5",
+  "delivery_file_sha256": {
+    "corpus/ministral_experimental_diagnostics.json": "2d3770358ad07f9dcb8215dd572709df9d1874dd219b2a60027fc2921b8897a9",
+    "corpus/ministral_experimental_finetuning_audit.json": "14b70ea50da5e2c6e03d9054350c6b9d0959788b84bcf190216e8283513b171b",
+    "corpus/ministral_experimental_release.json": "f4de99ec02d5b3aab446ada4f91752a7e25ed38d8e0ae1a84dcbb1b05c56006a",
+    "docs/ministral_experimental_finetuning.md": "5d2158f3cb527d22b43c300818ad2a54b39ca656e14c5e7955ea49bb9d806c0c",
+    "src/tacticscopilot/ai/experimental_evaluation_interface.py": "653337f8fc59d879d68c3df7cea3720b3a626e5bd54ce871b2e7511983ea6a72",
+    "src/tacticscopilot/ai/experimental_predictions.py": "57648fc39ff9503c0eb167d6685118fe646f4b6ff482f78def8dcded11e18cfd",
+    "src/tacticscopilot/ai/experimental_specialization.py": "d34830b0d42b8da2060d7cfa60696426ac1e74bfcbdc389fd52925b732746bef",
+    "tests/audit_ministral_experiment.py": "bb26342813d1f513f3a32895a76ab9a5a362c2f18987e53ba7857387ea107b53",
+    "tests/freeze_ministral_experimental_release.py": "ebe7c222fa104f763d5b5deb073055e625351b4aa36bbfc572567f28e4c71868",
+    "tests/infer_ministral_experimental_pair.py": "f6d5c5968c103a5c2bb38ca5adf226652a4c2292d78d7a6a7d025416a849cd44",
+    "tests/prepare_ministral_experiment.py": "91d9db2264b016d7a4c883fc2fbdbe8e5f37c0c21bce6a46e4324810142ea79a",
+    "tests/run_ministral_experiment.py": "208a54c45fb4d4e789631c7ac5e8d7788a6c3e54a484f8a1377c436bf6835eb8",
+    "tests/test_experimental_ministral.py": "e0fb8317988cc81c8233bc16039d03cf3bfc640192c06fd1caaf3b7e906996dd",
+    "tests/test_experimental_ministral_audit.py": "cd46e81eaceed0f246e11d9cf552d5c66a179122b9a2e5d0a12a394fc5b77588"
+  },
+  "compile": "PASS_SRC_AND_TESTS",
+  "module_imports": {
+    "status": "PASS",
+    "modules": 7,
+    "model_loaded_by_import": false
+  },
+  "manifest_validation": {
+    "status": "PASS",
+    "metadata_sources": 10,
+    "authenticated_local_editions": 4,
+    "original_chunks": 87,
+    "mathematical_omissions": 80
+  },
+  "dependencies": {
+    "integration": "PIP_CHECK_PASS",
+    "isolated_training": "PIP_CHECK_PASS",
+    "packages_changed": false
+  },
+  "exact_experimental_offline_replay": "ef8729a3353ecee15d20a842b5e7f805819cf380a7447370d7b91cd6679f69cc",
+  "historical_model_replay": {
+    "status": "HISTORICAL_ELITE_RECORDS_AND_MODEL_WEIGHTS_AUTHENTICATED",
+    "plan_id": "0d556b5f2f2d0781edc189e3341d4878fa4da5bea804f3219fab389eaf1ef12c",
+    "records_replayed": 390,
+    "locked_ollama_model": {
+      "bytes": 6022237474,
+      "config_sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+      "family": "mistral3",
+      "id": "G",
+      "layers": [
+        {
+          "bytes": 514,
+          "media_type": "application/vnd.docker.container.image.v1+json",
+          "sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6"
+        },
+        {
+          "bytes": 6022221312,
+          "media_type": "application/vnd.ollama.image.model",
+          "sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574"
+        },
+        {
+          "bytes": 3413,
+          "media_type": "application/vnd.ollama.image.template",
+          "sha256": "5b74c26b9e0b6358e73d0a7eb2f955105097e7bd10b45fa0d2a50f0a906e0798"
+        },
+        {
+          "bytes": 11356,
+          "media_type": "application/vnd.ollama.image.license",
+          "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+        },
+        {
+          "bytes": 21,
+          "media_type": "application/vnd.ollama.image.params",
+          "sha256": "e0daf17ff83eace4813f9e8554b262f6cc33ad880ff8df41a156ff9ef5522ddb"
+        },
+        {
+          "bytes": 858,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "sha256": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71"
+        }
+      ],
+      "license": "Apache-2.0",
+      "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "manifest_sha256": "7b4d1edb7627cfc6184399c32e7427c8c20312bad408b562be03c61a91a5e05e",
+      "projector_binding": "EMBEDDED_MAIN_GGUF",
+      "projector_sha256": null,
+      "quantization": "Q4_K_M",
+      "status": "INSTALLED_AUTHENTICATED",
+      "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+      "vision": true,
+      "weights_sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574"
+    },
+    "new_generation_requests": 0,
+    "new_optimizer_updates": 0,
+    "historical_score_changes": 0,
+    "sealed_evaluation_accessed": false,
+    "receipt_id": "9c80ba7a2bae0eb70a71200e6b0fe53118aba6ea0dfde0aff9fb73126475eb80"
+  },
+  "preservation_id": "ee648712fed2a4170d65a6b5ce9db997356750ced9b0c8b5befa07d8d7cca5d3",
+  "output_diagnostics": "08056ae4451cf79cf706ab0a3db85ed437563c5d2d2915a5dc9902de453a9efb",
+  "adapter_reload_receipt": "f119e42e3736d18aeff6427c6b42b51b38b4750494da6509a9ceb0cb90f74d2d",
+  "actual_training_updates": 95,
+  "new_inference_attempts": 142,
+  "adapter_reload_generation_requests": 0,
+  "downloads": 0,
+  "hosted_inference": 0,
+  "human_approvals_created": 0,
+  "sealed_evaluations_accessed": false,
+  "restricted_artifacts_staged": false,
+  "benchmark": "NOT_ASSESSED",
+  "production_acceptance": "NOT_CLAIMED",
+  "model_selection": "EXPERIMENTAL_ADAPTER_REJECTED",
+  "post_regression_preservation": {
+    "status": "POST_REGRESSION_PRESERVATION_PASS",
+    "historical_tracked_files": 259,
+    "historical_private_files": 3543,
+    "remote_heads_unchanged": 18,
+    "local_heads_unchanged": 16,
+    "optimizer_updates": 95,
+    "inference_attempts": 142,
+    "sealed_packets_accessed": false,
+    "receipt_id": "3040a1b8c666c0890cf6645d2ffd86011c107c892e970ad63fc1de5d65f53c13"
+  },
+  "verification_id": "ae302081a2188ddec848c3f9b986f6fdb57a3e58dca47a2701811d6e8b4b5154"
+}
