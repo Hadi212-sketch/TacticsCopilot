@@ -1,0 +1,70 @@
+{
+  "baseline": "5641efc2d7b06ac87f548e178b3400a1d7a75a13",
+  "canonical_schema_id": "3a0a261ebd272799054d0e0d772b6b4cf70c2f19390cdb40d552c7b415515593",
+  "checkpoint": {
+    "confirmation_scope": "PINNED_COMMITTED_MANIFESTS_ONLY",
+    "environment_manifest_id": "38287fd296c025b062f6a9ef80d966f72052de94d434c375352da8427f21d124",
+    "local_weights_rehashed": false,
+    "locked_ollama_tag": "ministral-3:8b-instruct-2512-q4_K_M",
+    "private_original_experiment_records_replayed": false,
+    "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+    "tokenizer_sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843",
+    "weight_bytes": 17836123192
+  },
+  "evaluation": {
+    "abstract_source_overlaps": 0,
+    "candidate_count": 64,
+    "case_families": 52,
+    "distinct_abstract_evidence_packets": 37,
+    "distinct_evidence_packets": 52,
+    "exact_question_overlaps": 0,
+    "gold_label_state": "REVIEW_REQUIRED",
+    "human_adjudication": "PENDING",
+    "lexical_alerts": [],
+    "original_blind_access": "NOT_ACCESSED",
+    "perspective_counts": {
+      "nearby_opponents": 4,
+      "pass_route": 4,
+      "pressure": 4,
+      "unobserved_factors": 4
+    },
+    "perspective_opportunities": 16,
+    "semantic_families": 52,
+    "semantic_independence": "AI_ASSISTED_COMPOSITION_SCREEN_NOT_HUMAN_ENTAILMENT_PROOF",
+    "source_sequence_overlaps": 0,
+    "supported_tasks": 36,
+    "task_classes": {
+      "LIMITATION": 12,
+      "OUTSIDE": 4,
+      "SUPPORTED": 36,
+      "UNSUPPORTED_CERTAINTY": 12
+    },
+    "unsupported_certainty_controls": 12
+  },
+  "evaluation_candidate_content_sha256": "fd4914cb0173b099f9b97955c8996604bd0dd1aafc47180decce3f8a2b5f60cf",
+  "evaluation_candidate_file_sha256": "e7476089200f60e41ce89348c9bd272e5720a6bd199eaeee25b2b8f0324edc10",
+  "evaluation_status": "SEALED_AI_CANDIDATES_NOT_HUMAN_GOLD_NOT_RUNTIME_FROZEN",
+  "external_data_transfers": 0,
+  "frozen_governance_gate": "AUTHENTICATED_HUMAN_AUTHOR_AND_DISTINCT_GOLD_REVIEWER_STILL_REQUIRED",
+  "human_approved_evaluation_labels": 0,
+  "human_approved_training_labels": 0,
+  "manifest_id": "8760ee8bc6d9c22e764a50f0eccadb4848ee689fe673843dbd929b419fb9333c",
+  "model_inference_calls": 0,
+  "model_inputs_sha256": "0df4e9b006de3e973afc143a1ae7b35b061344b79e24423785a5e7dc84949026",
+  "new_training_candidates_sha256": "3a2ba90e8c778daa4eecfb85b900f2afb845b44906c3feb1b07a171e5d51cb08",
+  "original_24_question_blind": "UNTOUCHED_NOT_ENUMERATED_NOT_OPENED_NOT_EXECUTED",
+  "original_files_verified": 259,
+  "privileged_gold_sha256": "e2c5b5c5350793be911102b8455b7112d47e6a1aa2a8644edf41f73b6bb1ea0f",
+  "prompt_contract_id": "d036e0558819e274dbf989569cf90d74b4ec26c3de83ba2a266587e42500cb70",
+  "source_rights": "PROJECT_OWNED_SYNTHETIC_ONLY_NO_AUTHENTIC_FOOTBALL_MEASUREMENTS",
+  "step214b": "CONDITIONAL_FUTURE_NOT_AUTHORIZED_NOW",
+  "tooling_source_sha256": {
+    "corpus/hamzzah_ministral_recommendations.json": "96917bb96a431bbb0296f8f38aad51cd019070a95bd26341bdbdc36a5e338d05",
+    "src/tacticscopilot/ai/independent_ministral_review.py": "f20597a04ba2f43df5c111ff8fc2fdd547508bd985bce542bc6c43ea56c126c3",
+    "tests/prepare_hamzzah_review.py": "e844fc62579942c7c0102aa207171fbe77a4b2c125cae8bdac5383787492552b"
+  },
+  "training_calls": 0,
+  "training_review_id": "b807b9269fd716fca3cd5ae001c7d8a1e90f8226f345d3d992d610728a8d9a16",
+  "version": "hamzzah-independent-ministral-review-v1"
+}

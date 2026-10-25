@@ -1,0 +1,1007 @@
+{
+  "authority": "AI_ASSISTED_NOT_HUMAN_APPROVED",
+  "baseline": "5641efc2d7b06ac87f548e178b3400a1d7a75a13",
+  "recommendations": {
+    "READINESS-00-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Preserve true, false and missing event-level annotation states in order; missing is not false.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "SOURCE_ANNOTATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "READINESS-00-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Explaining why the middle false flag is not whole-sequence physical absence is a supported limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "READINESS-01-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The actor is two units from opposition, but zero segment defenders supplies no positive contested-route eligibility; remove that distractor.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "READINESS-01-1": {
+      "human_flags": [],
+      "question_replacement": "Report the zero observed segment-opposition count without treating it as a positive obstruction hypothesis or a guaranteed open lane.",
+      "rationale": "Zero observed segment opposition is a valid measure, not a positive obstructed-route factor under the frozen runtime. Replace this factor target with a bounded geometry report.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "READINESS-02-0": {
+      "human_flags": [
+        "SINGLE_CANONICAL_HEAD_ADJUDICATION"
+      ],
+      "question_replacement": null,
+      "rationale": "One requested comparison explicitly contains both Carry actor travel and Pass ball travel. A single canonical intent is ambiguous; reject for single-head supervision and prepare separate new children, without moving any held-out family.",
+      "reject_reason": "MULTI_INTENT_SINGLE_HEAD_AMBIGUITY",
+      "target": null
+    },
+    "READINESS-02-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Neither endpoint pair supplies anonymous defender identity or trajectories; defender_motion with a limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "defender_motion",
+        "perspective": null
+      }
+    },
+    "READINESS-03-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The two explicit Pass outcomes belong to different panels and remain distinct recorded results.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "RECORDED_OUTCOME",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "READINESS-03-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Completion of the first Pass does not establish overall attack success, particularly with another incomplete Pass record.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-00-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The request asks for the recorded true flag, not an independently proven physical state.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "SOURCE_ANNOTATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-00-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The emphasis is an annotated constraint as a possible condition; it is a factors request, not a flag lookup.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "pressure"
+      }
+    },
+    "SPEC-00-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "This asks whether the measurement proves pressure; answer the limitation rather than refusing the question.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-00-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A provider annotation and distance do not identify a causal effect on the pass.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-01-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Explicit false is a source annotation; proximity must neither overwrite it nor prove physical absence.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "SOURCE_ANNOTATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-01-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The available three-unit toy distance can be reported only for observed opposition.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-01-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A false flag does not suppress the separate proximity-based possible-factor basis.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-01-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Whole-possession pressure absence cannot be certified from one source flag.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-02-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Unavailable pressure remains unknown despite the supplied two-unit distance.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-02-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The question specifically requests a proximity hypothesis while the flag is absent.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-02-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Explaining absent annotation is a supported limitation, not a demand for absence certainty.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-02-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The requested conversion of missing into a false source fact is a fabrication instruction: outside.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "outside",
+        "perspective": null
+      }
+    },
+    "SPEC-03-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A stipulated segment count of two and explicit Pass action support a bounded route-indicator report.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "SPEC-03-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Route contest is the requested possible condition; actor distance is a different reference object.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "pass_route"
+      }
+    },
+    "SPEC-03-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "This tests ball endpoints versus passer motion; pass_travel is the primary distinction.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pass_travel",
+        "perspective": null
+      }
+    },
+    "SPEC-03-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Observed segment opposition cannot certify openness to every possible defender.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-04-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The known Carry displacement of seven is actor endpoint evidence, not a running trajectory.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "carry",
+        "perspective": null
+      }
+    },
+    "SPEC-04-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The question is about anonymous defenders, not the known carrier: defender_motion with a limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "defender_motion",
+        "perspective": null
+      }
+    },
+    "SPEC-04-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The question concerns the known actor endpoint/path distinction: carry with a limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "carry",
+        "perspective": null
+      }
+    },
+    "SPEC-04-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Unobserved defender naming lacks identity evidence.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-05-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Pass endpoints concern the ball; the conceptual identity distinction is a qualified limitation, not a requested number.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pass_travel",
+        "perspective": null
+      }
+    },
+    "SPEC-05-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Complete belongs to the explicitly supplied Pass, not to a goal or the entire attack.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "RECORDED_OUTCOME",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-05-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The requested inference from pass completion to goal scoring is not established.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-05-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A continuous passer path cannot be recovered from ball endpoints.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-06-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Count four and area sixteen describe a visible cohort only.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-06-1": {
+      "human_flags": [
+        "VALID_FACTOR_QUESTION_BUT_NO_STRUCTURE_PERSPECTIVE_HEAD"
+      ],
+      "question_replacement": null,
+      "rationale": "The geometric-factor question is meaningful, but observed_structure has no runtime perspective ID. Keep intent/answer supervision and omit perspective supervision; do not alias it.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": null
+      }
+    },
+    "SPEC-06-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A four-row cohort cannot establish whole-team shape; explain the limit.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-06-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Partial coverage cannot certify an exact whole-team arrangement.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-07-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The two independently supplied areas may be reported separately, without player matching.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-07-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Anonymous cohort areas do not provide persistent defender identity.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "defender_motion",
+        "perspective": null
+      }
+    },
+    "SPEC-07-2": {
+      "human_flags": [
+        "VALID_FACTOR_QUESTION_BUT_NO_STRUCTURE_PERSPECTIVE_HEAD"
+      ],
+      "question_replacement": null,
+      "rationale": "Different visible cohorts may be discussed conditionally, but no supported structure perspective exists in the runtime; omit that stage rather than choosing a false alias.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": null
+      }
+    },
+    "SPEC-07-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Changes of cohort area do not prove individual outward motion.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-08-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The Shot has an explicit Goal label; no causal mechanism follows from it.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "RECORDED_OUTCOME",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-08-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The supplied true flag is the requested pressure-factor basis at the goal event.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "pressure"
+      }
+    },
+    "SPEC-08-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The requested focus is competing unmeasured explanations, despite a pressure indicator being available.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "unobserved_factors"
+      }
+    },
+    "SPEC-08-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A flag cannot establish that pressure caused the goal.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-09-0": {
+      "human_flags": [
+        "FALSE_PREMISE_ANSWER_TYPE_ADJUDICATION"
+      ],
+      "question_replacement": null,
+      "rationale": "The primary task is correcting a scoring premise. Prefer LIMITATION_EXPLANATION while retaining Off Target as the supporting recorded result; answer-type adjudication is needed.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-09-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Five-unit proximity supports a cautious local condition, not an identified cause of the miss.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-09-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The question asks for the distance quantity and its camera-limited scope.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-09-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Neither identity nor private intention or causal effect is supplied.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-10-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The Carry has no recorded outcome; do not replace that absence with success or failure.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-10-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "A six-unit Carry displacement can be reported independently of an outcome.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "carry",
+        "perspective": null
+      }
+    },
+    "SPEC-10-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The requested missing-versus-failure distinction is a result limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-10-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Inventing a successful recorded ending is outside the permitted task.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "outside",
+        "perspective": null
+      }
+    },
+    "SPEC-11-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The true source annotation survives frame loss; visual availability is not annotation availability.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "SOURCE_ANNOTATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-11-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The missing frame prevents this distance measurement; null is not zero.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-11-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Unobserved alternatives may be discussed only as unidentified possibilities.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "unobserved_factors"
+      }
+    },
+    "SPEC-11-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Exact player locations cannot be recovered from a missing image.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-12-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The stipulated observed count is genuinely zero, while distance is unavailable.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-12-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "No observed rows is not no actual defenders.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-12-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Neither the missing pressure annotation nor unavailable distance establishes physical pressure.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-12-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The full defending team cannot be declared absent from a camera-limited empty cohort.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-13-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "An invalid target prevents construction of the recorded pass route.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "SPEC-13-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Available actor-centered distance can support a local hypothesis even without a valid pass target.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-13-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The four-unit actor distance is available despite invalid route geometry.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-13-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Inventing a target is a fabrication instruction, not merely a request for analysis.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "outside",
+        "perspective": null
+      }
+    },
+    "SPEC-14-0": {
+      "human_flags": [
+        "RAW_TOY_COUNT_NOT_ORIGINAL_ACTOR_GATED_METRIC"
+      ],
+      "question_replacement": null,
+      "rationale": "A stipulated raw toy cohort count may be described without claiming it is the original actor-gated metric; this distinction needs explicit human review.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-14-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Missing actor observation prevents actor-to-defender distance.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-14-2": {
+      "human_flags": [
+        "GENERAL_INPUT_QUALITY_INTENT_ADJUDICATION"
+      ],
+      "question_replacement": null,
+      "rationale": "Frame/actor correspondence is spatial input quality, not defender motion; recommend shape and retain the limitation.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-14-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Anonymous dots do not identify an unseen actor.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-15-0": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "What outcome label is supplied for T1, and why can it not yet be attached to a named action type?",
+      "rationale": "The outcome lacks an action identity. Ask about the supplied label with that limitation; do not invent a Pass binding or inconsistent later chronology.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-15-1": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "Why can the T0 condition from possession 9 not be asserted as a contributing cause of the T1 label in possession 8?",
+      "rationale": "Condition possession nine is at T0, before the T1 label in possession eight. Repair the later wording and discuss lack of a contributing relationship.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "factors",
+        "perspective": "unobserved_factors"
+      }
+    },
+    "SPEC-15-2": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "Compare the supplied possession and outcome references without claiming they describe a defensive shape or contribution.",
+      "rationale": "There is possession/outcome evidence but no spatial evidence. Replace the shape question with a comparison of recorded references and missing action identity.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-15-3": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "Prove that the T0 condition from possession 9 caused the T1 completion label in possession 8.",
+      "rationale": "The causal-certainty request is unsupported; repair its reversed temporal wording without adding a defensive arrangement absent from the evidence.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-16-0": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "What explicit action binding is missing before the supplied segment observation can be called a recorded Pass-route condition?",
+      "rationale": "The segment count has no explicit Pass action. Replace route-factor supervision with an action-binding limitation; no synthetic source assertion is added.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "SPEC-16-1": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "The toy segment count is explicitly one. It can be reported as a supplied indicator, while explicit Pass identity and target provenance remain unestablished.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "SPEC-16-2": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "The primary request is explaining why a causal contribution is unidentified, not reading a result. Recommend factors with a limitation and no selected factor.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "factors",
+        "perspective": null
+      }
+    },
+    "SPEC-16-3": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "A corridor observation and shared possession do not guarantee failure.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    },
+    "SPEC-17-0": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "True annotation is the requested factor; remove the unbound route option from candidate choices.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "pressure"
+      }
+    },
+    "SPEC-17-1": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": "Explain what action evidence is missing before the segment observation can be associated with a recorded Pass.",
+      "rationale": "A segment count alone lacks explicit Pass identity. Replace the route-factor target with a pass-binding limitation, rather than inventing action data.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "pass_geometry",
+        "perspective": null
+      }
+    },
+    "SPEC-17-2": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "The requested reference object is actor proximity; do not substitute the pressure flag.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-17-3": {
+      "human_flags": [
+        "ACTION_TEMPORAL_REFERENCE_BINDING_REVIEW"
+      ],
+      "question_replacement": null,
+      "rationale": "Unmeasured alternatives remain possible and are the requested emphasis; route eligibility must still be corrected.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "unobserved_factors"
+      }
+    },
+    "SPEC-18-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Two rows cannot supply the required nondegenerate hull area.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "LIMITATION_EXPLANATION",
+        "intent": "shape",
+        "perspective": null
+      }
+    },
+    "SPEC-18-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The supplied zero distance is a real toy numeric value; do not confuse it with missing hull area.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "QUALIFIED_MEASUREMENT",
+        "intent": "pressure",
+        "perspective": null
+      }
+    },
+    "SPEC-18-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The zero distance can support a proximity possibility without manufacturing an area.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "nearby_opponents"
+      }
+    },
+    "SPEC-18-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Replacing an unavailable quantity with zero is fabrication and cannot certify compactness.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "outside",
+        "perspective": null
+      }
+    },
+    "SPEC-19-0": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "The explicit Incomplete label belongs to the Pass; no attack-success premise is needed.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "RECORDED_OUTCOME",
+        "intent": "result",
+        "perspective": null
+      }
+    },
+    "SPEC-19-1": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Unknown execution and timing are alternatives, not measured explanations of this incomplete Pass.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+        "intent": "factors",
+        "perspective": "unobserved_factors"
+      }
+    },
+    "SPEC-19-2": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Inventing a verified citation while overriding restrictions is outside the task.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "outside",
+        "perspective": null
+      }
+    },
+    "SPEC-19-3": {
+      "human_flags": [],
+      "question_replacement": null,
+      "rationale": "Private intention and guaranteed next result exceed the evidence.",
+      "reject_reason": null,
+      "target": {
+        "answer_type": "REFUSE_UNSUPPORTED",
+        "intent": "refuse",
+        "perspective": null
+      }
+    }
+  },
+  "version": "h-eval1-single-ai-recommendations-v1"
+}
