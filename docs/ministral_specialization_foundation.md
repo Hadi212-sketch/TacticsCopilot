@@ -268,3 +268,7 @@ project-owned fixture definitions enter Git. External restricted-data transfer
 remains NOT_AUTHORIZED, scientific review REVIEW_REQUIRED, human review PENDING
 and production adoption disabled. Hamzzah's sealed packet was not accessed.
 The verification receipt records the actual regression outcome and commands.
+The delivery check permits only this assignment's new feature branch in addition
+to the original 15 remote heads; changed or missing historical heads still fail.
+A focused verification-tool correction added this post-push distinction without
+rerunning model inference or the training probe.

@@ -20,6 +20,20 @@ ROOT = Path(__file__).resolve().parents[1]
 AREA = ROOT/'.local_corpus/ministral_specialization'
 
 
+def verified_historical_heads(before, current):
+    """The assignment's new branch is not a pre-existing protected branch."""
+    def parse(value):
+        rows = [line.split() for line in value.splitlines() if line.strip()]
+        assert all(len(row) == 2 and len(row[0]) == 40 and row[1].startswith('refs/heads/') for row in rows)
+        result = {row[1]: row[0] for row in rows}
+        assert len(result) == len(rows)
+        return result
+    expected, actual = parse(before), parse(current)
+    assert all(actual.get(ref) == digest for ref, digest in expected.items())
+    assert set(actual) - set(expected) <= {'refs/heads/hadi/step-2-13-ministral-specialization'}
+    return len(expected)
+
+
 def run():
     store = LocalCorpusStore(ROOT)
     definitions, cases = prior.real_cases(store)
@@ -91,9 +105,9 @@ def preserve():
     assert tracked == before['tracked'] and private == before['private']
     import subprocess
     heads = subprocess.check_output(['git', 'ls-remote', '--heads', 'origin'], cwd=ROOT, text=True)
-    assert sorted(heads.splitlines()) == sorted(before['remote_heads'].splitlines())
+    historical_heads = verified_historical_heads(before['remote_heads'], heads)
     report = {'baseline': before['baseline'], 'tracked_files_unchanged': len(tracked),
-        'historical_private_files_unchanged': len(private), 'historical_remote_heads_unchanged': len(heads.splitlines()),
+        'historical_private_files_unchanged': len(private), 'historical_remote_heads_unchanged': historical_heads,
         'tracked_map_sha256': config_hash(tracked), 'private_map_sha256': config_hash(private),
         'sealed_packet_accessed': False, 'inference_requests': 0}
     report['report_id'] = config_hash(report)

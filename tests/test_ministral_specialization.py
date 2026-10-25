@@ -14,6 +14,7 @@ from test_football_evidence_adapter import setup as source_setup, CID
 from prepare_specialization_data import materialize
 import probe_ministral_qlora as probe
 from measure_ministral_context import count_ids
+from smoke_ministral_specialization import verified_historical_heads
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -304,3 +305,15 @@ def test_step214_is_preparation_not_training_permission():
     assert not plan['execution_authorized'] and not plan['sealed_packet_accessed']
     assert plan['candidate_dataset']['verified_new_examples'] == 0
     assert plan['proposed_text_only_settings']['vision_encoder_and_projector'] == 'FROZEN_NOT_USED'
+
+
+def test_preservation_allows_own_delivered_feature_branch():
+    old = 'a'*40 + '\trefs/heads/main\n'
+    current = old + 'b'*40 + '\trefs/heads/hadi/step-2-13-ministral-specialization\n'
+    assert verified_historical_heads(old, current) == 1
+
+
+@pytest.mark.parametrize('current', ['b'*40+'\trefs/heads/main\n', '',
+    'a'*40+'\trefs/heads/main\n'+'c'*40+'\trefs/heads/unexpected\n'])
+def test_preservation_still_rejects_changed_missing_or_unrelated_heads(current):
+    with pytest.raises(AssertionError): verified_historical_heads('a'*40+'\trefs/heads/main\n', current)

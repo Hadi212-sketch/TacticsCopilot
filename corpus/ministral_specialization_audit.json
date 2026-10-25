@@ -329,7 +329,7 @@
     "src/tacticscopilot/ai/specialization_visual.py": "e282de0878e0b4739838196e5494ddbcc4d9447f69ba049704af2c0fb0f30f37",
     "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
     "tests/measure_ministral_context.py": "52a205142e1fa46c89c24a59a783a3b549ae47e7038a72450fa023da4f7779df",
-    "tests/smoke_ministral_specialization.py": "f487d00bb3297104255135c1f02ee44422c751db307f181afe90410c94182180"
+    "tests/smoke_ministral_specialization.py": "66e0551df4e28371db6fecd2f157a44fa78e321efedececd54ae65b9cd250784"
   },
-  "audit_id": "11a538e5aad8609f14e32a05d14d6e07640292bc8dd4e218b55ada2e64a08e6c"
+  "audit_id": "f1edb329116ceeb52bffe5ec79fa818608a926a896232f7f6ad4bf2dfbced05b"
 }

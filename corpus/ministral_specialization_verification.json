@@ -5,14 +5,14 @@
   "full_regression": {
     "command": ".venv/integration/Scripts/python.exe -m pytest -q",
     "exit_code": 0,
-    "passed": 1945,
+    "passed": 1949,
     "subtests_passed": 279,
     "historical_tests_preserved": 1868,
-    "new_tests": 77,
-    "seconds": 286.07,
-    "runs": 1,
+    "new_tests": 81,
+    "seconds": 283.21,
+    "runs": 2,
     "double_counted_unittest_cases": 0,
-    "log_sha256": "d4d82df3148f9c2f59bec7dc1598aeaa0fe82bd1316b73c828c9688beac01fe8"
+    "log_sha256": "d9fa1fe3a085d31f2818b4aad2db14dcd5674ceb707c72c3ef957e2c82805675"
   },
   "compile_command": ".venv/integration/Scripts/python.exe -W error::SyntaxWarning -m compileall -q src tests",
   "compile_exit_code": 0,
@@ -24,10 +24,10 @@
   "historical_model_replay": "PASS_390_IMMUTABLE_ATTEMPTS_ORIGINAL_AUDIT_ID",
   "private_preservation_report_id": "472c5b2fbde630d8117a55df2d8600163b4d4b197a1d8f191a19227441314291",
   "new_files_sha256": {
-    "corpus/ministral_specialization_audit.json": "df0443d6c6ed656095195fca3244bcb218da02bc14f1922189fc15205d5eb629",
+    "corpus/ministral_specialization_audit.json": "895a07d2fdd1ac13b5181f92704ea3fdbf3f6fc9649e9c9fcfc25f6ebef8b710",
     "corpus/ministral_step214_plan.json": "57ba33056ed36788c956b4fd034be33d0dfc8fc3cb28444c02896523db23b054",
     "corpus/ministral_training_environment.json": "85ca26ce9529d96e62bd2b7062e4bb99e1db7eb56eefaf333634112ca2103179",
-    "docs/ministral_specialization_foundation.md": "89de02b294eab63b92cd1dc0f16de78923b179eef8abc8b55b461d99708232df",
+    "docs/ministral_specialization_foundation.md": "5f3c0f4e40d7c424e1c2ab5272988580a05b4727504b482e56208be6b40c30d0",
     "src/tacticscopilot/ai/compact_evidence.py": "b0ca60425efd4b6824966ad48c286cd1c3bd8eb23a52e53c5faf3420dff6c519",
     "src/tacticscopilot/ai/specialization_data.py": "ecd6661829f839f3fdca61e0d9843d6237b606d59474edb0b6296e124c137d64",
     "src/tacticscopilot/ai/specialization_visual.py": "e282de0878e0b4739838196e5494ddbcc4d9447f69ba049704af2c0fb0f30f37",
@@ -38,8 +38,8 @@
     "tests/measure_ministral_context.py": "52a205142e1fa46c89c24a59a783a3b549ae47e7038a72450fa023da4f7779df",
     "tests/prepare_specialization_data.py": "3c4713503ecf4066a5fee44ee41fceede115a45a0cd4da8a79bfe41a7d91e472",
     "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
-    "tests/smoke_ministral_specialization.py": "f487d00bb3297104255135c1f02ee44422c751db307f181afe90410c94182180",
-    "tests/test_ministral_specialization.py": "8992f4c78adbcbe75f01221b9d92d233c45e06182ee1adf7f270464513ae298f",
+    "tests/smoke_ministral_specialization.py": "66e0551df4e28371db6fecd2f157a44fa78e321efedececd54ae65b9cd250784",
+    "tests/test_ministral_specialization.py": "fb61eb343b8f48499ac60f83fdf2ac756767b2129835defada762a5307fe2429",
     "training/ministral-probe-requirements.txt": "4be1cb973c3ca9f743b4146fda547db1d8ebc13ff70be12f9f3220b30e82544d"
   },
   "source_bearing_artifacts_staged": 0,
@@ -48,5 +48,26 @@
   "full_training_run": false,
   "blind_packet_accessed": false,
   "human_reviews_created": 0,
-  "verification_id": "ce881486ba6067f3df3c8f725c31abf9fb16623f0428397b380f30b695f82cff"
+  "prior_full_regression": {
+    "passed": 1945,
+    "subtests_passed": 279,
+    "seconds": 286.07,
+    "exit_code": 0,
+    "reason_for_second_run": "DEMONSTRATED_POST_PUSH_PRESERVATION_TOOL_DEFECT"
+  },
+  "verification_tool_correction": {
+    "old_verification_module_sha256": "f487d00bb3297104255135c1f02ee44422c751db307f181afe90410c94182180",
+    "new_verification_module_sha256": "66e0551df4e28371db6fecd2f157a44fa78e321efedececd54ae65b9cd250784",
+    "authenticated_case_comparison_function_ast_unchanged": true,
+    "probe_implementation_unchanged": true,
+    "no_new_inference_or_optimizer_steps": true
+  },
+  "post_probe_checkpoint_integrity": {
+    "assets_unchanged_after_probe": true,
+    "weight_shards": 4,
+    "weight_bytes": 17836123192,
+    "new_optimizer_steps": 0,
+    "new_inference_requests": 0
+  },
+  "verification_id": "453ec7da2583f7d34ac43f628404324241a45153ab4b724a010516cbe80d8c84"
 }
