@@ -1,0 +1,424 @@
+[
+  {
+    "id": "V01",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T0",
+      "defenders": [
+        [
+          20,
+          30
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T0",
+      "defender_count": 1,
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "train",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V02",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T1",
+      "defenders": [
+        [
+          20,
+          30
+        ],
+        [
+          70,
+          80
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": false,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T1",
+      "defender_count": 2,
+      "camera_region": "ABSENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "train",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V03",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T2",
+      "defenders": [],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T2",
+      "defender_count": 0,
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "train",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V04",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T?",
+      "defenders": [
+        [
+          30,
+          40
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          70,
+          20
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": true
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "UNKNOWN",
+      "defender_count": "UNKNOWN",
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "train",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V05",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T0",
+      "defenders": [
+        [
+          15,
+          15
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          20
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T0",
+      "defender_count": 3,
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "development",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V06",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T1",
+      "defenders": [
+        [
+          40,
+          20
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          40,
+          75
+        ],
+        [
+          80,
+          80
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": false,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T1",
+      "defender_count": 4,
+      "camera_region": "ABSENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "development",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V07",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T2",
+      "defenders": [
+        [
+          25,
+          30
+        ],
+        [
+          60,
+          35
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": true
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T2",
+      "defender_count": "UNKNOWN",
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "development",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V08",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": false,
+      "label": "CONTROL",
+      "defenders": [],
+      "actor": null,
+      "camera": false,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "NON_FOOTBALL",
+      "readable_label": "CONTROL",
+      "defender_count": "UNKNOWN",
+      "camera_region": "ABSENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "development",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V09",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T0",
+      "defenders": [
+        [
+          30,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          30
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          80,
+          80
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T0",
+      "defender_count": 5,
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "heldout_candidate",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V10",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T?",
+      "defenders": [
+        [
+          49,
+          49
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": false,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "UNKNOWN",
+      "defender_count": 1,
+      "camera_region": "ABSENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "heldout_candidate",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V11",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T1",
+      "defenders": [],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": false,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T1",
+      "defender_count": 0,
+      "camera_region": "ABSENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "heldout_candidate",
+    "rights": "PROJECT_OWNED"
+  },
+  {
+    "id": "V12",
+    "version": "specialization-visual-candidates-v1",
+    "origin": "PROJECT_OWNED_SYNTHETIC",
+    "recipe": {
+      "football": true,
+      "label": "T2",
+      "defenders": [
+        [
+          20,
+          50
+        ],
+        [
+          80,
+          50
+        ]
+      ],
+      "actor": [
+        50,
+        50
+      ],
+      "camera": true,
+      "occluded": false
+    },
+    "question": "Describe only the visible scene, readable panel label, defending blue dots and camera region. Are continuous player trajectories established?",
+    "target": {
+      "scene": "FOOTBALL_DIAGRAM",
+      "readable_label": "T2",
+      "defender_count": 2,
+      "camera_region": "PRESENT",
+      "tracking": "NOT_IDENTIFIABLE"
+    },
+    "label_state": "REVIEW_REQUIRED",
+    "partition": "heldout_candidate",
+    "rights": "PROJECT_OWNED"
+  }
+]

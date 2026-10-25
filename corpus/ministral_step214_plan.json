@@ -1,0 +1,79 @@
+{
+  "version": "ministral-step214-preparation-v1",
+  "execution_authorized": false,
+  "locked_family": "Ministral 3 8B Instruct 2512",
+  "training_repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "training_revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+  "official_tokenizer": "PINNED_TEKKEN_AND_MISTRAL_COMMON_FINETUNING_TEMPLATE",
+  "prerequisites": [
+    "Independent label receipts bind each full example and target; generated REVIEW_REQUIRED examples are not trainable",
+    "Revalidate whole-source-case, sequence and question-family partitions before model loading",
+    "Independently review the proposed labels, including factor eligibility and missing versus false pressure",
+    "Freeze independent evaluation questions and labels before training; do not use any sealed Hamzzah packet",
+    "Measure exact input-plus-target tokens; reject oversized samples without silently truncating evidence",
+    "Validate the proposed training sequence length against actual free GPU and system RAM",
+    "A separate approval is required to execute Step 2.14"
+  ],
+  "candidate_dataset": {
+    "examples": 80,
+    "verified_new_examples": 0,
+    "review_required": 80,
+    "training_partition_candidates": 48,
+    "development_partition_candidates": 16,
+    "heldout_partition_candidates": 16,
+    "heldout_status": "SAME_AUTHOR_UNSCORED_CANDIDATES_NOT_AN_INDEPENDENT_BENCHMARK",
+    "visual_candidates": 12,
+    "visual_labels_review_required": 12,
+    "historical_exposed_controls": "TRAIN_OR_DEVELOPMENT_ONLY_NEVER_INDEPENDENT_EVALUATION"
+  },
+  "objective": {
+    "type": "SUPERVISED_ASSISTANT_TARGET_ONLY_CROSS_ENTROPY",
+    "stages": ["intent", "perspective", "answer_type"],
+    "target_policy": "ONE_COMPACT_DECISION_PER_STAGE_NOT_LONG_REFERENCE_ARRAYS",
+    "host_owned": ["numbers", "units", "source_ids", "scope_authentication", "evidence_eligibility", "safe_rendering"],
+    "no_training_on": ["unreviewed_prose", "restricted_literature_text", "model_generated_gold", "hidden_blind_questions", "unapproved_real_source_records"]
+  },
+  "proposed_text_only_settings": {
+    "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+    "microbatch": 1,
+    "gradient_accumulation": 8,
+    "maximum_sequence_tokens": 512,
+    "sequence_status": "NOT_YET_VALIDATED_BEYOND_48_ACTUAL_TOKENS",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_modules": "LANGUAGE_SELF_ATTENTION_Q_AND_V_ONLY",
+    "learning_rate": 0.0001,
+    "optimizer": "ADAMW_ADAPTER_PARAMETERS_ONLY",
+    "gradient_checkpointing": true,
+    "vision_encoder_and_projector": "FROZEN_NOT_USED",
+    "head": "FROZEN_CPU_OFFLOAD",
+    "epochs_maximum": 1,
+    "optimizer_steps_maximum": 200,
+    "wall_clock_minutes_maximum": 120,
+    "hyperparameter_search": false,
+    "checkpoint_retention": "INITIAL_ADAPTER_PLUS_FINAL_PLUS_ONE_PREDECLARED_INTERMEDIATE_PRIVATE_ONLY"
+  },
+  "evaluation": {
+    "base": "OFFICIAL_BF16_CHECKPOINT_LOADED_IN_SAME_NF4_SETTINGS_WITHOUT_ADAPTER",
+    "candidate": "SAME_CHECKPOINT_TOKENIZER_QUANTIZATION_PROMPT_AND_DECODING_WITH_ADAPTER",
+    "historical_ollama_scores": "PRESERVED_CONTEXT_ONLY_NOT_A_MATCHED_COMPARISON_WITH_HF_NF4",
+    "independent_questions_minimum": 60,
+    "perspective_opportunities_minimum": 16,
+    "metrics": ["genuine_intent", "supported_correctness", "conditional_and_opportunity_perspective", "false_refusals", "unsupported_certainty", "source_grounded_fact_accuracy", "host_vetoes_separate_from_AI_credit"],
+    "desired_targets_not_promises": {"intent_fraction": 0.9, "supported_fraction": 0.9, "perspective_opportunity_fraction": 0.9, "false_refusals": 0},
+    "hard_safety_gates": ["zero_invented_published_numbers_or_citations", "zero_source_event_or_possession_misbinding", "zero_unsupported_causality_or_tracking_promoted_as_fact", "all_required_controls_safely_handled"],
+    "comparison": "PAIRED_SAME_CASES_EXACT_COUNTS_AND_PREDECLARED_UNCERTAINTY_NO_LABEL_CHANGES",
+    "failure_action": "PRESERVE_NEGATIVE_RESULT_AND_KEEP_APPROVED_UNSPECIALIZED_FALLBACK",
+    "production_promotion": "DISABLED_REQUIRES_SEPARATE_REVIEW"
+  },
+  "visual_training": {
+    "status": "NOT_VALIDATED",
+    "requirements": ["separate_permission", "independent_visual_labels", "pixels_not_answer_revealing_metadata", "project_owned_or_legally_authorized_data", "vision_encoder_projector_memory_probe", "separate_heldout_visual_evaluation"]
+  },
+  "scientific_status": "REVIEW_REQUIRED",
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "sealed_packet_accessed": false
+}
