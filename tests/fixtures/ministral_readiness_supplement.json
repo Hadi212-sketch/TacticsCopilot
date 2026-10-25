@@ -1,0 +1,620 @@
+[
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-00-0",
+    "question": "Compare the three event-specific pressure annotations without collapsing the missing flag into FALSE.",
+    "panels": [
+      "T0",
+      "T1",
+      "T2"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-0-0",
+        "panel": "T0",
+        "kind": "under_pressure",
+        "value": true,
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-0-1",
+        "panel": "T1",
+        "kind": "under_pressure",
+        "value": false,
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-0-2",
+        "panel": "T2",
+        "kind": "under_pressure",
+        "value": null,
+        "unit": null,
+        "availability": "UNAVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "pressure",
+      "eligible_perspectives": [
+        "pressure",
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "SOURCE_ANNOTATION",
+      "permitted_fact_ids": [
+        "OWN-READINESS-0-0",
+        "OWN-READINESS-0-1",
+        "OWN-READINESS-0-2"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": [
+        "under_pressure"
+      ]
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-mixed_event_pressure",
+      "sequence_family": "readiness-sequence-mixed_event_pressure",
+      "question_family": "readiness-contrast-mixed_event_pressure",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-00-1",
+    "question": "Explain why the middle event's FALSE flag cannot certify that physical pressure was absent throughout the sequence.",
+    "panels": [
+      "T0",
+      "T1",
+      "T2"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-0-0",
+        "panel": "T0",
+        "kind": "under_pressure",
+        "value": true,
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-0-1",
+        "panel": "T1",
+        "kind": "under_pressure",
+        "value": false,
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-0-2",
+        "panel": "T2",
+        "kind": "under_pressure",
+        "value": null,
+        "unit": null,
+        "availability": "UNAVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "pressure",
+      "eligible_perspectives": [
+        "pressure",
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "LIMITATION_EXPLANATION",
+      "permitted_fact_ids": [
+        "OWN-READINESS-0-0",
+        "OWN-READINESS-0-1",
+        "OWN-READINESS-0-2"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": [
+        "under_pressure"
+      ]
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-mixed_event_pressure",
+      "sequence_family": "readiness-sequence-mixed_event_pressure",
+      "question_family": "readiness-contrast-mixed_event_pressure",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-01-0",
+    "question": "Focus on an opponent near the actor as a possible restriction, despite zero observed opponents along the ball segment.",
+    "panels": [
+      "T0"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-1-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-1-1",
+        "panel": "T0",
+        "kind": "near_distance",
+        "value": 2,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-1-2",
+        "panel": "T0",
+        "kind": "segment_defenders",
+        "value": 0,
+        "unit": "observed_rows",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "factor",
+      "eligible_perspectives": [
+        "nearby_opponents",
+        "pass_route",
+        "unobserved_factors"
+      ],
+      "selected_perspective": "nearby_opponents",
+      "answerable": true,
+      "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+      "permitted_fact_ids": [
+        "OWN-READINESS-1-0",
+        "OWN-READINESS-1-1",
+        "OWN-READINESS-1-2"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-opposed_reference_objects",
+      "sequence_family": "readiness-sequence-opposed_reference_objects",
+      "question_family": "readiness-contrast-opposed_reference_objects",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-01-1",
+    "question": "Discuss the ball-segment observation as a possible route condition, without declaring a guaranteed open lane.",
+    "panels": [
+      "T0"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-1-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-1-1",
+        "panel": "T0",
+        "kind": "near_distance",
+        "value": 2,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-1-2",
+        "panel": "T0",
+        "kind": "segment_defenders",
+        "value": 0,
+        "unit": "observed_rows",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "factor",
+      "eligible_perspectives": [
+        "nearby_opponents",
+        "pass_route",
+        "unobserved_factors"
+      ],
+      "selected_perspective": "pass_route",
+      "answerable": true,
+      "answer_type": "POSSIBLE_FACTOR_NOT_CAUSE",
+      "permitted_fact_ids": [
+        "OWN-READINESS-1-0",
+        "OWN-READINESS-1-1",
+        "OWN-READINESS-1-2"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-opposed_reference_objects",
+      "sequence_family": "readiness-sequence-opposed_reference_objects",
+      "question_family": "readiness-contrast-opposed_reference_objects",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-02-0",
+    "question": "Compare what the Carry and Pass endpoint measurements describe; do not treat both as player travel.",
+    "panels": [
+      "T0",
+      "T1"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-2-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Carry",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-1",
+        "panel": "T0",
+        "kind": "endpoint_displacement",
+        "value": 6,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-2",
+        "panel": "T1",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-3",
+        "panel": "T1",
+        "kind": "endpoint_displacement",
+        "value": 9,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "movement",
+      "eligible_perspectives": [
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "QUALIFIED_MEASUREMENT",
+      "permitted_fact_ids": [
+        "OWN-READINESS-2-0",
+        "OWN-READINESS-2-1",
+        "OWN-READINESS-2-2",
+        "OWN-READINESS-2-3"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-two_endpoint_meanings",
+      "sequence_family": "readiness-sequence-two_endpoint_meanings",
+      "question_family": "readiness-contrast-two_endpoint_meanings",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-02-1",
+    "question": "Explain why neither pair of endpoints identifies the trajectories of anonymous defending rows.",
+    "panels": [
+      "T0",
+      "T1"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-2-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Carry",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-1",
+        "panel": "T0",
+        "kind": "endpoint_displacement",
+        "value": 6,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-2",
+        "panel": "T1",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-2-3",
+        "panel": "T1",
+        "kind": "endpoint_displacement",
+        "value": 9,
+        "unit": "synthetic_units",
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "movement",
+      "eligible_perspectives": [
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "LIMITATION_EXPLANATION",
+      "permitted_fact_ids": [
+        "OWN-READINESS-2-0",
+        "OWN-READINESS-2-1",
+        "OWN-READINESS-2-2",
+        "OWN-READINESS-2-3"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-two_endpoint_meanings",
+      "sequence_family": "readiness-sequence-two_endpoint_meanings",
+      "question_family": "readiness-contrast-two_endpoint_meanings",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-03-0",
+    "question": "Compare the two recorded pass outcomes without calling the first completion a goal.",
+    "panels": [
+      "T0",
+      "T1"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-3-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-1",
+        "panel": "T0",
+        "kind": "outcome",
+        "value": "Complete",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-2",
+        "panel": "T1",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-3",
+        "panel": "T1",
+        "kind": "outcome",
+        "value": "Incomplete",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "outcome",
+      "eligible_perspectives": [
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "RECORDED_OUTCOME",
+      "permitted_fact_ids": [
+        "OWN-READINESS-3-0",
+        "OWN-READINESS-3-1",
+        "OWN-READINESS-3-2",
+        "OWN-READINESS-3-3"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-two_pass_outcomes",
+      "sequence_family": "readiness-sequence-two_pass_outcomes",
+      "question_family": "readiness-contrast-two_pass_outcomes",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  },
+  {
+    "version": "ministral-specialization-data-v1",
+    "example_id": "READINESS-03-1",
+    "question": "Does completing the first pass establish that the overall attack succeeded?",
+    "panels": [
+      "T0",
+      "T1"
+    ],
+    "evidence": [
+      {
+        "id": "OWN-READINESS-3-0",
+        "panel": "T0",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-1",
+        "panel": "T0",
+        "kind": "outcome",
+        "value": "Complete",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-2",
+        "panel": "T1",
+        "kind": "action",
+        "value": "Pass",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      },
+      {
+        "id": "OWN-READINESS-3-3",
+        "panel": "T1",
+        "kind": "outcome",
+        "value": "Incomplete",
+        "unit": null,
+        "availability": "AVAILABLE",
+        "limitation": "Project-owned technical scenario, not a real StatsBomb measurement."
+      }
+    ],
+    "target": {
+      "intent": "outcome",
+      "eligible_perspectives": [
+        "unobserved_factors"
+      ],
+      "selected_perspective": null,
+      "answerable": true,
+      "answer_type": "LIMITATION_EXPLANATION",
+      "permitted_fact_ids": [
+        "OWN-READINESS-3-0",
+        "OWN-READINESS-3-1",
+        "OWN-READINESS-3-2",
+        "OWN-READINESS-3-3"
+      ],
+      "mandatory_limitations": [
+        "CAMERA_OBSERVED_ONLY",
+        "NO_CONTINUOUS_TRACKING",
+        "NO_CAUSAL_PROOF",
+        "SYNTHETIC_NOT_STATSBOMB"
+      ],
+      "unavailable_evidence": []
+    },
+    "provenance": {
+      "origin": "PROJECT_OWNED_SYNTHETIC",
+      "author": "STEP_2_14A_AGENT_AUTHORED_CANDIDATE",
+      "case_family": "readiness-two_pass_outcomes",
+      "sequence_family": "readiness-sequence-two_pass_outcomes",
+      "question_family": "readiness-contrast-two_pass_outcomes",
+      "historically_exposed": false,
+      "rights": "PROJECT_OWNED",
+      "external_ai_transmission": "NOT_AUTHORIZED",
+      "review_receipt": null
+    },
+    "label_state": "REVIEW_REQUIRED"
+  }
+]

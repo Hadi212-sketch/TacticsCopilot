@@ -1,0 +1,78 @@
+{
+  "version": "step214a-verification-v1",
+  "baseline": "3ce2b4d352916f7e441952766cb89ebef6aa0936",
+  "branch": "hadi/step-2-14a-training-readiness",
+  "full_regression": {
+    "command": ".venv/integration/Scripts/python.exe -m pytest -q",
+    "passed": 1989,
+    "historical_tests_preserved": 1949,
+    "new_tests": 40,
+    "subtests_passed": 279,
+    "seconds": 446.01,
+    "exit_code": 0,
+    "full_runs": 2,
+    "prior_run": {
+      "passed": 1987,
+      "subtests_passed": 279,
+      "seconds": 362.83
+    },
+    "rerun_reason": "COMPLETE_ROLE_MESSAGE_TOKEN_ACCOUNTING_CORRECTION",
+    "log_sha256": "31dd70c9bd7f5c8c9823d68b062555d3b77b92e85ffc4fd69f974a3467a21f6d"
+  },
+  "post_regression_cosmetic_correction": {
+    "change": "TRIM_GENERATED_MARKDOWN_FINAL_BLANK_LINE",
+    "prepare_function_ast_unchanged": true,
+    "supplement_function_ast_unchanged": true,
+    "memory_probe_code_unchanged": true,
+    "new_optimizer_steps": 0,
+    "focused_tests_passed": 40
+  },
+  "compile_check": "PASS",
+  "module_imports": "PASS",
+  "manifest_validation": "PASS",
+  "dependency_checks": {
+    "integration": "PASS",
+    "isolated_training": "PASS"
+  },
+  "read_only_step213_replay": "PASS",
+  "preservation_id": "bfd799694572406abef1bba70db98889a32fae7ffaa3d94728ff9273235670a4",
+  "new_optimizer_steps": 3,
+  "historical_optimizer_steps_preserved": 3,
+  "model_inference_requests": 0,
+  "independent_approvals_created": 0,
+  "sealed_packet_accessed": false,
+  "full_regression_file_sha256": {
+    "corpus/ministral_label_review_package.json": "93dc55a0af08f6931fdca921f07d48ebcda86cae8766258a3caf87c73224446c",
+    "corpus/ministral_step214b_plan.json": "ae34150e3633e93469b49db1e3fa3a958c45c1e01cc73e6874a2d1e4ebdc50fe",
+    "corpus/ministral_training_readiness_audit.json": "6fd99996ee6f03f8b48f7dc04716b3c32b26408db44b36635bafbee71c35d6bd",
+    "docs/ministral_label_review_package.md": "2690ec2df9efe3c2e5e1ca36fbed6901f8d7702f9106f5afe33afe95a08a9dd0",
+    "docs/ministral_training_readiness.md": "2b98835f6bd85aa5b05f8f67af4f898a89a71a6d58e50a1ac0aa46a266834f8c",
+    "src/tacticscopilot/ai/evaluation_governance.py": "6e38a38d061277d5844e08585debd841b6723e0f53cd3b2d2e6571a12b729a63",
+    "src/tacticscopilot/ai/label_review.py": "a1cb37c8dc1c1e4eb257bf9e78e2847c3160ede7e22fbdfd0ecab36fdeefe595",
+    "src/tacticscopilot/ai/training_message_contract.py": "9fb077ccf9d247d0f44705db5727c7205d6488defaf4fb40e2020401a2f56c95",
+    "tests/audit_training_readiness.py": "264d6909a973ba6375c8bd5f97e535eab99d23acdc41cf201a357840ebcde065",
+    "tests/fixtures/ministral_readiness_supplement.json": "1edb3891a104b0d21513262f940a37a045e80d2532d65e299d4ee3581113b9fd",
+    "tests/measure_readiness_candidates.py": "16d2a453b4f1b4767d84d95e84129729ffa89d971a02e149675dc976f3010da6",
+    "tests/prepare_training_readiness.py": "e139eb8773eb3e0b13b8a26f43e9dd990fbfa4ebb74ccb00951e9ae8c550b149",
+    "tests/probe_ministral_sequences.py": "a7ce17d3091aa729ca4de9507bcb4726b3159448de4a95b7110a567ccac9d4fa",
+    "tests/test_training_readiness.py": "be1fb25a59d06395bd5d5fd9f985dea197a099931a650eb7d52c7f2b7581d2e2"
+  },
+  "delivery_file_sha256": {
+    "corpus/ministral_label_review_package.json": "93dc55a0af08f6931fdca921f07d48ebcda86cae8766258a3caf87c73224446c",
+    "corpus/ministral_step214b_plan.json": "ae34150e3633e93469b49db1e3fa3a958c45c1e01cc73e6874a2d1e4ebdc50fe",
+    "corpus/ministral_training_readiness_audit.json": "9e59d59c17b73e7ea48f1758e294e4724a3047a74163b91379edeedf70a0533e",
+    "docs/ministral_label_review_package.md": "a5c14b0de4e0e3243824575bc89ee7152251a7953f0b1329a84ae00d246a346c",
+    "docs/ministral_training_readiness.md": "2b98835f6bd85aa5b05f8f67af4f898a89a71a6d58e50a1ac0aa46a266834f8c",
+    "src/tacticscopilot/ai/evaluation_governance.py": "6e38a38d061277d5844e08585debd841b6723e0f53cd3b2d2e6571a12b729a63",
+    "src/tacticscopilot/ai/label_review.py": "a1cb37c8dc1c1e4eb257bf9e78e2847c3160ede7e22fbdfd0ecab36fdeefe595",
+    "src/tacticscopilot/ai/training_message_contract.py": "9fb077ccf9d247d0f44705db5727c7205d6488defaf4fb40e2020401a2f56c95",
+    "tests/audit_training_readiness.py": "264d6909a973ba6375c8bd5f97e535eab99d23acdc41cf201a357840ebcde065",
+    "tests/fixtures/ministral_readiness_supplement.json": "1edb3891a104b0d21513262f940a37a045e80d2532d65e299d4ee3581113b9fd",
+    "tests/measure_readiness_candidates.py": "16d2a453b4f1b4767d84d95e84129729ffa89d971a02e149675dc976f3010da6",
+    "tests/prepare_training_readiness.py": "13e727a662fea5ce75b21ff9f3eb5312a54eb0fa05ae18bbfb861ba6fd659a3f",
+    "tests/probe_ministral_sequences.py": "a7ce17d3091aa729ca4de9507bcb4726b3159448de4a95b7110a567ccac9d4fa",
+    "tests/test_training_readiness.py": "be1fb25a59d06395bd5d5fd9f985dea197a099931a650eb7d52c7f2b7581d2e2"
+  },
+  "restricted_artifacts_staged": 0,
+  "verification_id": "10472ea3a1cd7b471f05fba1fa18fe12eb6e77154252f35fc21702990e592e99"
+}

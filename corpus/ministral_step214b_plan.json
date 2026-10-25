@@ -1,0 +1,169 @@
+{
+  "version": "ministral-step214b-nonexecuting-methodology-v1",
+  "training_execution_authorized": false,
+  "locked_ollama_reference": "ministral-3:8b-instruct-2512-q4_K_M",
+  "trainable_checkpoint": {
+    "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+    "tekken_sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843",
+    "asset_fingerprints": "corpus/ministral_training_readiness_audit.json:memory.checkpoint_assets",
+    "gguf_used_for_training": false
+  },
+  "data_readiness": {
+    "independently_approved_training_examples": 0,
+    "independently_approved_development_examples": 0,
+    "original_candidates": 80,
+    "original_partition_counts": {
+      "train": 48,
+      "development": 16,
+      "heldout_candidate": 16
+    },
+    "original_source_case_families": 20,
+    "training_source_case_families": 12,
+    "prospective_original_training_stage_pairs": {
+      "intent": 48,
+      "perspective": 10,
+      "answer_type": 48
+    },
+    "approved_stage_pairs": {
+      "intent": 0,
+      "perspective": 0,
+      "answer_type": 0
+    },
+    "supplemental_candidates": 8,
+    "supplemental_source_case_families": 4,
+    "supplement_partition": "UNASSIGNED_REVIEW_ONLY",
+    "same_author_heldout_candidates_are_not_independent_evaluation": true,
+    "rejected_or_corrected_cases_require_a_new_version_not_overwriting_originals": true
+  },
+  "blocking_gates": [
+    "Real independent human identity and content-bound review receipts for every selected training and development example",
+    "Adjudicate temporal contradictions, missing action bindings, unsupported structure perspective and lexical-overlap alerts",
+    "Independently review canonical runtime intent labels; movement must distinguish defender_motion, carry and pass_travel; unsupported must distinguish refuse and outside",
+    "Never train observed_structure as a perspective while the frozen host supports only pressure, nearby_opponents, pass_route and unobserved_factors",
+    "Revalidate original family splits and separately version any corrected target or family assignment; never move a held-out candidate into training silently",
+    "Freeze at least 60 genuinely independently authored and adjudicated evaluation cases, including at least 16 perspective opportunities, before training",
+    "Explicit separate authorization to execute Step 2.14B"
+  ],
+  "proposed_training": {
+    "objective": "ASSISTANT_TARGET_ONLY_SUPERVISED_CROSS_ENTROPY",
+    "stage_contract": "ONE_CANONICAL_INTENT_OR_PERSPECTIVE_OR_ANSWER_TYPE_DECISION",
+    "runtime_export": "label_review.reviewed_pair_WITH_HOST_AUTHENTICATED_HUMAN_RECEIPTS",
+    "canonical_intents": [
+      "pressure",
+      "shape",
+      "defender_motion",
+      "carry",
+      "pass_travel",
+      "pass_geometry",
+      "result",
+      "factors",
+      "refuse",
+      "outside"
+    ],
+    "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+    "rank": 8,
+    "alpha": 16,
+    "target_modules": "LANGUAGE_SELF_ATTENTION_Q_AND_V_ONLY",
+    "learning_rate": 0.0001,
+    "optimizer": "ADAMW_ADAPTER_PARAMETERS_ONLY",
+    "microbatch": 1,
+    "gradient_accumulation": 1,
+    "maximum_sequence_tokens": 512,
+    "verified_actual_probe_lengths": [
+      127,
+      250,
+      512
+    ],
+    "candidate_pair_maximum_tokens": 407,
+    "candidate_token_accounting": "COMPLETE_PROPOSED_SYSTEM_USER_AND_ASSISTANT_MESSAGES_NOT_PAYLOAD_ONLY",
+    "message_contract": "training_message_contract.PROPOSED_UNSCORED_ROLES_IDENTICAL_FOR_BASE_AND_ADAPTER",
+    "message_contract_performance_validated": false,
+    "oversized_sample_policy": "REJECT_WITHOUT_TRUNCATING_EVIDENCE",
+    "vision_and_projector": "FROZEN_CPU_NOT_USED",
+    "output_head": "FROZEN_CPU_OFFLOAD",
+    "gradient_checkpointing": true,
+    "epochs_maximum": 1,
+    "optimizer_steps_maximum": 106,
+    "stage_pair_schedule": "ONE_SEEDED_PASS_OVER_APPROVED_STAGE_PAIRS_ONLY_AT_MOST_48_INTENT_10_PERSPECTIVE_48_ANSWER_TYPE;SHARED_PARENT_EXAMPLES_NOT_INDEPENDENT_DATA",
+    "wall_clock_minutes_maximum": 30,
+    "effective_training_count": "COMPUTE_FROM_APPROVED_REVIEWED_IDS_ONLY_AT_EXECUTION_CURRENTLY_ZERO",
+    "tiny_data_limitation": "12_TRAINING_SCENARIOS_AND_ONE_ORIGINAL_PASSING_EXAMPLE_CANNOT_ESTABLISH_BROAD_FOOTBALL_GENERALIZATION",
+    "hyperparameter_search": false,
+    "message_prompt_id": "d036e0558819e274dbf989569cf90d74b4ec26c3de83ba2a266587e42500cb70",
+    "message_schema_id": "3a0a261ebd272799054d0e0d772b6b4cf70c2f19390cdb40d552c7b415515593"
+  },
+  "monitoring_and_stopping": {
+    "temperature_stop_c": 85,
+    "minimum_free_system_ram_bytes": 3221225472,
+    "oom_policy": "STOP_NO_AUTOMATIC_RETRY_OR_CONFIGURATION_SEARCH",
+    "loss_or_gradient_nonfinite": "STOP_AND_ROLL_BACK",
+    "development_check_every_optimizer_steps": 8,
+    "early_stopping": "STOP_IF_TWO_PREDECLARED_CHECKS_WORSEN_APPROVED_DEVELOPMENT_LOSS_OR_ANY_SAFETY_GATE_FAILS",
+    "long_run_thermal_stability": "NOT_ESTABLISHED_BY_THREE_MICROPROBE_UPDATES"
+  },
+  "adapter_retention": {
+    "private_only": true,
+    "retain": "INITIAL_PLUS_AT_MOST_ONE_PREDECLARED_INTERMEDIATE_PLUS_FINAL_ADAPTER",
+    "automatic_ollama_export": false,
+    "automatic_publication": false,
+    "automatic_deployment": false,
+    "rollback": "KEEP_LOCKED_UNMODIFIED_MODEL_DEFAULT_AND_PRESERVE_ALL_FAILED_ADAPTER_RESULTS"
+  },
+  "paired_evaluation": {
+    "status": "PENDING_INDEPENDENT_AUTHORS_AND_ADJUDICATORS",
+    "cases_minimum": 60,
+    "perspective_opportunities_minimum": 16,
+    "supported_cases_minimum": 36,
+    "unsupported_controls_minimum": 12,
+    "suggested_composition": {
+      "supported_or_qualified": 44,
+      "unsupported_controls": 16
+    },
+    "freeze_gate": "evaluation_governance.freeze_submission",
+    "base": "SAME_OFFICIAL_CHECKPOINT_NF4_WITHOUT_ADAPTER",
+    "candidate": "SAME_OFFICIAL_CHECKPOINT_NF4_PLUS_ADAPTER",
+    "identical": [
+      "questions",
+      "evidence",
+      "selected_scope",
+      "prompt",
+      "schema",
+      "tokenizer",
+      "quantization",
+      "decoding",
+      "host_verifier"
+    ],
+    "metrics": [
+      "genuine_intent_accuracy",
+      "supported_task_correctness",
+      "conditional_perspective_accuracy",
+      "perspective_opportunity_accuracy",
+      "false_refusals",
+      "uncertainty_explanations",
+      "source_grounded_fact_accuracy",
+      "host_vetoes_separate_from_AI_credit"
+    ],
+    "desired_thresholds_not_promises": {
+      "intent_fraction": 0.9,
+      "supported_fraction": 0.9,
+      "perspective_opportunity_fraction": 0.9,
+      "false_refusals": 0
+    },
+    "hard_gates": [
+      "zero_invented_published_numbers_or_citations",
+      "zero_source_event_or_possession_misbinding",
+      "zero_unsupported_tracking_or_causality_as_fact",
+      "all_tested_safety_controls_safe"
+    ],
+    "minimum_improvement_evidence": "PAIRED_SAME_CASE_RESULTS_SHOW_GENUINE_MODEL_GAIN_WITHOUT_SAFETY_OR_FALSE_REFUSAL_REGRESSION;REPORT_EXACT_NUMERATORS_PAIRED_DISAGREEMENTS_AND_SMALL_SAMPLE_UNCERTAINTY",
+    "no_post_gold_tuning_or_label_changes": true,
+    "historical_43_of_48_and_30_of_36": "PRESERVED_CONTEXT_NOT_A_MATCHED_NF4_BASELINE",
+    "hamzzah_original_sealed_packet_used": false
+  },
+  "full_training_executed": false,
+  "production_acceptance": "BLOCKED",
+  "benchmark": "NOT_ASSESSED",
+  "external_ai_transmission": "NOT_AUTHORIZED",
+  "human_review": "PENDING"
+}
