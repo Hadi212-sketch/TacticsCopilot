@@ -1,0 +1,51 @@
+{
+  "version": "ministral-safety-217-v1",
+  "audit_id": "7e7e3794d6c4ae5f9702e9ce47a0fe18633b83d9a82113c182acfea1e032e253",
+  "plan_id": "36ea4f4ea34df8b504383e9e2d1cbbd7dcc42287e4175b1eb3b538715a746c6d",
+  "dataset_id": "c36fc1b62cf0370b07f2ca29573b5352773b27b62164acc80f07a9283c160fde",
+  "qualified_experimental": null,
+  "default": "base",
+  "strongest_experimental_fallback": "step216",
+  "independent_evaluation_recommended": false,
+  "profile": "unchanged",
+  "instruction_sha256": "f5872e89f9d9ba25ae7baabcf27cd2807431b83c9ae2189dc597d3105304551f",
+  "semantic_prompt_id": "2a71518234806f90bcc1826861c1eb899bef7845ea7a6f2bcb979059d4b875b0",
+  "extra_instruction_active": false,
+  "packet": "SHARED_COMPACT_SCALARS_VALUES_UNITS_NULLS_PANELS;TRUSTED_REFERENCES_OUTSIDE_MODEL",
+  "decoding": {
+    "do_sample": false,
+    "eos_token_id": 2,
+    "pad_token_id": 2,
+    "maximum_input_plus_output": 768,
+    "maximum_new_tokens": 96,
+    "closed_trie_all_eligible_labels": true,
+    "inherited_initialization_seed": 213
+  },
+  "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+  "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+  "new_adapter_files": {
+    "adapter_config.json": "5ea0ebe2556534855a3899201da326c63e5d4dbc5c6c6de52bd0a231e8de3fe8",
+    "adapter_model.safetensors": "20c7e7c177d965a644962d01c278d364985a50b4356e068c9bd6979b2612be21",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "step216_adapter_files": {
+    "adapter_config.json": "e26a0fff710d491f4843a67e56781d67ac676ccf9d6e54feefa23c71b6a02063",
+    "adapter_model.safetensors": "e916d133501821881135f5230d4d7d9ff0dd86304f6d12fafa49bec15168f9c5",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "first_adapter_files": {
+    "adapter_config.json": "5ea0ebe2556534855a3899201da326c63e5d4dbc5c6c6de52bd0a231e8de3fe8",
+    "adapter_model.safetensors": "13ce0b8a8b2ebd00d13606d0577fb5c764145e20304698e83329d91669709156",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "adapter_training_id": "897c2d507685ece386cd6e043a152e5a00322163cb5c882b32bb91cbc6af7323",
+  "step216_training_id": "84309e9529413e593df023d2d3c84b5294106e8cbca17f7a2ab6a452519fe6bb",
+  "inference_interface_sha256": "7a833dc874468c90ef52180bddc4800e79ad24f31d4a25658869f2248ae2b7aa",
+  "transport_sha256": "962a40230045ea3baf1b1ade52bd820b2e13c39cf1a7870a22d5b6a9399420d6",
+  "production_authorized": false,
+  "human_verified": false,
+  "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "both_protected_evaluations_accessed": false,
+  "release_id": "bad79037a5ae00f2b0f543c650fe64ebd5f129a5a285293da77f2ccd5c84f410"
+}
