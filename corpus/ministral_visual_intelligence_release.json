@@ -1,0 +1,130 @@
+{
+  "version": "ministral-visual-219-v1",
+  "audit_id": "02122a1ff2925c1a969c82ef31da28b48f70bfade227a3cdc8eb28b2ae51a81c",
+  "plan_id": "0b89c6c0b292aaca61d461adf81b20207f08aaa3eef258b2a6d63a5c4c31bf83",
+  "registry_id": "3fb2d5fab61869828b671630fa66305a150a0210b5dc39e0500353a1f2fa4778",
+  "text": "STEP216_LEGACY_NF4;ORIGINAL_MINISTRAL_RESTRICTED_DEFAULT",
+  "step216_adapter_files": {
+    "adapter_config.json": "e26a0fff710d491f4843a67e56781d67ac676ccf9d6e54feefa23c71b6a02063",
+    "adapter_model.safetensors": "e916d133501821881135f5230d4d7d9ff0dd86304f6d12fafa49bec15168f9c5",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "visual_profile_selected_on_development": "whole_legacy",
+  "visual_qualified": false,
+  "pixel_model": {
+    "id": "G",
+    "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "family": "mistral3",
+    "quantization": "Q4_K_M",
+    "manifest_sha256": "7b4d1edb7627cfc6184399c32e7427c8c20312bad408b562be03c61a91a5e05e",
+    "config_sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+    "license": "Apache-2.0",
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "layers": [
+      {
+        "sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+        "bytes": 514,
+        "media_type": "application/vnd.docker.container.image.v1+json"
+      },
+      {
+        "sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574",
+        "bytes": 6022221312,
+        "media_type": "application/vnd.ollama.image.model"
+      },
+      {
+        "sha256": "5b74c26b9e0b6358e73d0a7eb2f955105097e7bd10b45fa0d2a50f0a906e0798",
+        "bytes": 3413,
+        "media_type": "application/vnd.ollama.image.template"
+      },
+      {
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "bytes": 11356,
+        "media_type": "application/vnd.ollama.image.license"
+      },
+      {
+        "sha256": "e0daf17ff83eace4813f9e8554b262f6cc33ad880ff8df41a156ff9ef5522ddb",
+        "bytes": 21,
+        "media_type": "application/vnd.ollama.image.params"
+      },
+      {
+        "sha256": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+        "bytes": 858,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json"
+      }
+    ],
+    "bytes": 6022237474,
+    "vision": true,
+    "weights_sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574",
+    "projector_sha256": null,
+    "projector_binding": "EMBEDDED_MAIN_GGUF"
+  },
+  "runtime_version": "0.40.11",
+  "runtime_sha256": "cc00918e2d25577969c929a1004be054781b8bff25819c1be19ca2f7b7bb4012",
+  "checkpoint_assets": {
+    "model-00001-of-00004.safetensors": {
+      "bytes": 4984292952,
+      "sha256": "95f4da19c81e6a06d4f0c61cac3dfdd85ef463a7955473dc4c07e570fd2342f9"
+    },
+    "model-00002-of-00004.safetensors": {
+      "bytes": 4999804256,
+      "sha256": "18275e4c8413d0ed4b0cb8380fe1fd4faeee34189960fdd92ef5b0d3f4ed1b98"
+    },
+    "model-00003-of-00004.safetensors": {
+      "bytes": 4915917680,
+      "sha256": "980d1d3635ae29a6e629e2f7ad589c882eba270c3f66da74da4f8ccb11845687"
+    },
+    "model-00004-of-00004.safetensors": {
+      "bytes": 2936108304,
+      "sha256": "fa80e52af465c5644b18b623eeeebb1d50e47dafbee73816bf26f2473f88d369"
+    },
+    "config.json": {
+      "bytes": 1579,
+      "sha256": "3953b565385881fe1e80980fa8f797ffef5dbcc170851b5f90d60ddcb1905f58"
+    },
+    "tekken.json": {
+      "bytes": 16753784,
+      "sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+    },
+    "tokenizer.json": {
+      "bytes": 17078128,
+      "sha256": "d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135"
+    },
+    "tokenizer_config.json": {
+      "bytes": 198094,
+      "sha256": "f59f7294e4f26383d0ea93840fe21cf197784be0842a8301a0343e8c34ed0d6d"
+    },
+    "chat_template.jinja": {
+      "bytes": 11912,
+      "sha256": "74eeb55fd3341286ec3fd44e902b7120721acc81cd394e96b431f85e93a1ea56"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 52675,
+      "sha256": "639a9c27a864b0be21e9e0fd1313f120d24c45563723797ebf611c6fce75b822"
+    }
+  },
+  "prompt_ids": {
+    "whole_legacy": "1cbfb0641c2541a866f8a0747a8070a62d8007331416974466912d7305da838a",
+    "panel_square": "acce070f33dee9d6bcbcb72a19ebcb5ef9265362c46ef3dd24adeaae471df408"
+  },
+  "schema_id": "776977c9267753741e209a690d2a9c7224a7a17fdd78c1bf6655fdb98818dea0",
+  "interfaces": {
+    "src/tacticscopilot/ai/visual_intelligence_interface.py": "c5e557a4b5d5fe3e553f7e9ed2e684f2f0de0caf86d620603f3056f55b7bb602",
+    "tests/check_ministral_visual_intelligence.py": "897eba30fcc63dbae637805120c313a27b9a00877207470cf393e882b8a2feab"
+  },
+  "original_model_implementation": {
+    "src/tacticscopilot/ai/ministral_visual_intelligence.py": "70ccde67919872ce27428b86a9b0eb34a22d41b63e5706240d100749dc6cd319",
+    "tests/prepare_ministral_visual_intelligence.py": "53bb32bd507af566382f20d1f19f323f180ac42c2a2e29a539744833fdf84ba1",
+    "tests/run_ministral_visual_intelligence.py": "4e3cfe4ff94d83962ab1a887f01151b3d050139d5da9eaa2d6a292a5c278195c",
+    "tests/recovery_ollama_runtime.py": "d50dff49d2e7272a0324394bd2ebd4a92c4362054f3d21e0ba2f537f6ae40162",
+    "src/tacticscopilot/ai/ministral_safety.py": "b342d26e3f9e45ce746257e0ab578da7ac4db8b238d1c95b6ed26bc8b3bf213a",
+    "tests/run_ministral_safety.py": "8951e09f97bde3f1b6ae77ac1603d26c705c61bac6d2711d2c78ea27380f0cfe"
+  },
+  "recommendation": "INDEPENDENT_EXPERIMENTAL_DIAGNOSTIC_ONLY_NOT_ACCEPTANCE",
+  "gold_free": true,
+  "fallback": "ORIGINAL_AUTHENTICATED_GEOMETRY_NOT_VLM_PERCEPTION",
+  "new_training": false,
+  "production_authorized": false,
+  "protected_evaluations_accessed": false,
+  "release_id": "88b9ee95ab929ef44bd2f2cb599e1756e4e3b2d436902d8e140c6b2cdc36056e"
+}

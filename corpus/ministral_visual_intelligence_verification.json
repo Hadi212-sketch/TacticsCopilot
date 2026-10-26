@@ -1,0 +1,104 @@
+{
+  "baseline": "f40aba2df98149f4f8bbfdbb680227e7f27f0fa0",
+  "audit_id": "02122a1ff2925c1a969c82ef31da28b48f70bfade227a3cdc8eb28b2ae51a81c",
+  "release_id": "88b9ee95ab929ef44bd2f2cb599e1756e4e3b2d436902d8e140c6b2cdc36056e",
+  "regression": {
+    "exit_code": 0,
+    "passed": 2229,
+    "subtests": 283,
+    "seconds": 353.844000000041,
+    "source_unchanged": true,
+    "log_sha256": "20877b00c627c2d022447a2d44b2fd36454aad6e646ba4a7bbc2ec86ff377eb5",
+    "full_runs": 1
+  },
+  "preserved_prior_tests": 2169,
+  "new_offline_tests": 60,
+  "focused_original_host_safety_tests": 130,
+  "focused_tests_already_in_full_total": true,
+  "host_test_log_sha256": "196e5440e97eca889fa0edd2873c4fd501bf2152e03ae5bde957df178298c7d6",
+  "commands": {
+    "compile_final": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency_integration": {
+      "exit_code": 0,
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    "dependency_training": {
+      "exit_code": 0,
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    }
+  },
+  "handoff_check": {
+    "check": "PASS",
+    "release_id": "88b9ee95ab929ef44bd2f2cb599e1756e4e3b2d436902d8e140c6b2cdc36056e",
+    "model_calls": 0,
+    "gold_read": false,
+    "recommendation": "INDEPENDENT_EXPERIMENTAL_DIAGNOSTIC_ONLY_NOT_ACCEPTANCE",
+    "production_authorized": false
+  },
+  "offline_records_replayed": 84,
+  "inference_limit": 120,
+  "requests_by_phase": {
+    "authenticated_grounding": 17,
+    "visual_final": 42,
+    "shuffled_image": 4,
+    "visual_development": 13,
+    "real_diagnostic": 4,
+    "image_removed": 4
+  },
+  "exact_scoped_source_scalar_checks": 42,
+  "model_inference_code_unchanged": true,
+  "new_training_runs": 0,
+  "optimizer_steps": 0,
+  "model_downloads": 0,
+  "automatic_inference_retries": 0,
+  "processor_configuration": {
+    "model_patch_size": 14,
+    "model_image_size": 1540,
+    "processor_class": "PixtralProcessor",
+    "image_processor_class": "PixtralImageProcessor",
+    "processor_patch_size": 14,
+    "processor_longest_edge": 1540,
+    "tokenizer_class": "TokenizersBackend",
+    "model_loaded": false,
+    "optimizer_steps": 0,
+    "generation_requests": 0,
+    "compatibility": "PATCH_SIZE_MATCHES;TOKENIZER_WARNING_PERSISTS;TRAINING_NOT_VALIDATED",
+    "configuration_id": "e60b7329e8af42ea73ee8fbab0be38ac44916090ba5206fa89f19c6d0936dbbe"
+  },
+  "historical_preservation": {
+    "historical_tracked_files": 330,
+    "historical_private_files": 9934,
+    "historical_remote_heads": 23,
+    "historical_local_heads": 21,
+    "four_literature_editions": true,
+    "chunks": 87,
+    "omissions": 80,
+    "original_nine_measurements_storyboard_five_mcp_contracts": "UNCHANGED",
+    "checkpoint_and_four_prior_adapters": "UNCHANGED",
+    "human_reviews": "PENDING",
+    "strict_screen": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "external_restricted_ai_transmission": "NOT_AUTHORIZED",
+    "both_protected_evaluations_accessed": false
+  },
+  "source_safe_file_sha256": {
+    "src/tacticscopilot/ai/ministral_visual_intelligence.py": "70ccde67919872ce27428b86a9b0eb34a22d41b63e5706240d100749dc6cd319",
+    "src/tacticscopilot/ai/visual_intelligence_interface.py": "c5e557a4b5d5fe3e553f7e9ed2e684f2f0de0caf86d620603f3056f55b7bb602",
+    "tests/prepare_ministral_visual_intelligence.py": "53bb32bd507af566382f20d1f19f323f180ac42c2a2e29a539744833fdf84ba1",
+    "tests/run_ministral_visual_intelligence.py": "4e3cfe4ff94d83962ab1a887f01151b3d050139d5da9eaa2d6a292a5c278195c",
+    "tests/audit_ministral_visual_intelligence.py": "6bcd39eb9fa1c0709e52e90e93a2f903880a1700e824a5cd62333ebd436cf931",
+    "tests/check_ministral_visual_intelligence.py": "897eba30fcc63dbae637805120c313a27b9a00877207470cf393e882b8a2feab",
+    "tests/test_ministral_visual_intelligence.py": "d9c084c22860363409f477617d6b51e92d2b90a6367f92cd041abeea51a1ec3b",
+    "docs/ministral_visual_intelligence.md": "3f084f70b79a4a24cf3414ea2755a7f3a3496cd81452f9b48ba1b17826a52056",
+    "corpus/ministral_visual_intelligence_audit.json": "f1ceb2d928a5392937f02dce1d2acb31baa4e37b3ab67ea83426c4ae0589768c",
+    "corpus/ministral_visual_intelligence_release.json": "c8c98d304ec7f83fb16ac88bb0d96301964b65be1d241f29899470556a9a8e1f"
+  },
+  "both_protected_evaluations_accessed": false,
+  "independent_recommendation": "DIAGNOSTIC_ONLY_NOT_ACCEPTANCE",
+  "human_approvals": 0,
+  "production_authorized": false,
+  "verification_id": "c4794c0e2a741737755b0ba10c353a1233d23e84ac2f64facf7f0e3b07a4d980"
+}
