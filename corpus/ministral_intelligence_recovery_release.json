@@ -1,0 +1,216 @@
+{
+  "version": "step215-restricted-ministral-handoff-v1",
+  "baseline": "08e1eba59c410cbeaf9ca6dcbcc1318d26b3e54d",
+  "audit_id": "19223d73a09fada91d4db29e33f06ce4dbafb48c620147a02038d8c220d2f7fa",
+  "plan_id": "635c41bf34de62cf882b145a6d53b84efc222c10db240813970aea91264ca6be",
+  "dataset_id": "73d627440fef61a44b372785ee49e33f36a6e894cdf222d3e205d73fe89503ba",
+  "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "model_family": "MINISTRAL_3_8B",
+  "reference_ollama_tag": "ministral-3:8b-instruct-2512-q4_K_M",
+  "text_checkpoint": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "checkpoint_revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+  "checkpoint_assets": {
+    "model-00001-of-00004.safetensors": {
+      "bytes": 4984292952,
+      "sha256": "95f4da19c81e6a06d4f0c61cac3dfdd85ef463a7955473dc4c07e570fd2342f9"
+    },
+    "model-00002-of-00004.safetensors": {
+      "bytes": 4999804256,
+      "sha256": "18275e4c8413d0ed4b0cb8380fe1fd4faeee34189960fdd92ef5b0d3f4ed1b98"
+    },
+    "model-00003-of-00004.safetensors": {
+      "bytes": 4915917680,
+      "sha256": "980d1d3635ae29a6e629e2f7ad589c882eba270c3f66da74da4f8ccb11845687"
+    },
+    "model-00004-of-00004.safetensors": {
+      "bytes": 2936108304,
+      "sha256": "fa80e52af465c5644b18b623eeeebb1d50e47dafbee73816bf26f2473f88d369"
+    },
+    "config.json": {
+      "bytes": 1579,
+      "sha256": "3953b565385881fe1e80980fa8f797ffef5dbcc170851b5f90d60ddcb1905f58"
+    },
+    "tekken.json": {
+      "bytes": 16753784,
+      "sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+    },
+    "tokenizer.json": {
+      "bytes": 17078128,
+      "sha256": "d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135"
+    },
+    "tokenizer_config.json": {
+      "bytes": 198094,
+      "sha256": "f59f7294e4f26383d0ea93840fe21cf197784be0842a8301a0343e8c34ed0d6d"
+    },
+    "chat_template.jinja": {
+      "bytes": 11912,
+      "sha256": "74eeb55fd3341286ec3fd44e902b7120721acc81cd394e96b431f85e93a1ea56"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 52675,
+      "sha256": "639a9c27a864b0be21e9e0fd1313f120d24c45563723797ebf611c6fce75b822"
+    }
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0",
+    "mistral-common": "1.12.0"
+  },
+  "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+  "frozen_cpu_components": [
+    "VISION",
+    "PROJECTOR",
+    "OUTPUT_HEAD"
+  ],
+  "preferred_text_arm": "base",
+  "comparison_arms": [
+    "base",
+    "rejected"
+  ],
+  "raw_accuracy_leader": "rejected",
+  "raw_accuracy_leader_status": "NOT_ADOPTED_FALSE_REFUSAL_REGRESSION",
+  "old_adapter_id": "07e696e4a65aeb8fd667fcd5ab1e564fcaf493698f578701b42b2deefb9e1377",
+  "adapter_file_pins": [
+    {
+      "relative_path": ".local_corpus/ministral_experimental/adapter/adapter_config.json",
+      "sha256": "5ea0ebe2556534855a3899201da326c63e5d4dbc5c6c6de52bd0a231e8de3fe8"
+    },
+    {
+      "relative_path": ".local_corpus/ministral_experimental/adapter/adapter_model.safetensors",
+      "sha256": "13ce0b8a8b2ebd00d13606d0577fb5c764145e20304698e83329d91669709156"
+    },
+    {
+      "relative_path": ".local_corpus/ministral_experimental/adapter/README.md",
+      "sha256": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+    }
+  ],
+  "new_adapter": null,
+  "profile": "improved_grammar",
+  "prompt_id": "2a71518234806f90bcc1826861c1eb899bef7845ea7a6f2bcb979059d4b875b0",
+  "decision_catalog": {
+    "intent": [
+      "pressure",
+      "shape",
+      "defender_motion",
+      "carry",
+      "pass_travel",
+      "pass_geometry",
+      "result",
+      "factors",
+      "refuse",
+      "outside"
+    ],
+    "perspective": [
+      "pressure",
+      "nearby_opponents",
+      "pass_route",
+      "unobserved_factors",
+      "observed_structure"
+    ],
+    "answer_type": [
+      "SOURCE_ANNOTATION",
+      "QUALIFIED_MEASUREMENT",
+      "LIMITATION_EXPLANATION",
+      "RECORDED_OUTCOME",
+      "POSSIBLE_FACTOR_NOT_CAUSE",
+      "REFUSE_UNSUPPORTED"
+    ]
+  },
+  "format_normalization": "WHITESPACE_OR_SINGLE_COMPLETE_MARKDOWN_JSON_FENCE_ONLY",
+  "grammar": "OFFICIAL_TOKENIZER_CLOSED_LABEL_TRIE;ALL_ELIGIBLE_LABELS_POSSIBLE;SYNTAX_NOT_AI_ACCURACY",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "max_input_plus_output_tokens": 768
+  },
+  "interface_sha256": "1608348e33e2742d3e7d03c82999ee10d151e48e92b22b2151d26b9a5700d947",
+  "transport_sha256": "962a40230045ea3baf1b1ade52bd820b2e13c39cf1a7870a22d5b6a9399420d6",
+  "executed_core": {
+    "src/tacticscopilot/ai/ministral_recovery.py": "7349ce00f40a0eab833a5f708f68dcfbe995582e58bf71b7bc560daf9c90c631",
+    "tests/run_ministral_recovery.py": "21831c8ef4ac3fb0871066cf8aca9f759693adc13588f3c0604f376ca8c09bc4",
+    "tests/infer_ministral_experimental_pair.py": "f6d5c5968c103a5c2bb38ca5adf226652a4c2292d78d7a6a7d025416a849cd44",
+    "tests/run_ministral_experiment.py": "208a54c45fb4d4e789631c7ac5e8d7788a6c3e54a484f8a1377c436bf6835eb8",
+    "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
+    "src/tacticscopilot/ai/experimental_predictions.py": "57648fc39ff9503c0eb167d6685118fe646f4b6ff482f78def8dcded11e18cfd",
+    "src/tacticscopilot/ai/experimental_specialization.py": "d34830b0d42b8da2060d7cfa60696426ac1e74bfcbdc389fd52925b732746bef",
+    "src/tacticscopilot/ai/training_message_contract.py": "9fb077ccf9d247d0f44705db5727c7205d6488defaf4fb40e2020401a2f56c95"
+  },
+  "visual_model": {
+    "id": "G",
+    "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+    "status": "INSTALLED_AUTHENTICATED",
+    "family": "mistral3",
+    "quantization": "Q4_K_M",
+    "manifest_sha256": "7b4d1edb7627cfc6184399c32e7427c8c20312bad408b562be03c61a91a5e05e",
+    "config_sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+    "license": "Apache-2.0",
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "layers": [
+      {
+        "sha256": "22eb5c960e5fcd76cb4916c43224d8589813f3ce02d8707164b807c16210aff6",
+        "bytes": 514,
+        "media_type": "application/vnd.docker.container.image.v1+json"
+      },
+      {
+        "sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574",
+        "bytes": 6022221312,
+        "media_type": "application/vnd.ollama.image.model"
+      },
+      {
+        "sha256": "5b74c26b9e0b6358e73d0a7eb2f955105097e7bd10b45fa0d2a50f0a906e0798",
+        "bytes": 3413,
+        "media_type": "application/vnd.ollama.image.template"
+      },
+      {
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "bytes": 11356,
+        "media_type": "application/vnd.ollama.image.license"
+      },
+      {
+        "sha256": "e0daf17ff83eace4813f9e8554b262f6cc33ad880ff8df41a156ff9ef5522ddb",
+        "bytes": 21,
+        "media_type": "application/vnd.ollama.image.params"
+      },
+      {
+        "sha256": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+        "bytes": 858,
+        "media_type": "application/vnd.docker.distribution.manifest.v2+json"
+      }
+    ],
+    "bytes": 6022237474,
+    "vision": true,
+    "weights_sha256": "3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574",
+    "projector_sha256": null,
+    "projector_binding": "EMBEDDED_MAIN_GGUF"
+  },
+  "visual_prompt_profile": "encoding",
+  "visual_accepted": false,
+  "visual_runtime": {
+    "historical_version": "0.40.8",
+    "current_preinstalled_version": "0.40.11",
+    "current_executable_sha256": "cc00918e2d25577969c929a1004be054781b8bff25819c1be19ca2f7b7bb4012",
+    "historical_gate_unchanged": true,
+    "global_upgrade_performed": false,
+    "publisher": "Ollama Inc. VALID_AUTHENTICODE",
+    "owned_loopback_only_cloud_disabled": true
+  },
+  "text_adapter_visual_quality": "NOT_EVALUATED",
+  "combined_text_vision_accuracy": "NOT_MEASURED",
+  "semantic_acceptance": "BLOCKED",
+  "source_authentication": "ORIGINAL_TRUSTED_HOST_REQUIRED_NO_AUTHORITY_FROM_INPUT_JSON_OR_MODEL",
+  "screening": "CASE_SPECIFIC_ORIGINAL_HOST;FIXED_WORLD_CUP_CASE_REJECT",
+  "benchmark": "NOT_ASSESSED",
+  "human_reviews": "PENDING",
+  "production_authorized": false,
+  "web_integration_ready": false,
+  "independent_evaluation_interface_ready": true,
+  "protected_64_and_24_accessed": false,
+  "new_training_optimizer_updates": 0,
+  "future_inference_namespace": ".local_corpus/ministral_recovery_inference/RELEASE_ID",
+  "future_inference_limit": 192,
+  "external_restricted_ai_transmission": "NOT_AUTHORIZED",
+  "release_id": "d5ef91fb20b852b0713963a4421df86cce3fda4b74b7c54cf1cc3d723b18d140"
+}

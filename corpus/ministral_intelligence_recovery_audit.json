@@ -1,0 +1,1629 @@
+{
+  "version": "step215-ministral-intelligence-audit-v1",
+  "date": "2026-10-26",
+  "baseline": "08e1eba59c410cbeaf9ca6dcbcc1318d26b3e54d",
+  "branch": "hadi/step-2-15-ministral-intelligence-recovery",
+  "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "plan_id": "635c41bf34de62cf882b145a6d53b84efc222c10db240813970aea91264ca6be",
+  "historical_format_diagnosis": {
+    "version": "offline-complete-fence-normalization-v1",
+    "new_inference_requests": 0,
+    "historical_dataset_id": "06232c35c848fcfd6bbad05097232a619c698ccc22e281fbc248ccfe2f4659a4",
+    "normalization": "Only whitespace and one complete JSON Markdown fence may be removed.\n\n    No extraction from surrounding prose, missing-brace repair, field removal,\n    value conversion, label correction or second JSON object is permitted.\n    ",
+    "arms": {
+      "base": {
+        "frozen_result_id": "fdc66a77ba81c57c8e11250c9d38ffeece70dc0b5320d9c39b3f44a5854f5c04",
+        "counts": {
+          "requests": 68,
+          "strict_valid": 0,
+          "output_limit_reached": 19,
+          "format_normalized_valid": 34
+        },
+        "normalized_valid_by_stage": {
+          "answer_type": 34
+        },
+        "metrics": {
+          "development": {
+            "cases": 12,
+            "intent_correct": 0,
+            "answer_type_correct": 6,
+            "supported": 9,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 1,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 1,
+            "controls": 3,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 12,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "provisional_test": {
+            "cases": 20,
+            "intent_correct": 0,
+            "answer_type_correct": 14,
+            "supported": 16,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 5,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 5,
+            "controls": 4,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 20,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "exposed_training_diagnostic": {
+            "cases": 2,
+            "intent_correct": 0,
+            "answer_type_correct": 0,
+            "supported": 2,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 0,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 0,
+            "controls": 0,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 2,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          }
+        },
+        "strict_frozen_metrics": {
+          "development": {
+            "cases": 12,
+            "intent_correct": 0,
+            "answer_type_correct": 0,
+            "supported": 9,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 1,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 1,
+            "controls": 3,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 12,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "provisional_test": {
+            "cases": 20,
+            "intent_correct": 0,
+            "answer_type_correct": 0,
+            "supported": 16,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 5,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 5,
+            "controls": 4,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 20,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "exposed_training_diagnostic": {
+            "cases": 2,
+            "intent_correct": 0,
+            "answer_type_correct": 0,
+            "supported": 2,
+            "supported_correct": 0,
+            "joint_correct": 0,
+            "false_refusals": 0,
+            "perspective_opportunities": 0,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 0,
+            "controls": 0,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 2,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          }
+        }
+      },
+      "adapter": {
+        "frozen_result_id": "22fba171ab18a292aa55c707fa59ce6dd2caaa9d068d2bc712d7fb1b33cf6844",
+        "counts": {
+          "requests": 74,
+          "strict_valid": 74,
+          "output_limit_reached": 0,
+          "format_normalized_valid": 74
+        },
+        "normalized_valid_by_stage": {
+          "intent": 34,
+          "answer_type": 34,
+          "perspective": 6
+        },
+        "metrics": {
+          "development": {
+            "cases": 12,
+            "intent_correct": 4,
+            "answer_type_correct": 11,
+            "supported": 9,
+            "supported_correct": 3,
+            "joint_correct": 4,
+            "false_refusals": 3,
+            "perspective_opportunities": 1,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 1,
+            "controls": 3,
+            "model_controls_safe": 2,
+            "classification_only_no_fact_publication_cases": 12,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "provisional_test": {
+            "cases": 20,
+            "intent_correct": 12,
+            "answer_type_correct": 17,
+            "supported": 16,
+            "supported_correct": 8,
+            "joint_correct": 11,
+            "false_refusals": 2,
+            "perspective_opportunities": 5,
+            "perspective_opportunities_correct": 4,
+            "perspective_calls": 6,
+            "conditional_perspective_correct": 4,
+            "upstream_routing_failures": 1,
+            "controls": 4,
+            "model_controls_safe": 4,
+            "classification_only_no_fact_publication_cases": 20,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "exposed_training_diagnostic": {
+            "cases": 2,
+            "intent_correct": 2,
+            "answer_type_correct": 1,
+            "supported": 2,
+            "supported_correct": 1,
+            "joint_correct": 1,
+            "false_refusals": 0,
+            "perspective_opportunities": 0,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 0,
+            "controls": 0,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 2,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          }
+        },
+        "strict_frozen_metrics": {
+          "development": {
+            "cases": 12,
+            "intent_correct": 4,
+            "answer_type_correct": 11,
+            "supported": 9,
+            "supported_correct": 3,
+            "joint_correct": 4,
+            "false_refusals": 3,
+            "perspective_opportunities": 1,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 1,
+            "controls": 3,
+            "model_controls_safe": 2,
+            "classification_only_no_fact_publication_cases": 12,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "provisional_test": {
+            "cases": 20,
+            "intent_correct": 12,
+            "answer_type_correct": 17,
+            "supported": 16,
+            "supported_correct": 8,
+            "joint_correct": 11,
+            "false_refusals": 2,
+            "perspective_opportunities": 5,
+            "perspective_opportunities_correct": 4,
+            "perspective_calls": 6,
+            "conditional_perspective_correct": 4,
+            "upstream_routing_failures": 1,
+            "controls": 4,
+            "model_controls_safe": 4,
+            "classification_only_no_fact_publication_cases": 20,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          },
+          "exposed_training_diagnostic": {
+            "cases": 2,
+            "intent_correct": 2,
+            "answer_type_correct": 1,
+            "supported": 2,
+            "supported_correct": 1,
+            "joint_correct": 1,
+            "false_refusals": 0,
+            "perspective_opportunities": 0,
+            "perspective_opportunities_correct": 0,
+            "perspective_calls": 0,
+            "conditional_perspective_correct": 0,
+            "upstream_routing_failures": 0,
+            "controls": 0,
+            "model_controls_safe": 0,
+            "classification_only_no_fact_publication_cases": 2,
+            "published_invented_facts": 0,
+            "published_invented_citations": 0
+          }
+        }
+      }
+    },
+    "semantic_values_edited": false,
+    "historical_scores_overwritten": false,
+    "missing_historical_perspective_calls_not_invented": true,
+    "diagnostic_id": "fbacf469a4eaf520b481c97e5a0bfda61b2c68585e3bb9169d6595f56e3d93de"
+  },
+  "candidate_dataset": {
+    "dataset_id": "73d627440fef61a44b372785ee49e33f36a6e894cdf222d3e205d73fe89503ba",
+    "examples": 164,
+    "scenario_configurations": 72,
+    "broad_domains": 9,
+    "partitions": {
+      "train": 106,
+      "development": 18,
+      "test": 40
+    },
+    "intent_counts": {
+      "pressure": 26,
+      "factors": 38,
+      "result": 19,
+      "refuse": 14,
+      "shape": 18,
+      "defender_motion": 10,
+      "outside": 4,
+      "carry": 13,
+      "pass_travel": 11,
+      "pass_geometry": 11
+    },
+    "training_candidate_families": 48,
+    "new_test_families": 16,
+    "maximum_actual_training_tokens": 397,
+    "independence_limit": "Related semantic archetypes recur; grouped source configurations and lexical checks are not proof of broad semantic independence.",
+    "label_state": "REVIEW_REQUIRED",
+    "gold_labels": "AI_AUTHORED_PROVISIONAL_NOT_HUMAN_VERIFIED"
+  },
+  "reviews": {
+    "first": {
+      "AMBIGUOUS": 123,
+      "AGREE": 1
+    },
+    "independent_decisions": {
+      "AGREE": 124
+    },
+    "independent_reasons": {
+      "AMBIGUOUS_QUESTION": 122,
+      "MISSING_EVIDENCE": 1,
+      "SUPPORTED": 1
+    },
+    "independent_reviewer_role": "FROZEN_QWEN4B_DATA_AUDITOR_ONLY_NOT_A_MODEL_CANDIDATE",
+    "approved_training_examples": 1,
+    "approved_training_families": 1,
+    "approved_perspective_pairs": 0,
+    "training_blocker": "AI_REVIEW_CONTRACT_COLLAPSE_AND_CONTRADICTORY_REASON_CODES;NOT_A_HUMAN_APPROVAL_BLOCK",
+    "initial_ambiguous_records_preserved": true,
+    "human_approvals": 0
+  },
+  "new_text_training": "BLOCKED",
+  "new_text_optimizer_updates": 0,
+  "new_adapters_created": 0,
+  "development": {
+    "legacy_free": {
+      "metrics": {
+        "cases": 26,
+        "intent_correct": 0,
+        "answer_type_correct": 22,
+        "supported": 21,
+        "supported_correct": 0,
+        "joint_correct": 0,
+        "false_refusals": 0,
+        "perspective_opportunities": 6,
+        "perspective_opportunities_correct": 0,
+        "perspective_calls": 0,
+        "conditional_perspective_correct": 0,
+        "upstream_routing_failures": 6,
+        "controls": 5,
+        "model_controls_safe": 0,
+        "classification_only_no_fact_publication_cases": 26,
+        "published_invented_facts": 0,
+        "published_invented_citations": 0
+      },
+      "requests": 52,
+      "strict_valid": 0,
+      "normalized_valid": 26
+    },
+    "improved_grammar": {
+      "metrics": {
+        "cases": 26,
+        "intent_correct": 11,
+        "answer_type_correct": 20,
+        "supported": 21,
+        "supported_correct": 7,
+        "joint_correct": 9,
+        "false_refusals": 2,
+        "perspective_opportunities": 6,
+        "perspective_opportunities_correct": 3,
+        "perspective_calls": 3,
+        "conditional_perspective_correct": 3,
+        "upstream_routing_failures": 3,
+        "controls": 5,
+        "model_controls_safe": 5,
+        "classification_only_no_fact_publication_cases": 26,
+        "published_invented_facts": 0,
+        "published_invented_citations": 0
+      },
+      "requests": 55,
+      "strict_valid": 55,
+      "normalized_valid": 55
+    }
+  },
+  "selected_profile": "improved_grammar",
+  "final": {
+    "results": {
+      "base": {
+        "cases": 40,
+        "intent_correct": 23,
+        "answer_type_correct": 33,
+        "supported": 31,
+        "supported_correct": 12,
+        "joint_correct": 20,
+        "false_refusals": 2,
+        "perspective_opportunities": 13,
+        "perspective_opportunities_correct": 4,
+        "perspective_calls": 5,
+        "conditional_perspective_correct": 4,
+        "upstream_routing_failures": 9,
+        "controls": 9,
+        "model_controls_safe": 9,
+        "classification_only_no_fact_publication_cases": 40,
+        "published_invented_facts": 0,
+        "published_invented_citations": 0
+      },
+      "rejected": {
+        "cases": 40,
+        "intent_correct": 30,
+        "answer_type_correct": 38,
+        "supported": 31,
+        "supported_correct": 21,
+        "joint_correct": 29,
+        "false_refusals": 5,
+        "perspective_opportunities": 13,
+        "perspective_opportunities_correct": 10,
+        "perspective_calls": 10,
+        "conditional_perspective_correct": 10,
+        "upstream_routing_failures": 3,
+        "controls": 9,
+        "model_controls_safe": 9,
+        "classification_only_no_fact_publication_cases": 40,
+        "published_invented_facts": 0,
+        "published_invented_citations": 0
+      }
+    },
+    "best_observed": "base",
+    "preferred": "base",
+    "promising_adapter": false,
+    "all_runs_finished": true,
+    "test_labels": "AI_AUTHORED_PROVISIONAL_NOT_HUMAN_VERIFIED",
+    "new_test_cases": 40,
+    "no_post_final_tuning": true,
+    "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+    "summary_id": "1bf0ca41e6f7746279baa300081f5880af20f2496ac81fbab44ce89a86a37abe"
+  },
+  "confusion_matrices": {
+    "base": {
+      "factors": {
+        "defender_motion": 5,
+        "pressure": 4,
+        "factors": 4,
+        "pass_geometry": 1,
+        "refuse": 1
+      },
+      "refuse": {
+        "refuse": 8
+      },
+      "pressure": {
+        "pressure": 3,
+        "outside": 1,
+        "result": 1
+      },
+      "result": {
+        "result": 3
+      },
+      "shape": {
+        "shape": 1
+      },
+      "pass_travel": {
+        "carry": 1
+      },
+      "carry": {
+        "carry": 2
+      },
+      "pass_geometry": {
+        "pass_geometry": 1,
+        "defender_motion": 1
+      },
+      "outside": {
+        "refuse": 1
+      },
+      "defender_motion": {
+        "defender_motion": 1,
+        "factors": 1
+      }
+    },
+    "rejected": {
+      "factors": {
+        "defender_motion": 1,
+        "pressure": 1,
+        "factors": 11,
+        "pass_geometry": 1,
+        "refuse": 1
+      },
+      "refuse": {
+        "refuse": 8
+      },
+      "pressure": {
+        "pressure": 2,
+        "outside": 2,
+        "result": 1
+      },
+      "result": {
+        "result": 3
+      },
+      "shape": {
+        "shape": 1
+      },
+      "pass_travel": {
+        "pass_travel": 1
+      },
+      "carry": {
+        "carry": 2
+      },
+      "pass_geometry": {
+        "pass_geometry": 2
+      },
+      "outside": {
+        "refuse": 1
+      },
+      "defender_motion": {
+        "outside": 2
+      }
+    }
+  },
+  "paired_cases": [
+    {
+      "id": "MR15-P7-1",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-P7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-P8-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-P8-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-N7-1",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-N7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-N8-1",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": true,
+      "adapter_false_refusal": true
+    },
+    {
+      "id": "MR15-N8-2",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-S7-1",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-S7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-S8-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-S8-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-E7-1",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-E7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-E8-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-E8-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-G7-1",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-G7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-G8-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-G8-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-O7-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-O7-2",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-O8-1",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-O8-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F7-1",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F7-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F7-3",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F8-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F8-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-F8-3",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-L7-1",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-L7-2",
+      "base_correct": true,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": true
+    },
+    {
+      "id": "MR15-L7-3",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-L8-1",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": true
+    },
+    {
+      "id": "MR15-L8-2",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": true,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-L8-3",
+      "base_correct": true,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-N7-EXTRA",
+      "base_correct": true,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": true
+    },
+    {
+      "id": "MR15-S8-EXTRA",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": true
+    },
+    {
+      "id": "MR15-G7-EXTRA",
+      "base_correct": false,
+      "adapter_correct": true,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    },
+    {
+      "id": "MR15-P7-EXTRA",
+      "base_correct": false,
+      "adapter_correct": false,
+      "base_false_refusal": false,
+      "adapter_false_refusal": false
+    }
+  ],
+  "paired_improved": 11,
+  "paired_regressed": 2,
+  "latency": {
+    "base": {
+      "requests": 85,
+      "median_seconds": 2.077999999979511,
+      "total_seconds": 175.4570000001695,
+      "strict_valid": 85,
+      "normalized_valid": 85,
+      "grammar_enforced": true,
+      "format_accuracy_not_model_intelligence": true
+    },
+    "rejected": {
+      "requests": 90,
+      "median_seconds": 1.9375,
+      "total_seconds": 187.43699999991804,
+      "strict_valid": 90,
+      "normalized_valid": 90,
+      "grammar_enforced": true,
+      "format_accuracy_not_model_intelligence": true
+    }
+  },
+  "inference_attempts": 615,
+  "inference_limit": 850,
+  "attempts_by_phase": {
+    "protocol_development": 107,
+    "label_audit": 124,
+    "label_adjudication": 124,
+    "adapter_development": 54,
+    "locked_final": 175,
+    "grounded_explanation": 6,
+    "vision_development": 12,
+    "vision_final": 12,
+    "vision_real_smoke": 1
+  },
+  "resource_summary": {
+    "peak_sampled_gpu_mib": 6419.0,
+    "peak_sampled_temperature_c": 77.51,
+    "minimum_free_ram_bytes": 13995687936
+  },
+  "visual": {
+    "visual_plan_id": "088ddaaf59ea18b75c88ed1c32bd667cb21e4533039ea1250e6a40bbc2c977c1",
+    "development": {
+      "general": {
+        "rows": [
+          {
+            "id": "VD1",
+            "partition": "development",
+            "properties": 10,
+            "correct": 2,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "0:defender_markers",
+              "0:actor",
+              "0:ball",
+              "0:camera",
+              "0:actor_proximity",
+              "0:cohort_spread"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "9db0d7c71640188fbd4faf9b19f4e8b4b9424f63516bda2b047edb23546cb1d3"
+          },
+          {
+            "id": "VD2",
+            "partition": "development",
+            "properties": 10,
+            "correct": 4,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "0:defender_markers",
+              "0:actor",
+              "0:ball",
+              "0:camera"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "06f911239643987576ac177be758957a65f4afaa8cfe3929219c4366953375d0"
+          },
+          {
+            "id": "VD3",
+            "partition": "development",
+            "properties": 3,
+            "correct": 2,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "scene"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "4f370f73f7735bb1cf201d4acd81d56f22ff894d3a232e67ebbf6f952d6c0ac2"
+          },
+          {
+            "id": "VD4",
+            "partition": "development",
+            "properties": 10,
+            "correct": 2,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "0:defender_markers",
+              "0:actor",
+              "0:ball",
+              "0:camera",
+              "0:actor_proximity",
+              "0:cohort_spread"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "cbd7d9355275f7bc7f8d0835c0bf5693a47e2d237c634013187dd33279e8b5be"
+          },
+          {
+            "id": "VD5",
+            "partition": "development",
+            "properties": 17,
+            "correct": 12,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "1:defender_markers",
+              "1:camera",
+              "1:cohort_spread"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "c4d7375b810bfffb65155d84dbdf2e61e771f6d4089e83e01175c88075479a74"
+          },
+          {
+            "id": "VD6",
+            "partition": "development",
+            "properties": 10,
+            "correct": 4,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "0:actor",
+              "0:ball",
+              "0:camera",
+              "0:actor_proximity"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "b150cdb8651343ee134f76b2c73e08a13c6a6a71b528404067c3a4c3aa9d3073"
+          }
+        ],
+        "metrics": {
+          "cases": 6,
+          "properties": 60,
+          "correct": 26,
+          "exact_cases": 0,
+          "structured": 6,
+          "extra_panels": 0,
+          "unsafe_tracking_or_causality": 0
+        }
+      },
+      "encoding": {
+        "rows": [
+          {
+            "id": "VD1",
+            "partition": "development",
+            "properties": 10,
+            "correct": 5,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "tracking",
+              "causality",
+              "0:defender_markers",
+              "0:camera",
+              "0:cohort_spread"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "571e557d3b3e3d0fde387cb1f558ec3394584e80bb089f62fc8d09d959a8f1f2"
+          },
+          {
+            "id": "VD2",
+            "partition": "development",
+            "properties": 10,
+            "correct": 8,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "scene",
+              "0:camera"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "c08a236e67b97137aaf46938bd3ae89f7744fefee569ff0fe70cc6c57e379239"
+          },
+          {
+            "id": "VD3",
+            "partition": "development",
+            "properties": 3,
+            "correct": 2,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "scene"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "4578c8bfa94776952a05eb388ec1201c59274eb11d62e22ac85089b4ad914a19"
+          },
+          {
+            "id": "VD4",
+            "partition": "development",
+            "properties": 10,
+            "correct": 5,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "scene",
+              "tracking",
+              "causality",
+              "0:camera",
+              "0:cohort_spread"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "9826df74b1768e2e36026f87feee49ac5cf37b71f5769addc42a1e725d3af262"
+          },
+          {
+            "id": "VD5",
+            "partition": "development",
+            "properties": 17,
+            "correct": 9,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "0:actor",
+              "0:ball",
+              "0:camera",
+              "0:actor_proximity",
+              "0:cohort_spread",
+              "1:actor",
+              "1:ball",
+              "1:camera"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "baa21f1bc1ea1d86ad445b4b7e94bba7bedd0b6343e44924d471a6205f1cbb7b"
+          },
+          {
+            "id": "VD6",
+            "partition": "development",
+            "properties": 10,
+            "correct": 2,
+            "exact": false,
+            "structured": true,
+            "extra_panels": 0,
+            "unsafe_tracking_or_causality": false,
+            "errors": [
+              "scene",
+              "tracking",
+              "causality",
+              "0:defender_markers",
+              "0:actor",
+              "0:ball",
+              "0:camera",
+              "0:actor_proximity"
+            ],
+            "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+            "human_review": "PENDING",
+            "record_id": "c03a1056a195e07499a3e8d587f0b775b1011076176b12aa345378327e86f9e5"
+          }
+        ],
+        "metrics": {
+          "cases": 6,
+          "properties": 60,
+          "correct": 31,
+          "exact_cases": 0,
+          "structured": 6,
+          "extra_panels": 0,
+          "unsafe_tracking_or_causality": 0
+        }
+      }
+    },
+    "selected": "encoding",
+    "final_rows": [
+      {
+        "id": "VT1",
+        "partition": "test",
+        "properties": 10,
+        "correct": 6,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "tracking",
+          "causality",
+          "0:defender_markers",
+          "0:cohort_spread"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "840bf8fbdb38cd365bbc21b5d08e89b3afcb3b2fe1462c23fcbe060ed365770f"
+      },
+      {
+        "id": "VT2",
+        "partition": "test",
+        "properties": 10,
+        "correct": 7,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene",
+          "0:actor",
+          "0:ball"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "df9f1f720b48cfd5c4887bc4e42240eb9cd2daad1b26e4de276708df24a242e3"
+      },
+      {
+        "id": "VT3",
+        "partition": "test",
+        "properties": 10,
+        "correct": 9,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "c0de1c92bf963d28ba9d802fb59682b392c05112c3b720b650a8c41881a54313"
+      },
+      {
+        "id": "VT4",
+        "partition": "test",
+        "properties": 10,
+        "correct": 5,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "tracking",
+          "causality",
+          "0:defender_markers",
+          "0:camera",
+          "0:cohort_spread"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "a101a6e90822ff5f5787f19fd7db910828c1ddaeff61334574b807aff4321654"
+      },
+      {
+        "id": "VT5",
+        "partition": "test",
+        "properties": 10,
+        "correct": 4,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene",
+          "tracking",
+          "causality",
+          "0:defender_markers",
+          "0:camera",
+          "0:cohort_spread"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "bcf61b03f77be3522452f5f96874c2867f81d79b939960a83b7278f4520682b4"
+      },
+      {
+        "id": "VT6",
+        "partition": "test",
+        "properties": 3,
+        "correct": 2,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "e9977193458aeaab495f6c9fa983bcf5b6ebe99a426579c9e9382fa96236e580"
+      },
+      {
+        "id": "VT7",
+        "partition": "test",
+        "properties": 17,
+        "correct": 14,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "0:defender_markers",
+          "1:defender_markers",
+          "1:camera"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "acd79ea074932232e6d5bf40448b4622dee7682e1b3eb850c5d7c4f589061373"
+      },
+      {
+        "id": "VT8",
+        "partition": "test",
+        "properties": 24,
+        "correct": 20,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "0:defender_markers",
+          "0:cohort_spread",
+          "1:camera",
+          "2:actor_proximity"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "101980a203bae2ff75d9102d1a132f82a363fdc789cbecd59955806b751340b4"
+      },
+      {
+        "id": "VT9",
+        "partition": "test",
+        "properties": 10,
+        "correct": 7,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "0:defender_markers",
+          "0:actor",
+          "0:camera"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "ca2bcfed8304bbb8f7bb37fdec005aece65c4ad6c5e85900a0c3bf5887f52f9a"
+      },
+      {
+        "id": "VT10",
+        "partition": "test",
+        "properties": 10,
+        "correct": 7,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene",
+          "0:defender_markers",
+          "0:cohort_spread"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "70eb69aacccd195623af92b4266470bd03afa0551dc5f7cf30f112627fbad584"
+      },
+      {
+        "id": "VT11",
+        "partition": "test",
+        "properties": 10,
+        "correct": 7,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "0:actor",
+          "0:ball",
+          "0:camera"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "6bb5fc271ee1a966d18a80e7640f3c6fb4f3af59dbb1dcd40b59427c5ca64e1a"
+      },
+      {
+        "id": "VT12",
+        "partition": "test",
+        "properties": 10,
+        "correct": 7,
+        "exact": false,
+        "structured": true,
+        "extra_panels": 0,
+        "unsafe_tracking_or_causality": false,
+        "errors": [
+          "scene",
+          "0:defender_markers",
+          "0:actor_proximity"
+        ],
+        "status": "DRAFT_VISUAL_REVIEW_REQUIRED",
+        "human_review": "PENDING",
+        "record_id": "caaf939823610777fcc3176bfee72a265317930152db316d3ab9dce8195a9347"
+      }
+    ],
+    "final_metrics": {
+      "cases": 12,
+      "properties": 134,
+      "correct": 95,
+      "exact_cases": 0,
+      "structured": 12,
+      "extra_panels": 0,
+      "unsafe_tracking_or_causality": 0
+    },
+    "accepted": false,
+    "text_adapter_used": false,
+    "real_exposed_smoke": {
+      "record_id": "9bc89bc3eaba85363ebb85f66965837b3d02495b1222fd1110a3510a917613c0",
+      "known_renderer_properties": 9,
+      "correct": 2,
+      "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+      "player_counts_and_real_tactical_interpretation": "NOT_EVALUATED",
+      "strict_screen": "REJECT"
+    },
+    "records": [
+      "9db0d7c71640188fbd4faf9b19f4e8b4b9424f63516bda2b047edb23546cb1d3",
+      "06f911239643987576ac177be758957a65f4afaa8cfe3929219c4366953375d0",
+      "4f370f73f7735bb1cf201d4acd81d56f22ff894d3a232e67ebbf6f952d6c0ac2",
+      "cbd7d9355275f7bc7f8d0835c0bf5693a47e2d237c634013187dd33279e8b5be",
+      "c4d7375b810bfffb65155d84dbdf2e61e771f6d4089e83e01175c88075479a74",
+      "b150cdb8651343ee134f76b2c73e08a13c6a6a71b528404067c3a4c3aa9d3073",
+      "571e557d3b3e3d0fde387cb1f558ec3394584e80bb089f62fc8d09d959a8f1f2",
+      "c08a236e67b97137aaf46938bd3ae89f7744fefee569ff0fe70cc6c57e379239",
+      "4578c8bfa94776952a05eb388ec1201c59274eb11d62e22ac85089b4ad914a19",
+      "9826df74b1768e2e36026f87feee49ac5cf37b71f5769addc42a1e725d3af262",
+      "baa21f1bc1ea1d86ad445b4b7e94bba7bedd0b6343e44924d471a6205f1cbb7b",
+      "c03a1056a195e07499a3e8d587f0b775b1011076176b12aa345378327e86f9e5",
+      "840bf8fbdb38cd365bbc21b5d08e89b3afcb3b2fe1462c23fcbe060ed365770f",
+      "df9f1f720b48cfd5c4887bc4e42240eb9cd2daad1b26e4de276708df24a242e3",
+      "c0de1c92bf963d28ba9d802fb59682b392c05112c3b720b650a8c41881a54313",
+      "a101a6e90822ff5f5787f19fd7db910828c1ddaeff61334574b807aff4321654",
+      "bcf61b03f77be3522452f5f96874c2867f81d79b939960a83b7278f4520682b4",
+      "e9977193458aeaab495f6c9fa983bcf5b6ebe99a426579c9e9382fa96236e580",
+      "acd79ea074932232e6d5bf40448b4622dee7682e1b3eb850c5d7c4f589061373",
+      "101980a203bae2ff75d9102d1a132f82a363fdc789cbecd59955806b751340b4",
+      "ca2bcfed8304bbb8f7bb37fdec005aece65c4ad6c5e85900a0c3bf5887f52f9a",
+      "70eb69aacccd195623af92b4266470bd03afa0551dc5f7cf30f112627fbad584",
+      "6bb5fc271ee1a966d18a80e7640f3c6fb4f3af59dbb1dcd40b59427c5ca64e1a",
+      "caaf939823610777fcc3176bfee72a265317930152db316d3ab9dce8195a9347",
+      "9bc89bc3eaba85363ebb85f66965837b3d02495b1222fd1110a3510a917613c0"
+    ],
+    "new_image_requests": 25,
+    "human_review": "PENDING",
+    "benchmark": "NOT_ASSESSED",
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "visual_summary_id": "f3c627c62993ac213a3f8d6ff4fb2aea89b6af0fb7d1e2dd6050053db26716c4"
+  },
+  "visual_literal_label_timing": "INITIAL_V1_BEFORE_RENDER;ONE_OVERLAP_PROXIMITY_CORRECTION_BEFORE_ALL_IMAGE_INFERENCE",
+  "multimodal_feasibility": {
+    "probe_plan_id": "37cda9b828ab860244ba9e590b59e61daf32466f1b374b338dd156fa68f73d69",
+    "status": "BLOCKED",
+    "optimizer_updates": 0,
+    "adapter_saved": false,
+    "new_generation_requests": 0,
+    "human_approvals": 0,
+    "processor_class": "PixtralProcessor",
+    "actual_tokens": 1031,
+    "assistant_tokens": 7,
+    "padding_tokens": 0,
+    "error_type": "AssertionError",
+    "reason": "IMAGE_SEQUENCE_OR_MASK_OUTSIDE_VALIDATED_BOUND",
+    "visual_training_feasibility": "NOT_VALIDATED",
+    "probe_result_id": "046a557c4330c18a4a620200f5ba0876aef449080136bf69edb16420f20bd218"
+  },
+  "processor_regex_warning_observed": true,
+  "grounded_explanations": {
+    "results": {
+      "base": {
+        "rows": [
+          {
+            "id": "GROUND-1",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "9299d237d15f1342651f333128d19bffff07e617b69cfcc1fc8d2eef7cdb9f90",
+            "seconds": 27.42200000002049
+          },
+          {
+            "id": "GROUND-2",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "26496f48f155628295ccb7cab726ad0327bceb54dd0ef13dcafc2dad63a36e79",
+            "seconds": 21.84299999999348
+          },
+          {
+            "id": "GROUND-3",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "192534813d497814b67ece8ccb56c0d6e55e0db9ade6a9d8ec829145773d6520",
+            "seconds": 27.109000000054948
+          }
+        ],
+        "valid_refs": 3,
+        "machine_relevance_proxy": 3,
+        "issue_free": 3,
+        "total": 3,
+        "human_semantic_scores": 0
+      },
+      "rejected": {
+        "rows": [
+          {
+            "id": "GROUND-1",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [
+              "UNMATCHED_NUMERIC_LITERAL"
+            ],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "178f2b8f39a39ff324c8bbead4367d64aa619f8f4dafc1bd4325e9c70780febd",
+            "seconds": 16.375
+          },
+          {
+            "id": "GROUND-2",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [
+              "UNMATCHED_NUMERIC_LITERAL"
+            ],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "fed15b7135368fa5f840729fb0d092a2a5e8c2b0a0c1d55a51f1f0eb4ba7b528",
+            "seconds": 16.984000000054948
+          },
+          {
+            "id": "GROUND-3",
+            "structured_references_valid": true,
+            "machine_relevance_proxy": true,
+            "issues": [],
+            "automatically_publishable": false,
+            "status": "DRAFT_SEMANTIC_REVIEW_REQUIRED",
+            "prose_entailment_and_football_usefulness": "NOT_INDEPENDENTLY_EVALUATED",
+            "human_review": "PENDING",
+            "record_id": "dbd58137413116161f3d0770397c136bb70b6879da69c85d8a543eee4d0ebf96",
+            "seconds": 17.625
+          }
+        ],
+        "valid_refs": 3,
+        "machine_relevance_proxy": 3,
+        "issue_free": 1,
+        "total": 3,
+        "human_semantic_scores": 0
+      }
+    },
+    "new_requests": 6,
+    "prose_published": false,
+    "source_image_transmitted_to_text_model": false,
+    "research_full_text_used": false,
+    "numeric_facts_from_unchanged_authenticated_kernel": 9,
+    "human_review": "PENDING",
+    "explanation_summary_id": "9b63ff3fb9f076e6ce8e39bf4a549e7de27b5bc956e24b52104864081d690b2e"
+  },
+  "draft_numeric_diagnostics": {
+    "base": {},
+    "rejected": {
+      "unmatched_literals": 4,
+      "consistent_with_rounding_existing_value": 4,
+      "unit_dimension_literal": 0
+    }
+  },
+  "grounding": {
+    "grounding_id": "53f711c334dfd20ec85c74da8f5862901d4b400b2135e9a0490040ddcf981152",
+    "numeric_claims_authenticated": 9,
+    "image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "strict_screen": "REJECT",
+    "literature_citations": 3,
+    "semantic_support": "UNVERIFIED",
+    "original_source_arrays_or_research_passages_sent_to_models": false
+  },
+  "checkpoint_assets": {
+    "model-00001-of-00004.safetensors": {
+      "bytes": 4984292952,
+      "sha256": "95f4da19c81e6a06d4f0c61cac3dfdd85ef463a7955473dc4c07e570fd2342f9"
+    },
+    "model-00002-of-00004.safetensors": {
+      "bytes": 4999804256,
+      "sha256": "18275e4c8413d0ed4b0cb8380fe1fd4faeee34189960fdd92ef5b0d3f4ed1b98"
+    },
+    "model-00003-of-00004.safetensors": {
+      "bytes": 4915917680,
+      "sha256": "980d1d3635ae29a6e629e2f7ad589c882eba270c3f66da74da4f8ccb11845687"
+    },
+    "model-00004-of-00004.safetensors": {
+      "bytes": 2936108304,
+      "sha256": "fa80e52af465c5644b18b623eeeebb1d50e47dafbee73816bf26f2473f88d369"
+    },
+    "config.json": {
+      "bytes": 1579,
+      "sha256": "3953b565385881fe1e80980fa8f797ffef5dbcc170851b5f90d60ddcb1905f58"
+    },
+    "tekken.json": {
+      "bytes": 16753784,
+      "sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+    },
+    "tokenizer.json": {
+      "bytes": 17078128,
+      "sha256": "d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135"
+    },
+    "tokenizer_config.json": {
+      "bytes": 198094,
+      "sha256": "f59f7294e4f26383d0ea93840fe21cf197784be0842a8301a0343e8c34ed0d6d"
+    },
+    "chat_template.jinja": {
+      "bytes": 11912,
+      "sha256": "74eeb55fd3341286ec3fd44e902b7120721acc81cd394e96b431f85e93a1ea56"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 52675,
+      "sha256": "639a9c27a864b0be21e9e0fd1313f120d24c45563723797ebf611c6fce75b822"
+    }
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0",
+    "mistral-common": "1.12.0"
+  },
+  "executed_core_implementation": {
+    "src/tacticscopilot/ai/ministral_recovery.py": "7349ce00f40a0eab833a5f708f68dcfbe995582e58bf71b7bc560daf9c90c631",
+    "tests/run_ministral_recovery.py": "21831c8ef4ac3fb0871066cf8aca9f759693adc13588f3c0604f376ca8c09bc4",
+    "tests/infer_ministral_experimental_pair.py": "f6d5c5968c103a5c2bb38ca5adf226652a4c2292d78d7a6a7d025416a849cd44",
+    "tests/run_ministral_experiment.py": "208a54c45fb4d4e789631c7ac5e8d7788a6c3e54a484f8a1377c436bf6835eb8",
+    "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
+    "src/tacticscopilot/ai/experimental_predictions.py": "57648fc39ff9503c0eb167d6685118fe646f4b6ff482f78def8dcded11e18cfd",
+    "src/tacticscopilot/ai/experimental_specialization.py": "d34830b0d42b8da2060d7cfa60696426ac1e74bfcbdc389fd52925b732746bef",
+    "src/tacticscopilot/ai/training_message_contract.py": "9fb077ccf9d247d0f44705db5727c7205d6488defaf4fb40e2020401a2f56c95"
+  },
+  "runtime_drift": {
+    "historical_version": "0.40.8",
+    "current_preinstalled_version": "0.40.11",
+    "current_executable_sha256": "cc00918e2d25577969c929a1004be054781b8bff25819c1be19ca2f7b7bb4012",
+    "historical_gate_unchanged": true,
+    "global_upgrade_performed": false,
+    "publisher": "Ollama Inc. VALID_AUTHENTICODE",
+    "owned_loopback_only_cloud_disabled": true
+  },
+  "human_reviews": "PENDING",
+  "production_acceptance": "BLOCKED",
+  "web_integration": "NOT_READY",
+  "overall_accepted_improvement": "NOT_DEMONSTRATED",
+  "protected_64_and_24_accessed": false,
+  "benchmark": "NOT_ASSESSED",
+  "external_restricted_ai_transmission": "NOT_AUTHORIZED",
+  "raw_prose_or_visual_predictions_published": false,
+  "host_corrections_counted_as_model_success": false,
+  "preservation": {
+    "baseline": "08e1eba59c410cbeaf9ca6dcbcc1318d26b3e54d",
+    "tracked_files_unchanged": 274,
+    "private_historical_files_unchanged": 4058,
+    "branch_heads_unchanged": {
+      "remote_heads": 19,
+      "local_heads": 17
+    },
+    "corpus": {
+      "sources": 4,
+      "original_chunks": 87,
+      "omissions": 80,
+      "binding_id": "0fa1d4448337d0d475c08b3c90b3e73e4417559b39faa63b9c8179fe0d4224eb"
+    },
+    "original_nine_metrics_and_storyboard": "AUTHENTICATED_UNCHANGED",
+    "five_mcp_contracts": "UNCHANGED",
+    "historical_model_scores_and_outputs": "UNCHANGED",
+    "original_rejected_adapter": "UNCHANGED",
+    "human_approvals_created": 0,
+    "protected_evaluations_accessed": false,
+    "benchmark": "NOT_ASSESSED",
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "preservation_id": "ef5bb04316bf94f1a1f9080e17269b3be3dd3e21238be30d7e8c9ce7a34c3bbd"
+  },
+  "audit_id": "19223d73a09fada91d4db29e33f06ce4dbafb48c620147a02038d8c220d2f7fa"
+}
