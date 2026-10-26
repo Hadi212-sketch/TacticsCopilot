@@ -1,0 +1,203 @@
+{
+  "version": "ministral-supervision-216-verification-v1",
+  "baseline": "dddb049e126fa6d970cda553233b6aa3a6a43573",
+  "full_regression": {
+    "exit_code": 0,
+    "passed": 2103,
+    "subtests": 283,
+    "seconds": 277.14000000001397,
+    "source_unchanged": true,
+    "log_sha256": "6345b09e15088c9615ad982442b414bab4bd62e527e3a2d10df84fbaf7a823e6",
+    "full_runs": 1,
+    "regression_id": "735e005085fd4503dd50ec8107834ad1dc30958c21348dbe6167179e88fb415a"
+  },
+  "full_regression_command": ".venv/integration/Scripts/python.exe -m pytest -q",
+  "original_tests_preserved": 2069,
+  "original_subtests_preserved": 279,
+  "new_tests": 34,
+  "new_subtests": 4,
+  "compilation": "PASS_PYTHON_COMPILEALL_SRC_TESTS",
+  "dependencies": {
+    "integration": "PIP_CHECK_PASS",
+    "training": "PIP_CHECK_PASS"
+  },
+  "handoff_check": {
+    "release_id": "36a4e366dfe2055fa88c6a2a43080225bb39e8448b88d8ced344ae6ab6a70a68",
+    "status": "PASS",
+    "new_inference_requests": 0
+  },
+  "training_single_pass_verified": true,
+  "training_optimizer_updates": 213,
+  "training_eligible_questions": 100,
+  "training_source_configurations": 48,
+  "model_review_qualification": "FAILED_NOT_USED_FOR_TRAINING_APPROVAL",
+  "synthetic_rule_control_calibration": {
+    "rows": [
+      {
+        "id": "CAL01V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL01I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL02V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL02I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL03V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL03I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL04V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL04I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL05V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL05I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL06V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL06I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL07V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL07I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL08V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL08I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL09V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL09I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL10V",
+        "expected": "VALID",
+        "actual": "VALID"
+      },
+      {
+        "id": "CAL10I",
+        "expected": "INVALID",
+        "actual": "INVALID"
+      },
+      {
+        "id": "CAL-A1",
+        "expected": "UNRESOLVED",
+        "actual": "UNRESOLVED"
+      },
+      {
+        "id": "CAL-A2",
+        "expected": "UNRESOLVED",
+        "actual": "UNRESOLVED"
+      }
+    ],
+    "correct_examples": 10,
+    "correct_accepted": 10,
+    "incorrect_examples": 10,
+    "incorrect_rejected": 10,
+    "ambiguous_examples": 2,
+    "ambiguous_identified": 2,
+    "calibrated": true,
+    "meaning": "CHECKS_EXPLICIT_SYNTHETIC_ORACLE_NOT_LLM_INTELLIGENCE",
+    "human_verified": false,
+    "rule_calibration_id": "ea5d4574cd702fb0ae9c9d8ba49557d6ef823915462460a06b31b09f013edc42"
+  },
+  "absolute_adoption": "BLOCKED_FAILED_WHOLE_TEAM_CERTAINTY_CONTROL",
+  "most_capable_observed_experimental": "candidate_c",
+  "preferred_fallback": "base",
+  "post_regression_preservation": {
+    "tracked_files_unchanged": 297,
+    "historical_private_files_unchanged": 5379,
+    "remote_historical_heads_unchanged": 20,
+    "local_historical_heads_unchanged": 18,
+    "literature_editions": 4,
+    "literature_chunks": 87,
+    "omissions": 80,
+    "original_nine_measurements": "UNCHANGED",
+    "original_storyboard": "UNCHANGED",
+    "mcp_tools": 5,
+    "fixed_pilot_strict_screen": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "external_restricted_ai_transmission": "NOT_AUTHORIZED",
+    "human_reviews": "PENDING",
+    "both_protected_evaluations_accessed": false
+  },
+  "inference_records_replayed": 284,
+  "no_retries": true,
+  "no_new_visual_operations": true,
+  "source_hashes": {
+    "src/tacticscopilot/ai/supervision_recovery.py": "77a71e848fc1eccbc235bb0f05dbe2aee95b1c89861ddd4e74147e464d416473",
+    "tests/prepare_supervision_recovery.py": "021fcccd7a567c2ab98664fa2a4f0e793ecac6da66ba98b5f44d580ea0917b77",
+    "tests/run_supervision_recovery.py": "51f1fcda4f5e28d704263a14b6e8493aacd4ddb173e5b28dacd0b8ee2afb3d68",
+    "tests/audit_supervision_recovery.py": "6d06a94bbe607ffa2aeb782e303479753afe00653525189b8a57eb6bea3728ef",
+    "tests/infer_supervision_recovery.py": "bf7c5d8e110321d2086915e658a3eb2772a3be5edfb1f33e2bccce20e7b52a62",
+    "tests/qualify_supervision_release.py": "cc0fd84832b0af492e992560cec1c5afd02b6cac248801adc2a71a8c66a39148",
+    "tests/test_supervision_recovery.py": "ac43031f49fdc8bcfbb1bdcefe5cff6faf9bd7f1965b0d2b118a2a4054534ae6",
+    "docs/ministral_supervision_recovery.md": "876a6605b9db7ff1429219063fe214dcda75488d940a0fc14ca6f4ee38113fd2",
+    "corpus/ministral_supervision_recovery_audit.json": "13c8862a2d1d1b80a094c53f11e5073a29cf2127049e134579331aaf24d9e547",
+    "corpus/ministral_supervision_recovery_release.json": "b5f073d4a6eaac82d27b85fb36c47e5ebd9588d06f389803baa94f73b359bda1"
+  },
+  "executed_auditor_sha256": "6d06a94bbe607ffa2aeb782e303479753afe00653525189b8a57eb6bea3728ef",
+  "private_qualification_id": "c27d2b0e8c24112e9ffd5237d51a067a4c952b91dca79abe4c00d1c63ffdd828",
+  "original_ollama_layer_receipt": "9e0a037a13939e3b74765b90c2c623d7c32a78a870e71bcb777261d985a538e6",
+  "protected_64_and_24_accessed": false,
+  "human_approvals": 0,
+  "production_accepted": false,
+  "source_bearing_artifacts_intended_for_git": false,
+  "prior_verification_id": "e1300f72ee7a46007446adbff4e155827b60beeace150431182498ae52c434fc",
+  "delivery_metadata_encoding": "UTF8_LF_MATCHES_STAGED_BLOBS;NO_SCORE_OR_CODE_CHANGE",
+  "verification_id": "df1da0b78402b6b8ba022f49ee3ab37298964e49c9d51467c5c3cc8fa0116db7"
+}
