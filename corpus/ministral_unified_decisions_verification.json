@@ -1,0 +1,89 @@
+{
+  "baseline": "5a38997f4da62c1e19492feee121ebe42a0d1fb2",
+  "audit_id": "b71ec60a9bb993b35c171de9e3e7c6a19860968c3a841fd109020e3d2299ac90",
+  "release_id": "8813f2dd2de256b082c8f0577123fb34555bef09e321d647c18631733b5dcf6d",
+  "regression": {
+    "baseline_tests": 2132,
+    "added_tests": 37,
+    "passed": 2169,
+    "subtests": 283,
+    "full_runs": 2,
+    "first_log_sha256": "bbce649629b8b91c76b0a00bcceacb82c6810ab9361227379b92f7ad298c5423",
+    "final_log_sha256": "a512d3006f1435114304968a48c3eef223be185b03e1223e897f2ad06bf72bf7",
+    "final_full_run_source_unchanged": false,
+    "exact_report_only_change_during_full_run": [
+      "tests/audit_ministral_unified.py"
+    ],
+    "canonical_equivalence_patch_proved": true,
+    "post_change_focused_passed": 37
+  },
+  "commands": {
+    "final_focused": {
+      "exit_code": 0,
+      "log_sha256": "570c0c43ffbe872c7ce10a2dd6878ac72292cfc8ec46e5d004b98b710d5bd4cc"
+    },
+    "final_compile": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_dependency_integration": {
+      "exit_code": 0,
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    "final_dependency_training": {
+      "exit_code": 0,
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    }
+  },
+  "imports": "PASS",
+  "offline_replay_records": 619,
+  "scope_and_exact_scalar_checks": 732,
+  "preservation": {
+    "historical_tracked_files": 318,
+    "historical_private_files": 8314,
+    "historical_remote_heads": 22,
+    "historical_local_heads": 20,
+    "checkpoint_and_three_prior_adapters": "AUTHENTICATED_UNCHANGED",
+    "literature_editions": 4,
+    "chunks": 87,
+    "omissions": 80,
+    "original_nine_measurements_storyboard_and_five_mcp_contracts": "UNCHANGED",
+    "pilot_strict_screen": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "human_reviews": "PENDING",
+    "external_restricted_ai_transfer": "NOT_AUTHORIZED",
+    "both_protected_evaluations_accessed": false
+  },
+  "original_gguf_verification_id": "c777294cd4c265633ed586ad8eb6cea7403b731a4912e3c04737efc921d96bdd",
+  "handoff_check": {
+    "check": "PASS",
+    "release_id": "8813f2dd2de256b082c8f0577123fb34555bef09e321d647c18631733b5dcf6d",
+    "inference_requests": 0,
+    "independent_evaluation_ready": false
+  },
+  "inference_attempts": 619,
+  "inference_limit": 850,
+  "repeated_inference": 0,
+  "optimizer_updates": 172,
+  "training_runs": 1,
+  "matched_qualified_configuration": null,
+  "independent_evaluation_ready": false,
+  "production_authorized": false,
+  "source_safe_file_sha256": {
+    "src/tacticscopilot/ai/ministral_unified.py": "21ce05e918acef4c27e3d6db3c1fcd2622827c753de39f854186b3111aee3976",
+    "src/tacticscopilot/ai/ministral_unified_interface.py": "b3f8696839f178fdb54521288584d7ec5674f3d4768be782d3ecf254e8a00ef2",
+    "tests/ablate_ministral_unified.py": "bd4a95af170da69cfa4dc723610a326476c8955fe339d61fc71901f23d905466",
+    "tests/audit_ministral_unified.py": "a301c45a566cf888f0eef08cad5842637f59dea0eef5329dd7930ccadca09d2d",
+    "tests/infer_ministral_unified.py": "41cc4cbdc479df7d59d1c226f925764091227d17fff6c0d610027f14dae46752",
+    "tests/prepare_ministral_unified.py": "accdd064bca542d783740aa127b81a7778cf31c70ecd88f7f10de45822dc6416",
+    "tests/run_ministral_unified.py": "4751f7f45039a67e66edfd6af752c1511ad310ea43c0fff691e96db6f9338231",
+    "tests/test_ministral_unified.py": "86af01bc764fb405c0db73a79971c7529f43105d951a9354b583b6b4bda54834",
+    "docs/ministral_unified_decisions.md": "5243900697f0267f979d96416cd8e54f4043f72f2b0233897588fff8d2f78b18",
+    "corpus/ministral_unified_decisions_audit.json": "70d1de019b79f43a140bcd182c2b718fdc39a7b8df583db7818af0c7170ca4b5",
+    "corpus/ministral_unified_decisions_release.json": "7be19faa08ca236a98712617b00f81f0e937b2b8981784163adb7eb0a8a994a9"
+  },
+  "executed_model_implementation_unchanged": true,
+  "human_approvals": 0,
+  "protected_evaluations_accessed": false,
+  "verification_id": "ec196dd273775e9f03185fe871d1a5a6dbe42cafd89092a0d835d0417bea5f8a"
+}

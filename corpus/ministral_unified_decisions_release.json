@@ -1,0 +1,65 @@
+{
+  "version": "ministral-unified-218-v1",
+  "audit_id": "b71ec60a9bb993b35c171de9e3e7c6a19860968c3a841fd109020e3d2299ac90",
+  "plan_id": "298c1b257ae992497c4fded522bda5264d1e2dba56328337151627b325aa7989",
+  "dataset_id": "d8a47891b804f8ea77ebfcd5a8123e694036cb15a186a655f7e41f27f45aa537",
+  "qualified_configuration": null,
+  "independent_evaluation_ready": false,
+  "configurations": {
+    "base": {
+      "weights": "base",
+      "protocol": "atomic"
+    },
+    "step216": {
+      "weights": "step216",
+      "protocol": "atomic"
+    },
+    "step217": {
+      "weights": "step217",
+      "protocol": "atomic"
+    },
+    "new": {
+      "weights": "new",
+      "protocol": "atomic"
+    },
+    "legacy_ablation": {
+      "weights": "base",
+      "protocol": "legacy"
+    },
+    "strong_legacy_ablation": {
+      "weights": "step216",
+      "protocol": "legacy"
+    }
+  },
+  "restricted_default": "ORIGINAL_WITH_ORIGINAL_TRUSTED_HOST;NO_AUTOMATIC_DEPLOYMENT",
+  "experimental_fallback": "step216",
+  "catalog_id": "8878e4248a8854ad4dddaacbf04c2308a19fad39c279b97dee935594dd44f88b",
+  "prompt_ids": {
+    "decision": "5d325e7aa3e2951b7053cb5cb947fdf54b8ccce40db2ab8df76c4271e6921fee",
+    "support": "77f5fe67954d587759ce738cfe3937e47be47eacd1a4f9abf5c9b4d8d67dce0d"
+  },
+  "checkpoint_revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+  "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+  "step216_adapter_files": {
+    "adapter_config.json": "e26a0fff710d491f4843a67e56781d67ac676ccf9d6e54feefa23c71b6a02063",
+    "adapter_model.safetensors": "e916d133501821881135f5230d4d7d9ff0dd86304f6d12fafa49bec15168f9c5",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "step217_adapter_files": {
+    "adapter_config.json": "5ea0ebe2556534855a3899201da326c63e5d4dbc5c6c6de52bd0a231e8de3fe8",
+    "adapter_model.safetensors": "20c7e7c177d965a644962d01c278d364985a50b4356e068c9bd6979b2612be21",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "new_adapter_files": {
+    "adapter_config.json": "5ea0ebe2556534855a3899201da326c63e5d4dbc5c6c6de52bd0a231e8de3fe8",
+    "adapter_model.safetensors": "8167e745fc364116afb361cd1aeafb62bcba14faaf611fc7d362814f29049711",
+    "README.md": "5780a3b2c18221a8361a2f6a978eaeda687a8487d17d0a816ac874fcdfac5e09"
+  },
+  "new_adapter_training_id": "504e10c689ba847d32d3634946e0b72c24bce8b69273ca9ac4fb56d808e73326",
+  "inference_interface_sha256": "41cc4cbdc479df7d59d1c226f925764091227d17fff6c0d610027f14dae46752",
+  "transport_sha256": "b3f8696839f178fdb54521288584d7ec5674f3d4768be782d3ecf254e8a00ef2",
+  "production_authorized": false,
+  "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "both_protected_evaluations_accessed": false,
+  "release_id": "8813f2dd2de256b082c8f0577123fb34555bef09e321d647c18631733b5dcf6d"
+}
