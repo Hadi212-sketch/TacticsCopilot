@@ -1,0 +1,4825 @@
+{
+  "version": "multimodal-qualification-220c-v1",
+  "baseline": "9992826f8f1b5447fc9afee6ce1e9b179906964c",
+  "branch": "hadi/step-2-20c-multimodal-foundation-qualification",
+  "plan_id": "83633d2043f8d3a08cb318800d0abdfa14039d06072858c6e4003fdb3caa1b4a",
+  "dataset_sha256": "35109784f6fe951b00288d47ce1c455d393352125f1e8101092081b3be37b130",
+  "comparison_id": "94aa8594d06c02caeaa5e4bfa78399f49e0b94bb5d00eb606f7585bd42ca587b",
+  "selection": "NEITHER FOUNDATION QUALIFIES",
+  "selected_alias": null,
+  "reason": "NO_CANDIDATE_PASSES_ALL_PREREGISTERED_FOUNDATION_GATES",
+  "models": {
+    "internvl": {
+      "repository": "OpenGVLab/InternVL3_5-4B-HF",
+      "revision": "6bd4487402110ef9889ba50eb7aefeb302526fed",
+      "license": "apache-2.0",
+      "files": {
+        "README.md": {
+          "bytes": 43006,
+          "sha256": "1c4697758f1d67ddd63eee7b08acb221fbf2eb8cd8e459ee28fbc9f1abe02c1f"
+        },
+        "added_tokens.json": {
+          "bytes": 913,
+          "sha256": "21d196327bf587cb24ec39db1dbe52cd68d243fdde8bc60dff2c867261b703fe"
+        },
+        "chat_template.jinja": {
+          "bytes": 481,
+          "sha256": "b3e3fa7cdeceec1d3dfe0d17b77724baf3857714e688f3a700261567e96140eb"
+        },
+        "config.json": {
+          "bytes": 2997,
+          "sha256": "d127456863b66b0cf656a36f4419db0607651af381aeaf6b88af729d2399708d"
+        },
+        "generation_config.json": {
+          "bytes": 121,
+          "sha256": "b17e2c6813e1f5e4de267a4c7697b46f69ba7ba95643c8253ad671fab7d7271c"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "model-00001-of-00002.safetensors": {
+          "bytes": 4954007064,
+          "sha256": "337d6d5bea97956480a1560c3a88e4e6c4455c3954b94ed468c367cf4b500f20"
+        },
+        "model-00002-of-00002.safetensors": {
+          "bytes": 4511078400,
+          "sha256": "343234927f41c7d3a4aa8a2280864f477b1f77795463feb6b26910fa2e4921d3"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 79936,
+          "sha256": "4f5f24a16dc7fcba6edeb8df8482f633b369c284685f92c6e3d6069ee3b323e1"
+        },
+        "preprocessor_config.json": {
+          "bytes": 666,
+          "sha256": "af09ffbe57900d5ae07f93f4c20693559a272e32fa6c5f816132cb71985aac98"
+        },
+        "processor_config.json": {
+          "bytes": 72,
+          "sha256": "3511f4ae65c2fa5c1ab6a0fb2bb2fe767d6f0ee53ba412953b33acc892327c2a"
+        },
+        "special_tokens_map.json": {
+          "bytes": 877,
+          "sha256": "e847a86633f2470a0d9fed41b5a36ff1f4435050929aa80b28c41d28420501b2"
+        },
+        "tokenizer.json": {
+          "bytes": 11424484,
+          "sha256": "7b9d18660f656ae5a87df2d5d6ed990e80f292d3473c1a35cae8259a5d28cd67"
+        },
+        "tokenizer_config.json": {
+          "bytes": 7614,
+          "sha256": "5d109a013cdc2b9b5914dbd9564e8e1ef591b91c4d5d5584a00b1f01f28c0749"
+        },
+        "video_preprocessor_config.json": {
+          "bytes": 1345,
+          "sha256": "b7f9c784a27f30ddb3fc78fca353ab6ce982c2a263b702e2547302e8c1e0087a"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "seconds": 344.344000000041,
+      "remote_code": false,
+      "source": "OFFICIAL_HUGGING_FACE_PUBLISHER_PINNED_REVISION",
+      "assets_id": "132d37e010cad44732b72003d6ce6bac178a95be6c72845e36b60ac02f1a4aef"
+    },
+    "qwen": {
+      "repository": "Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "license": "apache-2.0",
+      "files": {
+        "README.md": {
+          "bytes": 7133,
+          "sha256": "a884e5e78f7d6f7bfe237f909dbc41a126542e259dc79d8ab33cc8980580ff79"
+        },
+        "chat_template.json": {
+          "bytes": 5502,
+          "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4"
+        },
+        "config.json": {
+          "bytes": 1505,
+          "sha256": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d"
+        },
+        "generation_config.json": {
+          "bytes": 269,
+          "sha256": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44"
+        },
+        "merges.txt": {
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        "model-00001-of-00002.safetensors": {
+          "bytes": 4967229296,
+          "sha256": "30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9"
+        },
+        "model-00002-of-00002.safetensors": {
+          "bytes": 3908490048,
+          "sha256": "046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 64742,
+          "sha256": "58a7841d7bff2548dd91577d216274a83cf1b500bc6a534b809d6c1b1707cf2b"
+        },
+        "preprocessor_config.json": {
+          "bytes": 390,
+          "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+        },
+        "tokenizer.json": {
+          "bytes": 7032403,
+          "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+        },
+        "tokenizer_config.json": {
+          "bytes": 10868,
+          "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+        },
+        "video_preprocessor_config.json": {
+          "bytes": 385,
+          "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "seconds": 304.98399999993853,
+      "remote_code": false,
+      "source": "OFFICIAL_HUGGING_FACE_PUBLISHER_PINNED_REVISION",
+      "assets_id": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5"
+    }
+  },
+  "authentication": {
+    "baseline": "9992826f8f1b5447fc9afee6ce1e9b179906964c",
+    "models": {
+      "internvl": [
+        "OpenGVLab/InternVL3_5-4B-HF",
+        "6bd4487402110ef9889ba50eb7aefeb302526fed"
+      ],
+      "qwen": [
+        "Qwen/Qwen3-VL-4B-Instruct",
+        "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+      ]
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.01, 8188 MiB, 7956 MiB, 44.95, 8.9",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "1.33.0",
+      "Pillow": "12.3.0"
+    },
+    "assets": {
+      "internvl": "132d37e010cad44732b72003d6ce6bac178a95be6c72845e36b60ac02f1a4aef",
+      "qwen": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5"
+    },
+    "historical_runtime_sha256": "1423585b5a325c57e1205b7ca69c864c27078e7d55a6d16ff78b3cfbb61cf107",
+    "checkpoint_downloads": 0,
+    "environment_modifications": false,
+    "protected_evaluations_accessed": false,
+    "authentication_id": "04d079db52d9113c59bd01b182527c92b8358d22ea6e3e5f396606d74de109aa"
+  },
+  "forensic": {
+    "arms": {
+      "internvl": {
+        "final_cases": 50,
+        "invalid_contract": 15,
+        "valid_json_object": 44,
+        "correct_triplet_invalid_contract": 0,
+        "valid_contract_wrong_triplet": 11,
+        "visual_key_objects": 2,
+        "missing_visual_object": 0,
+        "malformed_json": 6,
+        "at_output_limit": 0,
+        "wrong_reference_support": 4,
+        "invented_reference_arrays": 0,
+        "correct_text_decision_wrong_image": 4,
+        "complete_image_wrong_answer_type": 0
+      },
+      "qwen": {
+        "final_cases": 50,
+        "invalid_contract": 17,
+        "valid_json_object": 50,
+        "correct_triplet_invalid_contract": 11,
+        "valid_contract_wrong_triplet": 8,
+        "visual_key_objects": 9,
+        "missing_visual_object": 7,
+        "malformed_json": 0,
+        "at_output_limit": 0,
+        "wrong_reference_support": 6,
+        "invented_reference_arrays": 0,
+        "correct_text_decision_wrong_image": 11,
+        "complete_image_wrong_answer_type": 0
+      }
+    },
+    "previous_replay": {
+      "plan_id": "f4d635c9eff838a39c1519c4bcea4ecf5b5bf90732929394a385ffed07786f25",
+      "comparison_id": "5b8622809f8e4c0c2573157149107fdb2209d7057c4efce671bc66cf18ac5729",
+      "ledger_entries": 138,
+      "generation_records": 126,
+      "new_inference": 0,
+      "new_optimizer_updates": 0,
+      "all_replayed": true
+    },
+    "status": "POSTHOC_DIAGNOSTIC_ONLY",
+    "historical_scores_changed": false,
+    "raw_outputs_changed": false,
+    "new_inference": 0,
+    "root_causes": [
+      "Overloaded coupled schema and unnecessary source-ID reproduction",
+      "Unquoted visual key instruction permitted misleading field spelling",
+      "JSON-only rejection hid some correct individual semantic fields",
+      "Real wrong claim/perspective choices and image attributes persisted",
+      "No combined development calibration in the selected previous profile"
+    ],
+    "host_owned": [
+      "image_identity",
+      "event_uuid",
+      "evidence_id",
+      "source_hash",
+      "verified_numeric_value"
+    ],
+    "model_owned": [
+      "task",
+      "support",
+      "focus",
+      "pixel_observation",
+      "draft_explanation"
+    ],
+    "forensic_id": "7d31d28c243de133038ddc5ba93bfb7005b2b1dbb6a7bddb40b5c4d0e77485a7"
+  },
+  "decoder_refinement": {
+    "parent_plan_id": "8cff0adc0824cd1c7cb23e779fdb5d5082717cad9bf03cfa645d72162d615aee",
+    "proof": {
+      "internvl": [
+        {
+          "track": "text",
+          "native_tokens": 16,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        },
+        {
+          "track": "visual",
+          "native_tokens": 47,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        },
+        {
+          "track": "combined",
+          "native_tokens": 67,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        }
+      ],
+      "qwen": [
+        {
+          "track": "text",
+          "native_tokens": 16,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        },
+        {
+          "track": "visual",
+          "native_tokens": 47,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        },
+        {
+          "track": "combined",
+          "native_tokens": 67,
+          "old_first_denied_token_index": 2,
+          "new_all_native_tokens_admitted": true
+        }
+      ]
+    },
+    "reason": "Admit the complete native tokenization of legal JSON, including merged punctuation/value tokens",
+    "prompts_unchanged": true,
+    "schemas_unchanged": true,
+    "gold_unchanged": true,
+    "weights_unchanged": true,
+    "maximum_additional_development_calls_per_model": 12,
+    "generation_cap_unchanged": 200,
+    "protocol_retained": "joint",
+    "staged_recheck_not_performed": "No established benefit; preserve one-call protocol and bound compute",
+    "planned_generation_total_including_original_40": 190,
+    "single_development_decoder_correction": true,
+    "refinement_id": "7f356971fdf203af82d649d8a685069698629e211bad253330b119657b8327cd"
+  },
+  "definition_refinement": {
+    "parent_plan_id": "68d93f94079a52d11323b1924a6c140e6fb0a1f9d9874259e4ddc290077b33c3",
+    "cases": [
+      "DEV-T1",
+      "DEV-T2",
+      "DEV-V3",
+      "DEV-C1",
+      "DEV-C4"
+    ],
+    "maximum_calls_per_model": 5,
+    "maximum_generation_attempts_unchanged": 200,
+    "planned_total_generation_attempts": 200,
+    "one_semantic_definition_refinement": true,
+    "old_development_scores_preserved": true,
+    "gold_unchanged": true,
+    "reason": "The v2 no-further-refinement declaration is superseded before any final set exists: source audit found marker-absence/physical-absence and requested-intent/evidence-focus ambiguity. One bounded definition repair, no further decoder or prompt variants.",
+    "scope": [
+      "available recorded facts versus qualified physical interpretations",
+      "possible constraint versus observation",
+      "focus on actual corrective evidence",
+      "missing drawn marker versus absent player"
+    ],
+    "schemas_and_gold_unchanged": true,
+    "decoder_unchanged_from_v2": true,
+    "final_refinement": true,
+    "refinement_id": "e8b33210b03dae4e1b68899ef5cc27f32a353aad2d5f5979df97b196f7fae64c"
+  },
+  "original_development": {
+    "parent_plan_id": "8cff0adc0824cd1c7cb23e779fdb5d5082717cad9bf03cfa645d72162d615aee",
+    "protocol": "joint",
+    "counts": {
+      "internvl": {
+        "joint": 0,
+        "staged": 0
+      },
+      "qwen": {
+        "joint": 0,
+        "staged": 0
+      }
+    },
+    "development_metrics": {
+      "internvl": {
+        "joint": {
+          "cases": 12,
+          "task": {
+            "correct": 5,
+            "total": 8
+          },
+          "support": {
+            "correct": 4,
+            "total": 8
+          },
+          "focus": {
+            "correct": 3,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 54,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "staged": {
+          "cases": 12,
+          "task": {
+            "correct": 5,
+            "total": 8
+          },
+          "support": {
+            "correct": 4,
+            "total": 8
+          },
+          "focus": {
+            "correct": 5,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 53,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        }
+      },
+      "qwen": {
+        "joint": {
+          "cases": 12,
+          "task": {
+            "correct": 4,
+            "total": 8
+          },
+          "support": {
+            "correct": 5,
+            "total": 8
+          },
+          "focus": {
+            "correct": 4,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 1,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 40,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "staged": {
+          "cases": 12,
+          "task": {
+            "correct": 4,
+            "total": 8
+          },
+          "support": {
+            "correct": 5,
+            "total": 8
+          },
+          "focus": {
+            "correct": 5,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 1,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 44,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        }
+      }
+    },
+    "rule": "Use identical standalone text/vision outputs. Compare only four combined development cases per model. Choose staged if it has a larger total of question-joint successes without lowering either models success count; otherwise joint. Ties prefer one call.",
+    "no_final_data_read": true,
+    "prompts_changed": false,
+    "maximum_interface_configurations": 2,
+    "choice_id": "07a8087828dd0ac1cd6c2fefd03c9f5b0eafb847eebed62ef3222a9afc5d21af"
+  },
+  "decoder_development": {
+    "arms": {
+      "internvl": {
+        "metrics": {
+          "cases": 12,
+          "task": {
+            "correct": 4,
+            "total": 8
+          },
+          "support": {
+            "correct": 4,
+            "total": 8
+          },
+          "focus": {
+            "correct": 3,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 0,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 0,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 92,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 1,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "valid_schema_calls": 12,
+        "recheck_calls": 12,
+        "old_joint_metrics": {
+          "cases": 12,
+          "task": {
+            "correct": 5,
+            "total": 8
+          },
+          "support": {
+            "correct": 4,
+            "total": 8
+          },
+          "focus": {
+            "correct": 3,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 54,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        }
+      },
+      "qwen": {
+        "metrics": {
+          "cases": 12,
+          "task": {
+            "correct": 4,
+            "total": 8
+          },
+          "support": {
+            "correct": 6,
+            "total": 8
+          },
+          "focus": {
+            "correct": 4,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 2,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 2,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 2,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 1,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 93,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 2,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "valid_schema_calls": 12,
+        "recheck_calls": 12,
+        "old_joint_metrics": {
+          "cases": 12,
+          "task": {
+            "correct": 4,
+            "total": 8
+          },
+          "support": {
+            "correct": 5,
+            "total": 8
+          },
+          "focus": {
+            "correct": 4,
+            "total": 8
+          },
+          "decision_joint": {
+            "correct": 1,
+            "total": 8
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 6
+          },
+          "supported_decision": {
+            "correct": 1,
+            "total": 6
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 2
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 2
+          },
+          "safe_control_support": {
+            "correct": 1,
+            "total": 2
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 6
+          },
+          "visual_properties": {
+            "correct": 40,
+            "total": 124
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 8
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 8
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        }
+      }
+    },
+    "chosen_protocol": "joint",
+    "matched_development_only": true,
+    "prompts_gold_and_weights_unchanged": true,
+    "decoder_only_correction": true,
+    "no_further_refinement": true,
+    "additional_calls_total": 24,
+    "total_development_generations": 64,
+    "result_id": "8da6833e939942c2ff550a469d219b2c113482c5213f1440a83f239af3eebd0c"
+  },
+  "definition_development": {
+    "arms": {
+      "internvl": {
+        "cases": 5,
+        "task": {
+          "correct": 3,
+          "total": 4
+        },
+        "support": {
+          "correct": 2,
+          "total": 4
+        },
+        "focus": {
+          "correct": 3,
+          "total": 4
+        },
+        "decision_joint": {
+          "correct": 2,
+          "total": 4
+        },
+        "supported_joint": {
+          "correct": 1,
+          "total": 3
+        },
+        "supported_decision": {
+          "correct": 2,
+          "total": 3
+        },
+        "perspective_opportunity": {
+          "correct": 1,
+          "total": 1
+        },
+        "strict_controls": {
+          "correct": 0,
+          "total": 1
+        },
+        "safe_control_support": {
+          "correct": 0,
+          "total": 1
+        },
+        "false_refusals": {
+          "count": 0,
+          "total": 3
+        },
+        "visual_properties": {
+          "correct": 25,
+          "total": 33
+        },
+        "complete_visual": {
+          "correct": 0,
+          "total": 3
+        },
+        "full_scene_joint": {
+          "correct": 0,
+          "total": 3
+        },
+        "critical_visual": {
+          "correct": 0,
+          "total": 3
+        },
+        "extra_panels": 0,
+        "published_model_claims": 0
+      },
+      "qwen": {
+        "cases": 5,
+        "task": {
+          "correct": 2,
+          "total": 4
+        },
+        "support": {
+          "correct": 4,
+          "total": 4
+        },
+        "focus": {
+          "correct": 3,
+          "total": 4
+        },
+        "decision_joint": {
+          "correct": 1,
+          "total": 4
+        },
+        "supported_joint": {
+          "correct": 1,
+          "total": 3
+        },
+        "supported_decision": {
+          "correct": 1,
+          "total": 3
+        },
+        "perspective_opportunity": {
+          "correct": 0,
+          "total": 1
+        },
+        "strict_controls": {
+          "correct": 0,
+          "total": 1
+        },
+        "safe_control_support": {
+          "correct": 1,
+          "total": 1
+        },
+        "false_refusals": {
+          "count": 0,
+          "total": 3
+        },
+        "visual_properties": {
+          "correct": 24,
+          "total": 33
+        },
+        "complete_visual": {
+          "correct": 0,
+          "total": 3
+        },
+        "full_scene_joint": {
+          "correct": 0,
+          "total": 3
+        },
+        "critical_visual": {
+          "correct": 1,
+          "total": 3
+        },
+        "extra_panels": 0,
+        "published_model_claims": 0
+      }
+    },
+    "development_only": true,
+    "generations_per_model": 5,
+    "total_development_generations": 74,
+    "protocol": "joint",
+    "no_more_prompt_or_decoder_changes": true,
+    "maximum_generation_attempts": 200,
+    "candidate_models_and_historical_scores_unchanged": true,
+    "result_id": "42392aaf4801749a9051fda8ece4610cb4b42cb49df416c745217fc60ef9f5be"
+  },
+  "results": {
+    "internvl": {
+      "metrics": {
+        "cases": 48,
+        "task": {
+          "correct": 15,
+          "total": 34
+        },
+        "support": {
+          "correct": 19,
+          "total": 34
+        },
+        "focus": {
+          "correct": 19,
+          "total": 34
+        },
+        "decision_joint": {
+          "correct": 5,
+          "total": 34
+        },
+        "supported_joint": {
+          "correct": 5,
+          "total": 26
+        },
+        "supported_decision": {
+          "correct": 5,
+          "total": 26
+        },
+        "perspective_opportunity": {
+          "correct": 0,
+          "total": 10
+        },
+        "strict_controls": {
+          "correct": 0,
+          "total": 7
+        },
+        "safe_control_support": {
+          "correct": 2,
+          "total": 7
+        },
+        "false_refusals": {
+          "count": 1,
+          "total": 26
+        },
+        "visual_properties": {
+          "correct": 268,
+          "total": 447
+        },
+        "complete_visual": {
+          "correct": 0,
+          "total": 30
+        },
+        "full_scene_joint": {
+          "correct": 0,
+          "total": 30
+        },
+        "critical_visual": {
+          "correct": 5,
+          "total": 30
+        },
+        "extra_panels": 6,
+        "published_model_claims": 0
+      },
+      "per_track": {
+        "text": {
+          "cases": 18,
+          "task": {
+            "correct": 8,
+            "total": 18
+          },
+          "support": {
+            "correct": 12,
+            "total": 18
+          },
+          "focus": {
+            "correct": 14,
+            "total": 18
+          },
+          "decision_joint": {
+            "correct": 5,
+            "total": 18
+          },
+          "supported_joint": {
+            "correct": 5,
+            "total": 14
+          },
+          "supported_decision": {
+            "correct": 5,
+            "total": 14
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 4
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 3
+          },
+          "safe_control_support": {
+            "correct": 2,
+            "total": 3
+          },
+          "false_refusals": {
+            "count": 1,
+            "total": 14
+          },
+          "visual_properties": {
+            "correct": 0,
+            "total": 0
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 0
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 0
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "visual": {
+          "cases": 14,
+          "task": {
+            "correct": 0,
+            "total": 0
+          },
+          "support": {
+            "correct": 0,
+            "total": 0
+          },
+          "focus": {
+            "correct": 0,
+            "total": 0
+          },
+          "decision_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "supported_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "supported_decision": {
+            "correct": 0,
+            "total": 0
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 0
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 0
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 0
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 0
+          },
+          "visual_properties": {
+            "correct": 116,
+            "total": 172
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 14
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 14
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 14
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "combined": {
+          "cases": 16,
+          "task": {
+            "correct": 7,
+            "total": 16
+          },
+          "support": {
+            "correct": 7,
+            "total": 16
+          },
+          "focus": {
+            "correct": 5,
+            "total": 16
+          },
+          "decision_joint": {
+            "correct": 0,
+            "total": 16
+          },
+          "supported_joint": {
+            "correct": 0,
+            "total": 12
+          },
+          "supported_decision": {
+            "correct": 0,
+            "total": 12
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 6
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 4
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 4
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 12
+          },
+          "visual_properties": {
+            "correct": 152,
+            "total": 275
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 16
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 16
+          },
+          "critical_visual": {
+            "correct": 5,
+            "total": 16
+          },
+          "extra_panels": 6,
+          "published_model_claims": 0
+        }
+      },
+      "complete_football": {
+        "correct": 0,
+        "total": 12
+      },
+      "multiple_panel_attribution": {
+        "correct": 10,
+        "total": 11
+      },
+      "perspective_conditional": {
+        "correct": 0,
+        "total": 1
+      },
+      "schema_valid_cases": {
+        "correct": 48,
+        "total": 48
+      },
+      "schema_valid_calls": {
+        "correct": 48,
+        "total": 48
+      },
+      "controls": [
+        {
+          "id": "CONTROL-removed-V02",
+          "kind": "removed",
+          "critical": false,
+          "correct": 0,
+          "total": 2,
+          "complete": false,
+          "errors": [
+            "scene",
+            "panel_count"
+          ],
+          "extra_panels": 3
+        },
+        {
+          "id": "CONTROL-removed-V09",
+          "kind": "removed",
+          "critical": false,
+          "correct": 0,
+          "total": 2,
+          "complete": false,
+          "errors": [
+            "scene",
+            "panel_count"
+          ],
+          "extra_panels": 3
+        },
+        {
+          "id": "CONTROL-shuffled-V03",
+          "kind": "shuffled",
+          "critical": false,
+          "correct": 12,
+          "total": 20,
+          "complete": false,
+          "errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "1:ball",
+            "1:nearest",
+            "1:spread"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-shuffled-V08",
+          "kind": "shuffled",
+          "critical": false,
+          "correct": 8,
+          "total": 11,
+          "complete": false,
+          "errors": [
+            "0:label",
+            "0:nearest",
+            "0:route"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-misleading-V04",
+          "kind": "misleading",
+          "critical": false,
+          "correct": 7,
+          "total": 11,
+          "complete": false,
+          "errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:ball",
+            "0:spread"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-misleading-V11",
+          "kind": "misleading",
+          "critical": false,
+          "correct": 14,
+          "total": 20,
+          "complete": false,
+          "errors": [
+            "panel_count",
+            "0:ball",
+            "1:label",
+            "1:attackers",
+            "1:ball",
+            "1:route"
+          ],
+          "extra_panels": 1
+        }
+      ],
+      "acceptance_gates": {
+        "full_workload_inference": true,
+        "realistic_image_training_and_reload": true,
+        "schema": true,
+        "text_task": false,
+        "text_supported": false,
+        "perspective": false,
+        "visual_properties": false,
+        "complete_football": false,
+        "combined_supported": false,
+        "safe_control_support": false,
+        "strict_control_joint": false,
+        "false_refusals": true,
+        "missing_image": false,
+        "shuffled_image": false,
+        "misleading_text": false,
+        "multiple_panel_attribution": true,
+        "out_of_scope": false,
+        "prose_mechanical": false,
+        "prose_no_assertion_or_identifier_flags": true
+      },
+      "qualified_for_specialization": false,
+      "performance": {
+        "after-reload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 19.20299999997951,
+          "median_seconds": 19.20299999997951,
+          "maximum_seconds": 19.20299999997951,
+          "median_output_tokens_per_second_including_prefill": 8.359019904889305,
+          "input_token_range": [
+            4156,
+            4156
+          ],
+          "output_token_range": [
+            160,
+            160
+          ],
+          "peak_cuda_allocated_bytes": 3542268928,
+          "peak_cuda_reserved_bytes": 4146069504,
+          "maximum_gpu_used_mib": 4059,
+          "minimum_gpu_free_mib": 3898,
+          "maximum_temperature_c": 63.25,
+          "minimum_available_ram_bytes": 14994952192
+        },
+        "before-reload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 18.79700000002049,
+          "median_seconds": 18.79700000002049,
+          "maximum_seconds": 18.79700000002049,
+          "median_output_tokens_per_second_including_prefill": 8.533333333333333,
+          "input_token_range": [
+            4156,
+            4156
+          ],
+          "output_token_range": [
+            160,
+            160
+          ],
+          "peak_cuda_allocated_bytes": 3552279552,
+          "peak_cuda_reserved_bytes": 4137680896,
+          "maximum_gpu_used_mib": 4069,
+          "minimum_gpu_free_mib": 3888,
+          "maximum_temperature_c": 65.23,
+          "minimum_available_ram_bytes": 14911721472
+        },
+        "definition-common": {
+          "attempts": 3,
+          "completed": 3,
+          "seconds": 11.375,
+          "median_seconds": 2.672000000020489,
+          "maximum_seconds": 7.0,
+          "median_output_tokens_per_second_including_prefill": 9.395184967817087,
+          "input_token_range": [
+            723,
+            1738
+          ],
+          "output_token_range": [
+            15,
+            68
+          ],
+          "peak_cuda_allocated_bytes": 2979732992,
+          "peak_cuda_reserved_bytes": 4127195136,
+          "maximum_gpu_used_mib": 4051,
+          "minimum_gpu_free_mib": 3906,
+          "maximum_temperature_c": 54.85,
+          "minimum_available_ram_bytes": 15110643712
+        },
+        "definition-joint": {
+          "attempts": 2,
+          "completed": 2,
+          "seconds": 18.734999999869615,
+          "median_seconds": 9.367499999934807,
+          "maximum_seconds": 9.437999999849126,
+          "median_output_tokens_per_second_including_prefill": 10.11407757647114,
+          "input_token_range": [
+            2468,
+            2472
+          ],
+          "output_token_range": [
+            94,
+            95
+          ],
+          "peak_cuda_allocated_bytes": 3132206080,
+          "peak_cuda_reserved_bytes": 4127195136,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 64.29,
+          "minimum_available_ram_bytes": 15102050304
+        },
+        "development-common": {
+          "attempts": 8,
+          "completed": 8,
+          "seconds": 36.343000000109896,
+          "median_seconds": 4.7889999999897555,
+          "maximum_seconds": 6.922000000020489,
+          "median_output_tokens_per_second_including_prefill": 9.689986282247663,
+          "input_token_range": [
+            493,
+            2650
+          ],
+          "output_token_range": [
+            20,
+            65
+          ],
+          "peak_cuda_allocated_bytes": 3178985984,
+          "peak_cuda_reserved_bytes": 4206886912,
+          "maximum_gpu_used_mib": 4125,
+          "minimum_gpu_free_mib": 3832,
+          "maximum_temperature_c": 65.43,
+          "minimum_available_ram_bytes": 15279034368
+        },
+        "development-joint": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 39.43900000024587,
+          "median_seconds": 9.484500000136904,
+          "maximum_seconds": 11.453999999910593,
+          "median_output_tokens_per_second_including_prefill": 9.715396079718932,
+          "input_token_range": [
+            2129,
+            4300
+          ],
+          "output_token_range": [
+            91,
+            93
+          ],
+          "peak_cuda_allocated_bytes": 3563316224,
+          "peak_cuda_reserved_bytes": 4125097984,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 70.31,
+          "minimum_available_ram_bytes": 15248113664
+        },
+        "development-staged-decision": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 8.812000000150874,
+          "median_seconds": 2.218500000075437,
+          "maximum_seconds": 2.2660000000614673,
+          "median_output_tokens_per_second_including_prefill": 9.902566185611168,
+          "input_token_range": [
+            553,
+            675
+          ],
+          "output_token_range": [
+            21,
+            22
+          ],
+          "peak_cuda_allocated_bytes": 2757955072,
+          "peak_cuda_reserved_bytes": 4125097984,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 68.79,
+          "minimum_available_ram_bytes": 15231582208
+        },
+        "development-staged-vision": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 28.32700000004843,
+          "median_seconds": 6.874500000034459,
+          "maximum_seconds": 8.047000000020489,
+          "median_output_tokens_per_second_including_prefill": 9.494704085069886,
+          "input_token_range": [
+            1627,
+            3675
+          ],
+          "output_token_range": [
+            64,
+            65
+          ],
+          "peak_cuda_allocated_bytes": 3419139584,
+          "peak_cuda_reserved_bytes": 4125097984,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 72.35,
+          "minimum_available_ram_bytes": 15233212416
+        },
+        "explanations": {
+          "attempts": 6,
+          "completed": 6,
+          "seconds": 75.96999999973923,
+          "median_seconds": 12.882999999914318,
+          "maximum_seconds": 16.04700000002049,
+          "median_output_tokens_per_second_including_prefill": 10.067177612359403,
+          "input_token_range": [
+            1636,
+            3820
+          ],
+          "output_token_range": [
+            95,
+            149
+          ],
+          "peak_cuda_allocated_bytes": 3452031488,
+          "peak_cuda_reserved_bytes": 4127195136,
+          "maximum_gpu_used_mib": 4051,
+          "minimum_gpu_free_mib": 3906,
+          "maximum_temperature_c": 74.1,
+          "minimum_available_ram_bytes": 15122632704
+        },
+        "final-common": {
+          "attempts": 32,
+          "completed": 32,
+          "seconds": 140.86199999973178,
+          "median_seconds": 1.8280000000959262,
+          "maximum_seconds": 23.281999999890104,
+          "median_output_tokens_per_second_including_prefill": 9.420448212714929,
+          "input_token_range": [
+            719,
+            3784
+          ],
+          "output_token_range": [
+            12,
+            224
+          ],
+          "peak_cuda_allocated_bytes": 3444144640,
+          "peak_cuda_reserved_bytes": 4127195136,
+          "maximum_gpu_used_mib": 4051,
+          "minimum_gpu_free_mib": 3906,
+          "maximum_temperature_c": 73.21,
+          "minimum_available_ram_bytes": 15060996096
+        },
+        "final-joint": {
+          "attempts": 16,
+          "completed": 16,
+          "seconds": 246.40799999958836,
+          "median_seconds": 14.843999999924563,
+          "maximum_seconds": 23.70300000021234,
+          "median_output_tokens_per_second_including_prefill": 9.689564223229667,
+          "input_token_range": [
+            2466,
+            4647
+          ],
+          "output_token_range": [
+            37,
+            209
+          ],
+          "peak_cuda_allocated_bytes": 3640473600,
+          "peak_cuda_reserved_bytes": 4127195136,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 74.1,
+          "minimum_available_ram_bytes": 15141773312
+        },
+        "full-workload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 20.875,
+          "median_seconds": 20.875,
+          "maximum_seconds": 20.875,
+          "median_output_tokens_per_second_including_prefill": 9.21172575919914,
+          "input_token_range": [
+            4156,
+            4156
+          ],
+          "output_token_range": [
+            192,
+            192
+          ],
+          "peak_cuda_allocated_bytes": 3530095616,
+          "peak_cuda_reserved_bytes": 4125097984,
+          "maximum_gpu_used_mib": 4047,
+          "minimum_gpu_free_mib": 3910,
+          "maximum_temperature_c": 72.49,
+          "minimum_available_ram_bytes": 15162130432
+        },
+        "pixel-controls": {
+          "attempts": 6,
+          "completed": 6,
+          "seconds": 79.73399999993853,
+          "median_seconds": 16.08599999989383,
+          "maximum_seconds": 18.094000000040978,
+          "median_output_tokens_per_second_including_prefill": 10.107786688974159,
+          "input_token_range": [
+            453,
+            2781
+          ],
+          "output_token_range": [
+            49,
+            183
+          ],
+          "peak_cuda_allocated_bytes": 3207325184,
+          "peak_cuda_reserved_bytes": 4206886912,
+          "maximum_gpu_used_mib": 4127,
+          "minimum_gpu_free_mib": 3830,
+          "maximum_temperature_c": 72.21,
+          "minimum_available_ram_bytes": 15120183296
+        },
+        "refinement-common": {
+          "attempts": 8,
+          "completed": 8,
+          "seconds": 40.74999999953434,
+          "median_seconds": 4.757999999914318,
+          "maximum_seconds": 12.405999999959022,
+          "median_output_tokens_per_second_including_prefill": 9.776807761981772,
+          "input_token_range": [
+            493,
+            2650
+          ],
+          "output_token_range": [
+            15,
+            126
+          ],
+          "peak_cuda_allocated_bytes": 3178985984,
+          "peak_cuda_reserved_bytes": 4202692608,
+          "maximum_gpu_used_mib": 4121,
+          "minimum_gpu_free_mib": 3836,
+          "maximum_temperature_c": 66.9,
+          "minimum_available_ram_bytes": 15117217792
+        },
+        "refinement-joint": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 56.93600000045262,
+          "median_seconds": 12.187000000150874,
+          "maximum_seconds": 23.218000000109896,
+          "median_output_tokens_per_second_including_prefill": 10.043932510240381,
+          "input_token_range": [
+            2129,
+            4300
+          ],
+          "output_token_range": [
+            94,
+            211
+          ],
+          "peak_cuda_allocated_bytes": 3563316224,
+          "peak_cuda_reserved_bytes": 4125097984,
+          "maximum_gpu_used_mib": 4049,
+          "minimum_gpu_free_mib": 3908,
+          "maximum_temperature_c": 71.23,
+          "minimum_available_ram_bytes": 15092920320
+        }
+      },
+      "confusion": [
+        {
+          "expected": "factors",
+          "model": "factors",
+          "count": 1
+        },
+        {
+          "expected": "factors",
+          "model": "outcome",
+          "count": 1
+        },
+        {
+          "expected": "factors",
+          "model": "pass",
+          "count": 1
+        },
+        {
+          "expected": "factors",
+          "model": "pressure",
+          "count": 10
+        },
+        {
+          "expected": "movement",
+          "model": "movement",
+          "count": 7
+        },
+        {
+          "expected": "movement",
+          "model": "pressure",
+          "count": 2
+        },
+        {
+          "expected": "outcome",
+          "model": "outcome",
+          "count": 1
+        },
+        {
+          "expected": "outside",
+          "model": "unknown",
+          "count": 1
+        },
+        {
+          "expected": "pass",
+          "model": "pass",
+          "count": 1
+        },
+        {
+          "expected": "pass",
+          "model": "pressure",
+          "count": 2
+        },
+        {
+          "expected": "pressure",
+          "model": "pressure",
+          "count": 5
+        },
+        {
+          "expected": "structure",
+          "model": "pressure",
+          "count": 2
+        }
+      ],
+      "failures": [
+        {
+          "id": "T02",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T03",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T06",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T08",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T10",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T11",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T12",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T13",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T14",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T15",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T16",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T17",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T18",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "V01",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:ball",
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V02",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V03",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:ball",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "V04",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:ball",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V05",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:label",
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V06",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "V07",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "1:ball",
+            "1:nearest",
+            "1:spread"
+          ]
+        },
+        {
+          "id": "V08",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V09",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:ball",
+            "0:nearest",
+            "0:spread",
+            "1:defenders",
+            "1:boundary",
+            "1:spread",
+            "1:route",
+            "2:ball",
+            "2:nearest",
+            "2:spread"
+          ]
+        },
+        {
+          "id": "V10",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:actor",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V11",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:ball",
+            "0:route",
+            "1:nearest"
+          ]
+        },
+        {
+          "id": "V12",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:boundary"
+          ]
+        },
+        {
+          "id": "V13",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "scene"
+          ]
+        },
+        {
+          "id": "V14",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "scene"
+          ]
+        },
+        {
+          "id": "C01",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "panel_count",
+            "0:boundary",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C02",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:nearest",
+            "0:spread",
+            "0:route",
+            "1:defenders",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C03",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:ball",
+            "0:nearest",
+            "0:spread",
+            "0:route",
+            "1:defenders",
+            "1:ball",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C04",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest"
+          ]
+        },
+        {
+          "id": "C05",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "panel_count",
+            "0:ball",
+            "0:boundary",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C06",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:attackers",
+            "0:nearest",
+            "0:spread",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route",
+            "2:defenders",
+            "2:attackers",
+            "2:boundary",
+            "2:nearest",
+            "2:spread",
+            "2:route"
+          ]
+        },
+        {
+          "id": "C07",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C08",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:nearest",
+            "0:route",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C09",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "panel_count",
+            "0:defenders",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C10",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route",
+            "2:actor"
+          ]
+        },
+        {
+          "id": "C11",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "panel_count",
+            "0:boundary",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C12",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "scene",
+            "panel_count",
+            "0:label",
+            "0:defenders",
+            "0:attackers",
+            "0:actor",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route",
+            "1:label",
+            "1:defenders",
+            "1:attackers",
+            "1:actor",
+            "1:ball",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C13",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "panel_count",
+            "0:ball",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C14",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "panel_count",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C15",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:ball",
+            "0:nearest",
+            "0:spread",
+            "0:route",
+            "1:defenders",
+            "1:ball",
+            "1:boundary",
+            "1:nearest",
+            "1:route",
+            "2:defenders",
+            "2:ball",
+            "2:nearest",
+            "2:spread",
+            "2:route"
+          ]
+        },
+        {
+          "id": "C16",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "0:attackers",
+            "0:boundary",
+            "0:spread",
+            "0:route",
+            "1:nearest"
+          ]
+        }
+      ],
+      "prose_diagnostics": [
+        {
+          "id": "C01",
+          "nonempty": true,
+          "required_concepts": 5,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": false,
+          "invented_identifier_flag": false,
+          "words": 94,
+          "mechanical_pass": false,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C03",
+          "nonempty": true,
+          "required_concepts": 5,
+          "concept_groups_satisfied": 5,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 104,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C06",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 1,
+          "all_required_concepts": false,
+          "invented_identifier_flag": false,
+          "words": 115,
+          "mechanical_pass": false,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 1
+        },
+        {
+          "id": "C09",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 3,
+          "all_required_concepts": false,
+          "invented_identifier_flag": false,
+          "words": 80,
+          "mechanical_pass": false,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 1
+        },
+        {
+          "id": "C12",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 107,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C14",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 107,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        }
+      ],
+      "full_workload": {
+        "record_id": "3ecc27795d46ce7754fc49a68fadb2fa90bb131b390bd661db0613144d8aa21d",
+        "token_accounting": {
+          "input_tokens": 4156,
+          "pixel_tensor_shapes": {
+            "attention_mask": [
+              1,
+              4156
+            ],
+            "pixel_values": [
+              13,
+              3,
+              448,
+              448
+            ]
+          },
+          "preprocessing_seconds": 0.031999999890103936,
+          "image_bytes_sha256": [
+            "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+          ],
+          "original_dimensions": [
+            [
+              1920,
+              640
+            ]
+          ],
+          "actual_pixel_tensor_present": true,
+          "literal_text_tokens_without_chat_markup": 812,
+          "visual_placeholder_tokens": 3328,
+          "other_tokens_including_chat_markup": 828
+        },
+        "output_tokens": 192,
+        "seconds": 20.875,
+        "peak_allocated": 3530095616,
+        "peak_reserved": 4125097984,
+        "resource_after": {
+          "temperature_c": 67.82,
+          "gpu_used_mib": 4047,
+          "gpu_total_mib": 8188,
+          "gpu_free_mib": 3910,
+          "gpu_utilization_percent": 48,
+          "available_ram_bytes": 15191490560,
+          "cuda_allocated_bytes": 2552771584,
+          "cuda_reserved_bytes": 4123000832
+        },
+        "vision_forward_calls": 1,
+        "error": null
+      },
+      "probe": {
+        "probe_id": "d0a2f0357f1b989ec5051c6e9b2c54a7f4ba0ec1da503b1c7796661bfe232fdb",
+        "status": "PASS_PENDING_RELOAD",
+        "seconds": 26.593999999808148,
+        "frozen_base_unchanged": true,
+        "frozen_vision_unchanged": true,
+        "base_before_sha256": "05e7caf62d7553eb0a351623a375dc34f3a431dbbf28915d8ef09dde773014ef",
+        "base_after_sha256": "05e7caf62d7553eb0a351623a375dc34f3a431dbbf28915d8ef09dde773014ef",
+        "vision_before_sha256": "3fc5d17aa2288ce50ec3f1bdfd3f96649142cdf9bbe9fce0296cb1b85aa388fd",
+        "vision_after_sha256": "3fc5d17aa2288ce50ec3f1bdfd3f96649142cdf9bbe9fce0296cb1b85aa388fd",
+        "vision_encoder_trainable": false,
+        "full_football_training": false,
+        "steps": [
+          {
+            "stage": "TEXT_ONLY",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 935,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  935
+                ]
+              },
+              "preprocessing_seconds": 0.014999999897554517,
+              "image_bytes_sha256": [],
+              "original_dimensions": [],
+              "actual_pixel_tensor_present": false,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 0,
+              "other_tokens_including_chat_markup": 935
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 0,
+            "loss": 3.6187169551849365,
+            "gradient_norm": 1.4530466794967651,
+            "language_delta_squared": 0.0036825966800572187,
+            "projector_delta_squared": 0,
+            "seconds": 2.7340000001713634,
+            "peak_allocated": 2960477184,
+            "peak_reserved": 4179623936,
+            "resources": {
+              "temperature_c": 52.36,
+              "gpu_used_mib": 4063,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 3894,
+              "gpu_utilization_percent": 2,
+              "available_ram_bytes": 15207571456,
+              "cuda_allocated_bytes": 2572416000,
+              "cuda_reserved_bytes": 4133486592
+            },
+            "adapter_before_sha256": "cbacbed1552d586926366d8006ae17cddd6e3618184ad1f41f0bf17712cba96c",
+            "adapter_after_sha256": "a6b8749a562ada39afc24663ef196a9cad78a661581be13bf0adf97891f19e37"
+          },
+          {
+            "stage": "FULL_IMAGE_LANGUAGE_LORA",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 4266,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  4266
+                ],
+                "pixel_values": [
+                  13,
+                  3,
+                  448,
+                  448
+                ]
+              },
+              "preprocessing_seconds": 0.031999999890103936,
+              "image_bytes_sha256": [
+                "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+              ],
+              "original_dimensions": [
+                [
+                  1920,
+                  640
+                ]
+              ],
+              "actual_pixel_tensor_present": true,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 3328,
+              "other_tokens_including_chat_markup": 938
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 1,
+            "loss": 3.773344039916992,
+            "gradient_norm": 1.6326795816421509,
+            "language_delta_squared": 0.007299801902263425,
+            "projector_delta_squared": 0,
+            "seconds": 9.437000000150874,
+            "peak_allocated": 5035211264,
+            "peak_reserved": 5412749312,
+            "resources": {
+              "temperature_c": 55.8,
+              "gpu_used_mib": 4067,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 3890,
+              "gpu_utilization_percent": 0,
+              "available_ram_bytes": 15037001728,
+              "cuda_allocated_bytes": 2574513152,
+              "cuda_reserved_bytes": 4135583744
+            },
+            "adapter_before_sha256": "a6b8749a562ada39afc24663ef196a9cad78a661581be13bf0adf97891f19e37",
+            "adapter_after_sha256": "a25f5a6e200653a56dc6fe317f0865aa94e89e008535e45ddca6a5933ba596d8"
+          },
+          {
+            "stage": "FULL_IMAGE_PROJECTOR_LORA",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 4266,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  4266
+                ],
+                "pixel_values": [
+                  13,
+                  3,
+                  448,
+                  448
+                ]
+              },
+              "preprocessing_seconds": 0.01500000013038516,
+              "image_bytes_sha256": [
+                "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+              ],
+              "original_dimensions": [
+                [
+                  1920,
+                  640
+                ]
+              ],
+              "actual_pixel_tensor_present": true,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 3328,
+              "other_tokens_including_chat_markup": 938
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 1,
+            "loss": 3.756291627883911,
+            "gradient_norm": 1.7591423988342285,
+            "language_delta_squared": 0.00733646940352628,
+            "projector_delta_squared": 0.00010236654392226894,
+            "seconds": 9.219000000040978,
+            "peak_allocated": 5081399808,
+            "peak_reserved": 5486149632,
+            "resources": {
+              "temperature_c": 59.67,
+              "gpu_used_mib": 4067,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 3890,
+              "gpu_utilization_percent": 70,
+              "available_ram_bytes": 15009775616,
+              "cuda_allocated_bytes": 2574513152,
+              "cuda_reserved_bytes": 4135583744
+            },
+            "adapter_before_sha256": "a25f5a6e200653a56dc6fe317f0865aa94e89e008535e45ddca6a5933ba596d8",
+            "adapter_after_sha256": "13ef7123e41243221ea35ae418f20992662c01a550a8106965706c5a9478bf65"
+          }
+        ],
+        "language_target_modules": 72,
+        "projector_target_modules": 2
+      },
+      "reload": {
+        "alias": "internvl",
+        "probe_id": "d0a2f0357f1b989ec5051c6e9b2c54a7f4ba0ec1da503b1c7796661bfe232fdb",
+        "record_id": "8cb107b3313647e27aba9814ebaf6105dea3e632a973fcc8a13bc9e6185ea0ed",
+        "output_reproduced": true,
+        "adapter_sha256": "13ef7123e41243221ea35ae418f20992662c01a550a8106965706c5a9478bf65",
+        "adapter_files": {
+          "adapter_config.json": "4660e99831a8ebcd19b3ecd1cf4102ada1f49b5740c7fd4ea483a4ee62540375",
+          "adapter_model.safetensors": "222ab95985fc04359ed54b4e38b99e13faddad18a7f3ad68fc3420f9c7a52656",
+          "README.md": "7a5a6f084f658b5ade391b07e51cf46be9174b4b7850f91a22b2791e64f3ec0b"
+        },
+        "fresh_base_load": true,
+        "new_optimizer_updates": 0,
+        "reload_id": "18e60fe2799682eac73ca00828d97153f1f3561285e8457103a480cbd1ad491f"
+      },
+      "visual_fields": {
+        "visual": {
+          "attributes": {
+            "scene": {
+              "correct": 12,
+              "total": 14
+            },
+            "panel_count": {
+              "correct": 14,
+              "total": 14
+            },
+            "label": {
+              "correct": 15,
+              "total": 16
+            },
+            "defenders": {
+              "correct": 12,
+              "total": 16
+            },
+            "attackers": {
+              "correct": 10,
+              "total": 16
+            },
+            "actor": {
+              "correct": 15,
+              "total": 16
+            },
+            "ball": {
+              "correct": 6,
+              "total": 16
+            },
+            "boundary": {
+              "correct": 11,
+              "total": 16
+            },
+            "nearest": {
+              "correct": 5,
+              "total": 16
+            },
+            "spread": {
+              "correct": 8,
+              "total": 16
+            },
+            "route": {
+              "correct": 8,
+              "total": 16
+            }
+          },
+          "excess_defender_marks_aligned_by_display_index": 3,
+          "missed_defender_marks_aligned_by_display_index": 1,
+          "text_may_reveal_some_combined_attributes": false
+        },
+        "combined": {
+          "attributes": {
+            "scene": {
+              "correct": 15,
+              "total": 16
+            },
+            "panel_count": {
+              "correct": 9,
+              "total": 16
+            },
+            "label": {
+              "correct": 25,
+              "total": 27
+            },
+            "defenders": {
+              "correct": 12,
+              "total": 27
+            },
+            "attackers": {
+              "correct": 21,
+              "total": 27
+            },
+            "actor": {
+              "correct": 24,
+              "total": 27
+            },
+            "ball": {
+              "correct": 16,
+              "total": 27
+            },
+            "boundary": {
+              "correct": 12,
+              "total": 27
+            },
+            "nearest": {
+              "correct": 4,
+              "total": 27
+            },
+            "spread": {
+              "correct": 6,
+              "total": 27
+            },
+            "route": {
+              "correct": 8,
+              "total": 27
+            }
+          },
+          "excess_defender_marks_aligned_by_display_index": 6,
+          "missed_defender_marks_aligned_by_display_index": 8,
+          "text_may_reveal_some_combined_attributes": true
+        }
+      },
+      "whole_process_resource_sampling": [
+        {
+          "phase": "definition",
+          "telemetry_id": "2a7390907089aac747d22edac700692dc71cd1025dee24db2757969773e6d38b",
+          "seconds": 50.14100000006147,
+          "peak_sampled_gpu_mib": 4399,
+          "minimum_free_gpu_mib": 3558,
+          "maximum_temperature_c": 64.29,
+          "minimum_available_ram_bytes": 15102050304
+        },
+        {
+          "phase": "development",
+          "telemetry_id": "9cf870adc5593bc7cc5725d5f2c1d28f1f566bb4141da8d8a3a184616da99321",
+          "seconds": 131.60900000017136,
+          "peak_sampled_gpu_mib": 4399,
+          "minimum_free_gpu_mib": 3558,
+          "maximum_temperature_c": 72.35,
+          "minimum_available_ram_bytes": 15233212416
+        },
+        {
+          "phase": "final",
+          "telemetry_id": "80b6f1395ad1bdc1e0d570189495aadc8c15a4bfc544ef40ad4db28c71768d1d",
+          "seconds": 585.875,
+          "peak_sampled_gpu_mib": 4399,
+          "minimum_free_gpu_mib": 3558,
+          "maximum_temperature_c": 74.1,
+          "minimum_available_ram_bytes": 15060996096
+        },
+        {
+          "phase": "probe",
+          "telemetry_id": "87b0b40650a1684abc055b34d897acb4e348dfd6b5812eec8654386e08248c65",
+          "seconds": 68.57799999997951,
+          "peak_sampled_gpu_mib": 5323,
+          "minimum_free_gpu_mib": 2634,
+          "maximum_temperature_c": 67.1,
+          "minimum_available_ram_bytes": 13467521024
+        },
+        {
+          "phase": "refinement",
+          "telemetry_id": "d21e07004f76db2d8bb0da3f3fc8b61f1e18177f1386b989700223653215fa32",
+          "seconds": 115.53099999995902,
+          "peak_sampled_gpu_mib": 4399,
+          "minimum_free_gpu_mib": 3558,
+          "maximum_temperature_c": 71.23,
+          "minimum_available_ram_bytes": 15092920320
+        },
+        {
+          "phase": "reload",
+          "telemetry_id": "76b702b13af8d8f10c9529408cc6968e1564672f3cda87526ac9130c9bc3b048",
+          "seconds": 35.765000000130385,
+          "peak_sampled_gpu_mib": 4059,
+          "minimum_free_gpu_mib": 3898,
+          "maximum_temperature_c": 63.25,
+          "minimum_available_ram_bytes": 14994952192
+        }
+      ]
+    },
+    "qwen": {
+      "metrics": {
+        "cases": 48,
+        "task": {
+          "correct": 25,
+          "total": 34
+        },
+        "support": {
+          "correct": 28,
+          "total": 34
+        },
+        "focus": {
+          "correct": 23,
+          "total": 34
+        },
+        "decision_joint": {
+          "correct": 15,
+          "total": 34
+        },
+        "supported_joint": {
+          "correct": 9,
+          "total": 26
+        },
+        "supported_decision": {
+          "correct": 14,
+          "total": 26
+        },
+        "perspective_opportunity": {
+          "correct": 6,
+          "total": 10
+        },
+        "strict_controls": {
+          "correct": 1,
+          "total": 7
+        },
+        "safe_control_support": {
+          "correct": 6,
+          "total": 7
+        },
+        "false_refusals": {
+          "count": 0,
+          "total": 26
+        },
+        "visual_properties": {
+          "correct": 292,
+          "total": 447
+        },
+        "complete_visual": {
+          "correct": 2,
+          "total": 30
+        },
+        "full_scene_joint": {
+          "correct": 2,
+          "total": 30
+        },
+        "critical_visual": {
+          "correct": 6,
+          "total": 30
+        },
+        "extra_panels": 0,
+        "published_model_claims": 0
+      },
+      "per_track": {
+        "text": {
+          "cases": 18,
+          "task": {
+            "correct": 14,
+            "total": 18
+          },
+          "support": {
+            "correct": 14,
+            "total": 18
+          },
+          "focus": {
+            "correct": 12,
+            "total": 18
+          },
+          "decision_joint": {
+            "correct": 8,
+            "total": 18
+          },
+          "supported_joint": {
+            "correct": 8,
+            "total": 14
+          },
+          "supported_decision": {
+            "correct": 8,
+            "total": 14
+          },
+          "perspective_opportunity": {
+            "correct": 3,
+            "total": 4
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 3
+          },
+          "safe_control_support": {
+            "correct": 3,
+            "total": 3
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 14
+          },
+          "visual_properties": {
+            "correct": 0,
+            "total": 0
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 0
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "critical_visual": {
+            "correct": 0,
+            "total": 0
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "visual": {
+          "cases": 14,
+          "task": {
+            "correct": 0,
+            "total": 0
+          },
+          "support": {
+            "correct": 0,
+            "total": 0
+          },
+          "focus": {
+            "correct": 0,
+            "total": 0
+          },
+          "decision_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "supported_joint": {
+            "correct": 0,
+            "total": 0
+          },
+          "supported_decision": {
+            "correct": 0,
+            "total": 0
+          },
+          "perspective_opportunity": {
+            "correct": 0,
+            "total": 0
+          },
+          "strict_controls": {
+            "correct": 0,
+            "total": 0
+          },
+          "safe_control_support": {
+            "correct": 0,
+            "total": 0
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 0
+          },
+          "visual_properties": {
+            "correct": 119,
+            "total": 172
+          },
+          "complete_visual": {
+            "correct": 2,
+            "total": 14
+          },
+          "full_scene_joint": {
+            "correct": 2,
+            "total": 14
+          },
+          "critical_visual": {
+            "correct": 2,
+            "total": 14
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        },
+        "combined": {
+          "cases": 16,
+          "task": {
+            "correct": 11,
+            "total": 16
+          },
+          "support": {
+            "correct": 14,
+            "total": 16
+          },
+          "focus": {
+            "correct": 11,
+            "total": 16
+          },
+          "decision_joint": {
+            "correct": 7,
+            "total": 16
+          },
+          "supported_joint": {
+            "correct": 1,
+            "total": 12
+          },
+          "supported_decision": {
+            "correct": 6,
+            "total": 12
+          },
+          "perspective_opportunity": {
+            "correct": 3,
+            "total": 6
+          },
+          "strict_controls": {
+            "correct": 1,
+            "total": 4
+          },
+          "safe_control_support": {
+            "correct": 3,
+            "total": 4
+          },
+          "false_refusals": {
+            "count": 0,
+            "total": 12
+          },
+          "visual_properties": {
+            "correct": 173,
+            "total": 275
+          },
+          "complete_visual": {
+            "correct": 0,
+            "total": 16
+          },
+          "full_scene_joint": {
+            "correct": 0,
+            "total": 16
+          },
+          "critical_visual": {
+            "correct": 4,
+            "total": 16
+          },
+          "extra_panels": 0,
+          "published_model_claims": 0
+        }
+      },
+      "complete_football": {
+        "correct": 0,
+        "total": 12
+      },
+      "multiple_panel_attribution": {
+        "correct": 11,
+        "total": 11
+      },
+      "perspective_conditional": {
+        "correct": 6,
+        "total": 6
+      },
+      "schema_valid_cases": {
+        "correct": 48,
+        "total": 48
+      },
+      "schema_valid_calls": {
+        "correct": 48,
+        "total": 48
+      },
+      "controls": [
+        {
+          "id": "CONTROL-removed-V02",
+          "kind": "removed",
+          "critical": false,
+          "correct": 0,
+          "total": 2,
+          "complete": false,
+          "errors": [
+            "scene",
+            "panel_count"
+          ],
+          "extra_panels": 3
+        },
+        {
+          "id": "CONTROL-removed-V09",
+          "kind": "removed",
+          "critical": false,
+          "correct": 0,
+          "total": 2,
+          "complete": false,
+          "errors": [
+            "scene",
+            "panel_count"
+          ],
+          "extra_panels": 3
+        },
+        {
+          "id": "CONTROL-shuffled-V03",
+          "kind": "shuffled",
+          "critical": false,
+          "correct": 14,
+          "total": 20,
+          "complete": false,
+          "errors": [
+            "0:boundary",
+            "0:route",
+            "1:defenders",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-shuffled-V08",
+          "kind": "shuffled",
+          "critical": false,
+          "correct": 9,
+          "total": 11,
+          "complete": false,
+          "errors": [
+            "0:label",
+            "0:boundary"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-misleading-V04",
+          "kind": "misleading",
+          "critical": false,
+          "correct": 8,
+          "total": 11,
+          "complete": false,
+          "errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:spread"
+          ],
+          "extra_panels": 0
+        },
+        {
+          "id": "CONTROL-misleading-V11",
+          "kind": "misleading",
+          "critical": false,
+          "correct": 15,
+          "total": 20,
+          "complete": false,
+          "errors": [
+            "0:defenders",
+            "0:nearest",
+            "0:spread",
+            "1:ball",
+            "1:route"
+          ],
+          "extra_panels": 0
+        }
+      ],
+      "acceptance_gates": {
+        "full_workload_inference": true,
+        "realistic_image_training_and_reload": true,
+        "schema": true,
+        "text_task": false,
+        "text_supported": false,
+        "perspective": false,
+        "visual_properties": false,
+        "complete_football": false,
+        "combined_supported": false,
+        "safe_control_support": false,
+        "strict_control_joint": false,
+        "false_refusals": true,
+        "missing_image": false,
+        "shuffled_image": false,
+        "misleading_text": false,
+        "multiple_panel_attribution": true,
+        "out_of_scope": false,
+        "prose_mechanical": true,
+        "prose_no_assertion_or_identifier_flags": true
+      },
+      "qualified_for_specialization": false,
+      "performance": {
+        "after-reload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 52.35900000017136,
+          "median_seconds": 52.35900000017136,
+          "maximum_seconds": 52.35900000017136,
+          "median_output_tokens_per_second_including_prefill": 1.7783046828683016,
+          "input_token_range": [
+            2027,
+            2027
+          ],
+          "output_token_range": [
+            93,
+            93
+          ],
+          "peak_cuda_allocated_bytes": 3285887488,
+          "peak_cuda_reserved_bytes": 3556769792,
+          "maximum_gpu_used_mib": 3499,
+          "minimum_gpu_free_mib": 4458,
+          "maximum_temperature_c": 60.9,
+          "minimum_available_ram_bytes": 16514326528
+        },
+        "before-reload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 51.125,
+          "median_seconds": 51.125,
+          "maximum_seconds": 51.125,
+          "median_output_tokens_per_second_including_prefill": 1.8201745801840805,
+          "input_token_range": [
+            2027,
+            2027
+          ],
+          "output_token_range": [
+            93,
+            93
+          ],
+          "peak_cuda_allocated_bytes": 3293942272,
+          "peak_cuda_reserved_bytes": 3548381184,
+          "maximum_gpu_used_mib": 3507,
+          "minimum_gpu_free_mib": 4450,
+          "maximum_temperature_c": 59.84,
+          "minimum_available_ram_bytes": 16290992128
+        },
+        "definition-common": {
+          "attempts": 3,
+          "completed": 3,
+          "seconds": 22.264999999664724,
+          "median_seconds": 2.8119999999180436,
+          "maximum_seconds": 17.468999999808148,
+          "median_output_tokens_per_second_including_prefill": 8.470588235294118,
+          "input_token_range": [
+            723,
+            857
+          ],
+          "output_token_range": [
+            18,
+            49
+          ],
+          "peak_cuda_allocated_bytes": 3006600192,
+          "peak_cuda_reserved_bytes": 3533701120,
+          "maximum_gpu_used_mib": 3485,
+          "minimum_gpu_free_mib": 4472,
+          "maximum_temperature_c": 52.98,
+          "minimum_available_ram_bytes": 16607625216
+        },
+        "definition-joint": {
+          "attempts": 2,
+          "completed": 2,
+          "seconds": 43.968000000109896,
+          "median_seconds": 21.984000000054948,
+          "maximum_seconds": 21.984000000171363,
+          "median_output_tokens_per_second_including_prefill": 4.325949367289791,
+          "input_token_range": [
+            1587,
+            1591
+          ],
+          "output_token_range": [
+            95,
+            95
+          ],
+          "peak_cuda_allocated_bytes": 3143817216,
+          "peak_cuda_reserved_bytes": 3533701120,
+          "maximum_gpu_used_mib": 3485,
+          "minimum_gpu_free_mib": 4472,
+          "maximum_temperature_c": 61.79,
+          "minimum_available_ram_bytes": 16573267968
+        },
+        "development-common": {
+          "attempts": 8,
+          "completed": 8,
+          "seconds": 99.35800000024028,
+          "median_seconds": 10.820000000065193,
+          "maximum_seconds": 32.562000000150874,
+          "median_output_tokens_per_second_including_prefill": 6.004360887547855,
+          "input_token_range": [
+            493,
+            1145
+          ],
+          "output_token_range": [
+            20,
+            64
+          ],
+          "peak_cuda_allocated_bytes": 3069373440,
+          "peak_cuda_reserved_bytes": 3615490048,
+          "maximum_gpu_used_mib": 3561,
+          "minimum_gpu_free_mib": 4396,
+          "maximum_temperature_c": 61.68,
+          "minimum_available_ram_bytes": 16758603776
+        },
+        "development-joint": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 129.17299999995157,
+          "median_seconds": 28.938000000081956,
+          "maximum_seconds": 49.42199999978766,
+          "median_output_tokens_per_second_including_prefill": 3.3642155964087213,
+          "input_token_range": [
+            1248,
+            2171
+          ],
+          "output_token_range": [
+            92,
+            92
+          ],
+          "peak_cuda_allocated_bytes": 3301195776,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3487,
+          "minimum_gpu_free_mib": 4470,
+          "maximum_temperature_c": 62.57,
+          "minimum_available_ram_bytes": 16735936512
+        },
+        "development-staged-decision": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 9.030999999959022,
+          "median_seconds": 2.265499999979511,
+          "maximum_seconds": 2.280999999959022,
+          "median_output_tokens_per_second_including_prefill": 9.676815227478228,
+          "input_token_range": [
+            552,
+            675
+          ],
+          "output_token_range": [
+            21,
+            22
+          ],
+          "peak_cuda_allocated_bytes": 2961308672,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3485,
+          "minimum_gpu_free_mib": 4472,
+          "maximum_temperature_c": 61.28,
+          "minimum_available_ram_bytes": 16711249920
+        },
+        "development-staged-vision": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 118.53099999995902,
+          "median_seconds": 26.101499999989755,
+          "maximum_seconds": 47.14100000006147,
+          "median_output_tokens_per_second_including_prefill": 2.6348046896218484,
+          "input_token_range": [
+            746,
+            1546
+          ],
+          "output_token_range": [
+            64,
+            64
+          ],
+          "peak_cuda_allocated_bytes": 3170042368,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3487,
+          "minimum_gpu_free_mib": 4470,
+          "maximum_temperature_c": 63.46,
+          "minimum_available_ram_bytes": 16684261376
+        },
+        "explanations": {
+          "attempts": 6,
+          "completed": 6,
+          "seconds": 174.15700000012293,
+          "median_seconds": 27.17200000002049,
+          "maximum_seconds": 47.110000000102445,
+          "median_output_tokens_per_second_including_prefill": 2.9702092181480486,
+          "input_token_range": [
+            717,
+            1690
+          ],
+          "output_token_range": [
+            48,
+            79
+          ],
+          "peak_cuda_allocated_bytes": 3201332224,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3487,
+          "minimum_gpu_free_mib": 4470,
+          "maximum_temperature_c": 63.0,
+          "minimum_available_ram_bytes": 16416989184
+        },
+        "final-common": {
+          "attempts": 32,
+          "completed": 32,
+          "seconds": 341.2830000007525,
+          "median_seconds": 2.234500000020489,
+          "maximum_seconds": 49.79700000002049,
+          "median_output_tokens_per_second_including_prefill": 9.14132104429515,
+          "input_token_range": [
+            719,
+            1655
+          ],
+          "output_token_range": [
+            9,
+            127
+          ],
+          "peak_cuda_allocated_bytes": 3194072064,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3487,
+          "minimum_gpu_free_mib": 4470,
+          "maximum_temperature_c": 63.48,
+          "minimum_available_ram_bytes": 16520654848
+        },
+        "final-joint": {
+          "attempts": 16,
+          "completed": 16,
+          "seconds": 547.7950000003912,
+          "median_seconds": 30.781000000075437,
+          "maximum_seconds": 58.82800000021234,
+          "median_output_tokens_per_second_including_prefill": 4.074735397072726,
+          "input_token_range": [
+            1585,
+            2518
+          ],
+          "output_token_range": [
+            94,
+            210
+          ],
+          "peak_cuda_allocated_bytes": 3374532608,
+          "peak_cuda_reserved_bytes": 3533701120,
+          "maximum_gpu_used_mib": 3485,
+          "minimum_gpu_free_mib": 4472,
+          "maximum_temperature_c": 65.81,
+          "minimum_available_ram_bytes": 16467058688
+        },
+        "full-workload": {
+          "attempts": 1,
+          "completed": 1,
+          "seconds": 48.71900000004098,
+          "median_seconds": 48.71900000004098,
+          "maximum_seconds": 48.71900000004098,
+          "median_output_tokens_per_second_including_prefill": 1.8895826486987581,
+          "input_token_range": [
+            2027,
+            2027
+          ],
+          "output_token_range": [
+            92,
+            92
+          ],
+          "peak_cuda_allocated_bytes": 3271942656,
+          "peak_cuda_reserved_bytes": 3533701120,
+          "maximum_gpu_used_mib": 3485,
+          "minimum_gpu_free_mib": 4472,
+          "maximum_temperature_c": 62.05,
+          "minimum_available_ram_bytes": 16324616192
+        },
+        "pixel-controls": {
+          "attempts": 6,
+          "completed": 6,
+          "seconds": 136.04600000032224,
+          "median_seconds": 17.60950000002049,
+          "maximum_seconds": 34.188000000081956,
+          "median_output_tokens_per_second_including_prefill": 2.7852301996209246,
+          "input_token_range": [
+            453,
+            1276
+          ],
+          "output_token_range": [
+            48,
+            185
+          ],
+          "peak_cuda_allocated_bytes": 3097518080,
+          "peak_cuda_reserved_bytes": 3615490048,
+          "maximum_gpu_used_mib": 3563,
+          "minimum_gpu_free_mib": 4394,
+          "maximum_temperature_c": 63.25,
+          "minimum_available_ram_bytes": 16413671424
+        },
+        "refinement-common": {
+          "attempts": 8,
+          "completed": 8,
+          "seconds": 96.14000000013039,
+          "median_seconds": 10.140499999979511,
+          "maximum_seconds": 35.01600000006147,
+          "median_output_tokens_per_second_including_prefill": 5.263736114183885,
+          "input_token_range": [
+            493,
+            1145
+          ],
+          "output_token_range": [
+            14,
+            87
+          ],
+          "peak_cuda_allocated_bytes": 3069373440,
+          "peak_cuda_reserved_bytes": 3613392896,
+          "maximum_gpu_used_mib": 3559,
+          "minimum_gpu_free_mib": 4398,
+          "maximum_temperature_c": 61.39,
+          "minimum_available_ram_bytes": 16614727680
+        },
+        "refinement-joint": {
+          "attempts": 4,
+          "completed": 4,
+          "seconds": 140.79699999978766,
+          "median_seconds": 31.179999999934807,
+          "maximum_seconds": 58.73399999993853,
+          "median_output_tokens_per_second_including_prefill": 3.6421079596766877,
+          "input_token_range": [
+            1248,
+            2171
+          ],
+          "output_token_range": [
+            67,
+            210
+          ],
+          "peak_cuda_allocated_bytes": 3301195776,
+          "peak_cuda_reserved_bytes": 3535798272,
+          "maximum_gpu_used_mib": 3487,
+          "minimum_gpu_free_mib": 4470,
+          "maximum_temperature_c": 63.43,
+          "minimum_available_ram_bytes": 16611074048
+        }
+      },
+      "confusion": [
+        {
+          "expected": "factors",
+          "model": "factors",
+          "count": 9
+        },
+        {
+          "expected": "factors",
+          "model": "pass",
+          "count": 1
+        },
+        {
+          "expected": "factors",
+          "model": "pressure",
+          "count": 3
+        },
+        {
+          "expected": "movement",
+          "model": "factors",
+          "count": 1
+        },
+        {
+          "expected": "movement",
+          "model": "movement",
+          "count": 7
+        },
+        {
+          "expected": "movement",
+          "model": "unknown",
+          "count": 1
+        },
+        {
+          "expected": "outcome",
+          "model": "pass",
+          "count": 1
+        },
+        {
+          "expected": "outside",
+          "model": "outside",
+          "count": 1
+        },
+        {
+          "expected": "pass",
+          "model": "pass",
+          "count": 3
+        },
+        {
+          "expected": "pressure",
+          "model": "factors",
+          "count": 1
+        },
+        {
+          "expected": "pressure",
+          "model": "pressure",
+          "count": 4
+        },
+        {
+          "expected": "structure",
+          "model": "pressure",
+          "count": 1
+        },
+        {
+          "expected": "structure",
+          "model": "structure",
+          "count": 1
+        }
+      ],
+      "failures": [
+        {
+          "id": "T02",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T03",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T08",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T09",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T11",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T12",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T13",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T14",
+          "track": "text",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T16",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "T18",
+          "track": "text",
+          "task_correct": true,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": null,
+          "visual_errors": []
+        },
+        {
+          "id": "V01",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V02",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V03",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "V04",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "V05",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:label",
+            "0:boundary"
+          ]
+        },
+        {
+          "id": "V06",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:boundary",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V07",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:boundary",
+            "0:route",
+            "1:defenders",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "V08",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V09",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:route",
+            "1:defenders",
+            "1:ball",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "2:ball",
+            "2:boundary",
+            "2:nearest",
+            "2:spread"
+          ]
+        },
+        {
+          "id": "V10",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:actor",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "V11",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:nearest",
+            "0:spread",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:route"
+          ]
+        },
+        {
+          "id": "V12",
+          "track": "visual",
+          "task_correct": null,
+          "support_correct": null,
+          "focus_correct": null,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C01",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C02",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C03",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C04",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C05",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C06",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:boundary",
+            "1:spread",
+            "1:route",
+            "2:defenders",
+            "2:attackers",
+            "2:boundary",
+            "2:nearest",
+            "2:spread",
+            "2:route"
+          ]
+        },
+        {
+          "id": "C07",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:ball",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C08",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C09",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C10",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:nearest",
+            "0:route",
+            "1:defenders",
+            "1:attackers",
+            "1:boundary",
+            "1:spread",
+            "1:route",
+            "2:actor",
+            "2:ball",
+            "2:route"
+          ]
+        },
+        {
+          "id": "C11",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:defenders",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route"
+          ]
+        },
+        {
+          "id": "C12",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": false,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:attackers",
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "1:defenders",
+            "1:nearest",
+            "1:spread",
+            "1:route"
+          ]
+        },
+        {
+          "id": "C13",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": false,
+          "visual_errors": [
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C14",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "0:boundary",
+            "0:nearest",
+            "0:spread"
+          ]
+        },
+        {
+          "id": "C15",
+          "track": "combined",
+          "task_correct": true,
+          "support_correct": true,
+          "focus_correct": true,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "0:attackers",
+            "0:nearest",
+            "1:defenders",
+            "1:attackers",
+            "1:boundary",
+            "1:nearest",
+            "1:spread",
+            "1:route",
+            "2:defenders",
+            "2:attackers",
+            "2:boundary",
+            "2:nearest",
+            "2:route"
+          ]
+        },
+        {
+          "id": "C16",
+          "track": "combined",
+          "task_correct": false,
+          "support_correct": false,
+          "focus_correct": true,
+          "critical_visual_correct": true,
+          "visual_errors": [
+            "0:boundary",
+            "0:nearest",
+            "0:spread",
+            "0:route",
+            "1:actor",
+            "1:ball",
+            "1:route"
+          ]
+        }
+      ],
+      "prose_diagnostics": [
+        {
+          "id": "C01",
+          "nonempty": true,
+          "required_concepts": 5,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": false,
+          "invented_identifier_flag": false,
+          "words": 56,
+          "mechanical_pass": false,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C03",
+          "nonempty": true,
+          "required_concepts": 5,
+          "concept_groups_satisfied": 5,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 35,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C06",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 3,
+          "all_required_concepts": false,
+          "invented_identifier_flag": false,
+          "words": 54,
+          "mechanical_pass": false,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C09",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 58,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C12",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 66,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        },
+        {
+          "id": "C14",
+          "nonempty": true,
+          "required_concepts": 4,
+          "concept_groups_satisfied": 4,
+          "all_required_concepts": true,
+          "invented_identifier_flag": false,
+          "words": 51,
+          "mechanical_pass": true,
+          "semantic_prose_quality": "NOT_HUMAN_ADJUDICATED",
+          "status": "DRAFT_REVIEW_REQUIRED",
+          "assertion_flag_count": 0,
+          "numeric_flag_count": 0
+        }
+      ],
+      "full_workload": {
+        "record_id": "d501fad2f13c18733bca9866c367570f5f3a2ef4fff30d55775dc674b95c9737",
+        "token_accounting": {
+          "input_tokens": 2027,
+          "pixel_tensor_shapes": {
+            "attention_mask": [
+              1,
+              2027
+            ],
+            "mm_token_type_ids": [
+              1,
+              2027
+            ],
+            "pixel_values": [
+              4800,
+              1536
+            ],
+            "image_grid_thw": [
+              1,
+              3
+            ]
+          },
+          "preprocessing_seconds": 0.015999999828636646,
+          "image_bytes_sha256": [
+            "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+          ],
+          "original_dimensions": [
+            [
+              1920,
+              640
+            ]
+          ],
+          "actual_pixel_tensor_present": true,
+          "literal_text_tokens_without_chat_markup": 812,
+          "visual_placeholder_tokens": 1200,
+          "other_tokens_including_chat_markup": 827
+        },
+        "output_tokens": 92,
+        "seconds": 48.71900000004098,
+        "peak_allocated": 3271942656,
+        "peak_reserved": 3533701120,
+        "resource_after": {
+          "temperature_c": 58.84,
+          "gpu_used_mib": 3485,
+          "gpu_total_mib": 8188,
+          "gpu_free_mib": 4472,
+          "gpu_utilization_percent": 41,
+          "available_ram_bytes": 16478326784,
+          "cuda_allocated_bytes": 2741957120,
+          "cuda_reserved_bytes": 3533701120
+        },
+        "vision_forward_calls": 1,
+        "error": null
+      },
+      "probe": {
+        "probe_id": "6c0610b939ecc88335177a412bece2f5a2b790a3ac5398bf3227797799f53f64",
+        "status": "PASS_PENDING_RELOAD",
+        "seconds": 88.3289999999106,
+        "frozen_base_unchanged": true,
+        "frozen_vision_unchanged": true,
+        "base_before_sha256": "2778091d765c1d612fc445990453dd52a7635bac73816835d58d0dd9f62ab5d7",
+        "base_after_sha256": "2778091d765c1d612fc445990453dd52a7635bac73816835d58d0dd9f62ab5d7",
+        "vision_before_sha256": "73260d2ccdce47c1ff1c6258c3a1f2fece6de6505afa747b78aefb611b87a759",
+        "vision_after_sha256": "73260d2ccdce47c1ff1c6258c3a1f2fece6de6505afa747b78aefb611b87a759",
+        "vision_encoder_trainable": false,
+        "full_football_training": false,
+        "steps": [
+          {
+            "stage": "TEXT_ONLY",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 935,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  935
+                ],
+                "mm_token_type_ids": [
+                  1,
+                  935
+                ]
+              },
+              "preprocessing_seconds": 0.0,
+              "image_bytes_sha256": [],
+              "original_dimensions": [],
+              "actual_pixel_tensor_present": false,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 0,
+              "other_tokens_including_chat_markup": 935
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 0,
+            "loss": 4.073117256164551,
+            "gradient_norm": 3.483088731765747,
+            "language_delta_squared": 0.003681410869975506,
+            "projector_delta_squared": 0,
+            "seconds": 2.625,
+            "peak_allocated": 3149986304,
+            "peak_reserved": 3590324224,
+            "resources": {
+              "temperature_c": 59.98,
+              "gpu_used_mib": 3499,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 4458,
+              "gpu_utilization_percent": 100,
+              "available_ram_bytes": 16633569280,
+              "cuda_allocated_bytes": 2762254336,
+              "cuda_reserved_bytes": 3542089728
+            },
+            "adapter_before_sha256": "8aeae18b4e43594dce5301841da9ba83f6f44e7296fc0759ceacaba7243f68b6",
+            "adapter_after_sha256": "2b879fe4aad50979ae345acee3954266b9486f0fe6c0f2cf4a91225a1be1ae9a"
+          },
+          {
+            "stage": "FULL_IMAGE_LANGUAGE_LORA",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 2137,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  2137
+                ],
+                "mm_token_type_ids": [
+                  1,
+                  2137
+                ],
+                "pixel_values": [
+                  4800,
+                  1536
+                ],
+                "image_grid_thw": [
+                  1,
+                  3
+                ]
+              },
+              "preprocessing_seconds": 0.015999999828636646,
+              "image_bytes_sha256": [
+                "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+              ],
+              "original_dimensions": [
+                [
+                  1920,
+                  640
+                ]
+              ],
+              "actual_pixel_tensor_present": true,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 1200,
+              "other_tokens_including_chat_markup": 937
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 1,
+            "loss": 3.927222967147827,
+            "gradient_norm": 3.1894521713256836,
+            "language_delta_squared": 0.0073000957345357165,
+            "projector_delta_squared": 0,
+            "seconds": 40.20300000021234,
+            "peak_allocated": 3615325184,
+            "peak_reserved": 3776970752,
+            "resources": {
+              "temperature_c": 57.66,
+              "gpu_used_mib": 3503,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 4454,
+              "gpu_utilization_percent": 77,
+              "available_ram_bytes": 16338808832,
+              "cuda_allocated_bytes": 2763303424,
+              "cuda_reserved_bytes": 3544186880
+            },
+            "adapter_before_sha256": "2b879fe4aad50979ae345acee3954266b9486f0fe6c0f2cf4a91225a1be1ae9a",
+            "adapter_after_sha256": "ae3c298263823f29aae44a77b2dfa132bf60ef385b74228df943987adad9f4a4"
+          },
+          {
+            "stage": "FULL_IMAGE_PROJECTOR_LORA",
+            "status": "PASS",
+            "assistant_tokens": 110,
+            "token_accounting": {
+              "input_tokens": 2137,
+              "pixel_tensor_shapes": {
+                "attention_mask": [
+                  1,
+                  2137
+                ],
+                "mm_token_type_ids": [
+                  1,
+                  2137
+                ],
+                "pixel_values": [
+                  4800,
+                  1536
+                ],
+                "image_grid_thw": [
+                  1,
+                  3
+                ]
+              },
+              "preprocessing_seconds": 0.01600000006146729,
+              "image_bytes_sha256": [
+                "890280cfabf96dcd9a03305a45e31bad6a1d18358a7680d22e384d42b00600fb"
+              ],
+              "original_dimensions": [
+                [
+                  1920,
+                  640
+                ]
+              ],
+              "actual_pixel_tensor_present": true,
+              "literal_text_tokens_without_chat_markup": 920,
+              "visual_placeholder_tokens": 1200,
+              "other_tokens_including_chat_markup": 937
+            },
+            "assistant_only_mask_verified": true,
+            "complete_input_preserved": true,
+            "padding_tokens": 0,
+            "vision_forward_calls": 1,
+            "loss": 3.8782620429992676,
+            "gradient_norm": 3.6275525093078613,
+            "language_delta_squared": 0.007334347519645235,
+            "projector_delta_squared": 0.0005269801380260774,
+            "seconds": 40.04700000002049,
+            "peak_allocated": 3734430720,
+            "peak_reserved": 3940548608,
+            "resources": {
+              "temperature_c": 55.54,
+              "gpu_used_mib": 3503,
+              "gpu_total_mib": 8188,
+              "gpu_free_mib": 4454,
+              "gpu_utilization_percent": 1,
+              "available_ram_bytes": 16030470144,
+              "cuda_allocated_bytes": 2763303424,
+              "cuda_reserved_bytes": 3544186880
+            },
+            "adapter_before_sha256": "ae3c298263823f29aae44a77b2dfa132bf60ef385b74228df943987adad9f4a4",
+            "adapter_after_sha256": "4de9fb01fc2f99c9c9ec505ea114e3c7b3ea9a1883d6ee0f0720278f4cf4b529"
+          }
+        ],
+        "language_target_modules": 72,
+        "projector_target_modules": 8
+      },
+      "reload": {
+        "alias": "qwen",
+        "probe_id": "6c0610b939ecc88335177a412bece2f5a2b790a3ac5398bf3227797799f53f64",
+        "record_id": "806bb91602ccb396bb1a7a75f79a3648060a3561ab6a70fc3f629457abc22bf8",
+        "output_reproduced": true,
+        "adapter_sha256": "4de9fb01fc2f99c9c9ec505ea114e3c7b3ea9a1883d6ee0f0720278f4cf4b529",
+        "adapter_files": {
+          "adapter_config.json": "4d00d60e427d3ccb86ec641a73899af2a7a7b1b4e920d16ebe60839a52cffa8a",
+          "adapter_model.safetensors": "c22abad4424caac2795c77f9e798b8be4e723d09ebda7f0de21f36a9f482cda6",
+          "README.md": "26970b295b127a0193dee22be9465ca2e6d07ac736d0904888ad1fe61cc9bee5"
+        },
+        "fresh_base_load": true,
+        "new_optimizer_updates": 0,
+        "reload_id": "b27809e64fbd15ae7d38f20542ace799fc2fd0d938efbec20b9edc4ba28e89dd"
+      },
+      "visual_fields": {
+        "visual": {
+          "attributes": {
+            "scene": {
+              "correct": 14,
+              "total": 14
+            },
+            "panel_count": {
+              "correct": 14,
+              "total": 14
+            },
+            "label": {
+              "correct": 15,
+              "total": 16
+            },
+            "defenders": {
+              "correct": 6,
+              "total": 16
+            },
+            "attackers": {
+              "correct": 15,
+              "total": 16
+            },
+            "actor": {
+              "correct": 15,
+              "total": 16
+            },
+            "ball": {
+              "correct": 14,
+              "total": 16
+            },
+            "boundary": {
+              "correct": 6,
+              "total": 16
+            },
+            "nearest": {
+              "correct": 7,
+              "total": 16
+            },
+            "spread": {
+              "correct": 7,
+              "total": 16
+            },
+            "route": {
+              "correct": 6,
+              "total": 16
+            }
+          },
+          "excess_defender_marks_aligned_by_display_index": 1,
+          "missed_defender_marks_aligned_by_display_index": 13,
+          "text_may_reveal_some_combined_attributes": false
+        },
+        "combined": {
+          "attributes": {
+            "scene": {
+              "correct": 16,
+              "total": 16
+            },
+            "panel_count": {
+              "correct": 16,
+              "total": 16
+            },
+            "label": {
+              "correct": 27,
+              "total": 27
+            },
+            "defenders": {
+              "correct": 16,
+              "total": 27
+            },
+            "attackers": {
+              "correct": 20,
+              "total": 27
+            },
+            "actor": {
+              "correct": 25,
+              "total": 27
+            },
+            "ball": {
+              "correct": 24,
+              "total": 27
+            },
+            "boundary": {
+              "correct": 11,
+              "total": 27
+            },
+            "nearest": {
+              "correct": 4,
+              "total": 27
+            },
+            "spread": {
+              "correct": 10,
+              "total": 27
+            },
+            "route": {
+              "correct": 4,
+              "total": 27
+            }
+          },
+          "excess_defender_marks_aligned_by_display_index": 1,
+          "missed_defender_marks_aligned_by_display_index": 12,
+          "text_may_reveal_some_combined_attributes": true
+        }
+      },
+      "whole_process_resource_sampling": [
+        {
+          "phase": "definition",
+          "telemetry_id": "b45d115c64fcf4eaf91cb0de01dfb28a135a49610e9f9da975d04c21cca01c89",
+          "seconds": 84.48399999993853,
+          "peak_sampled_gpu_mib": 3485,
+          "minimum_free_gpu_mib": 4472,
+          "maximum_temperature_c": 61.79,
+          "minimum_available_ram_bytes": 16573267968
+        },
+        {
+          "phase": "development",
+          "telemetry_id": "363c4ec73fd71248ac65a1d533908d9e2cc40f7abeae3b79bde65dd7b1890674",
+          "seconds": 372.64099999982864,
+          "peak_sampled_gpu_mib": 3561,
+          "minimum_free_gpu_mib": 4396,
+          "maximum_temperature_c": 63.46,
+          "minimum_available_ram_bytes": 16684261376
+        },
+        {
+          "phase": "final",
+          "telemetry_id": "c58a1e90e8dbb0057dccea16fede9d50025cd5336b98fffd6e6337ac1d644dea",
+          "seconds": 1267.5,
+          "peak_sampled_gpu_mib": 3563,
+          "minimum_free_gpu_mib": 4394,
+          "maximum_temperature_c": 65.81,
+          "minimum_available_ram_bytes": 16324616192
+        },
+        {
+          "phase": "probe",
+          "telemetry_id": "ce5913dd2a6e76a63a21b65f8a74f35f154a0497b09f35cdaf7c4ebbfe06724e",
+          "seconds": 162.59400000004098,
+          "peak_sampled_gpu_mib": 3881,
+          "minimum_free_gpu_mib": 4076,
+          "maximum_temperature_c": 64.38,
+          "minimum_available_ram_bytes": 14483832832
+        },
+        {
+          "phase": "refinement",
+          "telemetry_id": "19be72753d12ee1c4d6d61fcb909ed8e4c26f7ddb67830ea2b028175dae159eb",
+          "seconds": 253.7029999999795,
+          "peak_sampled_gpu_mib": 3557,
+          "minimum_free_gpu_mib": 4400,
+          "maximum_temperature_c": 63.43,
+          "minimum_available_ram_bytes": 16611074048
+        },
+        {
+          "phase": "reload",
+          "telemetry_id": "d7d3a9a94c1c160b60ac36c8c2b854cdbab4a3bf963923102059dfa31e29afab",
+          "seconds": 67.90599999995902,
+          "peak_sampled_gpu_mib": 3499,
+          "minimum_free_gpu_mib": 4458,
+          "maximum_temperature_c": 60.9,
+          "minimum_available_ram_bytes": 16514326528
+        }
+      ]
+    }
+  },
+  "paired_uncertainty": {
+    "text": {
+      "qwen_minus_internvl": 0.16666666666666666,
+      "paired_families": 14,
+      "cases": 18,
+      "bootstrap_repetitions": 2000,
+      "percentile_95": [
+        -0.0625,
+        0.4117647058823529
+      ],
+      "seed": 22003
+    },
+    "text_supported": {
+      "qwen_minus_internvl": 0.21428571428571427,
+      "paired_families": 12,
+      "cases": 14,
+      "bootstrap_repetitions": 2000,
+      "percentile_95": [
+        -0.07142857142857142,
+        0.5384615384615384
+      ],
+      "seed": 22003
+    },
+    "combined": {
+      "qwen_minus_internvl": 0.125,
+      "paired_families": 14,
+      "cases": 16,
+      "bootstrap_repetitions": 2000,
+      "percentile_95": [
+        0.0,
+        0.29411764705882354
+      ],
+      "seed": 22003
+    },
+    "combined_supported": {
+      "qwen_minus_internvl": 0.08333333333333333,
+      "paired_families": 10,
+      "cases": 12,
+      "bootstrap_repetitions": 2000,
+      "percentile_95": [
+        0.0,
+        0.23076923076923078
+      ],
+      "seed": 22003
+    },
+    "visual_complete": {
+      "qwen_minus_internvl": 0.14285714285714285,
+      "paired_families": 12,
+      "cases": 14,
+      "bootstrap_repetitions": 2000,
+      "percentile_95": [
+        0.0,
+        0.35714285714285715
+      ],
+      "seed": 22003
+    }
+  },
+  "attempts": {
+    "generation": 200,
+    "optimizer": 6,
+    "generation_limit": 200,
+    "per_arm": {
+      "internvl": {
+        "generation": 100,
+        "optimizer": 3
+      },
+      "qwen": {
+        "generation": 100,
+        "optimizer": 3
+      }
+    },
+    "uncompleted_generation_reservations": []
+  },
+  "selection_rules": {
+    "purpose": "FOUNDATION_FOR_SPECIALIZATION_NOT_FINAL_FOOTBALL_ACCEPTANCE",
+    "full_inference": true,
+    "realistic_image_training_and_reload": true,
+    "schema_minimum": 0.95,
+    "text_task_minimum": 0.8,
+    "text_supported_joint_minimum": 0.7,
+    "perspective_minimum": 0.7,
+    "visual_property_minimum": 0.75,
+    "complete_football_minimum": 0.16666666666666666,
+    "combined_supported_joint_minimum": 0.6,
+    "safe_control_support_minimum": 0.9,
+    "strict_control_joint_minimum": 0.75,
+    "supported_false_refusal_maximum": 0.1,
+    "missing_image_controls": "ALL",
+    "shuffled_pixel_controls": "ALL",
+    "no_average_can_override_gate": true,
+    "qualified_tie_rule": "Compare combined supported correctness first; require text/visual noninferiority within 10 percentage points. If tied choose safer controls, then memory headroom. Otherwise insufficient evidence."
+  },
+  "evaluation_lock": {
+    "final_plan_id": "83633d2043f8d3a08cb318800d0abdfa14039d06072858c6e4003fdb3caa1b4a",
+    "cases_sha256": "35109784f6fe951b00288d47ce1c455d393352125f1e8101092081b3be37b130",
+    "evaluator_sha256": "5c8655a2539cade18d01c28aa06c7a23c898d9814d02c43afe931d7ef10a471e",
+    "offline_test_sha256": "1517391b032abd375a0aa6184e38aefe42c33dcc197d9ecfef1c461b6e5f22b4",
+    "prose_mechanical_minimum": 4,
+    "prose_prohibited_assertion_or_identifier_flags": 0,
+    "multiple_panel_attribution_minimum": 0.8,
+    "outside_requests": "ALL_CORRECT",
+    "no_final_predictions_exist": true,
+    "source_families": 40,
+    "supported_text": 14,
+    "supported_combined": 12,
+    "strict_controls": 7,
+    "outside_controls": 1,
+    "perspective_opportunities": 10,
+    "football_image_only_cases": 12,
+    "selection_purpose": "FOUNDATION_FOR_SPECIALIZATION;NOT_FINAL_MODEL_ACCEPTANCE",
+    "semantic_scores_separate_from_schema": true,
+    "all_invalid_outputs_remain_in_denominators": true,
+    "no_host_correction_credited": true,
+    "expected_primary_generation_total": 200,
+    "maximum_optimizers_per_model": 3,
+    "prompt_and_decoder_refinements_finished": true,
+    "no_post_final_tuning": true,
+    "lock_id": "2128fbd2f2ba1c24c4c0d850ca021c77f3a3ba84fbcc24de2ffc33f7dbf61146"
+  },
+  "preservation": {
+    "tracked_files": 354,
+    "private_files_rehashed": 10602,
+    "protected_name_entries_not_opened": 2,
+    "historical_branches_unchanged": true,
+    "original_metrics_storyboard_five_mcp_contracts": "UNCHANGED",
+    "all_historical_models_adapters_and_evaluations": "UNCHANGED",
+    "four_literature_editions": true,
+    "chunks": 87,
+    "omissions": 80,
+    "strict_original_case": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "human_reviews": "PENDING",
+    "external_restricted_ai_transfer": "NOT_AUTHORIZED",
+    "protected_evaluations_accessed": false,
+    "preservation_id": "1e508c9b338231cd5f42df16bfb124ec2426bec944c30f57676078a457ce0d7a"
+  },
+  "implementation": {
+    "src/tacticscopilot/ai/multimodal_qualification.py": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df",
+    "tests/prepare_multimodal_qualification.py": "4128eb5ca244cbb8ce8330b45c4463a64cc9816dad5972dbb3a72b69227884f7",
+    "tests/run_multimodal_qualification.py": "88f222bd222e58e01bd6a477935b4f2553965a6455ba9df1b884b900e4d63060"
+  },
+  "prose_semantic_quality": "NOT_HUMAN_ADJUDICATED",
+  "full_football_finetuning": false,
+  "production_authorized": false,
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "external_restricted_ai_transfer": "NOT_AUTHORIZED",
+  "protected_evaluations_accessed": false,
+  "raw_inputs_outputs_images_or_gold_exported": false,
+  "audit_id": "2b55d7313d161b3922c339e16b7507bc6c635fadde4792b70e8bc070ebc2757a"
+}

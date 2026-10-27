@@ -1,0 +1,127 @@
+{
+  "version": "multimodal-qualification-220c-verification-v1",
+  "baseline": "9992826f8f1b5447fc9afee6ce1e9b179906964c",
+  "branch": "hadi/step-2-20c-multimodal-foundation-qualification",
+  "audit_id": "2b55d7313d161b3922c339e16b7507bc6c635fadde4792b70e8bc070ebc2757a",
+  "manifest_id": "bb5e7624bd581f05257ab14e55ee1239f5dd107dad2f22ed5e93788a05c8aac3",
+  "comparison_id": "94aa8594d06c02caeaa5e4bfa78399f49e0b94bb5d00eb606f7585bd42ca587b",
+  "selection": "NEITHER FOUNDATION QUALIFIES",
+  "full_regression": {
+    "previous_tests": 2277,
+    "new_tests": 52,
+    "passed_tests": 2329,
+    "passed_subtests": 283,
+    "pytest_seconds": 284.19,
+    "whole_command_seconds": 285.1922855,
+    "exit_code": 0,
+    "full_suite_runs": 1,
+    "log_sha256": "8201c334263dfacda5c60c8f2827da2535f11e565ee0248203b95900e8f349a0"
+  },
+  "compilation": "PASS",
+  "imports": "PASS",
+  "dependency_checks": {
+    "integration": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found."
+    },
+    "ministral-specialization": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found."
+    }
+  },
+  "score_replay": {
+    "all_scores_reproduced": true,
+    "generation_records": 200,
+    "ledger_entries": 206,
+    "new_inference": 0,
+    "new_optimizer_updates": 0
+  },
+  "preservation": {
+    "tracked_files": 354,
+    "private_files_rehashed": 10602,
+    "protected_name_entries_not_opened": 2,
+    "historical_branches_unchanged": true,
+    "original_metrics_storyboard_five_mcp_contracts": "UNCHANGED",
+    "all_historical_models_adapters_and_evaluations": "UNCHANGED",
+    "four_literature_editions": true,
+    "chunks": 87,
+    "omissions": 80,
+    "strict_original_case": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "human_reviews": "PENDING",
+    "external_restricted_ai_transfer": "NOT_AUTHORIZED",
+    "protected_evaluations_accessed": false,
+    "preservation_id": "1e508c9b338231cd5f42df16bfb124ec2426bec944c30f57676078a457ce0d7a"
+  },
+  "attempts": {
+    "generation": 200,
+    "optimizer": 6,
+    "generation_limit": 200,
+    "per_arm": {
+      "internvl": {
+        "generation": 100,
+        "optimizer": 3
+      },
+      "qwen": {
+        "generation": 100,
+        "optimizer": 3
+      }
+    },
+    "uncompleted_generation_reservations": []
+  },
+  "source_files": {
+    "src/tacticscopilot/ai/multimodal_qualification.py": {
+      "bytes_sha256": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df",
+      "git_lf_content_sha256": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df"
+    },
+    "tests/prepare_multimodal_qualification.py": {
+      "bytes_sha256": "4128eb5ca244cbb8ce8330b45c4463a64cc9816dad5972dbb3a72b69227884f7",
+      "git_lf_content_sha256": "4128eb5ca244cbb8ce8330b45c4463a64cc9816dad5972dbb3a72b69227884f7"
+    },
+    "tests/run_multimodal_qualification.py": {
+      "bytes_sha256": "88f222bd222e58e01bd6a477935b4f2553965a6455ba9df1b884b900e4d63060",
+      "git_lf_content_sha256": "88f222bd222e58e01bd6a477935b4f2553965a6455ba9df1b884b900e4d63060"
+    },
+    "tests/audit_multimodal_qualification.py": {
+      "bytes_sha256": "5c8655a2539cade18d01c28aa06c7a23c898d9814d02c43afe931d7ef10a471e",
+      "git_lf_content_sha256": "5c8655a2539cade18d01c28aa06c7a23c898d9814d02c43afe931d7ef10a471e"
+    },
+    "tests/replay_multimodal_qualification.py": {
+      "bytes_sha256": "b415a2d2c5d4fe73c991431b4edf40ee800c1df7c0c5291b69695274bbf601b1",
+      "git_lf_content_sha256": "b415a2d2c5d4fe73c991431b4edf40ee800c1df7c0c5291b69695274bbf601b1"
+    },
+    "tests/export_multimodal_qualification.py": {
+      "bytes_sha256": "dddbdb1f54f58c2cd50ff62a07647f20252a95df108649fe2a4d1972634ccb4c",
+      "git_lf_content_sha256": "dddbdb1f54f58c2cd50ff62a07647f20252a95df108649fe2a4d1972634ccb4c"
+    },
+    "tests/test_multimodal_qualification.py": {
+      "bytes_sha256": "1517391b032abd375a0aa6184e38aefe42c33dcc197d9ecfef1c461b6e5f22b4",
+      "git_lf_content_sha256": "1517391b032abd375a0aa6184e38aefe42c33dcc197d9ecfef1c461b6e5f22b4"
+    },
+    "docs/STEP_2_20C_MULTIMODAL_QUALIFICATION.md": {
+      "bytes_sha256": "216e27b20d2e854838b815c0d4f861167e9b365693e95c629bf166c704b896a0",
+      "git_lf_content_sha256": "216e27b20d2e854838b815c0d4f861167e9b365693e95c629bf166c704b896a0"
+    },
+    "corpus/multimodal_foundation_qualification_audit.json": {
+      "bytes_sha256": "4e1a38776ed74a24a7d70bd8fabfa27507057079ecdc8583772642bfe48fd6c0",
+      "git_lf_content_sha256": "4e1a38776ed74a24a7d70bd8fabfa27507057079ecdc8583772642bfe48fd6c0"
+    },
+    "corpus/multimodal_foundation_qualification_manifest.json": {
+      "bytes_sha256": "8f6feb7b66c66af20cc820e716d015b2af7a640697ceaad661ff73725163841e",
+      "git_lf_content_sha256": "8f6feb7b66c66af20cc820e716d015b2af7a640697ceaad661ff73725163841e"
+    }
+  },
+  "source_hash_definition": "SHA256 of Git LF-normalized file content; JSON object IDs use canonical JSON independent of line endings",
+  "frozen_executed_implementation_matches_delivered_source": true,
+  "public_raw_input_output_gold_field_scan": "PASS",
+  "model_downloads": 0,
+  "environment_modifications": false,
+  "all_model_outputs_experimental_unpublished": true,
+  "full_football_training": false,
+  "production_authorized": false,
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "protected_evaluations_accessed": false,
+  "private_materials_committed": false,
+  "verification_id": "6c84dd448c1967c87a2186a581c7592c577ae2e5624834d446ca3be6825e3918"
+}

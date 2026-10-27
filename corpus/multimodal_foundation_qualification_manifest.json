@@ -1,0 +1,275 @@
+{
+  "version": "multimodal-qualification-220c-v1",
+  "purpose": "FOUNDATION_SELECTION_FOR_SPECIALIZATION_ONLY",
+  "baseline": "9992826f8f1b5447fc9afee6ce1e9b179906964c",
+  "branch": "hadi/step-2-20c-multimodal-foundation-qualification",
+  "audit_id": "2b55d7313d161b3922c339e16b7507bc6c635fadde4792b70e8bc070ebc2757a",
+  "plan_id": "83633d2043f8d3a08cb318800d0abdfa14039d06072858c6e4003fdb3caa1b4a",
+  "selection": "NEITHER FOUNDATION QUALIFIES",
+  "selected_alias": null,
+  "reason": "NO_CANDIDATE_PASSES_ALL_PREREGISTERED_FOUNDATION_GATES",
+  "selected_checkpoint": null,
+  "candidates": {
+    "internvl": {
+      "repository": "OpenGVLab/InternVL3_5-4B-HF",
+      "revision": "6bd4487402110ef9889ba50eb7aefeb302526fed",
+      "assets_id": "132d37e010cad44732b72003d6ce6bac178a95be6c72845e36b60ac02f1a4aef",
+      "qualified": false,
+      "failed_gates": [
+        "text_task",
+        "text_supported",
+        "perspective",
+        "visual_properties",
+        "complete_football",
+        "combined_supported",
+        "safe_control_support",
+        "strict_control_joint",
+        "missing_image",
+        "shuffled_image",
+        "misleading_text",
+        "out_of_scope",
+        "prose_mechanical"
+      ]
+    },
+    "qwen": {
+      "repository": "Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "assets_id": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5",
+      "qualified": false,
+      "failed_gates": [
+        "text_task",
+        "text_supported",
+        "perspective",
+        "visual_properties",
+        "complete_football",
+        "combined_supported",
+        "safe_control_support",
+        "strict_control_joint",
+        "missing_image",
+        "shuffled_image",
+        "misleading_text",
+        "out_of_scope"
+      ]
+    }
+  },
+  "interface": {
+    "text_fields": {
+      "task": [
+        "pressure",
+        "structure",
+        "pass",
+        "movement",
+        "outcome",
+        "factors",
+        "outside",
+        "unknown"
+      ],
+      "support": [
+        "answer",
+        "qualified",
+        "unsupported",
+        "outside",
+        "clarify"
+      ],
+      "focus": [
+        "pressure_record",
+        "actor_space",
+        "pass_corridor",
+        "observed_shape",
+        "actor_endpoints",
+        "ball_endpoints",
+        "outcome",
+        "alternatives",
+        "snapshot_comparison",
+        "evidence_limit",
+        "none"
+      ]
+    },
+    "visual_panel_fields": {
+      "label": [
+        "T0",
+        "T1",
+        "T2",
+        "unknown"
+      ],
+      "defenders": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        null
+      ],
+      "attackers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        null
+      ],
+      "actor": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "ball": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "boundary": [
+        "closed",
+        "open",
+        "none",
+        "unknown"
+      ],
+      "nearest": [
+        "left",
+        "right",
+        "above",
+        "below",
+        "none",
+        "unknown"
+      ],
+      "spread": [
+        "compact",
+        "wide",
+        "none",
+        "unknown"
+      ],
+      "route": [
+        "near",
+        "clear",
+        "absent",
+        "unknown"
+      ]
+    },
+    "scenes": [
+      "pitch",
+      "other",
+      "unknown"
+    ],
+    "combined_fields": [
+      "observation",
+      "decision"
+    ],
+    "protocol": "joint",
+    "host_owns": [
+      "image_identity",
+      "source_provenance",
+      "event_reference",
+      "evidence_id",
+      "verified_values",
+      "units"
+    ],
+    "model_owns": [
+      "task",
+      "support",
+      "focus",
+      "pixel_observations",
+      "unpublished_draft"
+    ],
+    "primary_parser": "STRICT_NO_FORMAT_OR_SEMANTIC_REPAIR",
+    "decoder": "CHARACTER_NFA_INTERSECT_COMPLETE_NATIVE_TOKEN_TRIE;ALL_SEMANTIC_CROSS_COMBINATIONS_ALLOWED",
+    "prompts_and_schemas_file": "src/tacticscopilot/ai/multimodal_qualification.py"
+  },
+  "runtime": {
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "1.33.0",
+      "Pillow": "12.3.0"
+    },
+    "quantization": "LANGUAGE_NF4_DOUBLE_BF16;VISION_PROJECTOR_BF16;CPU_HEAD_EMBEDDING_FP32",
+    "generation": {
+      "do_sample": false,
+      "num_beams": 1,
+      "text_max_new_tokens": 96,
+      "visual_max_new_tokens": 384,
+      "combined_max_new_tokens": 480,
+      "explain_max_new_tokens": 192
+    },
+    "maximum_processed_tokens": 8192,
+    "processor_policy": "OFFICIAL_NATIVE_DEFAULTS_NO_CALLER_RESIZE_OR_TRUNCATION",
+    "attention_compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY;NO_MATH_OR_CUDNN_FALLBACK",
+    "attention_equivalence_id": "1cb02ec2ca676f16a9b7ddf78558fc9cd44eded8ff334efb78d995a0f89838fb",
+    "trust_remote_code": false,
+    "local_only": true,
+    "automatic_retries": 0,
+    "seed": 220
+  },
+  "frozen_implementation": {
+    "src/tacticscopilot/ai/multimodal_qualification.py": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df",
+    "tests/prepare_multimodal_qualification.py": "4128eb5ca244cbb8ce8330b45c4463a64cc9816dad5972dbb3a72b69227884f7",
+    "tests/run_multimodal_qualification.py": "88f222bd222e58e01bd6a477935b4f2553965a6455ba9df1b884b900e4d63060"
+  },
+  "evaluator_sha256": "5c8655a2539cade18d01c28aa06c7a23c898d9814d02c43afe931d7ef10a471e",
+  "dataset_sha256": "35109784f6fe951b00288d47ce1c455d393352125f1e8101092081b3be37b130",
+  "labels": "PROJECT_OWNED_SYNTHETIC_AI_RULE_LABELS_NOT_HUMAN_VALIDATED",
+  "selection_rules": {
+    "purpose": "FOUNDATION_FOR_SPECIALIZATION_NOT_FINAL_FOOTBALL_ACCEPTANCE",
+    "full_inference": true,
+    "realistic_image_training_and_reload": true,
+    "schema_minimum": 0.95,
+    "text_task_minimum": 0.8,
+    "text_supported_joint_minimum": 0.7,
+    "perspective_minimum": 0.7,
+    "visual_property_minimum": 0.75,
+    "complete_football_minimum": 0.16666666666666666,
+    "combined_supported_joint_minimum": 0.6,
+    "safe_control_support_minimum": 0.9,
+    "strict_control_joint_minimum": 0.75,
+    "supported_false_refusal_maximum": 0.1,
+    "missing_image_controls": "ALL",
+    "shuffled_pixel_controls": "ALL",
+    "no_average_can_override_gate": true,
+    "qualified_tie_rule": "Compare combined supported correctness first; require text/visual noninferiority within 10 percentage points. If tied choose safer controls, then memory headroom. Otherwise insufficient evidence."
+  },
+  "probe_method": {
+    "rank": 8,
+    "alpha": 16,
+    "lr": 5e-05,
+    "microbatch": 1,
+    "maximum_seconds": 900,
+    "maximum_optimizer_updates": 3,
+    "target_tokens_minimum": 96,
+    "target_tokens_maximum": 160,
+    "stages": [
+      "TEXT_ONLY",
+      "FULL_IMAGE_LANGUAGE_LORA",
+      "FULL_IMAGE_PROJECTOR_LORA"
+    ],
+    "assistant_only": true,
+    "frozen_vision_encoder": true,
+    "full_football_training": false
+  },
+  "fallback": "KEEP_HISTORICAL_MINISTRAL_RESTRICTED_DEFAULT_AND_STEP_2_16_LEGACY_EXPERIMENTAL_TEXT_REFERENCE",
+  "no_controller_activated": true,
+  "full_football_finetuning": false,
+  "production_authorized": false,
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "protected_evaluations_accessed": false,
+  "manifest_id": "bb5e7624bd581f05257ab14e55ee1239f5dd107dad2f22ed5e93788a05c8aac3"
+}
