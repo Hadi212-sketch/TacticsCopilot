@@ -1,0 +1,91 @@
+{
+  "version": "balanced-multimodal-recovery-verification-v1",
+  "baseline": "b2926061e1c79a187f17c9ace62b2dd3033e85eb",
+  "branch": "hadi/step-2-22-balanced-multimodal-recovery",
+  "audit_id": "7e17ad8e4e2d9f0dbb1a7e807525233edf5df47cca45f0b246d7567e60c89557",
+  "manifest_id": "373a9654f11cbf138737f185a9d80f146360d25fca86683abd4e9b671803ed2d",
+  "comparison_id": "7b195733d4b519c9c0c077317c8b31a07f815ca4dedeaaa03bc894a6f8a58bd4",
+  "full_regression": {
+    "passed": 2400,
+    "subtests_passed": 283,
+    "runs": 1,
+    "seconds": 370.44,
+    "log_sha256": "6bcec8096ef23249209b338352abbee326ec6736b2ff4b4a5f1184f324703554"
+  },
+  "focused_final_tests": {
+    "passed": 50,
+    "seconds": 0.27
+  },
+  "compiled_python_files": 8,
+  "imported_modules": 3,
+  "dependency_checks": {
+    "integration": "PASS",
+    "ministral_specialization": "PASS",
+    "packages_changed": false
+  },
+  "offline_replay": {
+    "comparison_id": "7b195733d4b519c9c0c077317c8b31a07f815ca4dedeaaa03bc894a6f8a58bd4",
+    "recorded_generations": 281,
+    "optimizer_updates": 114,
+    "scores_replayed_exactly": true,
+    "saved_adapters_verified": true,
+    "source_masks_and_gradients_verified": true,
+    "new_model_executions": 0,
+    "protected_packages_accessed": false
+  },
+  "preservation_id": "62bbd6704e780e7f5e94401b5d534191f377038c9e1b3aca498ecd8ffdeb0c8f",
+  "historical_tracked_rechecked_unchanged": 377,
+  "all_previous_local_and_remote_branch_heads_unchanged": true,
+  "execution": {
+    "reserved_attempts": 435,
+    "counts": {
+      "generation": 281,
+      "validation": 40,
+      "optimizer": 114
+    },
+    "failed_model_executions": 0,
+    "automatic_retries": 0,
+    "full_weight_training_runs": 1,
+    "nonoptimizer_used": 321,
+    "nonoptimizer_cap": 340,
+    "optimizer_cap": 128,
+    "whole_training_subprocess_seconds": 5392.061999999918,
+    "second_training_or_spare_capacity_used": false,
+    "warm_repeat_witnesses": 2,
+    "new_reload_witnesses": 2,
+    "exact_token_replay_passed": true,
+    "reload_witness_modality": "TEXT_ONLY; actual image execution separately verified"
+  },
+  "source_safe_export": {
+    "json_content_allowlist_passed": true,
+    "secret_pattern_scan_passed": true,
+    "large_weights_private": true,
+    "images_gold_predictions_and_individual_source_packets_private": true
+  },
+  "deliverable_file_sha256": {
+    "src/tacticscopilot/ai/balanced_recovery.py": "0e93dd6fbb5f3807a03653edfa596e1bfc7d151936afae33baf3f0c792cfb079",
+    "src/tacticscopilot/ai/balanced_recovery_interface.py": "aa6d5110449c9d86a4b9344454209596fb857239f802fc9520499c1268933a37",
+    "tests/prepare_balanced_recovery.py": "ee06d602d26c2e1c1597fd62bf3e818a96527357da4965799afd5580d91deba6",
+    "tests/run_balanced_recovery.py": "fc9d21ecb4627201260be57950706e3c5c45f11741216dd603e8db4f4919cd2b",
+    "tests/evaluate_balanced_recovery.py": "954ec128686a507b141cc4d14b76e86c4c8bfc33ee27ffeda74b574967823a1d",
+    "tests/audit_balanced_recovery.py": "fa2523717ff3d73f045d00364aacff8b5c37d7ea34ac42c261543bf5d0e89ed6",
+    "tests/test_balanced_recovery.py": "5f8267244cc9cddb505b14cfd4c940b04a0de7d624a43688ca70650d6d1a46d3",
+    "tests/test_balanced_recovery_interface.py": "e67cd7e9d8445a2fa973669850ae83783b583110fab888d627a7b76409c15274",
+    "docs/STEP_2_22_BALANCED_MULTIMODAL_RECOVERY.md": "6917b45bacca8b54cb9cc8950aab5e0295763e5d565d8beac7fe518e4b6fdff2",
+    "corpus/balanced_multimodal_recovery_audit.json": "318930fd04b17d8718646feed40201588fdd407fc105da75c2aecc65f43c0233",
+    "corpus/balanced_multimodal_recovery_manifest.json": "ded602c017850c7f9ab29b4fe7fff9a9731a21521017f605c65a03294174e6fd"
+  },
+  "historical_scores_modified": false,
+  "protected_packages_accessed": false,
+  "benchmark": "NOT_ASSESSED",
+  "human_review": "PENDING",
+  "production_authorized": false,
+  "external_restricted_source_transfer": "NOT_AUTHORIZED",
+  "qualification": "NO_QUALIFIED_BALANCED_ADAPTER",
+  "posthoc_metadata_revision": 2,
+  "dataset_source_case_independence": "PARTIAL_TEXT_PACKET_OVERLAP; no frozen metrics or examples changed",
+  "source_packet_posthoc_audit_id": "49e341fa727bfa9ea16d4162ef4bd5431f18ab61ea81c6077f2e148dcffd9061",
+  "previous_metadata_exports_archived_privately": true,
+  "file_byte_hash_policy": "LF-normalized text bytes as committed; canonical JSON IDs unchanged",
+  "verification_id": "896852719c9cdda0ad2781a13abec81e2bbae6f0cd29aa4d71b3071b099b7322"
+}
