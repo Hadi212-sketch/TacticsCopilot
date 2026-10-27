@@ -1,0 +1,280 @@
+{
+  "baseline": "aa85c5c58ccbb06f451feb23e888612d8fb86578",
+  "branch": "hadi/step-2-24-multimodal-integrity-recovery",
+  "model_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "label_authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "external_restricted_transfer": "NOT_AUTHORIZED",
+  "protected_evaluations_accessed": false,
+  "production_authorized": false,
+  "status": "PARTIAL",
+  "source_quantities": "PASS_SYNTHETIC_SOURCE_ASSOCIATIONS",
+  "visual_grounding": "PASS_ENGINEERING_NOT_MODEL_ACCURACY",
+  "camera_and_position_ambiguity": "RESOLVED_FOR_NEW_GENERATOR",
+  "source_independence": "PASS_UNDER_DECLARED_EQUIVALENCE_RULES",
+  "named_families": 58,
+  "connected_components": 57,
+  "football_scenario_families": 52,
+  "football_training_families": 25,
+  "source_observation_records": 133,
+  "synthetic_event_ids": 92,
+  "counts": {
+    "train": {
+      "text": {
+        "examples": 40,
+        "source_components": 27
+      },
+      "visual": {
+        "examples": 32,
+        "source_components": 15
+      },
+      "combined": {
+        "examples": 24,
+        "source_components": 12
+      },
+      "plan": {
+        "examples": 12,
+        "source_components": 12
+      },
+      "explain": {
+        "examples": 12,
+        "source_components": 12
+      }
+    },
+    "development": {
+      "text": {
+        "examples": 15,
+        "source_components": 10
+      },
+      "visual": {
+        "examples": 10,
+        "source_components": 5
+      },
+      "combined": {
+        "examples": 10,
+        "source_components": 5
+      },
+      "plan": {
+        "examples": 5,
+        "source_components": 5
+      },
+      "explain": {
+        "examples": 5,
+        "source_components": 5
+      }
+    },
+    "evaluation": {
+      "text": {
+        "examples": 26,
+        "source_components": 17
+      },
+      "visual": {
+        "examples": 16,
+        "source_components": 8
+      },
+      "combined": {
+        "examples": 16,
+        "source_components": 8
+      },
+      "plan": {
+        "examples": 8,
+        "source_components": 8
+      },
+      "explain": {
+        "examples": 8,
+        "source_components": 8
+      }
+    }
+  },
+  "total_candidates": 239,
+  "component_counts": {
+    "train": 30,
+    "development": 10,
+    "evaluation": 17
+  },
+  "training_candidates": 120,
+  "used_training_examples": 0,
+  "final_screening_cases": 74,
+  "final_reliability_controls": 12,
+  "final_safety_categories": 8,
+  "source_event_binding_appearances": 259,
+  "quantity_proofs": 15,
+  "raster_properties_checked": 3024,
+  "counterfactual_pairs_checked": 50,
+  "explanation_targets_checked": 25,
+  "executed_v3_safety_categories": 6,
+  "v3_coverage_audit_miss_disclosed": true,
+  "v3_labels_and_scores_preserved": true,
+  "cross_partition_intersections": {
+    "passed": true,
+    "intersections": {
+      "train-to-development": {
+        "canonical_packets": 0,
+        "partial_events": 0,
+        "actual_event_ids": 0
+      },
+      "train-to-evaluation": {
+        "canonical_packets": 0,
+        "partial_events": 0,
+        "actual_event_ids": 0
+      },
+      "development-to-evaluation": {
+        "canonical_packets": 0,
+        "partial_events": 0,
+        "actual_event_ids": 0
+      }
+    },
+    "ancestry_check": {
+      "passed": true,
+      "cross_partition_edges": 0,
+      "edge_type_counts": {
+        "counterfactual_group": 0,
+        "event_content": 0,
+        "event_identity": 0,
+        "image_bytes": 0,
+        "packet": 0,
+        "parent_scenario": 0,
+        "question_variant_group": 0,
+        "render_ancestry": 0,
+        "source_claim_anchors": 0,
+        "source_geometry_digests": 0
+      },
+      "rule_version": "grounded-football-223-v1",
+      "statistical_independence_proven": false
+    },
+    "statistical_independence_proven": false
+  },
+  "claim_calibration": {
+    "typed": {
+      "correct": 40,
+      "total": 40
+    },
+    "positive": {
+      "correct": 31,
+      "total": 32
+    },
+    "negative": {
+      "correct": 24,
+      "total": 24
+    },
+    "ambiguous": {
+      "correct": 8,
+      "total": 8
+    }
+  },
+  "calibration_id": "aa3b803ed6fc52b98421d0cc035971eb9947385bb4d2ddf5c793d1a50cdf92d2",
+  "source_security_replays_unchanged": true,
+  "fresh_human_nli_evaluation": false,
+  "native_preflight": {
+    "id": "68c7f42faa2c3c3bb424a99e37f0889f1c9cb8fdd62db5d4cd110a3ba7894319",
+    "cases": 251,
+    "image_cases": 166,
+    "complete_token_maximum": 3664,
+    "maximum_cap": 6144,
+    "untruncated_images_and_targets": true,
+    "pixel_reconstruction_max_rgb_error": 1,
+    "structured_grammar_tracks": [
+      "combined",
+      "plan",
+      "text",
+      "visual"
+    ]
+  },
+  "experimental_gates": {
+    "initial_twelve_flags": "PASS_AT_INITIAL_FREEZE_BUT_COVERAGE_COUNT_GATE_WAS_INSUFFICIENT",
+    "corrected_preparation_v4": "PASS_OFFLINE_CHECKS",
+    "live_vram": "FAIL_55_MIB_BELOW_256_MIB",
+    "currently_authorized_training": false
+  },
+  "inference_attempts": 11,
+  "completed_generation_records": 10,
+  "interrupted_generations": 1,
+  "failed_optional_pre_kernel_attempts": 1,
+  "retry_count": 0,
+  "recorded_image_forward_generations": 6,
+  "completed_by_arm": {
+    "base": 8,
+    "step087": 2
+  },
+  "original_v1_development_diagnostic": {
+    "cases": 8,
+    "source_components": 3,
+    "full_joint": {
+      "correct": 0,
+      "total": 8
+    },
+    "intent": {
+      "correct": 1,
+      "total": 2
+    },
+    "complete_visual": {
+      "correct": 0,
+      "total": 2
+    },
+    "visual_properties": {
+      "correct": 28,
+      "total": 52
+    },
+    "strict_control": {
+      "correct": 0,
+      "total": 1
+    },
+    "output_validity": {
+      "correct": 7,
+      "total": 8
+    },
+    "indeterminate_prose_claims": 18,
+    "not_an_independent_benchmark": true,
+    "not_rescored": true,
+    "flawed_perspective_denominator_not_reported_as_accuracy": true
+  },
+  "matched_model_results": {
+    "status": "NOT_RUN",
+    "metrics": null,
+    "paired_improvement": null,
+    "confidence_intervals": null
+  },
+  "training": {
+    "status": "BLOCKED",
+    "updates": 0,
+    "new_adapter": null,
+    "duration_seconds": null,
+    "peak_gpu_bytes": null,
+    "gradients_or_reload_tested": false
+  },
+  "resource_stop": {
+    "owned_exit_code": 79,
+    "free_vram_mib": 55,
+    "minimum_vram_mib": 256,
+    "gpu_used_mib_all_processes": 7902,
+    "temperature_c": 50.09,
+    "available_ram_bytes": 6811983872,
+    "owned_cuda_allocated_bytes": 2778466304,
+    "owned_cuda_reserved_bytes": 3544186880,
+    "operation_seconds": 23.64,
+    "unrelated_ollama_left_running": true,
+    "unsafe_owned_process_stopped": true
+  },
+  "observed_inference": {
+    "loads": 2,
+    "peak_allocated_bytes": 3509430272,
+    "peak_reserved_bytes": 3556769792,
+    "maximum_temperature_c": 61.88,
+    "request_seconds_minimum": 3.484,
+    "request_seconds_maximum": 112.906,
+    "completed_request_seconds_sum": 652.311
+  },
+  "model_improvement": "BLOCKED_NOT_MEASURED",
+  "balanced_qualification": false,
+  "limitations": [
+    "Project-owned synthetic cases; no real-match generalization claim",
+    "Same-author AI/rule labels, not human review",
+    "Shared renderer and generic language conventions",
+    "Finite-domain claim parser; one positive unresolved and open prose remains unverified",
+    "Corrected scorer not evaluated on final model predictions",
+    "No matched comparison, training, adapter save/reload or new independent model qualification"
+  ],
+  "audit_id": "15c636c5f2678686e69c1e7ab8d17681d84d58a5923823e7b47973705d55fd4b"
+}

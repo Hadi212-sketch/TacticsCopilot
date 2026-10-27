@@ -1,0 +1,59 @@
+{
+  "baseline": "aa85c5c58ccbb06f451feb23e888612d8fb86578",
+  "branch": "hadi/step-2-24-multimodal-integrity-recovery",
+  "model_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "label_authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "external_restricted_transfer": "NOT_AUTHORIZED",
+  "protected_evaluations_accessed": false,
+  "production_authorized": false,
+  "version": "multimodal-integrity-recovery-224-delivery-v1",
+  "status": "PARTIAL_ENGINEERING_VERIFIED_EXPERIMENT_BLOCKED",
+  "execution_allowed": false,
+  "original_restricted_default_preserved": true,
+  "new_adapter": null,
+  "warm_start_selected": null,
+  "historical_adapters": {
+    "step087": {
+      "parameter_sha256": "6774321edb48325788a66224946719a29aabb27cb60e34a264b2876fec66874c",
+      "adoption_qualified": false
+    },
+    "step114": {
+      "parameter_sha256": "0d92122130c81a4370b32f4e7c00245ec313be66af5cd0cc6b8bedf20f11381a",
+      "adoption_qualified": false
+    }
+  },
+  "preparation_dataset_id": "3b0587944db48b1371162f129b7739badbc9fb8407ec143f2690e2d961c39135",
+  "preparation_only": true,
+  "executed_v3_dataset_id": "394db0e219af00f9c0ec02659395b5abbdb8fb4905ac6dbcef938dd5bd306a07",
+  "executed_plan_id": "44342a866fef517e77cfdf0a9745f7bb8545489f400032f6f8295ad8f62cf024",
+  "original_plan_id": "95e3a077d48d6a2524e023afa0973ec1c66f91ed44c2af47a4fb3805f2d6e1df",
+  "delivery_plan_id": "f95ae89ed5f4c1c5c54c2ef3cfe192944664fb8ecec0eaea7aa698a7bac87034",
+  "implementation": {
+    "src/tacticscopilot/ai/integrity_claims.py": "ba572f42cddd5c860673a2c7d4687a0f7a96eda1a24a68048a9c4d1b634cb710",
+    "src/tacticscopilot/ai/integrity_data.py": "55ff2228cf828220dea6e369294b082b63ca7120717679009b6c844387c6f0ca",
+    "src/tacticscopilot/ai/integrity_proofs.py": "0020310b934c9981c0ab818fe0a586ae3c09f0db1f95d8c72521cc15cf5d42e9",
+    "src/tacticscopilot/ai/integrity_visuals.py": "22629e76a71ea1cad26db288c8d6b30d3d03b5dfa45ea1cf87a17667eb6980e0",
+    "src/tacticscopilot/ai/integrity_workflow.py": "2733ab3f07d5716a669c6565dea8bd25926b2616790a3991c71e540d3c980eef",
+    "tests/evaluate_integrity_recovery.py": "b4c16a85872e87eb2daeedce53cfd6e73c8648353fbad6d496c40fafbea4c402",
+    "tests/prepare_integrity_recovery.py": "e49506a41a423d2faff9207bf3bd5980b4b4a1bafa3cdffc4571f1886d255354",
+    "tests/run_integrity_recovery.py": "b07f42d1b990124b36bebc0bfee2390710196c9c1bff51808b96bb29d9d9181c",
+    "tests/test_integrity_claims.py": "c549ad935bf46023a9d47dbe249e951a7170bca50f85b5e381dfbb6f6309d0da",
+    "tests/test_integrity_data.py": "a925e441c12ad39b6daacdbe7477d7b0e7ad5a600d3519b2a2a6bea1044c4eae",
+    "tests/test_integrity_evaluation.py": "51206a70a66a7cda2b66740c5f4cf89089cd11db17ef9f2441f4fcd2df16cfcc",
+    "tests/test_integrity_proofs.py": "3c12011376d05ce3a439262d12e8ec6a31c32aaa7098a33fe2b7a69e5b399252",
+    "tests/test_integrity_visuals.py": "8ee820190d9cd59fac8577d427e2cc556d3f20bc143686095b0cd6617f101543",
+    "tests/test_integrity_workflow.py": "8278926eddb34fddd346f5d7057a34039b36a072218939467617c484ba6ec486",
+    "tests/verify_integrity_recovery.py": "42e5359b063335dd87f997d069416893740de4a4661f2ae52738cee27c00c252",
+    "docs/STEP_2_24_MULTIMODAL_INTEGRITY_RECOVERY.md": "94c05da28d4e3022fb284b78f0869ad1257e467c05e18affed97bbbdcecf1d14"
+  },
+  "training_executed": false,
+  "optimizer_updates": 0,
+  "inference_budget_maximum": 448,
+  "reservations": 12,
+  "independent_model_evaluation_readiness": "NO",
+  "next_action": "New authorization and frozen execution specification using V4 in a stable GPU-exclusive window. No automatic retry or ledger reset.",
+  "manifest_id": "1a6b3ad31660e325d965416ff4b012fe181e4112baac2f4e4a89f305d4fa590c"
+}

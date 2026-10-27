@@ -1,0 +1,83 @@
+{
+  "baseline": "aa85c5c58ccbb06f451feb23e888612d8fb86578",
+  "branch": "hadi/step-2-24-multimodal-integrity-recovery",
+  "model_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "label_authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "external_restricted_transfer": "NOT_AUTHORIZED",
+  "protected_evaluations_accessed": false,
+  "production_authorized": false,
+  "status": "PASS_OFFLINE_ENGINEERING_PRESERVATION_ONLY",
+  "final_full_regression": {
+    "tests_passed": 2566,
+    "subtests_passed": 283,
+    "seconds": 320.78,
+    "baseline_tests_preserved": 2482,
+    "new_tests": 84
+  },
+  "full_regression_runs": [
+    {
+      "tests": 2557,
+      "subtests": 283,
+      "seconds": 486.28
+    },
+    {
+      "tests": 2558,
+      "subtests": 283,
+      "seconds": 371.69
+    },
+    {
+      "tests": 2566,
+      "subtests": 283,
+      "seconds": 320.78
+    }
+  ],
+  "rerun_reason": "Demonstrated execution coverage, relevance/denominator, safety-allocation and source-ingress corrections; no repeated model experiment.",
+  "compilation_and_imports": "PASS",
+  "dependency_checks": {
+    "integration": "PASS",
+    "isolated_model_environment": "PASS"
+  },
+  "offline_replayed_completed_generations": 10,
+  "uncompleted_generation_reservation": 12,
+  "silent_model_corrections": 0,
+  "source_only_quantity_reconstruction": "PASS_15_OF_15",
+  "v4_native_pixel_and_token_preflight": "PASS",
+  "historical_preservation": {
+    "passed": true,
+    "tracked_original_files": 402,
+    "private_original_files_verified": 14022,
+    "excluded_protected_name_entries": 2,
+    "historical_local_heads": 27,
+    "historical_remote_heads": 29,
+    "foundation_and_historical_adapters_included": true,
+    "protected_packages_opened": false,
+    "origin_verified": true,
+    "baseline_ancestry_verified": true
+  },
+  "preservation_receipt_id": "0bba74badda7b82e18de4ed2b91bed2d7ca4ad60133cb06f832c6d19264333e4",
+  "model_source_archives_preserved": true,
+  "staged_review": {
+    "status": "PASS",
+    "files": 19,
+    "secret_scan": "PASS",
+    "source_content_scan": "PASS",
+    "python_ast": "PASS",
+    "json_fingerprints": "PASS",
+    "original_files_untouched": true,
+    "pre_finalization_full_diff_sha256": "2619d52ac80d181afe6244bf330a06d44732aab34bf733a47ebf89e1fdcfe140"
+  },
+  "unchanged_assets": {
+    "original_nine_measurements": true,
+    "storyboard_digest": true,
+    "mcp_contracts": 5,
+    "literature_editions": 4,
+    "chunks": 87,
+    "omissions": 80
+  },
+  "runtime_model_status": "STOPPED_RESOURCE_CONTENTION_NOT_PASSED",
+  "training_status": "NOT_EXECUTED",
+  "verification_id": "0c9a7b26354bbac3e224536bcdbb8d957118f4e27bbd83531b1106dcf2fb9a58"
+}
