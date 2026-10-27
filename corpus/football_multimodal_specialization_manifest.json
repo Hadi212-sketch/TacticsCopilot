@@ -1,0 +1,77 @@
+{
+  "version": "football-multimodal-specialization-221-v1",
+  "audit_id": "f4ec2c13c8e56f18dadee66bf875ec563936d119519dc8006e50ff4c5fa05f21",
+  "plan_id": "c67bd078f3429bb7d8266b4519d72f2b6e4c4ae3a9f476124fc08f0a21af5e9c",
+  "model_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "assets_id": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5",
+  "adapter_parameter_sha256": "6774321edb48325788a66224946719a29aabb27cb60e34a264b2876fec66874c",
+  "private_adapter_path": "adapters\\step-087",
+  "adapter_files": {
+    "adapter_config.json": "020319410c40b0555b81cfbe6c5150823b1bddce85e8f41579ae1f1a98ad0443",
+    "adapter_model.safetensors": "29709915d652289526442b3b1b1a8bf0a2ecaa89a0599979b2910d42debf0568",
+    "README.md": "26970b295b127a0193dee22be9465ca2e6d07ac736d0904888ad1fe61cc9bee5"
+  },
+  "selected_update": 87,
+  "retained_as_promising": false,
+  "primary_selection": "NO_BALANCED_IMPROVEMENT_DEMONSTRATED",
+  "paired_safety_override": false,
+  "default": "ORIGINAL_QWEN_PRESERVED;NO_PRODUCTION_CONTROLLER_ACTIVATED",
+  "specialization": "LANGUAGE_Q_V_AND_VISUAL_PROJECTOR_LORA;FROZEN_FOUNDATION_AND_VISION_ENCODER",
+  "runtime": {
+    "authentication_id": "1a41c65bb53f6f448bc24106c90f382a0e29b8fe4d267e56d0ce86b1874081af",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "Pillow": "12.3.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 7956 MiB, 47.51, 621.01, 8.9",
+    "generation": {
+      "text": 96,
+      "visual": 384,
+      "combined": 512,
+      "explain": 192
+    },
+    "training": {
+      "r": 8,
+      "alpha": 16,
+      "lr": 5e-05,
+      "microbatch": 1,
+      "gradient_accumulation": 1,
+      "epochs_maximum": 1,
+      "optimizer_updates_maximum": 87,
+      "wall_seconds": 2700,
+      "validation_every_updates": 22,
+      "minimum_loss_improvement": 0.005,
+      "patience_checks": 2,
+      "loss_degradation_multiplier": 1.25,
+      "one_training_run": true,
+      "second_run_planned": false,
+      "vision_encoder_frozen": true,
+      "language_q_v_and_projector_lora": true,
+      "assistant_only_loss": true
+    },
+    "quantization": "LANGUAGE_NF4_DOUBLE_BF16;VISION_PROJECTOR_BASE_BF16;CPU_HEAD_EMBEDDING_FP32",
+    "attention_compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY",
+    "trust_remote_code": false,
+    "network_inference": false
+  },
+  "implementation": {
+    "src/tacticscopilot/ai/football_specialization.py": "bdf9667746304f04a6789cfcd5a09f47e2ac9b16b4501eab10ba9b9e5a5c1272",
+    "tests/prepare_football_specialization.py": "4f0b5cb56332cec57eba1122e904ecb72e11e3243ac0197abb05736ddbe4577e",
+    "tests/run_football_specialization.py": "e40998ffcb108b81f0475f589ecdeff733e8bc854ddc62ebf797b8edb4774ce8",
+    "tests/evaluate_football_specialization.py": "8951e275c86c240b8c1323f1e8ca40a79124f583b3fe5d1561e3e571b85bf1ba",
+    "tests/test_football_specialization.py": "d2792f8b35278f7cf3dc5a5c1301989fbd75f68f0becd4536118fb1b2656a3e2"
+  },
+  "dataset_content_sha256": "f0232864e8609840bf4cc613bed2d00232adc000cc121eb12716cf9a69e6ece9",
+  "checkpoint_choice": "DEVELOPMENT_LOSS_ONLY;FINAL_EVALUATION_NOT_USED_FOR_TRAINING",
+  "independent_evaluation": "DIAGNOSTIC_ONLY",
+  "production_authorized": false,
+  "human_review": "PENDING",
+  "protected_packages_accessed": false,
+  "gold_free_interface": "question + permitted event packet + authenticated image paths; never gold or hidden source geometry",
+  "manifest_id": "10e2e4a7f4a6a0c0e66e2e4b0057f4b6cd7ed6e02a156dac562997e2d47bf2c9"
+}

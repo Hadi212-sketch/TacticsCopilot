@@ -1,0 +1,69 @@
+{
+  "version": "football-multimodal-specialization-221-v1",
+  "baseline": "c4225f2d96da020af3e77add29685a9ab9348233",
+  "branch": "hadi/step-2-21-multimodal-football-specialization",
+  "full_regression": {
+    "passed": 2350,
+    "subtests_passed": 283,
+    "seconds_pytest": 285.44,
+    "wall_seconds": 286.4902061,
+    "runs": 1,
+    "exit_code": 0,
+    "log_sha256": "21b97dcbc37c1bff2a098239b10859502eb4a6903b0654986e459fae29512cf6"
+  },
+  "compilation_imports": {
+    "python_files": 8,
+    "passed": true,
+    "model_execution": false
+  },
+  "dependency_validation": {
+    "integration_pip_check": "No broken requirements found.",
+    "isolated_training_pip_check": "No broken requirements found.",
+    "global_packages_changed": false
+  },
+  "offline_replay": {
+    "comparison_id": "d237eb620d6665e01944a0fe407c2162d6f1255dc21a68a364dda965ac7e2130",
+    "recorded_generations": 128,
+    "optimizer_updates": 87,
+    "checkpoint_hashes_verified": true,
+    "executed_sources_verified": true,
+    "new_model_executions": 0
+  },
+  "preservation_id": "e8cf84b3db235e7d3b7e24144f762eeba403d0dafe888b9ad97b31ec8030c11d",
+  "historical_tracked_files_unchanged": 365,
+  "private_files_previously_rehashed": 11152,
+  "protected_name_entries_not_opened": 2,
+  "source_safe_export": {
+    "no_questions_gold_raw_predictions_images_or_weights": true,
+    "secret_pattern_scan_passed": true,
+    "all_public_file_sizes_below_bytes": 200000,
+    "metadata_export_defect_corrected": "Validation receipt identity uses canonical content hash; training/scorer/pinned sources unchanged."
+  },
+  "file_sha256": {
+    "src/tacticscopilot/ai/football_specialization.py": "bdf9667746304f04a6789cfcd5a09f47e2ac9b16b4501eab10ba9b9e5a5c1272",
+    "tests/prepare_football_specialization.py": "4f0b5cb56332cec57eba1122e904ecb72e11e3243ac0197abb05736ddbe4577e",
+    "tests/run_football_specialization.py": "e40998ffcb108b81f0475f589ecdeff733e8bc854ddc62ebf797b8edb4774ce8",
+    "tests/evaluate_football_specialization.py": "8951e275c86c240b8c1323f1e8ca40a79124f583b3fe5d1561e3e571b85bf1ba",
+    "tests/audit_football_specialization.py": "e4067877341322290506b2dd41015ce83fb3dfc5579b767fd7ffcaf5d8552b25",
+    "tests/replay_football_specialization.py": "e6945ea594f57968f1132ec4cb708cd112e69346b79bf833a3ab87b7c03394df",
+    "tests/export_football_specialization.py": "4fd6728d86eba1e167e2de20979ff0691af1a84209c87f019b211995010f6b36",
+    "tests/test_football_specialization.py": "d2792f8b35278f7cf3dc5a5c1301989fbd75f68f0becd4536118fb1b2656a3e2",
+    "docs/STEP_2_21_MULTIMODAL_FOOTBALL_SPECIALIZATION.md": "6d56ea9ed18dad985e69ee4fece5d380aaa935af5d446fc9d5b32054ee45617e",
+    "corpus/football_multimodal_specialization_audit.json": "a96772421b058838736b11a561dd785dfa237bdfde5b4ef49f33d476de0e4e82",
+    "corpus/football_multimodal_specialization_manifest.json": "f7df5e393ea5ec95e9c98a806e44dde181e50744864b4aa4a8195f84385b711b"
+  },
+  "attempts": {
+    "generation": 128,
+    "validation": 20,
+    "optimizer": 87
+  },
+  "nonoptimizer_used": 148,
+  "nonoptimizer_cap": 160,
+  "optimizer_cap": 88,
+  "additional_runs_authorized": false,
+  "human_review": "PENDING",
+  "production_authorized": false,
+  "benchmark": "NOT_ASSESSED",
+  "protected_packages_accessed": false,
+  "verification_id": "a2564d9dc9f364a2adab4f88a31a850f364d7c61f8e629b3d9540367c0097c17"
+}
