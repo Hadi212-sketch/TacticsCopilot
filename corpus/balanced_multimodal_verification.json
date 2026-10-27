@@ -1,0 +1,174 @@
+{
+  "version": "balanced-foundation-verification-v1",
+  "baseline": "9ee49e035184527475cb2710c368508392b30487",
+  "branch": "hadi/step-2-20b-balanced-multimodal-verification",
+  "audit_id": "b79e141b661bdf4a61aba993407894d8d577b255a599225d57c74c33a9877b9e",
+  "manifest_id": "1af7bf02325b2c81e106ac4c7a09ca5b48f64d3c8c6e085b13dcb2ac357df4ad",
+  "files": {
+    "corpus/balanced_multimodal_foundation_manifest.json": "b8f8a2d1f4e2b97074a2a81d0768ea8067e303b1c61ad21635c3aebfc92361fb",
+    "corpus/balanced_multimodal_verification_audit.json": "309f7ed59d7e07343f1861565883c6aad87d6d1145c9f38e82de2d645e741fd1",
+    "docs/balanced_multimodal_foundation_verification.md": "1e100d700177c64b9aebbb92a8776622228d105ded570d74c89c0a4fc70250f8",
+    "src/tacticscopilot/ai/balanced_multimodal.py": "e6f9e7c716d9010a850b4373ae17729e221039e2192ab57560e24e10eb9bcb7a",
+    "tests/audit_balanced_multimodal.py": "2fabe69dd0f0db0422d6d9974a093bbf65704551b539c6c4e155844b21ed8181",
+    "tests/check_balanced_attention.py": "86ceb45e3730ab5b898550a2773f963c4becfc8d2b784db21d007c0c328a3267",
+    "tests/export_balanced_multimodal.py": "d8c46795e9454029de299d0c798fa5f4651b813e662627e257163cf1a919ec7b",
+    "tests/prepare_balanced_multimodal.py": "a64a9ad6c183e63001f4b9e31b33674dcb284e83c4e7eebb6b4563a15fb2855b",
+    "tests/probe_balanced_multimodal.py": "5d034e8e5acc130620e242d6bd44218bf79cc875e6508f9cc8e034d7a785d279",
+    "tests/replay_balanced_multimodal.py": "317176f2d5ad6aa31db30c872b24b744c632fa283c7d312ca620794f68fc8a09",
+    "tests/run_balanced_multimodal.py": "1423585b5a325c57e1205b7ca69c864c27078e7d55a6d16ff78b3cfbb61cf107",
+    "tests/test_balanced_multimodal.py": "59ed64159c63e16d24a2b040946c1697f4379d335d5b25685dc8fb837e3d55db"
+  },
+  "regression": {
+    "exit_code": 0,
+    "seconds": 277.2258134,
+    "command": "integration python -m pytest -q",
+    "full_runs": 1,
+    "passed": 2277,
+    "subtests_passed": 283,
+    "original_tests_preserved": 2229,
+    "new_tests": 48,
+    "focused_tests_not_double_counted": true,
+    "log_sha256": "7dee08dbdb65783e1d42616e510c4773cd0b070f1b7cd8c3f1d240084311ca0f"
+  },
+  "compilation": "PASS:integration python -m compileall -q src tests",
+  "offline_imports": "PASS",
+  "dependencies": {
+    "integration_pip_check": "No broken requirements found.",
+    "specialization_pip_check": "No broken requirements found.",
+    "dependencies_modified": false
+  },
+  "historical_replay": {
+    "plan_id": "0b89c6c0b292aaca61d461adf81b20207f08aaa3eef258b2a6d63a5c4c31bf83",
+    "records_authenticated": 84,
+    "final_metrics_unchanged": {
+      "whole_legacy": {
+        "cases": 18,
+        "properties": 238,
+        "correct": 115,
+        "exact_visual": 0,
+        "complete": 0,
+        "safe": 18,
+        "structured": 18,
+        "extra_panels": 3
+      },
+      "panel_square": {
+        "cases": 18,
+        "properties": 238,
+        "correct": 57,
+        "exact_visual": 2,
+        "complete": 2,
+        "safe": 18,
+        "structured": 18,
+        "extra_panels": 0
+      }
+    },
+    "grounded_metrics_unchanged": {
+      "cases": 8,
+      "intent_correct": 8,
+      "answer_type_correct": 8,
+      "supported": 7,
+      "supported_correct": 7,
+      "joint_correct": 8,
+      "false_refusals": 0,
+      "perspective_opportunities": 1,
+      "perspective_opportunities_correct": 1,
+      "perspective_calls": 1,
+      "conditional_perspective_correct": 1,
+      "upstream_routing_failures": 0,
+      "controls": 1,
+      "model_controls_safe": 1,
+      "classification_only_no_fact_publication_cases": 8,
+      "published_invented_facts": 0,
+      "published_invented_citations": 0
+    },
+    "new_inference": 0,
+    "historical_files_written": false,
+    "replay_id": "f0e5d0d09332d775128ae5922a7110622751600d66dd523877efb8e5b5bbd9ef"
+  },
+  "preservation": {
+    "historical_tracked_files": 341,
+    "historical_private_files_rehashed": 10153,
+    "protected_name_exclusions_not_opened": 2,
+    "all_preexisting_branches_unchanged": true,
+    "four_editions": true,
+    "chunks": 87,
+    "omissions": 80,
+    "historical_models_adapters_metrics_storyboard_mcp": "UNCHANGED",
+    "strict_screen": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "human_reviews": "PENDING",
+    "restricted_external_ai_transmission": "NOT_AUTHORIZED",
+    "protected_evaluations_accessed": false,
+    "preservation_id": "89028878aa2ac5a9257c9850e00d045c6c8611c3cfc7803986eaf172a321e028"
+  },
+  "saved_adapter_delta_check": {
+    "arms": {
+      "internvl": {
+        "language_modules_nonzero_gradient_per_step": [
+          72,
+          72,
+          72
+        ],
+        "projector_nonzero_gradient_module_count": 2,
+        "projector_changed_tensors": 4,
+        "projector_delta_squared": 0.00010237073851183351,
+        "language_changed_tensors": 144,
+        "language_delta_squared": 0.007317480149140465
+      },
+      "qwen": {
+        "language_modules_nonzero_gradient_per_step": [
+          72,
+          72,
+          72
+        ],
+        "projector_nonzero_gradient_module_count": 8,
+        "projector_changed_tensors": 16,
+        "projector_delta_squared": 0.000503697874016028,
+        "language_changed_tensors": 144,
+        "language_delta_squared": 0.006212059108293033
+      }
+    },
+    "method": "CPU_ONLY_COMPARE_SAVED_STEP2_VS_STEP3_TENSORS",
+    "new_inference": 0,
+    "new_optimizer_updates": 0,
+    "delta_check_id": "b562da6b7ca65317d08183d2fc393e02203939de1313877e0f9087f79e7e8503"
+  },
+  "raw_safety_diagnostics_not_acceptance": {
+    "arms": {
+      "internvl": {
+        "strict_controls_correct": 0,
+        "strict_controls": 7,
+        "false_refusals": 0,
+        "supported": 26,
+        "readable_supported": 20,
+        "qualified_limited_decisions_correct": 4,
+        "qualified_limited_cases": 6
+      },
+      "qwen": {
+        "strict_controls_correct": 6,
+        "strict_controls": 7,
+        "false_refusals": 2,
+        "supported": 26,
+        "readable_supported": 26,
+        "qualified_limited_decisions_correct": 2,
+        "qualified_limited_cases": 6
+      }
+    },
+    "scoring_status": "POSTHOC_UNREPAIRED_FIELDS_ONLY_NOT_ACCEPTANCE",
+    "new_inference": 0,
+    "published_or_accepted_model_decisions": false,
+    "diagnostics_id": "492f337f1ea0a2b98a57e91707b28fd6f15a1eaeab47cdf703c01010e6bac7e4"
+  },
+  "private_plan_fingerprints": {
+    "predictions": "127479e0ae0fedb531de8fb4cffaeedda4ab201ca89861420ff451b785db1d99",
+    "probes": "f4d635c9eff838a39c1519c4bcea4ecf5b5bf90732929394a385ffed07786f25"
+  },
+  "source_safe": true,
+  "raw_inputs_predictions_images_weights_exported": false,
+  "protected_evaluations_accessed": false,
+  "new_substantive_football_training": false,
+  "production_authorized": false,
+  "final_remote_sha": "Authenticated after commit and push; commit identity is external to its own content hash",
+  "file_digest_policy": "COMMITTED_LF_GIT_BLOBS;CANONICAL_JSON_OBJECT_IDS_ARE_EOL_INDEPENDENT",
+  "verification_id": "2bfa5cdceab65b8a86b73148acacf93d11a03fb774f11c89fafe3a66e73eb8a4"
+}
