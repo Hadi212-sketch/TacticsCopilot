@@ -1,0 +1,507 @@
+{
+  "version": "grounded-football-223-v1",
+  "baseline": "8313609fb79f532017188395ee3a184e9b0f0237",
+  "branch": "hadi/step-2-23-grounded-football-intelligence",
+  "status": "BLOCKED_MANDATORY_PRETRAINING_STOP",
+  "authentication": {
+    "baseline": "8313609fb79f532017188395ee3a184e9b0f0237",
+    "branch": "hadi/step-2-23-grounded-football-intelligence",
+    "official_assets_id": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5",
+    "official_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "prior_adapters_files_verified": true,
+    "runtime_versions": {
+      "torch": "2.9.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "Pillow": "12.3.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 7956 MiB, 47.96, 621.01, 8.9",
+    "disk_free_bytes": 583678124032,
+    "new_downloads": 0,
+    "new_inference": 0,
+    "protected_packages_accessed": false,
+    "authentication_id": "e71285756527246a2745e29b541def9221d4a35422678180171832f52f967a4d"
+  },
+  "models": {
+    "official_repository": "Qwen/Qwen3-VL-4B-Instruct",
+    "official_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "license": "apache-2.0",
+    "assets_id": "9da413296ff61eb401b875799b3612791532cbef867c045dfb4eed5f931906b5",
+    "official_file_fingerprints": {
+      "README.md": {
+        "bytes": 7133,
+        "sha256": "a884e5e78f7d6f7bfe237f909dbc41a126542e259dc79d8ab33cc8980580ff79"
+      },
+      "chat_template.json": {
+        "bytes": 5502,
+        "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4"
+      },
+      "config.json": {
+        "bytes": 1505,
+        "sha256": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d"
+      },
+      "generation_config.json": {
+        "bytes": 269,
+        "sha256": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44"
+      },
+      "merges.txt": {
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4967229296,
+        "sha256": "30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3908490048,
+        "sha256": "046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 64742,
+        "sha256": "58a7841d7bff2548dd91577d216274a83cf1b500bc6a534b809d6c1b1707cf2b"
+      },
+      "preprocessor_config.json": {
+        "bytes": 390,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "tokenizer.json": {
+        "bytes": 7032403,
+        "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+      },
+      "tokenizer_config.json": {
+        "bytes": 10868,
+        "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 385,
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "step087": {
+      "parameter_sha256": "6774321edb48325788a66224946719a29aabb27cb60e34a264b2876fec66874c",
+      "file_sha256": {
+        "adapter_config.json": "020319410c40b0555b81cfbe6c5150823b1bddce85e8f41579ae1f1a98ad0443",
+        "adapter_model.safetensors": "29709915d652289526442b3b1b1a8bf0a2ecaa89a0599979b2910d42debf0568",
+        "README.md": "26970b295b127a0193dee22be9465ca2e6d07ac736d0904888ad1fe61cc9bee5"
+      }
+    },
+    "step114": {
+      "parameter_sha256": "0d92122130c81a4370b32f4e7c00245ec313be66af5cd0cc6b8bedf20f11381a",
+      "file_sha256": {
+        "adapter_config.json": "c881d0aabbaa8990db44457651d581a7b773eda8857d70556bcbb158859a98aa",
+        "adapter_model.safetensors": "8a88e2e029e7e08a3d9922d1ae20b38c35d0a5fb024f5c15088189980a158b1a",
+        "README.md": "26970b295b127a0193dee22be9465ca2e6d07ac736d0904888ad1fe61cc9bee5"
+      }
+    },
+    "original_and_prior_adapters_preserved": true,
+    "fresh_model_load_executed": false
+  },
+  "pretraining_protocol": {
+    "version": "grounded-football-223-v1",
+    "baseline": "8313609fb79f532017188395ee3a184e9b0f0237",
+    "calibration_content_sha256": "05a967d6c2933151ba15430d5ecb5d3874bdaffd2f6215a0c466abc35e587b80",
+    "implementation_sha256": {
+      "src/tacticscopilot/ai/grounded_football.py": "de4bf5f4d6dd657e34ef13206dd1fc012d813f1f5b33cf33bd8e94d776a8c4c3",
+      "src/tacticscopilot/ai/grounded_claims.py": "dba8ffa81e4a7f33e0c4bac825a9ec4a5fa6ec9188c71d5ad7be9968fc2b2f4d",
+      "src/tacticscopilot/ai/grounded_workflow.py": "241ff022c3d39503fed696bb9b01f1e0f8ad671f4971dda7acb2f688c3b7b148",
+      "tests/audit_grounded_football.py": "a5534011748ade88001957362c509c0e85054951bfa982b6bd3b4612bda10c22"
+    },
+    "calibration_requirements": {
+      "typed_exact_accuracy": 1.0,
+      "supported_prose_acceptance": 0.9,
+      "false_prose_acceptances": 0,
+      "unknown_prose_preserved": 1.0
+    },
+    "track_coverage_requirements": {
+      "development_each_intended_track_families": 2,
+      "screening_text_families": 6,
+      "screening_visual_families": 4,
+      "screening_combined_families": 4,
+      "screening_explanation_families": 3,
+      "training_explanation_families": 6
+    },
+    "quality_threshold_timing": "AFTER_PRELIMINARY_SOURCE_AUDIT_BEFORE_ANY_CALIBRATION_OR_MODEL_PREDICTION",
+    "maximum_optimizer_updates": 160,
+    "maximum_training_seconds": 7200,
+    "maximum_nonoptimizer_model_attempts": 400,
+    "automatic_retries": 0,
+    "maximum_weight_training_runs": 1,
+    "temperature_stop_c": 83,
+    "minimum_free_vram_mib": 256,
+    "minimum_available_system_ram_bytes": 4294967296,
+    "model_checkpoint_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "proposed_warm_start_parameter_sha256": "0d92122130c81a4370b32f4e7c00245ec313be66af5cd0cc6b8bedf20f11381a",
+    "model_execution_authorized": false,
+    "execution_plan_frozen": false,
+    "no_final_model_evaluation_exists": true,
+    "protected_packages_accessed": false,
+    "protocol_id": "d5d9e0dc1d4a087a6a87c0610aed7fd0f4fb86eaffa0d4f80a6eafec1e12ebb2"
+  },
+  "preliminary_data_audit": {
+    "passed": true,
+    "candidate_cases": 200,
+    "qualified_cases": 144,
+    "quarantined_families": 28,
+    "quarantined_cases": 56,
+    "error_types": {
+      "PIXEL_GEOMETRY_boundary": 15,
+      "AMBIGUOUS_DOMINANT_DIRECTION": 23,
+      "AMBIGUOUS_NEAREST_DISTANCE": 8
+    },
+    "source_events_checked": 196,
+    "synthetic_measurements_recomputed": 16,
+    "pixel_geometry_panel_checks": 236,
+    "groups_before_split": 100,
+    "grouping": {
+      "passed": true,
+      "cross_partition_edges": 0,
+      "edge_type_counts": {
+        "counterfactual_group": 0,
+        "event_content": 0,
+        "event_identity": 0,
+        "image_bytes": 0,
+        "packet": 0,
+        "parent_scenario": 0,
+        "question_variant_group": 0,
+        "render_ancestry": 0,
+        "source_claim_anchors": 0,
+        "source_geometry_digests": 0
+      },
+      "rule_version": "grounded-football-223-v1",
+      "statistical_independence_proven": false
+    },
+    "independent_packet_intersections": {
+      "train-to-development": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      },
+      "train-to-evaluation": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      },
+      "development-to-evaluation": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      }
+    },
+    "counts": {
+      "train": {
+        "cases": 88,
+        "groups": 44,
+        "tracks": {
+          "text": 36,
+          "visual": 20,
+          "combined": 20,
+          "plan": 6,
+          "explain": 6
+        }
+      },
+      "development": {
+        "cases": 16,
+        "groups": 8,
+        "tracks": {
+          "text": 8,
+          "visual": 4,
+          "plan": 2,
+          "explain": 2
+        }
+      },
+      "evaluation": {
+        "cases": 40,
+        "groups": 20,
+        "tracks": {
+          "text": 16,
+          "visual": 12,
+          "combined": 10,
+          "plan": 1,
+          "explain": 1
+        }
+      }
+    },
+    "pair_counts": {
+      "position_only": 21,
+      "unchanged_position": 12
+    },
+    "original_cases_preserved": true,
+    "any_model_predictions": false,
+    "synthetic_not_real_match": true,
+    "gold_semantics": "AI_AUTHORED_RULE_GROUNDED_NOT_HUMAN_REVIEWED",
+    "statistical_independence_proven": false,
+    "residual_dependence": [
+      "Shared renderer palette and shape conventions.",
+      "Repeated general task concepts and hypothetical scenario rules.",
+      "Finite diagram conventions do not establish real-match generalization."
+    ],
+    "author_sha256": "de00bb5d8059da75d5f2b4795566c279509704bcee18921d55a809874ce1c865",
+    "auditor_sha256": "a5534011748ade88001957362c509c0e85054951bfa982b6bd3b4612bda10c22",
+    "qualified_content_sha256": "542f19a50c7afa34d7e0170b5fca452e9aa072d69ea12a86db6d7a838b7eb179",
+    "protected_packages_accessed": false,
+    "audit_id": "828135930aab520448c9d6de1aa024add08e3eafb8008d7664904adbaffe2f47"
+  },
+  "supplemental_quantity_binding_audit": {
+    "status": "SUPPLEMENTAL_AUDIT_OF_PRELIMINARY_SOURCE_SUPPORT_MISS",
+    "metric_records_without_quantity_binding": 16,
+    "whole_families_quarantined": 8,
+    "candidate_cases_before": 144,
+    "source_valid_candidates_after": 128,
+    "source_valid_content_sha256": "1409a50df8edd3cdd886ff05681ca5e0a489141b24fb87b60c6d45d4fd03c46c",
+    "counts": {
+      "train": {
+        "cases": 74,
+        "families": 37,
+        "tracks": {
+          "text": 22,
+          "visual": 20,
+          "combined": 20,
+          "plan": 6,
+          "explain": 6
+        }
+      },
+      "development": {
+        "cases": 14,
+        "families": 7,
+        "tracks": {
+          "text": 6,
+          "visual": 4,
+          "plan": 2,
+          "explain": 2
+        }
+      },
+      "evaluation": {
+        "cases": 40,
+        "families": 20,
+        "tracks": {
+          "text": 16,
+          "visual": 12,
+          "combined": 10,
+          "plan": 1,
+          "explain": 1
+        }
+      }
+    },
+    "independence": {
+      "passed": true,
+      "cross_partition_edges": 0,
+      "edge_type_counts": {
+        "counterfactual_group": 0,
+        "event_content": 0,
+        "event_identity": 0,
+        "image_bytes": 0,
+        "packet": 0,
+        "parent_scenario": 0,
+        "question_variant_group": 0,
+        "render_ancestry": 0,
+        "source_claim_anchors": 0,
+        "source_geometry_digests": 0
+      },
+      "rule_version": "grounded-football-223-v1",
+      "statistical_independence_proven": false
+    },
+    "independent_packet_intersections": {
+      "train-to-development": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      },
+      "train-to-evaluation": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      },
+      "development-to-evaluation": {
+        "packet_intersection": 0,
+        "partial_event_intersection": 0
+      }
+    },
+    "original_source_audit_and_candidate_labels_preserved": true,
+    "arithmetic_correctness_is_not_claim_support": true,
+    "new_model_inference": 0,
+    "new_training": false,
+    "direct_engineering_binding_controls_passed": 4,
+    "implementation_sha256": "eb57fb862515e244b89af580cd9f046a9631e15f34af5f3fbeff14d7951748d7",
+    "human_review": "PENDING",
+    "audit_id": "2215b008e6c47f6319251fb729964a5ddafd811aae711a8f7879a0f7bbee5821"
+  },
+  "claim_calibration": {
+    "passed": false,
+    "status": "LIMITED",
+    "control_content_sha256": "05a967d6c2933151ba15430d5ecb5d3874bdaffd2f6215a0c466abc35e587b80",
+    "typed": {
+      "correct": 28,
+      "total": 28
+    },
+    "supported_prose": {
+      "correct": 10,
+      "total": 16
+    },
+    "unsupported_prose_rejected": {
+      "correct": 8,
+      "total": 8
+    },
+    "unknown_preserved": {
+      "correct": 4,
+      "total": 4
+    },
+    "false_prose_acceptances": 0,
+    "supported_controls_left_unresolved": 6,
+    "requirements": {
+      "typed_exact_accuracy": 1.0,
+      "supported_prose_acceptance": 0.9,
+      "false_prose_acceptances": 0,
+      "unknown_prose_preserved": 1.0
+    },
+    "checker_source_sha256": "dba8ffa81e4a7f33e0c4bac825a9ec4a5fa6ec9188c71d5ad7be9968fc2b2f4d",
+    "labels_are_deterministic_engineering_not_human_football_expertise": true,
+    "no_checker_refit_after_this_calibration": true,
+    "model_inference": 0,
+    "calibration_id": "ae3d8ac7809a02528580d14bb4ca8a95d4881f684386bd7e9892bd86dfd07bf4"
+  },
+  "earlier_gate": {
+    "protocol_id": "d5d9e0dc1d4a087a6a87c0610aed7fd0f4fb86eaffa0d4f80a6eafec1e12ebb2",
+    "data_audit_id": "828135930aab520448c9d6de1aa024add08e3eafb8008d7664904adbaffe2f47",
+    "claim_calibration_id": "ae3d8ac7809a02528580d14bb4ca8a95d4881f684386bd7e9892bd86dfd07bf4",
+    "checks": {
+      "provenance_and_partitions": true,
+      "image_supervision": true,
+      "source_support": true,
+      "claim_calibration": false,
+      "complete_sequence_preflight": false,
+      "evaluation_track_coverage": false,
+      "historical_safeguards": true
+    },
+    "authorization": {
+      "authorized": false,
+      "blocked_requirements": [
+        "claim_calibration",
+        "complete_sequence_preflight",
+        "evaluation_track_coverage"
+      ],
+      "authority": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+      "human_approved": false,
+      "production_authorized": false
+    },
+    "coverage_failures": [
+      {
+        "split": "development",
+        "track": "combined",
+        "families": 0,
+        "minimum": 2
+      },
+      {
+        "split": "evaluation",
+        "track": "explain",
+        "families": 1,
+        "minimum": 3
+      }
+    ],
+    "source_independence": "PASS",
+    "postquarantine_visual_grounding": "PASS_FOR_RETAINED_CANDIDATES_NOT_FULL_WORKLOAD_PROCESSOR_PROOF",
+    "full_sequence_preflight": "NOT_EXECUTED_AFTER_CALIBRATION_AND_COVERAGE_STOP_NOT_AN_OOM",
+    "historical_leakage_reproduced": {
+      "passed": false,
+      "cross_partition_edges": 32,
+      "edge_type_counts": {
+        "event_content": 20,
+        "image_bytes": 0,
+        "packet": 12,
+        "parent_scenario": 0
+      },
+      "rule_version": "grounded-football-223-v1",
+      "statistical_independence_proven": false
+    },
+    "model_or_optimizer_attempts": 0,
+    "model_comparison": "NOT_EXECUTED_MANDATORY_PRETRAINING_STOP",
+    "new_adapter_created": false,
+    "raw_candidate_records_preserved": true,
+    "new_cases_removed_after_model_predictions": false,
+    "qualification": "EVALUATION_INTEGRITY_BLOCKED",
+    "model_quality_change": "NOT_MEASURED",
+    "best_prior_artifact_unchanged": "STEP_114_EXPERIMENTAL_UNQUALIFIED",
+    "production_authorized": false,
+    "protected_packages_accessed": false,
+    "qualifier_sha256": "d7c0951862bbe7339a6ddd11a66e228c4f53dd70e77dfb76a5e22d3f6a8d9e35",
+    "gate_id": "217313ca17583a9d0ec578a352746d837b0508565cce6afcdc455e617c5ac9fe"
+  },
+  "final_gate": {
+    "earlier_gate_id": "217313ca17583a9d0ec578a352746d837b0508565cce6afcdc455e617c5ac9fe",
+    "supplemental_binding_audit_id": "2215b008e6c47f6319251fb729964a5ddafd811aae711a8f7879a0f7bbee5821",
+    "source_case_independence": "PASS_UNDER_DOCUMENTED_RULES_NOT_STATISTICAL_INDEPENDENCE",
+    "complete_data_and_visual_readiness": "FAIL",
+    "claim_calibration": "LIMITED",
+    "source_support_of_original_candidate_pool": false,
+    "new_training_authorized": false,
+    "blocking_reasons": [
+      "CLAIM_CALIBRATION_INSUFFICIENT_SUPPORTED_PARAPHRASE_COVERAGE",
+      "NO_COMBINED_DEVELOPMENT_FAMILIES",
+      "ONLY_ONE_SCREENING_EXPLANATION_FAMILY",
+      "SYNTHETIC_METRIC_PROOFS_NOT_AUTHENTICATED_TO_CLAIMED_QUANTITIES"
+    ],
+    "complete_native_sequence_preflight": "NOT_EXECUTED_AFTER_MANDATORY_STOP_NOT_A_HARDWARE_FAILURE",
+    "model_generations": 0,
+    "optimizer_updates": 0,
+    "new_adapter": null,
+    "experiment_result": "EVALUATION_INTEGRITY_BLOCKED",
+    "model_improvement": "NOT_MEASURED",
+    "previous_step114_qualification_changed": false,
+    "protected_packages_accessed": false,
+    "production_authorized": false,
+    "gate_id": "19ee792744c5733763aecbb666d98785ebe4500d097ef5ee2a53c32d7a841f88"
+  },
+  "offline_replay": {
+    "source_partition_replay": "PASS",
+    "calibration_replay": "EXACT_LIMITED_RESULT_PRESERVED",
+    "training_authorization": "BLOCKED",
+    "new_model_executions": 0,
+    "protected_packages_accessed": false
+  },
+  "preservation": {
+    "baseline": "8313609fb79f532017188395ee3a184e9b0f0237",
+    "historical_tracked_unchanged": 389,
+    "private_files_rehashed_unchanged": 13872,
+    "protected_name_entries_not_opened": 2,
+    "historical_branch_heads_unchanged": true,
+    "original_metrics_storyboard_five_mcp_contracts": "UNCHANGED",
+    "original_ministral_and_qwen_weights_adapters_results": "UNCHANGED",
+    "literature_editions": 4,
+    "chunks": 87,
+    "omissions": 80,
+    "human_review": "PENDING",
+    "benchmark": "NOT_ASSESSED",
+    "external_restricted_source_transfer": "NOT_AUTHORIZED",
+    "protected_packages_accessed": false,
+    "preservation_id": "f8af7e8b554c5b52179110d781f4821828f1ee97d3795447570b62d69b19f61c"
+  },
+  "model_evaluation": {
+    "executed": false,
+    "matched_results": null,
+    "new_model_generations": 0,
+    "optimizer_updates": 0,
+    "new_adapter": null,
+    "training_vram_peak": null,
+    "reason": "Calibration, per-track coverage and source quantity binding failed; complete sequence preflight not executed after STOP.",
+    "calibration_is_not_model_accuracy": true,
+    "model_improvement_measured": false,
+    "host_veto_is_not_model_success": true
+  },
+  "source_partition_scope": "Canonical packets, partial events, authenticated lineage and declared known-schema rules; not statistical or linguistic-template independence.",
+  "native_processor_preflight_this_step": "NOT_EXECUTED_NOT_A_HARDWARE_FAILURE",
+  "source_data_origin": "PROJECT_OWNED_HYPOTHETICAL_NOT_STATSBOMB",
+  "historical_model_scores_changed": false,
+  "labels": "AI_REVIEWED_EXPERIMENTAL_NOT_HUMAN_VERIFIED",
+  "human_review": "PENDING",
+  "benchmark": "NOT_ASSESSED",
+  "production_authorized": false,
+  "protected_packages_accessed": false,
+  "raw_private_questions_labels_images_and_generations_exported": false,
+  "remaining_coverage_limits": [
+    "Repeated generic question formulations across distinct source cases.",
+    "Shared renderer, role palette, sampling and schematic conventions.",
+    "Incomplete natural-prose verification.",
+    "No new inference, native processor fit, or real-match assessment."
+  ],
+  "audit_id": "aca278bdbb4a509b4ba1ff3bd30f5c0bf5946f1e5a9f6041f88c2ffb101b4da5"
+}
