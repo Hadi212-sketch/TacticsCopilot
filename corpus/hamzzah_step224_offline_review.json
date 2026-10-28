@@ -1,0 +1,142 @@
+{
+  "baseline_preservation": {
+    "baseline_tracked_files": 433,
+    "intended_modified_files": [
+      "tests/run_integrity_campaign.py"
+    ],
+    "line_endings": "NORMALIZED_CRLF_TO_LF_FOR_GIT_BLOB_COMPARISON",
+    "source_sha": "c2543a158df4a9de3a9d8f8da94cafcd42413d95",
+    "unchanged_files_verified": 432
+  },
+  "benchmark": "NOT_ASSESSED",
+  "branch": "hamzzah/step-2-24-laptop-continuation",
+  "cleanup_policy": "After exact remote handoff verification, delete only the two newly created step-specific temporary roots. Preserve existing repository, environments, caches and protected packages.",
+  "dependency_check": "pip check: No broken requirements found.",
+  "dependency_installations": 0,
+  "genuine_model_inference_calls": 0,
+  "genuine_model_loads": 0,
+  "hardware": {
+    "cpu": "Intel Core i9-13900H",
+    "cpu_cores": 14,
+    "driver": "621.01",
+    "free_storage_bytes_at_inventory": 578473631744,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "logical_processors": 20,
+    "os": "Windows 11 Pro 64-bit",
+    "usable_ram_kib": 66805624,
+    "vram_total_mib": 8188
+  },
+  "historical_campaigns_reopened": false,
+  "human_football_review": "PENDING",
+  "model_downloads": 0,
+  "model_environment": "NOT_CREATED_OR_INSTALLED",
+  "model_metrics": "NOT_RUN",
+  "new_adapter": null,
+  "observed_resource_preflight": {
+    "available_ram_bytes": 46392782848,
+    "free_vram_mib": 7956,
+    "gpu_utilization_percent": 0,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_mib": 6144,
+    "model_feasibility_established": false,
+    "passed": true,
+    "stop_temperature_c": 83,
+    "temperature_c": 40.85
+  },
+  "optimizer_updates": 0,
+  "private_source_access": "UNAVAILABLE_USER_CONFIRMED_NOT_TRANSFERRED",
+  "production_authorized": false,
+  "protected_evaluations_accessed": false,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "real_campaign_executions": 0,
+  "receipt_id": "a1b1df00966e6adc0b7d64dc4969be7a1baad205870c258acbcee3cafe127e38",
+  "remaining_blockers": [
+    "ACTUAL_STEP114_ADAPTER_NOT_TRANSFERRED",
+    "PINNED_QWEN_FOUNDATION_AND_NATIVE_PROCESSOR_NOT_AVAILABLE_AT_EXPECTED_PATH",
+    "APPROVED_DIAGNOSTIC_INPUTS_AND_SOURCE_PROOFS_NOT_TRANSFERRED",
+    "ASSET_SPECIFIC_TRANSFER_AUTHORIZATION_AND_HASHED_ALLOWLIST_REQUIRED",
+    "COMPATIBLE_SEPARATE_MODEL_ENVIRONMENT_NOT_YET_CONFIGURED"
+  ],
+  "review_date": "2026-10-28",
+  "scope": "OFFLINE_ENGINEERING_REPAIR_AND_AUTHORIZED_MODEL_TRANSFER_CHECKLIST",
+  "source_sha": "c2543a158df4a9de3a9d8f8da94cafcd42413d95",
+  "source_sha256_lf_normalized": {
+    "tests/run_integrity_campaign.py": "a63b410f56a13e1e48ec32571e5efcd1c7c878197423c27e216fd801b85b5044",
+    "tests/test_integrity_campaign_lifecycle.py": "ef812797f95553f53c1d8c15faa299ef9f95fd1995a3fe084b88f56ade99ef0e"
+  },
+  "status": "OFFLINE_ENGINEERING_PASS_REAL_MODEL_TESTING_BLOCKED_MISSING_ASSETS",
+  "syntax_checks": {
+    "python_files_compiled_without_execution": 275,
+    "syntax_warnings_are_errors": true
+  },
+  "test_artifact_sha256": {
+    "defect_reproduction.log": "e5cdb63093e1e70a303d4a20f41ca82d0159c593fcab7e591b32ca72e1ba2200",
+    "final_full.log": "d2902c2553541dfeeab07d35f865a6c82079aa8ebcb04ce6d9d5f6d1605a8773",
+    "final_full.xml": "62d5603e2d7dc9576e3d56f32755b2c2f50a347fe0519bb22121a2abb5e340d3",
+    "full.log": "4554d4a0886015e6f009432ddf680dcd7d8dd145f83d9168a4910af625ba983c",
+    "full.xml": "9c079155b0858e2d4332aebc27edc4e6656bdb3d1e3ccedab0900cddd0cfd565",
+    "repair_tests.log": "890c8731161721bba87507d3e6a9429f2bede9118261000de330fb648bad5e6d",
+    "short_path_confirmation.log": "118460185460630be7c2a901216d45b940e463a6dd1c0bdecc07af83d322e6a0"
+  },
+  "test_interpreter": ".venv/Scripts/python.exe",
+  "tested_packages": {
+    "matplotlib": "3.11.2",
+    "mcp": "2.3.0",
+    "pillow": "13.0.0",
+    "pytest": "9.1.1",
+    "shapely": "2.1.2",
+    "statsbombpy": "1.22.0"
+  },
+  "tests": {
+    "existing_integrity_and_grounding": {
+      "passed": 204,
+      "seconds": 7.05
+    },
+    "final_full_run": {
+      "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp C:/tc224qa/p --junitxml <step-temp>/final_full.xml",
+      "counting": "Main tests include unittest cases. Subtests separate; reruns not summed.",
+      "ended_local": "2026-10-28T11:19:29.2328424+01:00",
+      "environment": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "HF_HUB_OFFLINE": "1",
+        "MPLCONFIGDIR": "C:/tc224qa/mpl",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "src;tests",
+        "TEMP": "C:/tc224qa/s",
+        "TMP": "C:/tc224qa/s",
+        "TMPDIR": "C:/tc224qa/s",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "errors": 0,
+      "failed": 0,
+      "passed": 2613,
+      "seconds": 515.39,
+      "skipped": 0,
+      "started_local": "2026-10-28T11:10:51.5022341+01:00",
+      "subtests_passed": 283
+    },
+    "initial_full_run": {
+      "cause": "ALL_38_NONPASSING_TRACES_CONTAIN_WINDOWS_PATH_LENGTH_ERRORS",
+      "errors": 33,
+      "failed": 5,
+      "passed": 2575,
+      "seconds": 299.94,
+      "subtests_passed": 283
+    },
+    "new_controls_after_repair": {
+      "children": "MOCKED_ONLY",
+      "passed": 9,
+      "seconds": 0.27
+    },
+    "new_controls_before_repair": {
+      "failed": 8,
+      "passed": 1
+    },
+    "short_path_confirmation": {
+      "passed": 38,
+      "seconds": 159.2
+    }
+  },
+  "version": "hamzzah-step224-offline-handoff-v1"
+}
