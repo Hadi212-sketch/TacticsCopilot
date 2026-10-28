@@ -20,6 +20,36 @@ def point(value):
             all(type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 100 for x in value))
 
 
+def _validate_endpoint_binding(source, *, strict=False):
+    """Check the declared start against independent event/subject anchors.
+
+    This is a synthetic-data integrity check, not authentication of a real
+    football event or proof of continuous movement between two endpoints.
+    Legacy fixtures without an explicit location remain usable, but the
+    strict experimental registry requires that anchor and endpoint units.
+    """
+    endpoints = source.get('endpoints')
+    if endpoints is None:
+        return
+    if not isinstance(endpoints, dict) or not point(endpoints.get('start')) or not point(endpoints.get('end')):
+        raise ValueError('ACTION_ENDPOINTS')
+    if endpoints.get('unit', UNIT) != UNIT or (strict and endpoints.get('unit') != UNIT):
+        raise ValueError('ENDPOINT_UNIT')
+    location = source.get('location')
+    if strict and not point(location):
+        raise ValueError('ENDPOINT_EVENT_LOCATION_REQUIRED')
+    if location is not None and (not point(location) or endpoints['start'] != location):
+        raise ValueError('ENDPOINT_EVENT_LOCATION_MISMATCH')
+    entities = source['entities']
+    if source.get('action') == 'Carry' and endpoints['start'] != entities[source['actor_id']]['position']:
+        raise ValueError('CARRY_ACTOR_ENDPOINT_MISMATCH')
+    balls = [entity for entity in entities.values() if entity.get('role') == 'ball']
+    if len(balls) > 1:
+        raise ValueError('MULTIPLE_SYNTHETIC_BALLS')
+    if source.get('action') == 'Pass' and balls and endpoints['start'] != balls[0]['position']:
+        raise ValueError('PASS_BALL_ENDPOINT_MISMATCH')
+
+
 class SyntheticRegistry:
     def __init__(self, sources, token=None):
         if token is not _OWNER:
@@ -68,6 +98,7 @@ def project_owned_registry(sources):
             raise ValueError('ACTION_ENDPOINTS')
         if source.get('action') not in ('Pass', 'Carry', 'Shot', 'Ball Receipt'):
             raise ValueError('ACTION')
+        _validate_endpoint_binding(source)
         if source.get('pressure_annotation')not in('TRUE','FALSE','NOT_RECORDED'):
             raise ValueError('EXPLICIT_ANNOTATION_STATE_REQUIRED')
         allowed={'Pass':(None,'Complete','Incomplete'),'Carry':(None,'Complete'),
@@ -78,6 +109,14 @@ def project_owned_registry(sources):
         if not all(type(v) is bool for v in source['quantity_available'].values()):
             raise ValueError('AVAILABILITY_NOT_BOOLEAN')
     return SyntheticRegistry(sources, _OWNER)
+
+
+def strict_project_owned_registry(sources):
+    """Require event-anchored endpoint evidence for new experimental data."""
+    registry = project_owned_registry(sources)
+    for source in sources.values():
+        _validate_endpoint_binding(source, strict=True)
+    return registry
 
 
 def _calculate(source, operation):

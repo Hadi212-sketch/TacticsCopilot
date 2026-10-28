@@ -2,6 +2,9 @@
 from copy import deepcopy
 import uuid
 import itertools,random
+from difflib import SequenceMatcher
+import unicodedata
+from collections import defaultdict
 from . import integrity_proofs as p,integrity_workflow as interface,grounded_football as groups
 
 
@@ -58,6 +61,53 @@ def grouping_view(case):
 
 
 def graph_before_split(cases):return groups.connected_groups([grouping_view(c)for c in cases])
+
+
+def audit_question_independence(cases, historical_screening=()):
+    """Detect exact and near-identical wording without exposing questions.
+
+    Source-graph ancestry is still required: this additional check addresses
+    questions that were assigned *after* that graph was constructed. It does
+    cannot prove that nonidentical questions are semantically independent.
+    """
+    def normalized(question):
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError('QUESTION_REQUIRED_BEFORE_PARTITION_AUDIT')
+        question = ' '.join(unicodedata.normalize('NFKC', question).casefold().split())
+        if question == 'pending_before_source_grouping':
+            raise ValueError('QUESTION_NOT_YET_AUTHORED')
+        return question
+
+    owners = defaultdict(set)
+    cases_by_key = defaultdict(list)
+    unique = {}
+    for case in cases:
+        wording = normalized(case.get('question'))
+        key = groups.fingerprint(wording)
+        owners[key].add(case['split'])
+        cases_by_key[key].append(case)
+        unique[(case['split'], case['track'], wording)] = None
+    cross = {key: sorted(splits) for key, splits in owners.items() if len(splits) > 1}
+    entries = list(unique)
+    near = sum(1 for i, (split, track, wording) in enumerate(entries)
+               for other_split, other_track, other in entries[i+1:]
+               if split != other_split and track == other_track and wording != other
+               and SequenceMatcher(None, wording, other).ratio() >= 0.88)
+    historical = {groups.fingerprint(normalized(c.get('question'))) for c in historical_screening}
+    reused = [c for key, rows in cases_by_key.items() if key in historical
+              for c in rows if c['split'] == 'train']
+    return {
+        'passed': not cross and not near and not reused,
+        'cross_partition_question_hashes': len(cross),
+        'cross_partition_cases': sum(len(cases_by_key[key]) for key in cross),
+        'near_identical_cross_partition_wording_pairs': near,
+        'wording_similarity_threshold': 0.88,
+        'historical_screening_questions_in_training': len(reused),
+        'affected_tracks': {track: sum(c['track'] == track for key in cross for c in cases_by_key[key])
+                            for track in sorted({c['track'] for c in cases})},
+        'automated_wording_check_is_not_a_semantic_paraphrase_oracle': True,
+        'semantic_paraphrase_independence_proven': False,
+    }
 
 
 def allocate_main_components(components,metadata,seed=224):

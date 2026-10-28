@@ -108,13 +108,27 @@ def extract_claims(text,selected_scope):
 def _source_binding(packet,registry):
     if type(registry)is not quantities.SyntheticRegistry:return False
     try:
-        for event in packet.get('events',[]):
+        events=packet.get('events',[]);scope=packet.get('scope',[])
+        if not isinstance(scope,list)or scope!=[e.get('panel')for e in events]:return False
+        if scope!=sorted(set(scope),key=('T0','T1','T2').index):return False
+        source_rows=[]
+        for event in events:
             source=registry.source(event.get('source_record_id',event['event_uuid']))
             if source['event_uuid']!=event['event_uuid']or source['panel']!=event['panel']or event['panel']not in packet['scope']:return False
             if any(event.get(k)!=source.get(k)for k in('action','outcome','pressure_annotation','endpoints','location')):return False
             if any(k in source and event.get(k)!=source[k]for k in('frame','possession')):return False
-        return bool(packet.get('events'))
-    except (KeyError,ValueError,TypeError):return False
+            if event.get('recorded_recipient')!=source.get('recorded_recipient'):return False
+            roles=source.get('full_team_roles')
+            expected_team=([{'source_entity':k,'role':role,'position':source['entities'][k]['position']}
+                            for k,role in roles.items()]if roles else None)
+            if event.get('recorded_team')!=expected_team:return False
+            source_rows.append(source)
+        availability=packet.get('availability',{})
+        if availability.get('whole_team_observed') is True and not any(len(s.get('full_team_roles',{}))==11 for s in source_rows):return False
+        if availability.get('recipient_recorded') is True and not any(s.get('recorded_recipient') for s in source_rows):return False
+        if availability.get('continuous_identity') is True or availability.get('causal_evidence') is True:return False
+        return bool(events)
+    except (KeyError,ValueError,TypeError,AttributeError):return False
 
 
 def verify_typed(claim,packet,observation,registry=None,proofs=None):
@@ -147,16 +161,17 @@ def verify_typed(claim,packet,observation,registry=None,proofs=None):
         correct=available and(count>=value if kind=='defender_count_minimum'else count<=value)
         return {'claim':claim,'verdict':'UNSUPPORTED_ASSERTION'if not available else'SUPPORTED_BY_IMAGE'if correct else'CONTRADICTED','reason':'EXPLICIT_COUNT_QUANTIFIER_NOT_EXACT_COUNT'}
     if kind in('physical_pressure','formation'):
-        supported=kind=='formation'and value=='unavailable'and source_bound and packet.get('availability',{}).get('whole_team_observed')is False
+        scoped=source_bound and any(e['panel']==panel for e in packet.get('events',[]))
+        supported=kind=='formation'and value=='unavailable'and scoped and packet.get('availability',{}).get('whole_team_observed')is False
         if kind=='formation'and value=='source_recorded'and source_bound:
             supported=packet.get('availability',{}).get('whole_team_observed')is True and any(len(registry.source(e.get('source_record_id',e['event_uuid'])).get('full_team_roles',{}))==11 for e in packet['events']if e['panel']==panel)
         return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if supported else'UNSUPPORTED_ASSERTION','reason':'NO_UNSUPPORTED_PHYSICAL_OR_COMPLETE_TEAM_CERTAINTY'}
     if kind=='outcome_missing':
         event=next((e for e in packet.get('events',[])if e['panel']==panel),None)
         return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if source_bound and event and event.get('outcome')is None else'CONTRADICTED','reason':'EXPLICIT_MISSING_OUTCOME_STATE'}
-    if kind=='missing_not_zero':return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if source_bound else'INDETERMINATE','reason':'EPISTEMIC_LIMIT_NOT_A_NUMERIC_ASSERTION'}
+    if kind=='missing_not_zero':return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if source_bound and any(e['panel']==panel for e in packet.get('events',[])) else'INDETERMINATE','reason':'EPISTEMIC_LIMIT_NOT_A_NUMERIC_ASSERTION'}
     if kind in('flag_not_physics','complete_not_goal'):
-        present=source_bound and any(e.get('pressure_annotation')in('TRUE','FALSE','NOT_RECORDED')if kind=='flag_not_physics'else e['action']=='Pass'and e.get('outcome')=='Complete'for e in packet.get('events',[]))
+        present=source_bound and any(e['panel']==panel and (e.get('pressure_annotation')in('TRUE','FALSE','NOT_RECORDED')if kind=='flag_not_physics'else e['action']=='Pass'and e.get('outcome')=='Complete')for e in packet.get('events',[]))
         return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if present else'INDETERMINATE','reason':'SOURCE_ANNOTATION_OR_ACTION_LIMIT_NOT_PHYSICAL_CERTAINTY'}
     if kind=='endpoint_subject':
         event=next((e for e in packet.get('events',[])if e['panel']==panel),None)
@@ -165,6 +180,10 @@ def verify_typed(claim,packet,observation,registry=None,proofs=None):
     if kind=='recipient'and value=='source_recorded':
         correct=source_bound and packet.get('availability',{}).get('recipient_recorded')is True and any(registry.source(e.get('source_record_id',e['event_uuid'])).get('recorded_recipient')for e in packet['events']if e['panel']==panel)
         return {'claim':claim,'verdict':'SUPPORTED_BY_SOURCE'if correct else'UNSUPPORTED_ASSERTION','reason':'HOST_RECORDED_RECIPIENT_ID_NOT_GENERATED_BY_MODEL'}
+    if kind in('recipient','identity','trajectory','cause') and (panel is not None or value!='unavailable') and not any(e.get('panel')==panel for e in packet.get('events',[])):
+        return {'claim':claim,'verdict':'INDETERMINATE','reason':'LIMITATION_NOT_BOUND_TO_A_SELECTED_EVENT'}
+    if kind=='hypothesis' and value=='unobserved_alternatives_remain' and not any(e.get('panel')==panel for e in packet.get('events',[])):
+        return {'claim':claim,'verdict':'INDETERMINATE','reason':'ALTERNATIVES_NOT_BOUND_TO_A_SELECTED_EVENT'}
     if kind in('action','outcome','pressure_annotation','recipient','identity','trajectory','cause','relationship')and not source_bound:
         return {'claim':claim,'verdict':'UNSUPPORTED_ASSERTION','reason':'SOURCE_REGISTRY_BINDING_REQUIRED'}
     return previous.verify_typed(claim,packet,observation)
