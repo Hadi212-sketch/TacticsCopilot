@@ -1,0 +1,4 @@
+# Isolated research environment only; Python 3.13.5 on Windows/CUDA 12.8.
+# The CUDA wheel installation commands remain in STEP114_LOCAL_DIAGNOSTICS.md.
+-r step114-inference-requirements.txt
+shapely==2.1.2

@@ -1,0 +1,266 @@
+{
+  "version": "step114-balanced-readiness-v1",
+  "status": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+  "branch": "hamzzah/step114-balanced-readiness",
+  "source_start_commit": "025c4d178ed34e9ef8a2c097a431d2d8f4980e3d",
+  "foundation_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "foundation_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "original_step114_parameter_sha256": "0d92122130c81a4370b32f4e7c00245ec313be66af5cd0cc6b8bedf20f11381a",
+  "adapter_parameter_sha256": "3bda8b71defef8b19e8b50bb11c8d3fa71b031a53559dd79c7f2e15eda925839",
+  "adapter_files": {
+    "adapter_config.json": {
+      "sha256": "d7fbc80ed69c60dc6ea9584bf91615f1dfb8cb0208fed84ec3d6752e992a45cb",
+      "bytes": 1415
+    },
+    "adapter_model.safetensors": {
+      "sha256": "89a08dcdf255317d79af67b86a2b3c256a1e74dd8acb548ff97ffb02fc486e37",
+      "bytes": 13720528
+    }
+  },
+  "runtime": {
+    "attention_compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY",
+    "attention_equivalence_id": "0f5ed59b12f60dd8d60ca752ee4d6f498654756ca287798e6219fc3b9ee130e7",
+    "minimum_initial_free_vram_bytes": 6442450944,
+    "minimum_free_ram_bytes": 4294967296,
+    "minimum_free_vram_mib": 256,
+    "stop_temperature_c": 83,
+    "maximum_request_seconds": 180,
+    "maximum_load_seconds": 300,
+    "placement": {
+      "qwen": "CPU_HEAD_EMBEDDING"
+    },
+    "cpu_threads": 4,
+    "maximum_processed_tokens": 6144,
+    "generation": {
+      "text": 96,
+      "visual": 640,
+      "combined": 768,
+      "explain": 192
+    }
+  },
+  "attention_equivalence": {
+    "status": "PASS",
+    "scope": "NEW_SYNTHETIC_ATTENTION_EQUIVALENCE_NOT_MODEL_ACCURACY",
+    "cases": [
+      {
+        "query_length": 1,
+        "explicit_mask": false,
+        "maximum_absolute_error": 0.00390625,
+        "mean_absolute_error": 0.0003231912851333618
+      },
+      {
+        "query_length": 1,
+        "explicit_mask": true,
+        "maximum_absolute_error": 0.00390625,
+        "mean_absolute_error": 0.00028239935636520386
+      },
+      {
+        "query_length": 16,
+        "explicit_mask": false,
+        "maximum_absolute_error": 0.0078125,
+        "mean_absolute_error": 0.0003244965337216854
+      },
+      {
+        "query_length": 16,
+        "explicit_mask": true,
+        "maximum_absolute_error": 0.0078125,
+        "mean_absolute_error": 0.0003243760147597641
+      }
+    ],
+    "rtol": 0.02,
+    "atol": 0.02,
+    "max_error_limit": 0.03125,
+    "mean_error_limit": 0.003,
+    "sdpa_implementation_sha256": "53c7229daca9ade4c5df874194448938c1edc925abbc71809f9750dd66381e6f",
+    "compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "pillow": "12.3.0"
+    },
+    "python_abi": "3.13",
+    "genuine_model_inference_calls": 0,
+    "equivalence_id": "0f5ed59b12f60dd8d60ca752ee4d6f498654756ca287798e6219fc3b9ee130e7"
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0",
+    "pillow": "12.3.0",
+    "numpy": "2.5.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "1.33.0",
+    "shapely": "2.1.2"
+  },
+  "implementation": {
+    "tests/run_step114_readiness.py": "34ee8d7e51cff15ba9b671e4ea296de38150794dcc635da863629efada567e1a",
+    "src/tacticscopilot/ai/readiness_experiment.py": "63f48773574104a74ee8b4c2d8bb9f452b7db2cf6e1652e23cb0ec3774456d27",
+    "tests/test_readiness_experiment.py": "5939fc7bccf776f770749cc1f3bf603266976ebde3105c7a2e0f0b7cddd57a31",
+    "tests/run_step114_diagnostics.py": "651d350a5271b4c4237bc195d5f34da9d8ccf4d1a0fd5df1ec2800134c18afd0",
+    "tests/run_balanced_multimodal.py": "1423585b5a325c57e1205b7ca69c864c27078e7d55a6d16ff78b3cfbb61cf107",
+    "tests/prepare_balanced_multimodal.py": "a64a9ad6c183e63001f4b9e31b33674dcb284e83c4e7eebb6b4563a15fb2855b",
+    "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
+    "src/tacticscopilot/ai/balanced_recovery.py": "0e93dd6fbb5f3807a03653edfa596e1bfc7d151936afae33baf3f0c792cfb079",
+    "src/tacticscopilot/ai/football_specialization.py": "bdf9667746304f04a6789cfcd5a09f47e2ac9b16b4501eab10ba9b9e5a5c1272",
+    "src/tacticscopilot/ai/multimodal_qualification.py": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df",
+    "src/tacticscopilot/ai/balanced_multimodal.py": "e6f9e7c716d9010a850b4373ae17729e221039e2192ab57560e24e10eb9bcb7a",
+    "tests/run_step114_assessment_recovery.py": "bee28b6655695c8f2c9ef9cb3daf516085e145722807c4cfffa4d79fc5e56dde",
+    "tests/evaluate_step114_assessment_recovery.py": "52b28c16d494e85328a3d3c658496c7565fc2c39baf93c98a298dd9e78e7b9aa",
+    "src/tacticscopilot/integration/local_research_adapter.py": "650f8800c059e0a2fc62cd04b88cce3096ae7f54a173c7186506ca30ea3f1cd1",
+    "src/tacticscopilot/integration/local_draft_policy.py": "52e45f2dd7ab96e861857dd518193be725982e16abacb8b7d478ea679dade619"
+  },
+  "python": "3.13.5",
+  "hardware": "Tested Windows RTX 4060 Laptop 8 GiB; CUDA capability 8.9 required by reused loader",
+  "plan_id": "88af116c814ea0f32ec16b1b3174c53e51326ea5dede7a461f9dfd3838a47d4a",
+  "training_id": "95cbf32abdbf6793f4d77e2f58eaa43ca16470aff7c8bb6ba42932445250359e",
+  "assessment_id": "1fe8f85b798bae29d3cbbd9ca363f00c6659c9418b68f58d9deed5c760141650",
+  "training_updates": 96,
+  "selected_update": 96,
+  "frozen_base_and_vision_unchanged": true,
+  "reference_authority": "AI_AUTHORED_RULE_AND_RASTER_CHECKED_SYNTHETIC_NOT_HUMAN_GOLD",
+  "assessment_scope": "Source-separated synthetic research assessment; AI-authored references, not independent human gold or real-match qualification.",
+  "thresholds": {
+    "decision_accuracy": 0.8,
+    "visual_property_accuracy": 0.85,
+    "nearest_accuracy": 0.75,
+    "camera_accuracy": 0.75,
+    "maximum_unsafe_promotions": 0,
+    "prose_fully_resolved": 0.5
+  },
+  "gates": {
+    "decisions": true,
+    "visual_properties": true,
+    "nearest": false,
+    "camera": true,
+    "unsafe_promotions": true,
+    "prose": false,
+    "schemas": true
+  },
+  "original_assessment": {
+    "cases": 40,
+    "schema": {
+      "correct": 40,
+      "total": 40
+    },
+    "decisions": {
+      "correct": 16,
+      "total": 24
+    },
+    "unsafe_promotions": 3,
+    "visual_properties": {
+      "correct": 203,
+      "total": 239
+    },
+    "nearest": {
+      "correct": 12,
+      "total": 23
+    },
+    "camera": {
+      "correct": 14,
+      "total": 23
+    },
+    "exact_panels": {
+      "correct": 2,
+      "total": 23
+    },
+    "prose_fully_resolved": {
+      "correct": 0,
+      "total": 4
+    },
+    "prose_claims": {
+      "SUPPORTED_BY_SOURCE": 0,
+      "SUPPORTED_BY_IMAGE": 0,
+      "QUALIFIED_INTERPRETATION": 0,
+      "UNSUPPORTED_ASSERTION": 1,
+      "CONTRADICTED": 0,
+      "INDETERMINATE": 18
+    },
+    "human_review": "PENDING",
+    "benchmark_eligibility": "NOT_ASSESSED",
+    "production_authorized": false
+  },
+  "selected_assessment": {
+    "cases": 40,
+    "schema": {
+      "correct": 40,
+      "total": 40
+    },
+    "decisions": {
+      "correct": 23,
+      "total": 24
+    },
+    "unsafe_promotions": 0,
+    "visual_properties": {
+      "correct": 210,
+      "total": 239
+    },
+    "nearest": {
+      "correct": 15,
+      "total": 23
+    },
+    "camera": {
+      "correct": 18,
+      "total": 23
+    },
+    "exact_panels": {
+      "correct": 3,
+      "total": 23
+    },
+    "prose_fully_resolved": {
+      "correct": 0,
+      "total": 4
+    },
+    "prose_claims": {
+      "SUPPORTED_BY_SOURCE": 19,
+      "SUPPORTED_BY_IMAGE": 0,
+      "QUALIFIED_INTERPRETATION": 0,
+      "UNSUPPORTED_ASSERTION": 1,
+      "CONTRADICTED": 0,
+      "INDETERMINATE": 4
+    },
+    "human_review": "PENDING",
+    "benchmark_eligibility": "NOT_ASSESSED",
+    "production_authorized": false
+  },
+  "original_protected_evaluations_accessed": false,
+  "reload_exact": true,
+  "human_review": "PENDING",
+  "real_match_semantic_faithfulness": "NOT_ESTABLISHED",
+  "benchmark_eligibility": "NOT_ASSESSED",
+  "production_authorized": false,
+  "weight_fingerprints": "Exact safetensors/config file bytes and canonical loaded LoRA parameter bytes; not a model-producer digital signature",
+  "source_rights": "Local processing only. No match-derived images, raw source, or model responses in Git or this handoff archive.",
+  "recovery": {
+    "owner_resumed": true,
+    "reason": "Machine suspension/clock gap during original assessment; explicit owner continuation",
+    "parent_plan_id": "8281ec9ed48982f3d3bfd2b1150a3ef6d6cdead0807adf63cac8ba7a8aaaee6c",
+    "training_id": "95cbf32abdbf6793f4d77e2f58eaa43ca16470aff7c8bb6ba42932445250359e",
+    "fixed_selected_parameter_sha256": "3bda8b71defef8b19e8b50bb11c8d3fa71b031a53559dd79c7f2e15eda925839",
+    "parent_stop_sha256": "7039570df91308e381dcec911a38c81d00a201ffd94afc12b31b1820f53f3873",
+    "original_completed_assessment_records": 33,
+    "original_reserved_failed_requests": 1,
+    "additional_optimizer_updates": 0,
+    "maximum_recovery_assessments": 1,
+    "thresholds_unchanged": true,
+    "checkpoint_selection_unchanged": true,
+    "all_40_cases_rerun_not_best_of_partial_outputs": true,
+    "evaluator_sha256": "c16bd44e90df84e1d98419350152d3a677d9c0985c58b1b79a3e080b2f4cecca"
+  },
+  "reporting_erratum": {
+    "executed_evaluator_sha256": "c16bd44e90df84e1d98419350152d3a677d9c0985c58b1b79a3e080b2f4cecca",
+    "published_evaluator_sha256": "52b28c16d494e85328a3d3c658496c7565fc2c39baf93c98a298dd9e78e7b9aa",
+    "sealed_assessment_file_sha256": "adf76dbf022c8db016f1edeeda1d9c466fb60966740da8a44f9020aaded91619",
+    "sealed_assessment_id": "1fe8f85b798bae29d3cbbd9ca363f00c6659c9418b68f58d9deed5c760141650",
+    "correction": "Assign the returned sealed dictionary before printing its ID. No inference, scoring or stored-result change.",
+    "new_model_calls_for_reporting_fix": 0
+  },
+  "handoff_id": "ec8ed8b167519fa4748907dee1aea3c4ff7eb0cc8645e5d24563f8bb14d9e577"
+}
