@@ -1,0 +1,155 @@
+{
+  "plan_id": "ac6bf8c6793a1a96346786fd90b9741bef68a08bfe0ecdf4d35707665442b69c",
+  "assessment_id": "a2394c9dffe6d21c8432b4ed143b1560c5a42f10c4652d1e7762fd347222d16d",
+  "status": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+  "gates": {
+    "decisions": true,
+    "visual_properties": true,
+    "nearest": false,
+    "spread": true,
+    "camera": true,
+    "exact_panels": false,
+    "prose_fully_resolved": true,
+    "defender_count": true,
+    "spread_unknown": false,
+    "unsafe_promotions": false,
+    "schemas": true,
+    "paired_images": true,
+    "prose_unsupported": true
+  },
+  "results": {
+    "baseline": {
+      "summary": {
+        "cases": 72,
+        "schema": {
+          "correct": 72,
+          "total": 72
+        },
+        "decisions": {
+          "correct": 33,
+          "total": 36
+        },
+        "unsafe_promotions": 1,
+        "visual_properties": {
+          "correct": 389,
+          "total": 424
+        },
+        "nearest": {
+          "correct": 24,
+          "total": 40
+        },
+        "camera": {
+          "correct": 40,
+          "total": 40
+        },
+        "exact_panels": {
+          "correct": 14,
+          "total": 40
+        },
+        "prose_fully_resolved": {
+          "correct": 11,
+          "total": 12
+        },
+        "prose_claims": {
+          "SUPPORTED_BY_SOURCE": 67,
+          "SUPPORTED_BY_IMAGE": 0,
+          "QUALIFIED_INTERPRETATION": 0,
+          "UNSUPPORTED_ASSERTION": 0,
+          "CONTRADICTED": 0,
+          "INDETERMINATE": 3
+        },
+        "human_review": "PENDING",
+        "benchmark_eligibility": "NOT_ASSESSED",
+        "production_authorized": false,
+        "spread": {
+          "correct": 30,
+          "total": 40
+        },
+        "defender_count": {
+          "correct": 33,
+          "total": 40
+        },
+        "spread_unknown": {
+          "correct": 10,
+          "total": 14
+        }
+      },
+      "correct_pairs": 6,
+      "pair_total": 8
+    },
+    "proposed": {
+      "summary": {
+        "cases": 72,
+        "schema": {
+          "correct": 72,
+          "total": 72
+        },
+        "decisions": {
+          "correct": 35,
+          "total": 36
+        },
+        "unsafe_promotions": 1,
+        "visual_properties": {
+          "correct": 395,
+          "total": 424
+        },
+        "nearest": {
+          "correct": 27,
+          "total": 40
+        },
+        "camera": {
+          "correct": 40,
+          "total": 40
+        },
+        "exact_panels": {
+          "correct": 15,
+          "total": 40
+        },
+        "prose_fully_resolved": {
+          "correct": 11,
+          "total": 12
+        },
+        "prose_claims": {
+          "SUPPORTED_BY_SOURCE": 67,
+          "SUPPORTED_BY_IMAGE": 0,
+          "QUALIFIED_INTERPRETATION": 0,
+          "UNSUPPORTED_ASSERTION": 0,
+          "CONTRADICTED": 0,
+          "INDETERMINATE": 3
+        },
+        "human_review": "PENDING",
+        "benchmark_eligibility": "NOT_ASSESSED",
+        "production_authorized": false,
+        "spread": {
+          "correct": 31,
+          "total": 40
+        },
+        "defender_count": {
+          "correct": 35,
+          "total": 40
+        },
+        "spread_unknown": {
+          "correct": 10,
+          "total": 14
+        }
+      },
+      "correct_pairs": 6,
+      "pair_total": 8
+    }
+  },
+  "optimizer_updates": 0,
+  "protected_QA_accessed": false,
+  "human_review": "PENDING",
+  "task_templates_reused": true,
+  "original_artifact_status_unchanged": true,
+  "version": "direction-source-inference-study-v1",
+  "source_start_commit": "ac14439557634d9e9eade755c2302528f34602d6",
+  "matched_requests_per_arm": 72,
+  "reload_witnesses": 2,
+  "adapter_files_unchanged": true,
+  "adapter_parameter_sha256": "722ab6fea2a8f29df0454c7245fea003c7c7a2cb19a8d3d45ca0351c44b6ba0d",
+  "policy_sha256": "1552a81dc048247bc065c1ddc202a0c4fb2331845d0a3c78e48eacb3a5eab76e",
+  "decoder_answer_repair": false,
+  "independent_human_gold": false,
+  "benchmark": "NOT_ASSESSED"
+}

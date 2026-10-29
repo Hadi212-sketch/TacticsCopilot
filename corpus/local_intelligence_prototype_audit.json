@@ -1,0 +1,320 @@
+{
+  "version": "local-intelligence-prototype-audit-v1",
+  "status": "PARTIAL_RESEARCH_PROTOTYPE_NOT_MODEL_RELEASE",
+  "starting_commit": "ac14439557634d9e9eade755c2302528f34602d6",
+  "branch": "hamzzah/step114-balanced-readiness",
+  "original_audited_modules_modified": false,
+  "dependencies_added": false,
+  "optimizer_updates": 0,
+  "model_qualification": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+  "pinned_dataset_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "source_review": {
+    "status": "AUTHENTICATED_SOURCE_REVIEW_PENDING",
+    "cases": 29,
+    "strict": {
+      "REJECT": 24,
+      "REVIEW": 1,
+      "PASS_SCREEN": 4
+    },
+    "source_checks": {
+      "panels": 87,
+      "observed_rows": 1197,
+      "excluded_rows": 20,
+      "verified_metrics": 261
+    },
+    "inventory_sha256": "86ae3b3e5e90e9333495b6d3e5247715357817ceeaa4b321b0c961d821ce2d36",
+    "model_calls": 0,
+    "human_labels_created": 0,
+    "images_or_raw_records_saved": false,
+    "source_matches_retrieved": 13
+  },
+  "literature": {
+    "version": "offline-corpus-relocation-v1",
+    "status": "AUTHENTICATED_LOCAL_DERIVED_INDEX",
+    "index_id": "6c509e4ccbd02f0b93ee746ef34e32d4f3d250b10ff7ad8bdef5c346b7432020",
+    "original_index_id": "368a2e60cf147571960562022113021f5d225a9d12f313e0ca54dc7cf450720d",
+    "original_metadata_commit": "ac14439557634d9e9eade755c2302528f34602d6",
+    "original_audit_sha256": "e2e749597fd048262eaf4fcc3250e9c5bce0f8d06ff560caedca2eb3a20fac42",
+    "original_index_preserved": true,
+    "sources": 4,
+    "chunk_count": 87,
+    "source_editions_unchanged": true,
+    "receipts_unchanged": true,
+    "metadata_bytes": "EXACT_COMMITTED_LF",
+    "new_index_reason": "CURRENT_CHECKOUT_IMPLEMENTATION_BYTE_BINDING",
+    "external_ai_transmission": "NOT_AUTHORIZED",
+    "independent_relevance_accuracy": "NOT_MEASURED",
+    "verified_citations": 3
+  },
+  "engineering_pilot_runs": [
+    {
+      "status": "PARTIAL_WITH_EXPLICIT_FAILURES",
+      "case_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+      "results": [
+        {
+          "condition": "A",
+          "status": "AVAILABLE_WITH_LIMITATIONS",
+          "error": null,
+          "actual_model_calls": 0,
+          "tool_calls": 9,
+          "numeric_checks": 9,
+          "historical_numeric_identity_preserved": true,
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 7.943696600035764
+        },
+        {
+          "condition": "B",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 7,
+          "tool_calls": 6,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": false,
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "MATCH",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 39.1237699999474
+        },
+        {
+          "condition": "C",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 7,
+          "tool_calls": 6,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": false,
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": true,
+          "local_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 36.85654700000305
+        }
+      ],
+      "official_benchmark": "NOT_EXECUTED_HUMAN_APPROVAL_PENDING",
+      "human_scores_created": 0,
+      "external_ai_calls": 0,
+      "source_or_images_printed": false,
+      "original_reporter_caveat": "In this retained initial receipt, historical_numeric_identity_preserved=false on B/C incorrectly encoded a comparison that was not reached. It does not indicate changed measurements. Later receipts use null and numeric_comparison_status=NOT_REACHED; original private files remain unchanged."
+    },
+    {
+      "status": "PARTIAL_WITH_EXPLICIT_FAILURES",
+      "case_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+      "results": [
+        {
+          "condition": "A",
+          "status": "AVAILABLE_WITH_LIMITATIONS",
+          "error": null,
+          "actual_model_calls": 0,
+          "tool_calls": 9,
+          "numeric_checks": 9,
+          "historical_numeric_identity_preserved": true,
+          "numeric_comparison_status": "MATCH",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 7.691739800036885
+        },
+        {
+          "condition": "B",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 9,
+          "tool_calls": 8,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": null,
+          "numeric_comparison_status": "NOT_REACHED",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 46.869334600050934
+        },
+        {
+          "condition": "C",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 10,
+          "tool_calls": 9,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": null,
+          "numeric_comparison_status": "NOT_REACHED",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": true,
+          "local_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 62.25767479999922
+        }
+      ],
+      "official_benchmark": "NOT_EXECUTED_HUMAN_APPROVAL_PENDING",
+      "human_scores_created": 0,
+      "external_ai_calls": 0,
+      "source_or_images_printed": false
+    },
+    {
+      "status": "PARTIAL_WITH_EXPLICIT_FAILURES",
+      "case_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+      "results": [
+        {
+          "condition": "A",
+          "status": "AVAILABLE_WITH_LIMITATIONS",
+          "error": null,
+          "actual_model_calls": 0,
+          "tool_calls": 9,
+          "numeric_checks": 9,
+          "historical_numeric_identity_preserved": true,
+          "numeric_comparison_status": "MATCH",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 7.646303200046532
+        },
+        {
+          "condition": "B",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 9,
+          "tool_calls": 8,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": null,
+          "numeric_comparison_status": "NOT_REACHED",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": false,
+          "local_image_sha256": null,
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 46.30824559996836
+        },
+        {
+          "condition": "C",
+          "status": "INCOMPLETE",
+          "error": "MODEL_ABSTAINED",
+          "actual_model_calls": 10,
+          "tool_calls": 9,
+          "numeric_checks": 0,
+          "historical_numeric_identity_preserved": null,
+          "numeric_comparison_status": "NOT_REACHED",
+          "source_panels": [
+            "86b138d7-361c-410b-ad0d-306fad7bc674",
+            "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+            "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+          ],
+          "local_image": true,
+          "local_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+          "literature_status": "NOT_REQUESTED",
+          "human_review": "PENDING",
+          "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+          "seconds": 56.63471629994456
+        }
+      ],
+      "official_benchmark": "NOT_EXECUTED_HUMAN_APPROVAL_PENDING",
+      "human_scores_created": 0,
+      "external_ai_calls": 0,
+      "source_or_images_printed": false
+    }
+  ],
+  "separate_generation_probe": {
+    "status": "GENERATION_DIAGNOSTIC_ONLY",
+    "conditions": [
+      {
+        "condition": "B",
+        "generation": "RETURNED_UNTRUSTED_DRAFT",
+        "image_input": false,
+        "human_review": "PENDING"
+      },
+      {
+        "condition": "C",
+        "generation": "RETURNED_UNTRUSTED_DRAFT",
+        "image_input": true,
+        "human_review": "PENDING"
+      }
+    ],
+    "source_case": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+    "autonomous_planner_executed": false,
+    "autonomous_success_credit": false,
+    "numeric_claims": 9,
+    "literature_status": "MATCH",
+    "authenticated_citations": 3,
+    "identical_B_C_text": true,
+    "png_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "strict_screen": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "semantic_faithfulness": "NOT_EVALUATED",
+    "official_scores": "PENDING",
+    "external_ai_calls": 0
+  },
+  "official_benchmark": "PENDING_OWNER_REQUESTED_LATER_PERSONAL_LABELING",
+  "official_abc_scores": null,
+  "human_labels_created": 0,
+  "kappa": null,
+  "protected_64_and_24_question_evaluations_accessed": false,
+  "external_ai_calls": 0,
+  "local_artifacts_deleted": false,
+  "verification": {
+    "pytest_unique_tests": 2872,
+    "pytest_subtests": 283,
+    "seconds": 458.2,
+    "complete_suite": "PASS",
+    "new_focused_tests": 62,
+    "overlapping_repeated_runs_not_added": true,
+    "regression_log_sha256": "9f2545b64f16cc5d773bfe4f31928478495cb9c83e0bd7bc998833cd11be63d1",
+    "compileall": "PASS",
+    "application_pip_check": "PASS",
+    "model_pip_check": "PASS",
+    "new_dependencies": 0,
+    "local_browser_deterministic_case": "PASS",
+    "human_visual_or_prose_review": "NOT_PERFORMED"
+  }
+}
