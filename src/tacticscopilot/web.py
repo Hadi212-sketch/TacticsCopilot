@@ -14,6 +14,7 @@ from mcp import Client
 from tacticscopilot.mcp_server import create_server
 from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
+from tacticscopilot.match_browser import MatchBrowser
 
 ASSETS=Path(__file__).with_name('web_assets')
 
@@ -21,6 +22,7 @@ ASSETS=Path(__file__).with_name('web_assets')
 class Prototype:
     def __init__(self,workflow=None,model_factory=None):
         self.workflow=workflow or FootballWorkflow()
+        self.match_browser=None  # Optional catalogue is initialized only when requested.
         self.factory=model_factory;self.token=secrets.token_urlsafe(32)
         self.jobs={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1)
         self.closed=False
@@ -54,8 +56,17 @@ class Prototype:
         self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,display_images=(),progress=[])
         return job
 
+    def moments(self,match_id,offset=0):
+        with self.lock:
+            if self.match_browser is None:self.match_browser=MatchBrowser(self.workflow.service)
+            browser=self.match_browser
+        return browser.local_match_moments(match_id,offset=offset)
+
     def progress(self,job,row):
         with self.lock:self.jobs[job]['progress'].append(row)
+
+    def publish_evidence(self,job,evidence):
+        with self.lock:self.jobs[job]['partial_result']=evidence
 
     def start(self,req):
         from tacticscopilot.integration.workflow import validate_request
@@ -70,6 +81,9 @@ class Prototype:
 
     def _run(self,job,req):
         try:
+            if (req['condition']!='A' and self.workflow.model is not None
+                    and hasattr(self.workflow.model,'is_alive') and not self.workflow.model.is_alive()):
+                self.workflow.model=None  # Reload only on this new explicit user request.
             if req['condition']!='A' and self.workflow.model is None:
                 self.progress(job,dict(action='load_local_model',status='RUNNING'))
                 self.workflow.model=self.factory()
@@ -77,7 +91,7 @@ class Prototype:
             async def execute():
                 if isinstance(self.workflow,FootballWorkflow):
                     return await self.workflow.run_assisted(req['match_id'],req['candidate_id'],req['question'],req['condition'],
-                        on_progress=lambda row:self.progress(job,row))
+                        on_progress=lambda row:self.progress(job,row),on_evidence=lambda data:self.publish_evidence(job,data))
                 return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
             result=anyio.run(execute)
             summary=result.safe();display_images=()
@@ -200,6 +214,9 @@ def make_server(port,application=None):
                 path=urlsplit(self.path).path
                 if path=='/api/analyze':self.reply(202,app.start(req))
                 elif path=='/api/preview':self.reply(202,app.preview(req))
+                elif path=='/api/moments':
+                    if type(req) is not dict or set(req)!={'match_id','offset'}:raise ValueError()
+                    self.reply(200,app.moments(req['match_id'],offset=req['offset']))
                 elif path=='/api/discover':
                     if type(req) is not dict or set(req)!={'match_id','query','offset'}:raise ValueError()
                     async def discover():

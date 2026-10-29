@@ -52,7 +52,7 @@ def _figure(view,title):
     return figure
 
 
-def render_snapshots(views,metrics,*,context=None):
+def render_snapshots(views,metrics,*,context=None,match_clocks=None):
     from .selection import TYPES
     storyboard._validate(views,metrics,context)
     images=[];panels=[]
@@ -60,6 +60,11 @@ def render_snapshots(views,metrics,*,context=None):
         mpl.rcParams.update({'font.family':'DejaVu Sans','text.usetex':False})
         for i,(view,title) in enumerate(zip(views,TITLES)):
             figure=_figure(view,title)
+            clock=(match_clocks or {}).get(view.event_uuid)
+            if clock and clock['label']:
+                figure.texts[1].set_text(clock['period_label']+' | '+clock['label']+' match clock')
+            else:
+                figure.texts[1].set_text(figure.texts[1].get_text()+' into this period')
             try:
                 output=BytesIO();figure.canvas.print_png(output,metadata={'Software':VERSION})
                 image=output.getvalue()

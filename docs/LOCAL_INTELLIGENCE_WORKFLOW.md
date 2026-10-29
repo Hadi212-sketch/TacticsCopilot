@@ -30,21 +30,27 @@ route is used. MCP remains in-process/stdio, without a public MCP port.
 3. Enter a question or click **Defenders in view**, **Under pressure?** or
    **What happened?**. The question remains editable during retrieval.
 4. Choose **Verified facts - no AI**, **AI explanation + supporting research**, or
-   **AI explanation + research + pitch views**. Only configured modes are shown.
+   **AI explanation + research + pitch views**. Only configured modes are shown. Text AI is initially selected; image-assisted
+   AI remains an explicit research choice. Verified facts are published before
+   the draft finishes, and a failed model request is not automatically retried.
 5. Click **Analyze sequence**. Live tool progress and elapsed time show what is
    happening. First AI use loads the pinned local weights and takes longer.
 6. Read the plain-language AI draft separately from the verified numbers.
    **Start**, **Middle** and **End** switch the selected moment and its numbers.
    **Explore the snapshots** renders large browser images without inference.
-   **Play snapshots** steps through the real images every three seconds; it
+   **Play snapshots** steps through the real images at a selectable two-, three- or five-second pace; it
    does not animate player movement or represent match-video speed. Research
    context and exact source details have separate tabs.
 
 Display values are rounded to two decimal places; Source details retain exact
 values/units. Distances and areas remain source units/squared units, not metres.
-Times say First half, Second half or Extra time in full. For example, First
-half 16:57 means 16 minutes and 57 seconds into that half. Database event
-indices stay in Source details, not the sequence selector.
+Times say First half, Second half or Extra time in full and now use the original
+`minute`/`second` match clock. For example, second-half `47:43` is shown instead
+of the period-local `02:43`. Original timestamps remain unchanged for analysis.
+Match moments separately lists recorded goals, penalties and fouls; shootouts
+are separate from match goals. Rounded published goal minutes are explicitly
+derived display labels, not video synchronization. Database event indices stay
+in Source details, not the sequence selector. See [WEBSITE_USER_QA.md](WEBSITE_USER_QA.md).
 The unit help explains the 120-by-80 pitch drawing. Pitch-map distance is not
 metres, and visible-group area is not whole-team compactness. The original
 research image remains in technical details; readable browser images do not
@@ -377,7 +383,7 @@ probe's results.
 
 Common issues:
 
-- **No matches:** use one exact source team-name substring, not an alias.
+- **No matches:** try either team, both teams or the USA search alias. Only the 15 supported title-elimination fixtures are listed.
 - **Missing frame:** choose another candidate explicitly; the host never substitutes.
 - **Local origin/token error:** reload the browser after restarting the server.
 - **B/C disabled:** model research mode was not explicitly enabled.

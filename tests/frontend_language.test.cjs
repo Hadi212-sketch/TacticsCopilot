@@ -33,3 +33,26 @@ test('false and missing flags are not rewritten as physical pressure absence',()
  assert.match(L.plainDraft('t0 cohort'),/start snapshot.*visible group/i);
  assert.equal(L.panel('T1'),'Middle');assert.equal(L.action('Ball Receipt*'),'Receiving the ball');
 });
+
+test('recorded match clock is separate from half clock; shootout stays separate',()=>{
+ const ref={period:2,timestamp:'00:02:43.564',clock:{label:'47:43'}};
+ assert.equal(L.eventClock(ref),'47:43');assert.equal(L.timeLabel(ref),'Second half · 47:43 match clock');
+ assert.equal(L.timeLabel({...ref,clock:{label:null}}),'Second half · 02:43 into this period');
+ assert.equal(L.period(5),'Penalty shootout');
+ const c={panels:{T0:ref,T2:{period:2,timestamp:'00:02:55.686',clock:{label:'47:55'}}}};
+ assert.equal(L.sequence(c,1),'Sequence 2 · Second half, 47:43–47:55');
+ assert.ok(Math.abs(L.duration(c)-12.122)<1e-10);
+});
+
+test('published goal minutes are explicitly derived, including stoppage and extra time',()=>{
+ assert.equal(L.reportedMinute({period:1,clock:{label:'09:31',minute:9,second:31}}),'10′');
+ assert.equal(L.reportedMinute({period:1,clock:{label:'45:36',minute:45,second:36}}),'45+1′');
+ assert.equal(L.reportedMinute({period:4,clock:{label:'107:58',minute:107,second:58}}),'108′');
+ assert.equal(L.reportedMinute({period:5,clock:{label:null,minute:121,second:2}}),null);
+});
+
+test('AI focus labels preserve the actual routing choice instead of silently replacing it',()=>{
+ assert.equal(L.intent('carry'),'recorded ball-carry actions');
+ assert.equal(L.intent('pressure'),'recorded pressure information');
+ assert.equal(L.intent('abstain'),'unclear request');assert.equal(L.intent('unrecognized'),'unavailable focus');
+});

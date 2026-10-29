@@ -197,6 +197,10 @@ class LocalModelProcess:
             if result.get('ok') is not True: raise ValueError('LOCAL_MODEL_REQUEST_FAILED')
             return result['result']
 
+    def is_alive(self):
+        """Host health signal; a failed request is never automatically retried."""
+        return self.process.poll() is None
+
     def close(self):
         process=getattr(self,'process',None)
         if process is not None and process.poll() is None:

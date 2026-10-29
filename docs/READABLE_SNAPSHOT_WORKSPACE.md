@@ -115,3 +115,11 @@ strict screening, pilot exclusions, scientific thresholds and five MCP contracts
 remain unchanged. Final personal labels and official A/B/C scores remain pending
 as requested. Existing models, training files, caches and historical runs remain
 on disk; no cleanup, PR or merge is part of this change.
+
+## Subsequent match-clock clarification
+
+The website user QA supersedes the earlier period-local clock presentation: it
+now projects the source `minute`/`second` fields as the match clock, keeping the
+original period timestamps untouched for scientific chronology. A separate
+Match moments browser lists recorded incidents without changing candidate rules.
+See [WEBSITE_USER_QA.md](WEBSITE_USER_QA.md).

@@ -139,6 +139,14 @@ geometry instead of relying on the VLM to estimate it. See
 [WORKSPACE_REPAIR_AUDIT.md](WORKSPACE_REPAIR_AUDIT.md) for historical failures
 and current execution evidence.
 
+Latest website QA retained those historical successes but also recorded two
+image-assisted draft failures. Text-only pressure explanations completed; a broad
+actions question exposed a routing weakness. All nine historical numeric values
+and source references remained intact. The UI now publishes verified facts before
+draft completion and preserves explicit failures. These findings do not qualify
+the visual model or establish semantic correctness; see
+[WEBSITE_USER_QA.md](WEBSITE_USER_QA.md).
+
 Final evaluation is designed as A: deterministic events/geometry; B: the same
 facts plus local RAG/text generation; C: the same B inputs plus the genuine
 storyboard. The controlled explanation harness authenticates common evidence

@@ -130,10 +130,12 @@ class FootballWorkflow:
         from tacticscopilot.evidence_view import build_evidence_view
         from tacticscopilot.metrics import compute_panel_metrics
         from tacticscopilot.presentation import render_snapshots
+        from tacticscopilot.match_browser import source_clock
         a=self.service.authenticated_local_artifacts(match_id,candidate_id=candidate_id)
         views=tuple(build_evidence_view(match_id,e,f) for e,f in zip(a.events,a.frames))
         metrics=tuple(compute_panel_metrics(v) for v in views)
-        return render_snapshots(views,metrics,context=a.context)
+        return render_snapshots(views,metrics,context=a.context,
+            match_clocks={e['id']:source_clock(e) for e in a.events})
 
     def _literature(self,query):
         try:
@@ -321,7 +323,7 @@ class FootballWorkflow:
                        transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
         return LocalResult(canonical(result),image)
 
-    async def run_assisted(self,match_id,candidate_id,question,condition='C',*,on_progress=None):
+    async def run_assisted(self,match_id,candidate_id,question,condition='C',*,on_progress=None,on_evidence=None):
         """Evidence-first product path, distinct from experimental autonomous run().
 
         Required factual retrieval is host orchestration. The local model chooses
@@ -336,6 +338,7 @@ class FootballWorkflow:
         result.update(condition=condition,question=question,execution='MODEL_ROUTED_HOST_ORCHESTRATED',model_calls=0,
                       model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF')
         if result['status']!='AVAILABLE_WITH_LIMITATIONS':return LocalResult(canonical(result))
+        if on_evidence:on_evidence(deepcopy(result))
         image=None;literature={'status':'NOT_REQUESTED','citations':[],'passages':[]}
         progress_steps={}
         def progress(name,status='RUNNING'):
