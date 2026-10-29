@@ -1,0 +1,358 @@
+{
+  "version": "step114-panel-consistency-handoff-v5",
+  "status": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+  "branch": "hamzzah/step114-balanced-readiness",
+  "source_start_commit": "3baf7d0073a87772488eae403c3b60508da378ce",
+  "foundation_repository": "Qwen/Qwen3-VL-4B-Instruct",
+  "foundation_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "warm_parameter_sha256": "49f6f32c18d53ea7c8f30c0b7e537c67456d10fc046b512062f8ed7d8270d30d",
+  "adapter_parameter_sha256": "9c74ceda42fb625a83e56d7e0ff182a0de98415c6ac704e990c79ac80710eb89",
+  "adapter_files": {
+    "adapter_config.json": {
+      "sha256": "10a3c5483b3e731fe60d35f8ce66bc28ee43b90af1efad4763aa9386744a18c8",
+      "bytes": 1415
+    },
+    "adapter_model.safetensors": {
+      "sha256": "0705632a912bbeed69fd55025f124276b7ce52777ae74d1504f77f5559243291",
+      "bytes": 13720528
+    }
+  },
+  "runtime": {
+    "attention_compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY",
+    "attention_equivalence_id": "0f5ed59b12f60dd8d60ca752ee4d6f498654756ca287798e6219fc3b9ee130e7",
+    "minimum_initial_free_vram_bytes": 6442450944,
+    "minimum_free_ram_bytes": 4294967296,
+    "minimum_free_vram_mib": 256,
+    "stop_temperature_c": 83,
+    "maximum_request_seconds": 360,
+    "maximum_load_seconds": 300,
+    "placement": {
+      "qwen": "CPU_HEAD_EMBEDDING"
+    },
+    "cpu_threads": 4,
+    "maximum_processed_tokens": 6144,
+    "output_head_placement": "CUDA_FLOAT32_CHECKED",
+    "generation": {
+      "text": 96,
+      "visual": 640,
+      "combined": 768,
+      "explain": 224
+    }
+  },
+  "attention_equivalence": {
+    "status": "PASS",
+    "scope": "NEW_SYNTHETIC_ATTENTION_EQUIVALENCE_NOT_MODEL_ACCURACY",
+    "cases": [
+      {
+        "query_length": 1,
+        "explicit_mask": false,
+        "maximum_absolute_error": 0.00390625,
+        "mean_absolute_error": 0.0003231912851333618
+      },
+      {
+        "query_length": 1,
+        "explicit_mask": true,
+        "maximum_absolute_error": 0.00390625,
+        "mean_absolute_error": 0.00028239935636520386
+      },
+      {
+        "query_length": 16,
+        "explicit_mask": false,
+        "maximum_absolute_error": 0.0078125,
+        "mean_absolute_error": 0.0003244965337216854
+      },
+      {
+        "query_length": 16,
+        "explicit_mask": true,
+        "maximum_absolute_error": 0.0078125,
+        "mean_absolute_error": 0.0003243760147597641
+      }
+    ],
+    "rtol": 0.02,
+    "atol": 0.02,
+    "max_error_limit": 0.03125,
+    "mean_error_limit": 0.003,
+    "sdpa_implementation_sha256": "53c7229daca9ade4c5df874194448938c1edc925abbc71809f9750dd66381e6f",
+    "compatibility": "OFFICIAL_REPEAT_KV_BRANCH_PLUS_TORCH_EFFICIENT_SDPA_ONLY",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "transformers": "5.17.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "pillow": "12.3.0"
+    },
+    "python_abi": "3.13",
+    "genuine_model_inference_calls": 0,
+    "equivalence_id": "0f5ed59b12f60dd8d60ca752ee4d6f498654756ca287798e6219fc3b9ee130e7"
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0",
+    "pillow": "12.3.0",
+    "numpy": "2.5.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "1.33.0",
+    "shapely": "2.1.2"
+  },
+  "implementation": {
+    "src/tacticscopilot/ai/balanced_multimodal.py": "e6f9e7c716d9010a850b4373ae17729e221039e2192ab57560e24e10eb9bcb7a",
+    "src/tacticscopilot/ai/balanced_recovery.py": "0e93dd6fbb5f3807a03653edfa596e1bfc7d151936afae33baf3f0c792cfb079",
+    "src/tacticscopilot/ai/football_specialization.py": "bdf9667746304f04a6789cfcd5a09f47e2ac9b16b4501eab10ba9b9e5a5c1272",
+    "src/tacticscopilot/ai/grounded_claims.py": "dba8ffa81e4a7f33e0c4bac825a9ec4a5fa6ec9188c71d5ad7be9968fc2b2f4d",
+    "src/tacticscopilot/ai/grounded_football.py": "de4bf5f4d6dd657e34ef13206dd1fc012d813f1f5b33cf33bd8e94d776a8c4c3",
+    "src/tacticscopilot/ai/integrity_claims.py": "f824c8c42276f6457d5a8107347b4bb89ddaab6ef6a4839bbc65bea0398dde0d",
+    "src/tacticscopilot/ai/integrity_data.py": "f6af20507ccb5e73ff79fef5bcfb8bf4e4793603f5f9e879bbbb78b4aa917d2a",
+    "src/tacticscopilot/ai/integrity_proofs.py": "84a6154f1a8a01cdf1bdf74518f1e160d6f15c1790cf765a95da0fe247d3852f",
+    "src/tacticscopilot/ai/integrity_visuals.py": "22629e76a71ea1cad26db288c8d6b30d3d03b5dfa45ea1cf87a17667eb6980e0",
+    "src/tacticscopilot/ai/integrity_workflow.py": "2733ab3f07d5716a669c6565dea8bd25926b2616790a3991c71e540d3c980eef",
+    "src/tacticscopilot/ai/multimodal_qualification.py": "114817ece5e103c95b9d39ff8608269251900c38c53e881e7977d5d63366e9df",
+    "src/tacticscopilot/ai/panel_consistency_repair.py": "795c1de784f807c22ddddb19551d3bf0b692718f1311bd5a764ca6bb961d1da4",
+    "src/tacticscopilot/ai/panel_reasoning_repair.py": "3807c5c7257cf07be92734effbdbb513339104d9aa4abe535599fa3d3ab9cc9a",
+    "src/tacticscopilot/ai/readiness_experiment.py": "63f48773574104a74ee8b4c2d8bb9f452b7db2cf6e1652e23cb0ec3774456d27",
+    "src/tacticscopilot/integration/local_draft_policy.py": "52e45f2dd7ab96e861857dd518193be725982e16abacb8b7d478ea679dade619",
+    "src/tacticscopilot/integration/local_panel_consistency_adapter.py": "8207794965b1d003e53192bb55dbd637962e583039915af52b7f66b4fb88af17",
+    "src/tacticscopilot/integration/local_panel_repair_adapter.py": "03d20b8cd9e98ca31530c7c258adeba40e87fcf2366a91684e986d530217c5e6",
+    "tests/evaluate_panel_consistency_repair.py": "dfdadecde462d75b12ca9d5bc5ca515e751034b9c330d09820a712e082a3750c",
+    "tests/evaluate_panel_reasoning_repair.py": "d5dba29e66fd0b8386c5a3e77c0f7b479f459afdca2ba25913a45a0c17fb6900",
+    "tests/prepare_balanced_multimodal.py": "a64a9ad6c183e63001f4b9e31b33674dcb284e83c4e7eebb6b4563a15fb2855b",
+    "tests/probe_ministral_qlora.py": "03b0d1afa44064e4258ab598366bbb43436bbbb1854637f38676380b5b59a3cd",
+    "tests/run_balanced_multimodal.py": "1423585b5a325c57e1205b7ca69c864c27078e7d55a6d16ff78b3cfbb61cf107",
+    "tests/run_panel_consistency_repair.py": "0f4847e4c01e566ecf1dc7d595f761461b82470f24952a621a080649705903f0",
+    "tests/run_panel_reasoning_repair.py": "44389eaff40703fb68a66fb4f456f0dc01939e7d1c8b52e891d32f23c4a21470",
+    "tests/run_step114_assessment_recovery.py": "bee28b6655695c8f2c9ef9cb3daf516085e145722807c4cfffa4d79fc5e56dde",
+    "tests/run_step114_diagnostics.py": "651d350a5271b4c4237bc195d5f34da9d8ccf4d1a0fd5df1ec2800134c18afd0",
+    "tests/run_step114_readiness.py": "34ee8d7e51cff15ba9b671e4ea296de38150794dcc635da863629efada567e1a",
+    "tests/test_local_panel_consistency_adapter.py": "2ec9c7d4068bb2e72e22b4010a1b729a5decf8cf39f00a210915405f7f5839dc",
+    "tests/test_local_panel_repair_adapter.py": "8a1df0be243b93ba6f8fba8d22cb6a2bc53cb361869e0ca53ae976c1383ecbf9",
+    "tests/test_panel_consistency_experiment.py": "37ec49b9a76214f33f989196b414ee2c9c7fce03b383c42fdcd9412497b4d21c",
+    "tests/test_panel_consistency_handoff_manifest.py": "04f741262b57891ad465bc8047b3a65c5c1cce53a356ab3c5e018167ce196057",
+    "tests/test_panel_consistency_repair.py": "4004629d6c4c9042e7331c77981b2dee49d89042498afbe999ef2e00ed41ac96",
+    "tests/test_panel_head_placement.py": "087a80211313e09c3b0dc7f28eb7dea773f681f660b80dd5e4cdfbaab3821145",
+    "tests/test_panel_reasoning_repair.py": "732186e1c26b3acd746afbbf127d7e8f99daf64b025a0fe916fac588fe8b0e97",
+    "tests/test_panel_repair_assessment.py": "3a164ebd8c8d8e01fda15813261046321ddf899aa137ac43800ed2a407a37748",
+    "tests/test_readiness_experiment.py": "5939fc7bccf776f770749cc1f3bf603266976ebde3105c7a2e0f0b7cddd57a31",
+    "tests/test_panel_requested_outcomes.py": "dfa8979c0219c8cc00234b6c02505312451c1dee3dc3bfeb24c606014f11f7a2"
+  },
+  "python": "3.13.5",
+  "hardware": "Windows RTX 4060 Laptop 8 GiB; inherited CUDA capability 8.9 guard",
+  "training_policy": "panel-consistency-repair-v1",
+  "training_value_weights": {
+    "defenders": 6.0,
+    "spread": 6.0,
+    "nearest": 4.0
+  },
+  "training_only_value_emphasis": true,
+  "generation_reference_access": false,
+  "plan_id": "b54a84b4506c52624a0c456c525470a97745baaa108e3b0badfed5fae9ec609a",
+  "training_id": "70ce60c92504c3ab366f552f71cbce09065961b0b9c012c6b63dddd3deb82d59",
+  "assessment_id": "5e0d99d3a00662bef1414a204a0301893c40f06050a393ab55c9e899e578eadd",
+  "postflight_id": "e49098ddf08c939dcc572d99184aa43e96075559ec599c9ed4a94fe7baa38af6",
+  "training_updates": 144,
+  "training_wall_seconds": 18000,
+  "operational_recovery": {
+    "previous_plan_id": "dbfb129531bfc5af898af19e901eaa74382f424945735350709bea1828fa6858",
+    "manual_stop_id": "885932a70d1f412937985fce8547e871a57a8517d85487b783998a45f2254c55",
+    "old_training_wall_seconds": 9000,
+    "new_training_wall_seconds": 18000,
+    "optimizer_updates_before_continuation": 0,
+    "completed_development_requests_before_stop": 4,
+    "reserved_development_requests_before_stop": 5,
+    "final_test_not_started": true,
+    "source_images_labels_and_thresholds_unchanged": true,
+    "loss_and_training_update_count_unchanged": true,
+    "scheduling_request_rejected_not_executed": true,
+    "automatic_retry": false
+  },
+  "selected_update": 144,
+  "adapter_parameters": 3424256,
+  "technical_backward_optimizer_updates": 0,
+  "frozen_base_and_vision_unchanged": true,
+  "corpus_counts": {
+    "train": 144,
+    "development": 28,
+    "assessment": 48,
+    "images": 178,
+    "football_style_synthetic": 5,
+    "quantity_proofs": 376
+  },
+  "assessment_spread_classes": {
+    "compact": 8,
+    "wide": 8,
+    "unknown": 8
+  },
+  "thresholds": {
+    "fractions": {
+      "decisions": 0.8,
+      "visual_properties": 0.85,
+      "nearest": 0.75,
+      "spread": 0.75,
+      "camera": 0.75,
+      "exact_panels": 0.5,
+      "prose_fully_resolved": 0.75,
+      "defender_count": 0.8
+    },
+    "minimum_correct_pairs": 5
+  },
+  "gates": {
+    "decisions": false,
+    "visual_properties": true,
+    "nearest": false,
+    "spread": false,
+    "camera": true,
+    "exact_panels": false,
+    "prose_fully_resolved": false,
+    "defender_count": false,
+    "unsafe_promotions": true,
+    "prose_unsupported": true,
+    "schemas": true,
+    "paired_images": true
+  },
+  "old_assessment": {
+    "cases": 48,
+    "schema": {
+      "correct": 48,
+      "total": 48
+    },
+    "decisions": {
+      "correct": 18,
+      "total": 24
+    },
+    "unsafe_promotions": 1,
+    "visual_properties": {
+      "correct": 212,
+      "total": 256
+    },
+    "nearest": {
+      "correct": 14,
+      "total": 24
+    },
+    "camera": {
+      "correct": 24,
+      "total": 24
+    },
+    "exact_panels": {
+      "correct": 1,
+      "total": 24
+    },
+    "prose_fully_resolved": {
+      "correct": 0,
+      "total": 8
+    },
+    "prose_claims": {
+      "SUPPORTED_BY_SOURCE": 30,
+      "SUPPORTED_BY_IMAGE": 0,
+      "QUALIFIED_INTERPRETATION": 0,
+      "UNSUPPORTED_ASSERTION": 0,
+      "CONTRADICTED": 0,
+      "INDETERMINATE": 8
+    },
+    "human_review": "PENDING",
+    "benchmark_eligibility": "NOT_ASSESSED",
+    "production_authorized": false,
+    "spread": {
+      "correct": 7,
+      "total": 24
+    },
+    "defender_count": {
+      "correct": 12,
+      "total": 24
+    }
+  },
+  "selected_assessment": {
+    "cases": 48,
+    "schema": {
+      "correct": 48,
+      "total": 48
+    },
+    "decisions": {
+      "correct": 17,
+      "total": 24
+    },
+    "unsafe_promotions": 0,
+    "visual_properties": {
+      "correct": 228,
+      "total": 256
+    },
+    "nearest": {
+      "correct": 15,
+      "total": 24
+    },
+    "camera": {
+      "correct": 22,
+      "total": 24
+    },
+    "exact_panels": {
+      "correct": 6,
+      "total": 24
+    },
+    "prose_fully_resolved": {
+      "correct": 5,
+      "total": 8
+    },
+    "prose_claims": {
+      "SUPPORTED_BY_SOURCE": 48,
+      "SUPPORTED_BY_IMAGE": 0,
+      "QUALIFIED_INTERPRETATION": 0,
+      "UNSUPPORTED_ASSERTION": 0,
+      "CONTRADICTED": 0,
+      "INDETERMINATE": 21
+    },
+    "human_review": "PENDING",
+    "benchmark_eligibility": "NOT_ASSESSED",
+    "production_authorized": false,
+    "spread": {
+      "correct": 14,
+      "total": 24
+    },
+    "defender_count": {
+      "correct": 18,
+      "total": 24
+    }
+  },
+  "old_correct_pairs": 4,
+  "selected_correct_pairs": 6,
+  "paired_controls": 8,
+  "paired_control_scoring": "Both members correct on the designated property, with full-panel accuracy reported separately",
+  "preparation_audit": {
+    "source_records": 94,
+    "verified_quantity_proofs": 376,
+    "imaged_source_scene_bindings_verified": true,
+    "preinference_binding_corrections": 13,
+    "drafts_preserved": true,
+    "model_calls_before_binding_corrections": 0,
+    "previous_image_reuse": 0,
+    "cross_split_source_families": 0
+  },
+  "previous_assessment_used_as_fresh": false,
+  "protected_evaluations_accessed": false,
+  "reference_authority": "AI_AUTHORED_SOURCE_AND_RASTER_CHECKED_PROJECT_OWNED_SYNTHETIC_NOT_HUMAN_GOLD",
+  "reload_exact": true,
+  "human_review": "PENDING",
+  "real_match_semantic_faithfulness": "NOT_ESTABLISHED",
+  "benchmark_eligibility": "NOT_ASSESSED",
+  "production_authorized": false,
+  "weight_fingerprints": "Actual file-byte and canonical loaded-parameter hashes under a trusted checkout, not producer digital signatures",
+  "source_rights": "Local-only. No source records, match images, generated responses or private gold included.",
+  "development_baseline_import": {
+    "import_id": "debfeb0ca58896cddd89d5e648b5926206f9c33ffaf2bc256885dd44b91ec717",
+    "source_plan_id": "6b0664b084168c4f613484b156a8e37e88113062206798f610f07e4241c7694d",
+    "original_records_and_closure_preserved": true,
+    "new_model_calls": 0,
+    "rescored_for_stronger_requested_fact_coverage": true
+  },
+  "requested_outcome_contract": {
+    "version": "REQUESTED_AVAILABLE_SOURCE_OUTCOMES_V1",
+    "every_requested_nonnull_outcome_required": true,
+    "original_v4_scores_unchanged": true,
+    "correction_before_any_completed_new_update_or_final_test_response": true,
+    "source_requests_and_images_unchanged": true
+  },
+  "handoff_id": "0e8aa5c8ec117e2daa61d3641253371e0ec8a364d1398098cfa914da747cd33d"
+}
