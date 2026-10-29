@@ -1,0 +1,84 @@
+{
+  "version": "readable-workspace-v1",
+  "baseline_commit": "0b760893cb78fcf8f2047f385102421dc9df9468",
+  "branch": "hamzzah/step114-balanced-readiness",
+  "scope": "PRESENTATION_AND_LOCAL_DRAFT_WORDING",
+  "original_storyboard_changed": false,
+  "original_metric_definitions_changed": false,
+  "scientific_thresholds_changed": false,
+  "original_MCP_contracts_changed": false,
+  "new_model_weights": false,
+  "optimizer_updates": 0,
+  "real_smoke": {
+    "status": "AVAILABLE_WITH_LIMITATIONS",
+    "route": {
+      "intent": "pressure",
+      "protocol": "NATIVE_INTENT_ENUM",
+      "selection": "LOCAL_MODEL"
+    },
+    "native_model_calls": 2,
+    "typed_numeric_values_preserved": 9,
+    "canonical_png_unchanged": true,
+    "canonical_png_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+    "readable_images_verified": 3,
+    "readable_image_dimensions": [
+      1500,
+      1200
+    ],
+    "source_UUIDs_indices_periods_timestamps_preserved": true,
+    "excluded_points_remain_excluded": true,
+    "lexical_check": {
+      "raw_has_codes": true,
+      "display_has_codes": false,
+      "display_nonempty": true
+    },
+    "strict": "REJECT",
+    "benchmark": "NOT_ASSESSED",
+    "human_judgments": 0,
+    "semantic_faithfulness": "NOT_EVALUATED",
+    "external_AI_calls": 0
+  },
+  "verification": {
+    "pytest_tests": 2891,
+    "pytest_subtests": 283,
+    "pytest_seconds": 447.1,
+    "pytest_log_sha256": "c133dfb5997fb34ae3b1d44ba71c5507819d869fc4659bced00c4d300dddfe46",
+    "new_pytest_cases": 9,
+    "focused_tests": 35,
+    "overlapping_runs_not_added": true,
+    "node_tests": 5,
+    "node_tests_separate_from_pytest": true,
+    "node_version": "v24.13.1",
+    "python_version": "3.14.3",
+    "node_syntax": "PASS",
+    "python_compile": "PASS",
+    "application_pip_check": "PASS",
+    "model_pip_check": "PASS"
+  },
+  "browser_checks": {
+    "plain_sequence_labels": true,
+    "approximate_duration_explained": true,
+    "manual_next_middle": true,
+    "play_to_end_and_stop": true,
+    "start_and_end_metrics_match_the_selected_source": true,
+    "missing_pressure_explained_as_unknown": true,
+    "full_size_link_tracks_selected_panel": true,
+    "desktop_viewport_width": 1280,
+    "desktop_horizontal_overflow": false,
+    "real_pixels_or_raw_model_prose_inspected_in_hosted_prompt": false,
+    "synthetic_plot_visually_checked": true
+  },
+  "rights": {
+    "external_ai_calls": 0,
+    "new_source_media_downloads": 0,
+    "rendered_images_committed": false,
+    "model_caches_deleted": false
+  },
+  "scientific_status": {
+    "model_qualification": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+    "human_labels_created": 0,
+    "official_abc_scores": null,
+    "benchmark": "PENDING_AS_REQUESTED",
+    "lexical_readability_not_semantic_verification": true
+  }
+}

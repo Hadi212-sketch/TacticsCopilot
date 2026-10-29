@@ -68,6 +68,12 @@ def validate_request(match_id,candidate_id,question,condition):
     require(condition in ('A','B','C'),'INVALID_CONDITION')
 
 
+def readable_scope(question):
+    """Explicit presentation aliases only; no guessed temporal relationships."""
+    return re.sub(r'\b(start|middle|end)\s+(?:snapshot|view|moment)\b',
+        lambda m:{'start':'T0','middle':'T1','end':'T2'}[m[1].lower()],question,flags=re.I)
+
+
 def draft_packet(data,numeric,analysis,literature,condition):
     """Bounded local projection: values stay literal, full references stay host-owned."""
     panels={p['source']['event_uuid']:p['panel'] for p in data['panels']}
@@ -118,6 +124,16 @@ class FootballWorkflow:
         metrics=tuple(compute_panel_metrics(v) for v in views)
         result=storyboard.render_storyboard(views,metrics,context=a.context)
         return result.png
+
+    def _display_panels(self,match_id,candidate_id):
+        """Local browser presentation only; never replaces the VLM/evidence PNG."""
+        from tacticscopilot.evidence_view import build_evidence_view
+        from tacticscopilot.metrics import compute_panel_metrics
+        from tacticscopilot.presentation import render_snapshots
+        a=self.service.authenticated_local_artifacts(match_id,candidate_id=candidate_id)
+        views=tuple(build_evidence_view(match_id,e,f) for e,f in zip(a.events,a.frames))
+        metrics=tuple(compute_panel_metrics(v) for v in views)
+        return render_snapshots(views,metrics,context=a.context)
 
     def _literature(self,query):
         try:
@@ -351,12 +367,13 @@ class FootballWorkflow:
                 literature=self._literature(question)
                 return {k:v for k,v in literature.items() if k!='passages'}
             def validate(intent):
-                try:scope=evidence_binding.selected_panels(question)
+                scoped_question=readable_scope(question)
+                try:scope=evidence_binding.selected_panels(scoped_question)
                 except ValueError as exc:
                     if str(exc)!='EXPLICIT_PANEL_SCOPE_REQUIRED':raise
                     scope=('T0','T1','T2')
                 selected=[p for p in case.summary()['panels'] if p['panel'] in scope]
-                evidence_binding.validate_temporal_roles(question,selected)
+                evidence_binding.validate_temporal_roles(scoped_question,selected)
                 analysis=evidence_binding.analyze(selected,evidence_binding.BindingSpec(scope),intent)
                 result['source_analysis']=analysis
                 result['claim_evidence']=case_evidence.attach_claims(case,analysis)

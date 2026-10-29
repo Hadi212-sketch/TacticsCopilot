@@ -27,19 +27,30 @@ route is used. MCP remains in-process/stdio, without a public MCP port.
 2. Click **Try an example: Netherlands-USA** for the authentic 636/640/641 case,
    or choose a match and sequence yourself. Missing-frame sequences are explicitly
    marked and cannot produce invented replacement panels.
-3. Enter a question or click **Observed shape**, **Pressure evidence** or
-   **Recorded actions**. The question remains editable during retrieval.
-4. Choose **Verified facts - no AI**, **AI explanation + research context**, or
-   **AI explanation + research + storyboard**. Only configured modes are shown.
+3. Enter a question or click **Defenders in view**, **Under pressure?** or
+   **What happened?**. The question remains editable during retrieval.
+4. Choose **Verified facts - no AI**, **AI explanation + supporting research**, or
+   **AI explanation + research + pitch views**. Only configured modes are shown.
 5. Click **Analyze sequence**. Live tool progress and elapsed time show what is
    happening. First AI use loads the pinned local weights and takes longer.
-6. Read the AI draft separately from the verified numerical table. Preview can
-   render the selected observations without inference. Research context and exact
-   source details have separate tabs.
+6. Read the plain-language AI draft separately from the verified numbers.
+   **Start**, **Middle** and **End** switch the selected moment and its numbers.
+   **Explore the snapshots** renders large browser images without inference.
+   **Play snapshots** steps through the real images every three seconds; it
+   does not animate player movement or represent match-video speed. Research
+   context and exact source details have separate tabs.
 
-Display values are rounded to three decimal places; Source details retain exact
+Display values are rounded to two decimal places; Source details retain exact
 values/units. Distances and areas remain source units/squared units, not metres.
-Timestamp prefixes 1H, 2H, ET1 and ET2 identify period-local source times.
+Times say First half, Second half or Extra time in full. For example, First
+half 16:57 means 16 minutes and 57 seconds into that half. Database event
+indices stay in Source details, not the sequence selector.
+The unit help explains the 120-by-80 pitch drawing. Pitch-map distance is not
+metres, and visible-group area is not whole-team compactness. The original
+research image remains in technical details; readable browser images do not
+replace the image authenticated by the claim kernel or sent to the local VLM.
+See [READABLE_SNAPSHOT_WORKSPACE.md](READABLE_SNAPSHOT_WORKSPACE.md).
+
 The Netherlands-USA example remains strict REJECT and benchmark NOT_ASSESSED;
 its available arithmetic is still valid to inspect. Full-team or tracking claims
 are not licensed by that arithmetic.

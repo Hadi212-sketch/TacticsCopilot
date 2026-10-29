@@ -51,7 +51,7 @@ class Prototype:
         if any(j['status']=='RUNNING' for j in self.jobs.values()):raise ValueError('ONE_LOCAL_JOB_AT_A_TIME')
         while len(self.jobs)>=20:self.jobs.pop(next(iter(self.jobs)))
         job=uuid.uuid4().hex
-        self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,progress=[])
+        self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,display_images=(),progress=[])
         return job
 
     def progress(self,job,row):
@@ -80,7 +80,15 @@ class Prototype:
                         on_progress=lambda row:self.progress(job,row))
                 return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
             result=anyio.run(execute)
-            with self.lock:self.jobs[job].update(status='DONE',result=result.safe(),image=result.png)
+            summary=result.safe();display_images=()
+            if result.png and isinstance(self.workflow,FootballWorkflow):
+                self.progress(job,dict(action='prepare_readable_snapshots',status='RUNNING'))
+                display=self.workflow._display_panels(req['match_id'],req['candidate_id'])
+                if [p['source']['event_uuid'] for p in display.panels]!=[p['source']['event_uuid'] for p in summary['panels']]:
+                    raise ValueError('DISPLAY_SOURCE_MISMATCH')
+                summary['presentation']=list(display.panels);display_images=display.images
+                self.progress(job,dict(action='prepare_readable_snapshots',status='DONE'))
+            with self.lock:self.jobs[job].update(status='DONE',result=summary,image=result.png,display_images=display_images)
         except Exception:
             with self.lock:self.jobs[job].update(status='ERROR',result={'error':'LOCAL_WORKFLOW_UNAVAILABLE'},image=None)
 
@@ -100,9 +108,13 @@ class Prototype:
             if not proof.get('ok'):raise ValueError()
             image=self.workflow._image(req['match_id'],req['candidate_id'])
             if sha256(image).hexdigest()!=proof['result']['png_sha256']:raise ValueError()
+            display=self.workflow._display_panels(req['match_id'],req['candidate_id']) if isinstance(self.workflow,FootballWorkflow) else None
+            if display and [p['source']['event_uuid'] for p in display.panels]!=[p['source']['event_uuid'] for p in proof['result']['ordered_panels']]:
+                raise ValueError('DISPLAY_SOURCE_MISMATCH')
             self.progress(job,dict(action='render_tactical_storyboard',status='DONE'))
             with self.lock:self.jobs[job].update(status='DONE',image=image,result=dict(local_preview_only=True,
-                provenance=proof['result'],model_calls=0,external_ai_transmission=False))
+                provenance=proof['result'],presentation=list(display.panels) if display else [],model_calls=0,external_ai_transmission=False),
+                display_images=display.images if display else ())
         except Exception:
             with self.lock:self.jobs[job].update(status='ERROR',result={'error':'STORYBOARD_UNAVAILABLE'})
 
@@ -139,8 +151,8 @@ def make_server(port,application=None):
             if not self.trusted():self.reply(403,{'error':'LOCAL_ORIGIN_REQUIRED'});return
             path=urlsplit(self.path).path
             try:
-                if path in ('/','/app.js','/style.css'):
-                    name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}[path]
+                if path in ('/','/app.js','/language.js','/style.css'):
+                    name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/language.js':('language.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}[path]
                     self.reply(200,(ASSETS/name).read_bytes(),kind)
                 elif path=='/api/status':self.reply(200,app.status())
                 elif path=='/api/matches':self.reply(200,app.matches())
@@ -149,12 +161,17 @@ def make_server(port,application=None):
                     job=path.removeprefix('/api/jobs/')
                     with app.lock:record=app.jobs.get(job)
                     if record is None:self.reply(404,{'error':'UNKNOWN_JOB'})
-                    else:self.reply(200,{k:v for k,v in record.items() if k!='image'})
+                    else:self.reply(200,{k:v for k,v in record.items() if k not in ('image','display_images')})
                 elif path.startswith('/api/images/'):
-                    job=path.removeprefix('/api/images/')
+                    parts=path.removeprefix('/api/images/').split('/');job=parts[0]
                     with app.lock:record=app.jobs.get(job)
-                    if record is None or record['image'] is None:self.reply(404,{'error':'IMAGE_UNAVAILABLE'})
-                    else:self.reply(200,record['image'],'image/png')
+                    image=None
+                    if record is not None:
+                        if len(parts)==1:image=record['image']
+                        elif len(parts)==2 and parts[1] in ('0','1','2') and len(record.get('display_images',()))==3:
+                            image=record['display_images'][int(parts[1])]
+                    if image is None:self.reply(404,{'error':'IMAGE_UNAVAILABLE'})
+                    else:self.reply(200,image,'image/png')
                 else:self.reply(404,{'error':'NOT_FOUND'})
             except (OSError,ValueError):self.reply(503,{'error':'LOCAL_RESOURCE_UNAVAILABLE'})
 
