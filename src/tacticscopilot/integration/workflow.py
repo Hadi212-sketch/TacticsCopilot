@@ -143,7 +143,7 @@ class FootballWorkflow:
                         warnings=['AUTHENTICATED_CORPUS_UNAVAILABLE'],
                         semantic_entailment='NOT_EVALUATED')
 
-    async def run(self,match_id,candidate_id,question,condition='A', *, max_steps=14):
+    async def run(self,match_id,candidate_id,question,condition='A', *, max_steps=14,on_progress=None):
         validate_request(match_id,candidate_id,question,condition)
         require(type(max_steps) is int and 1<=max_steps<=18,'INVALID_STEP_BUDGET')
         require(condition=='A' or self.model is not None,'LOCAL_MODEL_NOT_CONFIGURED')
@@ -222,6 +222,7 @@ class FootballWorkflow:
                     aborted='MODEL_ACTION_OUTSIDE_BOUND_SCOPE'; break
                 tick=time.monotonic()
                 if name=='finish': break
+                if on_progress:on_progress(dict(action=name,status='RUNNING',step=step+1))
                 try:
                     if name in SCHEMAS:
                         response=await client.call_tool(name,args)
@@ -269,6 +270,7 @@ class FootballWorkflow:
                         selection='DETERMINISTIC' if condition=='A' else 'LOCAL_MODEL',
                         summary_authority=summary_authority,planning_protocol=protocol,
                         eligible_action_count=len(pending),transport='MCP_IN_PROCESS_SDK'))
+                    if on_progress:on_progress(dict(action=name,status='DONE',step=step+1))
                 except (ValueError,KeyError,TypeError,OSError):
                     aborted='SOURCE_TOOL_OR_PROVENANCE_FAILURE'; break
             else: aborted='STEP_BUDGET_EXHAUSTED'
@@ -301,4 +303,103 @@ class FootballWorkflow:
             error=aborted,seconds=time.monotonic()-started,
             image=dict(available=image is not None,sha256=sha256(image).hexdigest() if image else None,
                        transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
+        return LocalResult(canonical(result),image)
+
+    async def run_assisted(self,match_id,candidate_id,question,condition='C',*,on_progress=None):
+        """Evidence-first product path, distinct from experimental autonomous run().
+
+        Required factual retrieval is host orchestration. The local model chooses
+        a bounded analytical intent and drafts after genuine SDK observations.
+        No failed model decision is replaced by an invented successful decision.
+        """
+        validate_request(match_id,candidate_id,question,condition)
+        if condition=='A':return await self.run(match_id,candidate_id,question,'A',on_progress=on_progress)
+        require(self.model is not None,'LOCAL_MODEL_NOT_CONFIGURED')
+        started=time.monotonic()
+        result=(await self.run(match_id,candidate_id,'What do the observed T0, T1 and T2 measurements show?','A',on_progress=on_progress)).safe()
+        result.update(condition=condition,question=question,execution='MODEL_ROUTED_HOST_ORCHESTRATED',model_calls=0,
+                      model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF')
+        if result['status']!='AVAILABLE_WITH_LIMITATIONS':return LocalResult(canonical(result))
+        image=None;literature={'status':'NOT_REQUESTED','citations':[],'passages':[]}
+        progress_steps={}
+        def progress(name,status='RUNNING'):
+            if status=='RUNNING':progress_steps[name]=len(result['trace'])+1
+            if on_progress:on_progress(dict(action=name,status=status,step=progress_steps[name]))
+        try:
+            progress('route_question')
+            route=self.model.request('route',question,dict(panels=[
+                {k:p[k] for k in ('panel','action','pressure','outcome','availability')} for p in result['panels']],
+                observations_available=True))
+            result['model_calls']+=1
+            def unique(pairs):
+                d={}
+                for k,v in pairs:
+                    require(k not in d,'DUPLICATE_INTENT');d[k]=v
+                return d
+            choice=json.loads(route['draft'],object_pairs_hook=unique)
+            require(type(choice) is dict and set(choice)=={'intent'} and choice['intent'] in
+                ('shape','pressure','defender_motion','carry','pass_travel','pass_geometry','result','factors','refuse','outside','abstain'),
+                'INVALID_MODEL_INTENT')
+            progress('route_question','DONE')
+            result['route']=dict(intent=choice['intent'],selection='LOCAL_MODEL',protocol='NATIVE_INTENT_ENUM')
+            require(choice['intent']!='abstain','MODEL_ABSTAINED')
+            case=self._authenticate(match_id,candidate_id)
+            require({k:case.summary()[k] for k in ('records_sha256','authentication_sha256')}==result['authentication_reference'],
+                'AUTHENTICATED_SNAPSHOT_CHANGED')
+            def search():
+                nonlocal literature
+                literature=self._literature(question)
+                return {k:v for k,v in literature.items() if k!='passages'}
+            def validate(intent):
+                try:scope=evidence_binding.selected_panels(question)
+                except ValueError as exc:
+                    if str(exc)!='EXPLICIT_PANEL_SCOPE_REQUIRED':raise
+                    scope=('T0','T1','T2')
+                selected=[p for p in case.summary()['panels'] if p['panel'] in scope]
+                evidence_binding.validate_temporal_roles(question,selected)
+                analysis=evidence_binding.analyze(selected,evidence_binding.BindingSpec(scope),intent)
+                result['source_analysis']=analysis
+                result['claim_evidence']=case_evidence.attach_claims(case,analysis)
+                result['unsupported_certainty_veto']=evidence_binding.safety_veto(question) or intent in ('refuse','outside')
+                return dict(status='EXACT_TYPED_NUMERIC_CHECKS_PASSED',model_intent=intent,
+                    source_claim_types=[c['kind'] for c in analysis['claims']],
+                    unsupported_certainty_veto=result['unsupported_certainty_veto'],
+                    semantic_entailment='NOT_EVALUATED',benchmark='NOT_ASSESSED')
+            async with Client(create_agent_server(self.service,search,validate)) as client:
+                calls=[('search_tactical_literature',{}),('validate_evidence',{'intent':choice['intent']})]
+                if condition=='C':calls.append(('render_tactical_storyboard',{'match_id':match_id,'candidate_id':candidate_id}))
+                for name,args in calls:
+                    progress(name);tick=time.monotonic()
+                    response=await client.call_tool(name,args);payload=response.structured_content
+                    require(type(payload) is dict and payload.get('ok') is True,'LOCAL_TOOL_UNAVAILABLE')
+                    if name=='render_tactical_storyboard':
+                        image=self._image(match_id,candidate_id)
+                        require(sha256(image).hexdigest()==payload['result']['png_sha256'],'RENDER_SNAPSHOT_CHANGED')
+                    result['trace'].append(dict(step=len(result['trace'])+1,action=name,arguments=args,
+                        summary='Required local evidence operation.',observation=payload['result'],
+                        selection='MODEL_ROUTED_HOST_ORCHESTRATED' if name=='validate_evidence' else 'HOST_REQUIRED_PREREQUISITE',
+                        transport='MCP_IN_PROCESS_SDK',summary_authority='HOST_OPERATIONAL_DESCRIPTION',
+                        planning_protocol='EVIDENCE_FIRST_ASSISTED',eligible_action_count=1,seconds=time.monotonic()-tick))
+                    progress(name,'DONE')
+            result['literature']={k:v for k,v in literature.items() if k!='passages'}
+            if not result['unsupported_certainty_veto']:
+                data=dict(panels=result['panels'],warnings=result['source_warnings'],screening=result['screening'])
+                packet=draft_packet(data,result['numeric_claims'],result['source_analysis'],literature,condition)
+                path=None
+                if image:
+                    self.private_root.mkdir(parents=True,exist_ok=True)
+                    path=self.private_root/('storyboard-'+sha256(image).hexdigest()+'.png')
+                    if path.exists():require(path.read_bytes()==image,'LOCAL_IMAGE_COLLISION')
+                    else:
+                        with path.open('xb') as f:f.write(image)
+                progress('draft_explanation')
+                result['draft']=self.model.request('draft',question,packet,str(path) if path else None)
+                result['model_calls']+=1
+                require(type(result['draft'].get('draft')) is str and bool(result['draft']['draft'].strip()),'EMPTY_MODEL_DRAFT')
+                progress('draft_explanation','DONE')
+            result.update(status='AVAILABLE_WITH_LIMITATIONS',error=None)
+        except (ValueError,KeyError,TypeError,OSError):
+            result.update(status='EVIDENCE_READY_AI_UNAVAILABLE',error='AI_STAGE_UNAVAILABLE',draft=None)
+        result.update(seconds=time.monotonic()-started,image=dict(available=image is not None,
+            sha256=sha256(image).hexdigest() if image else None,transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
         return LocalResult(canonical(result),image)

@@ -21,42 +21,56 @@ only on IPv4 loopback. Do not change it to a public/LAN address or put it behind
 a public tunnel. No CDN, remote font, analytics, external model or image-upload
 route is used. MCP remains in-process/stdio, without a public MCP port.
 
-1. Search for one actual team-name substring, for example **Netherlands** or
-   **United States**. `USA` is not silently substituted for a source team name.
-2. Choose **Netherlands - United States, Round of 16**.
-3. Choose indices **636 / 640 / 641**. Other discovered candidates retain their
-   actual availability; a missing frame is never replaced.
-4. Ask a panel-scoped question. For example, ask what the observed defending
-   cohort measurements show in T0, T1 and T2 and what remains uncertain.
-5. Use **A - Deterministic evidence** to retrieve and verify the numerical
-   evidence without loading any model.
-6. Inspect the three separate panel rows, exact values/units, tool trace, source
-   references and limitations. A failed or incomplete workflow is shown as such.
-7. **View local storyboard - no model** renders the actual selected observations
-   for your browser without VLM inference. This preview is separate from the
-   experimental condition; it is not an image input to condition A or B.
+1. The 15 eligible knockout matches load automatically. Search either team,
+   both teams (for example **Argentina France**) or a stage. **USA** is an explicit
+   UI search alias for **United States**; exact source identities remain unchanged.
+2. Click **Try an example: Netherlands-USA** for the authentic 636/640/641 case,
+   or choose a match and sequence yourself. Missing-frame sequences are explicitly
+   marked and cannot produce invented replacement panels.
+3. Enter a question or click **Observed shape**, **Pressure evidence** or
+   **Recorded actions**. The question remains editable during retrieval.
+4. Choose **Verified facts - no AI**, **AI explanation + research context**, or
+   **AI explanation + research + storyboard**. Only configured modes are shown.
+5. Click **Analyze sequence**. Live tool progress and elapsed time show what is
+   happening. First AI use loads the pinned local weights and takes longer.
+6. Read the AI draft separately from the verified numerical table. Preview can
+   render the selected observations without inference. Research context and exact
+   source details have separate tabs.
 
-The default view's three summary cards concern **T0 only**. The table below
-contains all panels. Distances remain StatsBomb coordinate units and areas
-squared units. Counts concern observed opposing outfield rows, not the team.
-The historical Netherlands-USA case still has strict status **REJECT** and
-benchmark status **NOT_ASSESSED**, even when its arithmetic is available.
+Display values are rounded to three decimal places; Source details retain exact
+values/units. Distances and areas remain source units/squared units, not metres.
+Timestamp prefixes 1H, 2H, ET1 and ET2 identify period-local source times.
+The Netherlands-USA example remains strict REJECT and benchmark NOT_ASSESSED;
+its available arithmetic is still valid to inspect. Full-team or tracking claims
+are not licensed by that arithmetic.
 
-Requests are bounded; the UI permits one analysis job at a time. Twenty jobs or
-previews are retained per server session. Restarting the server clears those
-in-memory jobs, but does not delete any saved private model/source artifacts.
-After a restart, reload the browser to obtain its new session token.
+One local job runs at a time. The server retains the most recent 20 results in
+memory and evicts only older completed in-memory results. There is no permanent
+20-job lockout, and no saved model, training, source or cache files are deleted.
+A stale browser session token is refreshed once; origin restrictions remain.
 
-## Current execution limits
+## Current product path and limits
 
-The deterministic A workflow completed against the authentic Netherlands-USA
-case, including all nine historical values. The genuine model-driven B/C pilot
-runs stopped with `MODEL_ABSTAINED` before the validation/draft stages. The
-source measurements remain available through A. Do not describe a successful
-synthetic test-double workflow as proof that the real model completed the agent.
-The browser is usable for evidence inspection; model-backed operation is still
-experimental and not ready for general users. See
-[INTELLIGENCE_PROTOTYPE_AUDIT.md](INTELLIGENCE_PROTOTYPE_AUDIT.md).
+The browser now uses **run_assisted()**, an evidence-first model-routed workflow:
+required source retrieval/geometry checks are host orchestration, then the actual
+local model chooses the analytical intent. Genuine MCP literature/validation and
+optional storyboard calls precede the local draft. An abstained/invalid model
+route keeps available source facts visible and never invents model success.
+
+The genuine case completed A/B/C through this new path, preserving all nine
+historical values and the renderer digest. Separate HTTP checks completed a
+pressure question and refused an unsupported certainty demand. These are local
+engineering checks on one exposed case, not general model qualification.
+
+The earlier autonomous **run()** experiment and its failed receipts remain
+unchanged as historical evidence. Its early stopping is not relabeled as a model
+improvement. The new application avoids asking the VLM to estimate geometric
+numbers; Python supplies them. General visual reasoning and free prose still
+require personal review. Original v7 readiness failures remain recorded.
+
+Project evaluation administration is in a collapsed section instead of the main
+user flow. Personal labels, final benchmark, kappa and official A/B/C scores are
+still pending by owner instruction. See [WORKSPACE_REPAIR_AUDIT.md](WORKSPACE_REPAIR_AUDIT.md).
 
 ## Explicit local research model mode
 
@@ -96,7 +110,7 @@ affect the separate source-retrieval/MCP host. Host-to-worker requests use local
 JSON lines; source-bearing responses, images and logs remain local and private.
 New work directories have unique identities. No historical run is overwritten.
 
-## What the agent actually does
+## Earlier experimental autonomous loop (not the default web path)
 
 `integration/workflow.py` implements a bounded ReAct-style loop:
 
@@ -335,7 +349,8 @@ C:\tc114-local\venv\Scripts\python.exe -m pip check
 ```
 
 Live calls require official StatsBomb source access. No fabricated fallback is
-used. The smoke runner's explicit `--research-model` flag additionally needs
+used. Use `--assisted` to test the current product path; omit it only to reproduce
+the earlier autonomous experiment. The smoke runner's explicit `--research-model` flag additionally needs
 `--model-python`, `--foundation`, and `--adapter`; it performs local A/B/C pilot
 operations, not an approved benchmark evaluation. Never start it during another
 GPU experiment. Do not rerun a completed private output directory.

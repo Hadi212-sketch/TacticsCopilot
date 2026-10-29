@@ -1,0 +1,179 @@
+{
+  "version": "workspace-repair-v1",
+  "baseline_commit": "b7a751234c461e8994c64f10c3cc503e75bc9a83",
+  "branch": "hamzzah/step114-balanced-readiness",
+  "product_execution": "MODEL_ROUTED_HOST_ORCHESTRATED",
+  "original_autonomous_failure_preserved": true,
+  "model_weights_changed": false,
+  "optimizer_updates": 0,
+  "new_dependencies": 0,
+  "assisted_smoke": {
+    "status": "ENGINEERING_SMOKE_COMPLETE",
+    "case_id": "3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674",
+    "results": [
+      {
+        "condition": "A",
+        "status": "AVAILABLE_WITH_LIMITATIONS",
+        "error": null,
+        "actual_model_calls": 0,
+        "tool_calls": 9,
+        "numeric_checks": 9,
+        "historical_numeric_identity_preserved": true,
+        "numeric_comparison_status": "MATCH",
+        "source_panels": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "local_image": false,
+        "local_image_sha256": null,
+        "literature_status": "NOT_REQUESTED",
+        "human_review": "PENDING",
+        "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+        "seconds": 9.193944199942052
+      },
+      {
+        "condition": "B",
+        "status": "AVAILABLE_WITH_LIMITATIONS",
+        "error": null,
+        "actual_model_calls": 2,
+        "tool_calls": 11,
+        "numeric_checks": 9,
+        "historical_numeric_identity_preserved": true,
+        "numeric_comparison_status": "MATCH",
+        "source_panels": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "local_image": false,
+        "local_image_sha256": null,
+        "literature_status": "MATCH",
+        "human_review": "PENDING",
+        "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+        "seconds": 22.36676499992609
+      },
+      {
+        "condition": "C",
+        "status": "AVAILABLE_WITH_LIMITATIONS",
+        "error": null,
+        "actual_model_calls": 2,
+        "tool_calls": 12,
+        "numeric_checks": 9,
+        "historical_numeric_identity_preserved": true,
+        "numeric_comparison_status": "MATCH",
+        "source_panels": [
+          "86b138d7-361c-410b-ad0d-306fad7bc674",
+          "09269ba8-f8f6-4e75-ab3b-425025260e7f",
+          "3e60dd22-6af9-432d-ae9e-6c8f849cc09a"
+        ],
+        "local_image": true,
+        "local_image_sha256": "b03c152d211aa3cd33b7b943414445a314c4df56bddcd7caac4cb3fc1c811bf7",
+        "literature_status": "MATCH",
+        "human_review": "PENDING",
+        "model_quality": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+        "seconds": 133.1935150999343
+      }
+    ],
+    "official_benchmark": "NOT_EXECUTED_HUMAN_APPROVAL_PENDING",
+    "human_scores_created": 0,
+    "external_ai_calls": 0,
+    "source_or_images_printed": false
+  },
+  "real_http_checks": {
+    "checks": [
+      {
+        "test": "pressure",
+        "status": "AVAILABLE_WITH_LIMITATIONS",
+        "error": null,
+        "route": {
+          "intent": "pressure",
+          "protocol": "NATIVE_INTENT_ENUM",
+          "selection": "LOCAL_MODEL"
+        },
+        "model_calls": 2,
+        "numeric_checks": 9,
+        "draft_returned": true,
+        "host_veto": false,
+        "strict": "REJECT",
+        "benchmark": "NOT_ASSESSED",
+        "progress_rows": 28
+      },
+      {
+        "test": "unsupported",
+        "status": "AVAILABLE_WITH_LIMITATIONS",
+        "error": null,
+        "route": {
+          "intent": "refuse",
+          "protocol": "NATIVE_INTENT_ENUM",
+          "selection": "LOCAL_MODEL"
+        },
+        "model_calls": 1,
+        "numeric_checks": 9,
+        "draft_returned": false,
+        "host_veto": true,
+        "strict": "REJECT",
+        "benchmark": "NOT_ASSESSED",
+        "progress_rows": 24
+      }
+    ],
+    "official_scores": "PENDING",
+    "human_judgments": 0,
+    "external_ai_calls": 0
+  },
+  "model_qualification": "NOT_QUALIFIED_FOR_INTERFACE_HANDOFF",
+  "human_labels_created": 0,
+  "official_abc_scores": null,
+  "benchmark": "PENDING_OWNER_REQUESTED_PERSONAL_LABELING",
+  "external_ai_calls": 0,
+  "local_files_deleted": false,
+  "browser_checks": {
+    "two_team_search": true,
+    "eligible_matches": 15,
+    "example_selection": true,
+    "question_suggestions": true,
+    "empty_question_feedback": true,
+    "missing_frame_feedback": true,
+    "actual_A_nine_metrics": true,
+    "preview_loaded_structurally": true,
+    "restricted_pixels_or_prose_inspected": false,
+    "desktop_horizontal_overflow": false
+  },
+  "second_case_C_check": {
+    "status": "AVAILABLE_WITH_LIMITATIONS",
+    "candidate_id": "3869254:1:72706484-640c-4978-87bb-04e7d1311326",
+    "indices": [
+      178,
+      180,
+      183
+    ],
+    "route": {
+      "intent": "shape",
+      "protocol": "NATIVE_INTENT_ENUM",
+      "selection": "LOCAL_MODEL"
+    },
+    "model_calls": 2,
+    "numeric_checks": 9,
+    "draft_returned": true,
+    "source_authentication_matches_prior_review_inventory": true,
+    "local_image_sha256": "cbb83587d15b0eff6ea68d521c65bc6213ae43ae51c7db47819b32054100a56e",
+    "strict": "PASS_SCREEN",
+    "benchmark": "NOT_ASSESSED",
+    "human_review": "PENDING",
+    "external_ai_calls": 0
+  },
+  "verification": {
+    "complete_pytest_tests": 2882,
+    "subtests": 283,
+    "seconds": 445.75,
+    "full_suite": "PASS",
+    "new_unique_tests": 10,
+    "focused_subset_tests": 48,
+    "overlapping_runs_not_added": true,
+    "log_sha256": "352bf6ed36890cee5380ec32fdca8d04cd82ef24ce73ff657b6114c4829697cc",
+    "node_syntax": "PASS",
+    "compileall": "PASS",
+    "application_pip_check": "PASS",
+    "model_pip_check": "PASS"
+  }
+}

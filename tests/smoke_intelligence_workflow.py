@@ -14,7 +14,7 @@ CID='3869117:1:86b138d7-361c-410b-ad0d-306fad7bc674'
 QUESTION='What do the camera-observed defending-cohort measurements show in T0, T1 and T2, and what remains uncertain?'
 
 
-async def run(area,model=None,corpus_root=None):
+async def run(area,model=None,corpus_root=None,assisted=False):
     area.mkdir(parents=True,exist_ok=False)
     workflow=FootballWorkflow(model=model,private_root=area,corpus_root=corpus_root)
     original=json.loads((ROOT/'corpus/local_joint_integration_audit.json').read_text(encoding='utf8'))
@@ -22,7 +22,7 @@ async def run(area,model=None,corpus_root=None):
     results=[]
     try:
         for arm in ('A','B','C') if model else ('A',):
-            output=await workflow.run(MID,CID,QUESTION,arm)
+            output=await (workflow.run_assisted if assisted else workflow.run)(MID,CID,QUESTION,arm)
             s=output.safe()
             with (area/(arm+'.json')).open('x',encoding='utf8') as f:json.dump(s,f,indent=2)
             if output.png:
@@ -100,6 +100,7 @@ if __name__=='__main__':
     p.add_argument('--live',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--research-model',action='store_true')
+    p.add_argument('--assisted',action='store_true',help='Evidence-first model-routed product workflow; not autonomous-planner success.')
     p.add_argument('--matched-draft-pilot',action='store_true',help='One-case generation diagnostic; no autonomous-agent or benchmark success credit.')
     p.add_argument('--model-python',type=Path)
     p.add_argument('--foundation',type=Path)
@@ -110,4 +111,5 @@ if __name__=='__main__':
         if not all((a.model_python,a.foundation,a.adapter)):p.error('Explicit model paths required')
         model=LocalModelProcess(a.model_python,a.foundation,a.adapter,a.output.parent/('worker-'+uuid.uuid4().hex))
     if a.matched_draft_pilot and model is None:p.error('Matched draft pilot requires explicit research model')
-    anyio.run(matched_draft_pilot if a.matched_draft_pilot else run,a.output,model,a.corpus_root)
+    if a.matched_draft_pilot:anyio.run(matched_draft_pilot,a.output,model,a.corpus_root)
+    else:anyio.run(run,a.output,model,a.corpus_root,a.assisted)

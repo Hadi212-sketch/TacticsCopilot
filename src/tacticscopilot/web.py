@@ -24,11 +24,38 @@ class Prototype:
         self.factory=model_factory;self.token=secrets.token_urlsafe(32)
         self.jobs={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1)
         self.closed=False
+        self.match_cache=None
 
     def status(self):
         return dict(version='local-web-research-v1',model_enabled=self.factory is not None,
             model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF',benchmark='PENDING_INDEPENDENT_LABELS',
             rights='LOCAL_BROWSER_ONLY',csrf=self.token)
+
+    def matches(self):
+        """Bounded metadata-only lookup. UI filtering never changes source IDs."""
+        from tacticscopilot.selection import STAGES
+        with self.lock:
+            if self.match_cache is None:
+                rows=[];offset=0
+                for _ in range(4):
+                    response=self.workflow.service.invoke('find_match',dict(limit=20,offset=offset))
+                    if not response.get('ok'):raise ValueError('MATCH_METADATA_UNAVAILABLE')
+                    page=response['result'];rows.extend(page['matches'])
+                    offset=page['next_offset']
+                    if offset is None:break
+                self.match_cache=[m for m in rows if STAGES.get(m['stage']['id'])==m['stage']['name']]
+            return dict(matches=self.match_cache,scope='TITLE_ELIMINATION_MATCHES',source_ids_unchanged=True)
+
+    def _reserve(self,kind):
+        if self.closed:raise ValueError('SHUTTING_DOWN')
+        if any(j['status']=='RUNNING' for j in self.jobs.values()):raise ValueError('ONE_LOCAL_JOB_AT_A_TIME')
+        while len(self.jobs)>=20:self.jobs.pop(next(iter(self.jobs)))
+        job=uuid.uuid4().hex
+        self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,progress=[])
+        return job
+
+    def progress(self,job,row):
+        with self.lock:self.jobs[job]['progress'].append(row)
 
     def start(self,req):
         from tacticscopilot.integration.workflow import validate_request
@@ -37,20 +64,47 @@ class Prototype:
         validate_request(**req)
         if req['condition']!='A' and self.factory is None:raise ValueError('RESEARCH_MODEL_NOT_ENABLED')
         with self.lock:
-            if self.closed:raise ValueError('SHUTTING_DOWN')
-            if any(j['status']=='RUNNING' for j in self.jobs.values()):raise ValueError('ONE_LOCAL_JOB_AT_A_TIME')
-            if len(self.jobs)>=20:raise ValueError('SESSION_JOB_LIMIT')
-            job=uuid.uuid4().hex;self.jobs[job]=dict(status='RUNNING',result=None,image=None)
+            job=self._reserve('analysis')
             self.executor.submit(self._run,job,req)
         return dict(job_id=job,status='RUNNING')
 
     def _run(self,job,req):
         try:
-            if req['condition']!='A' and self.workflow.model is None:self.workflow.model=self.factory()
-            result=anyio.run(self.workflow.run,req['match_id'],req['candidate_id'],req['question'],req['condition'])
-            with self.lock:self.jobs[job]=dict(status='DONE',result=result.safe(),image=result.png)
+            if req['condition']!='A' and self.workflow.model is None:
+                self.progress(job,dict(action='load_local_model',status='RUNNING'))
+                self.workflow.model=self.factory()
+                self.progress(job,dict(action='load_local_model',status='DONE'))
+            async def execute():
+                if isinstance(self.workflow,FootballWorkflow):
+                    return await self.workflow.run_assisted(req['match_id'],req['candidate_id'],req['question'],req['condition'],
+                        on_progress=lambda row:self.progress(job,row))
+                return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
+            result=anyio.run(execute)
+            with self.lock:self.jobs[job].update(status='DONE',result=result.safe(),image=result.png)
         except Exception:
-            with self.lock:self.jobs[job]=dict(status='ERROR',result={'error':'LOCAL_WORKFLOW_UNAVAILABLE'},image=None)
+            with self.lock:self.jobs[job].update(status='ERROR',result={'error':'LOCAL_WORKFLOW_UNAVAILABLE'},image=None)
+
+    def preview(self,req):
+        from tacticscopilot.integration.workflow import validate_request
+        if type(req) is not dict or set(req)!={'match_id','candidate_id'}:raise ValueError('INVALID_REQUEST')
+        validate_request(req['match_id'],req['candidate_id'],'Local observed-only preview','A')
+        with self.lock:
+            job=self._reserve('preview');self.executor.submit(self._preview,job,req)
+        return dict(job_id=job,status='RUNNING')
+
+    def _preview(self,job,req):
+        from hashlib import sha256
+        try:
+            self.progress(job,dict(action='render_tactical_storyboard',status='RUNNING'))
+            proof=self.workflow.service.invoke('render_tactical_storyboard',req)
+            if not proof.get('ok'):raise ValueError()
+            image=self.workflow._image(req['match_id'],req['candidate_id'])
+            if sha256(image).hexdigest()!=proof['result']['png_sha256']:raise ValueError()
+            self.progress(job,dict(action='render_tactical_storyboard',status='DONE'))
+            with self.lock:self.jobs[job].update(status='DONE',image=image,result=dict(local_preview_only=True,
+                provenance=proof['result'],model_calls=0,external_ai_transmission=False))
+        except Exception:
+            with self.lock:self.jobs[job].update(status='ERROR',result={'error':'STORYBOARD_UNAVAILABLE'})
 
     def close(self):
         with self.lock:self.closed=True
@@ -89,6 +143,7 @@ def make_server(port,application=None):
                     name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}[path]
                     self.reply(200,(ASSETS/name).read_bytes(),kind)
                 elif path=='/api/status':self.reply(200,app.status())
+                elif path=='/api/matches':self.reply(200,app.matches())
                 elif path=='/api/benchmark':self.reply(200,historical_inventory())
                 elif path.startswith('/api/jobs/'):
                     job=path.removeprefix('/api/jobs/')
@@ -127,21 +182,7 @@ def make_server(port,application=None):
                 req=json.loads(self.rfile.read(length),object_pairs_hook=unique)
                 path=urlsplit(self.path).path
                 if path=='/api/analyze':self.reply(202,app.start(req))
-                elif path=='/api/preview':
-                    from tacticscopilot.integration.workflow import validate_request
-                    from hashlib import sha256
-                    if type(req) is not dict or set(req)!={'match_id','candidate_id'}:raise ValueError()
-                    validate_request(req['match_id'],req['candidate_id'],'Local observed-only preview','A')
-                    with app.lock:
-                        if any(j['status']=='RUNNING' for j in app.jobs.values()) or len(app.jobs)>=20:raise ValueError()
-                    service=app.workflow.service
-                    proof=service.invoke('render_tactical_storyboard',req)
-                    if not proof.get('ok'):raise ValueError()
-                    image=app.workflow._image(req['match_id'],req['candidate_id'])
-                    if sha256(image).hexdigest()!=proof['result']['png_sha256']:raise ValueError()
-                    job=uuid.uuid4().hex
-                    with app.lock:app.jobs[job]=dict(status='DONE',result={'local_preview_only':True},image=image)
-                    self.reply(200,dict(job_id=job,provenance=proof['result'],model_calls=0,external_ai_transmission=False))
+                elif path=='/api/preview':self.reply(202,app.preview(req))
                 elif path=='/api/discover':
                     if type(req) is not dict or set(req)!={'match_id','query','offset'}:raise ValueError()
                     async def discover():
@@ -153,7 +194,10 @@ def make_server(port,application=None):
                             return result.structured_content
                     self.reply(200,anyio.run(discover))
                 else:self.reply(404,{'error':'NOT_FOUND'})
-            except (ValueError,KeyError,TypeError):self.reply(400,{'error':'INVALID_OR_UNAVAILABLE_REQUEST'})
+            except (ValueError,KeyError,TypeError) as exc:
+                code=str(exc)
+                allowed={'ONE_LOCAL_JOB_AT_A_TIME','RESEARCH_MODEL_NOT_ENABLED','SHUTTING_DOWN'}
+                self.reply(400,{'error':code if code in allowed else 'INVALID_OR_UNAVAILABLE_REQUEST'})
             except Exception:self.reply(503,{'error':'LOCAL_SOURCE_UNAVAILABLE'})
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.daemon_threads=True

@@ -70,8 +70,10 @@ interpolated or repaired to make a story more convincing.
 
 The browser host composes the original five football MCP tools with local
 literature search and evidence validation. The original five-tool stdio server
-and its schemas remain unchanged. The agent interleaves actual model action
-selection with actual tool observations. A host dependency graph, step budget
+and its schemas remain unchanged. The default product retrieves required source facts deterministically, then
+uses an actual model-selected analytical intent and a separate generated
+explanation following tool observations. The earlier fully model-selected
+action loop remains experimental. A host dependency graph, step budget
 and source-bound function-call grammar constrain available operations. The model
 can choose a permitted next action or abstain; it cannot execute arbitrary code,
 choose private paths or supply replacement trust pins. Tool descriptions are
@@ -126,12 +128,16 @@ complete panels from 14/40 to 15/40. Unknown spread stayed 10/14 and one unsafe
 source promotion remained. Four unchanged readiness gates failed. These are
 exposed-template engineering controls, not independent human gold or a blind
 football benchmark. The model remains unqualified; no new weights were trained.
-The actual model-driven workflow pilot also abstained before completing its
-evidence-validation and explanation stages. A working deterministic prototype
-therefore does not establish a successfully operating generative agent. See
+The earlier autonomous workflow pilot abstained before completing validation.
+A subsequent evidence-first product path completed all three conditions on the
+same exposed case, including actual local model routing and generation. This
+establishes an integrated engineering demonstration, not general autonomous
+planning or faithful visual interpretation. The new controller supplies verified
+geometry instead of relying on the VLM to estimate it. See
 [DIRECTION_SOURCE_POLICY_STUDY.md](DIRECTION_SOURCE_POLICY_STUDY.md) and
-[INTELLIGENCE_PROTOTYPE_AUDIT.md](INTELLIGENCE_PROTOTYPE_AUDIT.md) for failures
-and exact execution evidence.
+[INTELLIGENCE_PROTOTYPE_AUDIT.md](INTELLIGENCE_PROTOTYPE_AUDIT.md) and
+[WORKSPACE_REPAIR_AUDIT.md](WORKSPACE_REPAIR_AUDIT.md) for historical failures
+and current execution evidence.
 
 Final evaluation is designed as A: deterministic events/geometry; B: the same
 facts plus local RAG/text generation; C: the same B inputs plus the genuine
