@@ -7,7 +7,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import json
 
-from tacticscopilot import mcp_tools, selection, spatial
+from tacticscopilot import demo_selection, mcp_tools, selection, spatial
 from tacticscopilot.evidence_view import build_evidence_view
 from tacticscopilot.integration.football_evidence_adapter import TrustedFootballArtifacts
 from . import evidence_binding as old
@@ -63,11 +63,15 @@ def authenticate_case(provider, match_id, *, candidate_id=None, event_uuids=None
                  'frames_sha256':artifacts.frames_sha256,
                  'event_uuids':[e['id'] for e in artifacts.events],
                  'strict_status':'UNAVAILABLE', 'strict_reasons':[], 'semantic_reasons':[],
+                 'catalogue_scope':'EXPANDED_DEMO_NOT_BENCHMARK' if getattr(provider._football,'expanded_demo_catalogue',False) else 'APPROVED_WC_KNOCKOUT',
                  'protocol':{'selector_version':selection.VERSION, 'spatial_version':spatial.VERSION,
                              'spatial_parameters_sha256':config_hash(spatial.PARAMETERS)},
                  'hypothetical_panel_local':'NOT_EVALUATED', 'benchmark':'NOT_ASSESSED'}
     if candidate_id is not None:
-        ledger = selection.discover_semantic_candidates(provider._football._match(match_id), entry['events'])['ledger']
+        discovery=(demo_selection.discover_demo_candidates(provider._football._match(match_id),entry['events'])
+                   if getattr(provider._football,'expanded_demo_catalogue',False) else
+                   selection.discover_semantic_candidates(provider._football._match(match_id),entry['events']))
+        ledger = discovery['ledger']
         candidate = next((c for c in ledger if c['candidate_id'] == candidate_id
                           and c['semantic_status'] == 'SEMANTIC_CANDIDATE'), None)
         require(candidate is not None, 'CANDIDATE_NOT_FOUND')

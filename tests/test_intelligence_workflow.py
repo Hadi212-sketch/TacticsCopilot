@@ -50,6 +50,17 @@ def test_deterministic_real_sdk_pipeline_and_source_immutability(engine):
     assert result['benchmark']=='NOT_ASSESSED' and result['human_review']=='PENDING'
 
 
+def test_supplemental_geometry_is_source_bound_and_contains_no_coordinates(engine):
+    app,_=engine;result=run(app).safe()
+    assert result['supplemental_geometry_status']=='AVAILABLE'
+    assert len(result['supplemental_geometry'])==3
+    assert [row['panel'] for row in result['supplemental_geometry']]==['T0','T1','T2']
+    assert all(row['source']['event_uuid']==panel['source']['event_uuid']
+               for row,panel in zip(result['supplemental_geometry'],result['panels']))
+    serialized=json.dumps(result['supplemental_geometry'])
+    assert 'location' not in serialized and 'coordinates' not in serialized
+
+
 @pytest.mark.parametrize('condition',['B','C'])
 def test_model_action_observation_loop_and_explicit_missing_corpus(engine,condition):
     app,_=engine;app.model=ScriptedModel()
@@ -64,6 +75,7 @@ def test_model_action_observation_loop_and_explicit_missing_corpus(engine,condit
     assert bool(result.png)==(condition=='C')
     assert bool(app.model.calls[-1][3])==(condition=='C')
     assert app.model.calls[1][2]['observations'][0]['action']=='find_match'
+    assert app.model.calls[-1][2]['supplemental_geometry']==s['supplemental_geometry']
     assert 'location' not in json.dumps(s)
     assert 'freeze_frame' not in json.dumps(s)
     assert 'png' not in s

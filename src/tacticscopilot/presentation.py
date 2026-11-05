@@ -75,5 +75,27 @@ def render_snapshots(views,metrics,*,context=None,match_clocks=None):
                 sha256=sha256(image).hexdigest(),renderer_version=VERSION,dimensions=[1500,1200],
                 source_issue_codes=[issue.code for issue in view.issues],excluded_rows=len(view.excluded_rows),
                 observed_rows=len(view.observed_players),coordinate_transform='none',
+                spatial_view=view.to_observed_payload(),
                 export='LOCAL_BROWSER_ONLY',metric_or_benchmark_approval=False))
     return SnapshotPresentation(tuple(images),tuple(panels))
+
+
+def render_event_snapshot(view,*,match_clock=None):
+    """Render one authentic event-associated frame for local incident inspection."""
+    from .evidence_view import EvidenceView
+    if type(view) is not EvidenceView:
+        raise ValueError('INVALID_EVENT_SNAPSHOT_VIEW')
+    with mpl.rc_context(rc=mpl.rcParamsDefault):
+        mpl.rcParams.update({'font.family':'DejaVu Sans','text.usetex':False})
+        figure=_figure(view,'Recorded match moment')
+        if match_clock and match_clock.get('label'):
+            figure.texts[1].set_text(match_clock['period_label']+' | '+match_clock['label']+' match clock')
+        try:
+            output=BytesIO();figure.canvas.print_png(output,metadata={'Software':VERSION})
+            image=output.getvalue()
+        finally:figure.clear()
+    return image,dict(version=VERSION,source=dict(match_id=view.match_id,event_uuid=view.event_uuid,
+        index=view.index,period=view.period,timestamp=view.timestamp),dimensions=[1500,1200],
+        observed_rows=len(view.observed_players),excluded_rows=len(view.excluded_rows),
+        source_issue_codes=[issue.code for issue in view.issues],coordinate_transform='none',
+        export='LOCAL_BROWSER_ONLY_SINGLE_AUTHENTIC_FRAME_NOT_VIDEO')

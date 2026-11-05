@@ -12,6 +12,7 @@ from test_local_web import http_server, request
 from test_intelligence_workflow import engine, CID
 from test_assisted_workspace import Router
 import anyio
+import time
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +50,7 @@ def test_missing_or_invalid_clock_is_explicit_not_guessed(key,value):
     assert source_clock(e)['label'] is None and source_clock(e)['basis']=='PERIOD_LOCAL_TIMESTAMP'
 
 
-def test_catalogue_distinguishes_match_goals_penalty_incidents_shootout_and_foul_pairs():
+def test_catalogue_shows_goals_penalties_and_verified_cards_but_hides_ordinary_fouls():
     events=[shot(1),shot(2,shot_type=88,type_name='Penalty'),
         shot(3,outcome=100,name='Saved',shot_type=88,type_name='Penalty'),
         shot(4,shot_type=88,type_name='Penalty',period=5),
@@ -57,11 +58,15 @@ def test_catalogue_distinguishes_match_goals_penalty_incidents_shootout_and_foul
         event(6,{'id':21,'name':'Foul Won'},foul_won={'penalty':True}),
         event(7,{'id':22,'name':'Foul Committed'},foul_committed={'advantage':True}),
         event(8,{'id':20,'name':'Own Goal Against'}),
-        event(9,{'id':25,'name':'Own Goal For'})]
+        event(9,{'id':25,'name':'Own Goal For'}),
+        event(10,{'id':22,'name':'Foul Committed'},player={'id':55,'name':'Yellow Player'},
+              foul_committed={'card':{'id':7,'name':'Yellow Card'}}),
+        event(11,{'id':24,'name':'Bad Behaviour'},player={'id':56,'name':'Red Player'},
+              bad_behaviour={'card':{'id':5,'name':'Red Card'}})]
     out=overview(events)
-    assert out['counts']=={'goal':3,'penalty':3,'foul':2,'shootout':1}
-    assert len(out['moments'])==7
-    assert 'not necessarily a stoppage' in next(m for m in out['moments'] if m['index']==7)['detail']
+    assert out['counts']=={'goal':3,'penalty':3,'card':2,'shootout':1}
+    assert len(out['moments'])==8
+    assert [m['player']['name'] for m in out['moments'] if 'card' in m['categories']]==['Yellow Player','Red Player']
     assert next(m for m in out['moments'] if m['index']==8)['title']=='Own goal against this team'
     assert all(m['benchmark_eligibility']=='NOT_ASSESSED' for m in out['moments'])
 
@@ -83,8 +88,23 @@ def test_missing_false_and_true_foul_flags_remain_distinguishable():
     out=overview([event(1,{'id':22,'name':'Foul Committed'}),
         event(2,{'id':22,'name':'Foul Committed'},foul_committed={'penalty':False}),
         event(3,{'id':22,'name':'Foul Committed'},foul_committed={'penalty':True})])
-    assert out['counts']=={'foul':3,'penalty':1}
+    assert out['counts']=={'penalty':1}
     assert [m['index'] for m in out['moments'] if 'penalty' in m['categories']]==[3]
+
+
+@pytest.mark.parametrize('card',[{'id':5,'name':'Yellow Card'},{'id':7,'name':'Red Card'},
+    {'id':999,'name':'Red Card'},{'id':7,'name':'Red Card'}])
+def test_unverified_card_id_name_pairs_are_not_mislabeled(card):
+    result=overview([event(1,{'id':22,'name':'Foul Committed'},foul_committed={'card':card})])
+    assert result['moments']==[] and result['diagnostics']=={'CARD_CLASSIFICATION_UNAVAILABLE':1}
+
+
+def test_verified_red_and_yellow_card_pairs_are_classified_by_source_enum():
+    out=overview([
+        event(1,{'id':22,'name':'Foul Committed'},foul_committed={'card':{'id':7,'name':'Yellow Card'}}),
+        event(2,{'id':24,'name':'Bad Behaviour'},bad_behaviour={'card':{'id':5,'name':'Red Card'}})])
+    assert [(m['title'],m['categories']) for m in out['moments']]==[
+        ('Yellow Card',['card']),('Red Card',['card'])]
 
 
 def test_projection_is_deterministic_immutable_coordinate_free_and_source_scoped():
@@ -96,6 +116,33 @@ def test_projection_is_deterministic_immutable_coordinate_free_and_source_scoped
     assert [m['frame_available'] for m in a['moments']]==[True,False]
     assert set(a['candidate_clocks'])=={e['id'] for e in es}
     assert all(s not in json.dumps(a) for s in ('location','freeze_frame','12.345','67.89'))
+
+
+def test_final_goal_clock_and_player_are_kept_as_source_facts():
+    scored=shot(20,period=2,minute=79,second=24,player={'id':7,'name':'Source Scorer'})
+    result=overview([scored])['moments'][0]
+    assert result['clock']['period_label']=='Second half'
+    assert result['clock']['label']=='79:24'
+    assert result['player']=={'id':7,'name':'Source Scorer'}
+
+
+def test_incident_snapshot_endpoint_renders_only_authenticated_source_view(engine):
+    from tacticscopilot.web import Prototype
+    workflow,_=engine
+    case=workflow._authenticate(10,CID)
+    uid=case.summary()['panels'][0]['source']['event_uuid']
+    app=Prototype(workflow)
+    try:
+        started=app.moment_preview({'match_id':10,'event_uuid':uid})
+        for _ in range(100):
+            with app.lock:record=deepcopy(app.jobs[started['job_id']])
+            if record['status']!='RUNNING':break
+            time.sleep(.1)
+        assert record['status']=='DONE' and record['result']['image_available'] is True
+        assert record['incident_image'].startswith(b'\x89PNG\r\n\x1a\n')
+        assert record['result']['provenance']['source']['event_uuid']==uid
+        assert 'coordinates' not in json.dumps(record['result'])
+    finally:app.close()
 
 
 def test_host_only_catalogue_authenticates_pin_and_preserves_mcp_schema(monkeypatch):

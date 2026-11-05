@@ -1,7 +1,10 @@
-"""Host request/projection checks; no model, image access or network."""
+"""Host request/projection checks; synthetic image fixtures only, no model/network."""
 from copy import deepcopy
 import json
+import pytest
+from PIL import Image
 from tacticscopilot.integration.prototype_model import workflow_messages,model_identity
+from tacticscopilot.ai.readiness_experiment import fingerprint
 from tacticscopilot.integration.prototype_model import action_choices,choice_callback
 from tacticscopilot.integration.local_research_adapter import validate_input
 
@@ -17,14 +20,41 @@ def test_real_action_catalog_and_observations_are_not_silently_stripped():
     validate_input('test-1',case['question'],'explain',packet)
 
 
-def test_football_draft_keeps_correct_renderer_legend_without_estimation():
+def test_football_draft_attaches_bounded_local_path_and_correct_legend(tmp_path):
     case=dict(question='Explain T0.',track='explain',packet={'workflow_operation':'draft'})
-    messages=workflow_messages(case,['C:/not-read-synthetic.png'])
+    path=tmp_path/'synthetic-storyboard.png'
+    Image.new('RGB',(2160,1200),(20,30,40)).save(path)
+    messages=workflow_messages(case,[path])
     assert 'Blue marks are actor-team observations' in messages[0]['content']
     assert 'orange marks are opponent observations' in messages[0]['content']
     assert 'not asked' not in messages[0]['content']  # No contradictory prose-only role switch.
     assert 'No estimated numbers from images' in messages[0]['content']
-    assert messages[1]['content'][1]=={'type':'image','image':'C:/not-read-synthetic.png'}
+    assert 'use exact available metric values and units from numeric_claims' in messages[0]['content']
+    assert 'separate snapshot measurements, never as one player moving' in messages[0]['content']
+    assert messages[1]['content'][0]=={'type':'image','path':str(path.resolve())}
+    assert len(fingerprint(messages))==64
+
+
+def test_worker_bounded_copy_is_local_resized_and_source_immutable(tmp_path):
+    from hashlib import sha256
+    from PIL import Image
+    from tacticscopilot.integration.prototype_model import _bounded_storyboard_file
+    source=tmp_path/'source.png';Image.new('RGB',(2160,1200),(12,34,56)).save(source)
+    before=sha256(source.read_bytes()).hexdigest();private=tmp_path/'private'
+    bounded=_bounded_storyboard_file(source,private,'request-1')
+    with Image.open(bounded) as image:
+        assert image.format=='PNG' and image.mode=='RGB' and image.size==(1280,711)
+    assert bounded.parent==private/'bounded-inputs'
+    assert sha256(source.read_bytes()).hexdigest()==before
+
+
+def test_worker_bounded_copy_rejects_missing_and_oversized_inputs(tmp_path):
+    from PIL import Image
+    from tacticscopilot.integration.prototype_model import _bounded_storyboard_file
+    with pytest.raises(FileNotFoundError):_bounded_storyboard_file(tmp_path/'missing.png',tmp_path,'x')
+    source=tmp_path/'large.png';Image.new('RGB',(2400,1900)).save(source)
+    with pytest.raises(ValueError,match='BOUNDED_LOCAL_STORYBOARD_PNG_REQUIRED'):
+        _bounded_storyboard_file(source,tmp_path/'private','x')
 
 
 def test_model_identity_binds_actual_artifact_fields_and_prompt():
@@ -36,12 +66,21 @@ def test_model_identity_binds_actual_artifact_fields_and_prompt():
     assert len(a['prompt_sha256'])==64 and original['adapter_parameter_sha256']=='a'*64
 
 
-def test_paired_explanation_system_and_text_equal_except_image_payload():
+def test_paired_explanation_system_and_text_equal_except_image_payload(tmp_path):
     case=dict(question='Describe T0 evidence.',track='explain',packet={'workflow_operation':'draft','numeric_claims':[]})
-    b=workflow_messages(case,[]);c=workflow_messages(case,['C:/synthetic-not-read.png'])
+    path=tmp_path/'synthetic-storyboard.png';Image.new('RGB',(2160,1200)).save(path)
+    b=workflow_messages(case,[]);c=workflow_messages(case,[path])
     assert b[0]==c[0]
-    assert b[1]['content']==c[1]['content'][:1]
-    assert c[1]['content'][1]['type']=='image'
+    assert b[1]['content'][0]==c[1]['content'][1]
+    assert c[1]['content'][0]['type']=='image'
+    assert c[1]['content'][0]['path']==str(path.resolve())
+
+
+@pytest.mark.parametrize('operation', ['plan','route'])
+def test_non_draft_workflow_rejects_image_inputs(operation):
+    case=dict(question='Use evidence.',track='explain',packet={'workflow_operation':operation})
+    with pytest.raises(ValueError,match='IMAGES_NOT_ALLOWED'):
+        workflow_messages(case,['unused-synthetic.png'])
 
 
 class CharacterTokenizer:

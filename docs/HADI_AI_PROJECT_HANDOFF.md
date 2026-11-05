@@ -201,13 +201,19 @@ For deterministic facts/previews only, omit the research flag and model paths.
 Open **http://127.0.0.1:8765/**. Use loopback, not a public tunnel/LAN deployment.
 Do not start a duplicate server or a concurrent GPU model experiment.
 
-1. Search a team, both teams or a stage; USA is a UI alias. Fifteen supported
-   title-elimination fixtures are listed.
-2. Expand **Match moments** for goals, fouls and penalty awards/attempts. Shootouts
-   are separate from match goals. One penalty can have an award and attempt record.
+1. Search a team, both teams or a stage; USA is a UI alias. The expanded demo
+   catalogue has **167 pinned-source matches**: 52 World Cup matches and 115 from
+   La Liga, Bundesliga and Ligue 1. Every listed match has at least one complete
+   three-snapshot sequence and one recorded key moment. The 115 extra-league and
+   World Cup group-stage cases are demo material; they do not alter the original
+   research benchmark.
+2. Expand **Match moments** for recorded goals, cards and penalties. Ordinary
+   fouls are not promoted as key moments. Shootouts are separate from match goals.
+   A moment preview is one event-associated snapshot when available, not a replay.
 3. For AI analysis, choose an existing **defensive-transition sequence**, or the
-   exact Netherlands–USA example. Missing images cannot be replaced. Timeline
-   incidents do not automatically qualify for three-snapshot analysis.
+   exact Netherlands–USA example. Incomplete sequences are hidden from the choices;
+   no replacement frames are used. A key moment does not automatically qualify as
+   a three-snapshot transition sequence.
 4. Read the recorded match clock: second-half **47:43**, rather than its half-local
    **02:43**. A goal at 09:31 is often reported as 10′; rounded minute labels are
    explicitly derived and are not broadcast-video synchronization.

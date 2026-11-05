@@ -1,24 +1,260 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TacticsCopilot · Football analysis</title><link rel="stylesheet" href="/style.css"><script defer src="/language.js"></script><script defer src="/app.js"></script></head>
-<body><header class="topbar"><a class="brand" href="/" aria-label="TacticsCopilot home"><span class="brand-mark">TC</span>TacticsCopilot</a><span class="local-pill"><i></i> Runs on your laptop</span><a href="#help" class="help-link">How to use</a></header>
-<main><section class="intro"><div class="eyebrow">2022 WORLD CUP · FOOTBALL ANALYSIS</div><h1>Read the game. See the evidence.</h1><p>Choose a short passage of play. Step through real moments, ask a football question, and see what the data can tell you.</p></section>
-<section class="workspace"><form id="analysis-form" class="card controls"><div class="section-title"><span class="step-number">1</span><h2>Choose your sequence</h2></div>
-<label for="search">Find a match</label><div class="search-row"><input id="search" placeholder="Team or fixture, e.g. Argentina France" maxlength="80" autocomplete="off"><button id="search-button" type="button" class="text-button">Clear</button></div>
-<label class="sr-only" for="matches">Select match</label><select id="matches" disabled><option value="">Loading knockout matches…</option></select><p id="match-count" class="micro">Official event and 360 sources. No uploads needed.</p>
-<button id="sample-case" type="button" disabled class="sample-button">Try an example: Netherlands–USA <span>↗</span></button>
-<details id="match-moments" class="match-moments"><summary>Match moments · goals, penalties and fouls</summary><p class="micro">Browse recorded incidents separately from the defensive-transition analysis below.</p><label for="moment-filter">Show incidents</label><select id="moment-filter"><option value="all">All recorded incidents</option><option value="goal">Goals · excluding shootout</option><option value="penalty">Penalties · awarded and taken</option><option value="foul">Fouls committed</option><option value="shootout">Penalty shootout</option></select><p id="moments-summary" class="micro" role="status">Choose a match first.</p><div id="moments-list" class="moments-list"></div><div id="incident-detail" hidden></div><p class="micro">This is an event timeline, not video. An incident may have a 360 record without qualifying for three-snapshot analysis.</p></details><label for="candidates">Defensive-transition sequences</label><select id="candidates" disabled><option value="">Choose a match first</option></select><p class="micro time-help">Times use the recorded match clock: 47:43 is 47 minutes and 43 seconds into the match. Broadcast and rounded goal-minute labels can differ.</p><p id="selection-meta" class="micro">Three saved moments: Start, Middle and End. Match moments above also include incidents outside these selected transitions.</p>
-<div class="section-title question-title"><span class="step-number">2</span><h2>What would you like to know?</h2></div>
-<label class="sr-only" for="question">Your football question</label><textarea id="question" rows="4" maxlength="1000" placeholder="For example: was the player marked as under pressure at the start?">What can we see about the defenders at the start, middle and end of this sequence? What can we not tell?</textarea>
-<p class="micro">Your question is answered about the selected three-snapshot sequence. Use Match moments for the full match’s goals, penalties and fouls.</p><div class="question-chips" aria-label="Example questions"><button type="button" data-question="What can we see about the defenders at the start, middle and end of this sequence? What can we not tell?">Defenders in view</button><button type="button" data-question="Are the players marked as under pressure in these three snapshots? Explain what is known and what is missing.">Under pressure?</button><button type="button" data-question="What actions were recorded at the start, middle and end of this sequence?">What happened?</button></div>
-<label for="condition">Answer mode</label><select id="condition"><option value="A">Verified facts · no AI</option></select><p id="model-state" class="micro">Checking the local AI connection…</p>
-<button id="analyze" type="submit" class="primary" disabled>Analyze sequence <span>↗</span></button><button id="preview" type="button" class="secondary preview-button" disabled>Explore the snapshots</button><p id="ready-hint" class="micro">Select a match and sequence to begin.</p>
-</form>
-<div class="results"><section id="activity" class="card activity" hidden aria-live="polite"><div class="activity-heading"><span class="spinner"></span><strong id="activity-title">Preparing evidence…</strong><span id="elapsed"></span></div><p id="status" role="status">Ready.</p><ol id="progress"></ol></section>
-<section class="card evidence-card"><div class="section-title"><span class="step-number">3</span><h2>Evidence explorer</h2><span id="result-badge" class="muted-pill">READY WHEN YOU ARE</span></div><div id="empty-state" class="empty-state"><div class="pitch-preview" aria-hidden="true"><div></div></div><h3>See the play, one moment at a time.</h3><p>Choose a match or try the example. We will bring together the saved views, recorded facts and an explanation you can check.</p><div class="empty-tags"><span>Local AI</span><span>Verified numbers</span><span>Only visible players</span></div></div>
-<div id="result" hidden><div id="case-heading"></div><section id="draft-section" hidden><div class="answer-heading"><h3>AI explanation</h3><span class="muted-pill">DRAFT · CHECK AGAINST EVIDENCE</span></div><p id="route-note" class="micro"></p><p id="draft"></p><p class="micro">Written explanation, not a verified conclusion. Plain-language labels are used here; the original wording remains in Source details.</p></section><p id="answer-note" class="answer-note" hidden></p><section class="moments-section"><div class="moment-heading"><h3>A closer look</h3><span id="moment-time" class="micro"></span></div><div class="moment-tabs" role="group" aria-label="Choose a snapshot"><button type="button" data-moment="0" class="selected" aria-pressed="true">1 · Start</button><button type="button" data-moment="1" aria-pressed="false">2 · Middle</button><button type="button" data-moment="2" aria-pressed="false">3 · End</button></div><div id="moment-facts" class="moment-facts"></div><div id="metrics" class="metric-grid"></div><p id="metric-note" class="micro" hidden>These numbers describe the players visible in the selected moment. Different players may be visible in each snapshot.</p><details class="unit-help"><summary>What do the distance and area numbers mean?</summary><p>StatsBomb draws the pitch on a <strong>120 by 80 grid</strong>. A distance of 2 means two units on that map, <strong>not two metres</strong>. The area uses squared map units: the space inside a boundary joining the outermost visible defenders. It describes only the visible group, not the complete team.</p></details><details id="comparison"><summary>See the numbers for all three moments</summary><div id="panel-details"></div><p class="micro">These are separate observations, not measurements tracking the same players.</p></details></section>
-<section id="image-section" class="snapshot-section" hidden><div class="moment-heading"><h3>The view on the pitch</h3><span class="snapshot-badge">REAL SNAPSHOT</span></div><div class="snapshot-stage"><img id="snapshot-image" alt="Selected real football snapshot, showing only players covered by the camera" decoding="async"><p id="snapshot-caption" class="snapshot-caption"></p></div><div class="pitch-legend" aria-label="How to read the pitch"><span><i class="legend-team"></i> Team making the action</span><span><i class="legend-opponent"></i> Opponents</span><span><i class="legend-keeper"></i> Goalkeeper</span><span><i class="legend-actor"></i> Player making the action</span><span><i class="legend-camera"></i> Camera-visible area</span></div><div class="snapshot-controls"><button id="previous-snapshot" type="button" aria-label="Previous snapshot">← Previous</button><button id="play-snapshots" type="button" aria-pressed="false">Play snapshots</button><button id="next-snapshot" type="button" aria-label="Next snapshot">Next →</button></div><label class="playback-speed" for="playback-speed">Slideshow pace <select id="playback-speed"><option value="2000">Quick · 2 seconds per view</option><option value="3000" selected>Standard · 3 seconds per view</option><option value="5000">Slow · 5 seconds per view</option></select></label><div class="playback-progress" aria-hidden="true"><span></span></div><p id="playback-note" class="micro">A slideshow of three saved moments, not match video. Players do not move between these images. Playback speed does not represent match time.</p><a id="full-storyboard" target="_blank" rel="noopener noreferrer">Open this snapshot at full size</a><img id="storyboard" alt="Original technical three-panel source storyboard" hidden></section></div></section>
-<section id="process-card" class="card"><div class="tabs" role="tablist"><button id="tab-trace" class="tab active" role="tab" aria-selected="true" aria-controls="trace" data-tab="trace">Tool activity</button><button id="tab-literature" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="literature" data-tab="literature">Research context</button><button id="tab-limits" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="limits" data-tab="limits">Source details</button></div><div id="trace" class="tab-panel" role="tabpanel" aria-labelledby="tab-trace"><p class="placeholder">Actual operations will appear as the analysis runs.</p></div><div id="literature" class="tab-panel" role="tabpanel" aria-labelledby="tab-literature" hidden><p class="placeholder">AI modes can retrieve context from the authenticated local research library.</p></div><div id="limits" class="tab-panel" role="tabpanel" aria-labelledby="tab-limits" hidden><p class="placeholder">The source references, exact values and observation limitations appear after analysis.</p></div></section>
-</div></section>
-<section id="help" class="help-grid"><div><h2>How to use</h2><p><strong>1.</strong> Choose a match. Browse Match moments for incidents, or select a defensive-transition sequence. <strong>2.</strong> Ask a question or use a suggestion. <strong>3.</strong> Analyze, then inspect the evidence and snapshots.</p></div><div><h2>What the evidence can tell you</h2><p>Numbers come from the recorded data. AI helps explain them. Players outside the camera view may still be on the pitch; these snapshots cannot show their movement or prove why a play succeeded.</p></div></section>
-<details id="research-details" class="research-details"><summary>Project evaluation details · for Hamzzah and Hadi</summary><p>The app can be tested now. The final research evaluation is separate: both students still need to independently assess real cases before comparing the three system conditions.</p><p>The original pool contains 29 complete non-pilot candidates, with 4 strict machine passes. These are not 29 accepted benchmark cases. Final human labels and official A/B/C scores are pending.</p></details>
-<footer><span>StatsBomb Open Data · 2022 FIFA World Cup</span><span>Hamzzah Kattan &amp; Hadi Hleihel · HOWEST</span></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110e">
+  <title>TacticsCopilot · Match lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/experience.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/d3.min.js"></script>
+  <script defer src="/visualizations.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body id="top">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TacticsCopilot home">
+      <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+      <span>Tactics<span class="brand-light">Copilot</span></span>
+    </a>
+    <div class="topbar-meta">
+      <span class="local-pill"><i></i> Local research workspace</span>
+      <a href="#analysis-workspace" class="topbar-link">Open match desk <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro experience-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> FOOTBALL, GROUNDED IN EVIDENCE</p>
+        <h1 id="hero-title">See the moment.<br><span>Understand the evidence.</span></h1>
+        <p class="hero-description">Explore real match events and camera snapshots. Ask a question in plain language, then check the recorded facts behind the answer.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#analysis-workspace">Explore a match <span aria-hidden="true">↓</span></a>
+          <span class="hero-note"><i aria-hidden="true"></i> Your match evidence stays on this laptop</span>
+        </div>
+        <div class="hero-stats" aria-label="Available workspace data">
+          <div class="hero-stat"><strong id="hero-match-count">—</strong><span>matches in this checked catalogue</span></div>
+          <div class="hero-stat"><strong>3</strong><span>real moments in a complete sequence</span></div>
+          <div class="hero-stat"><strong>0</strong><span>invented in-between positions</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of the local match-analysis workflow">
+        <div class="hero-art-glow" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <span class="orbit-label label-source">MATCH DATA <i></i></span>
+        <span class="orbit-label label-tools"><i></i> EVIDENCE TOOLS</span>
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg class="football-mascot" viewBox="0 0 220 220" role="img">
+            <defs>
+              <radialGradient id="ball-shine" cx="31%" cy="25%" r="75%">
+                <stop offset="0" stop-color="#f8ffe9"/>
+                <stop offset=".62" stop-color="#d8edbd"/>
+                <stop offset="1" stop-color="#a4c47e"/>
+              </radialGradient>
+              <filter id="ball-shadow" x="-35%" y="-35%" width="170%" height="180%">
+                <feDropShadow dx="0" dy="17" stdDeviation="12" flood-color="#000" flood-opacity=".42"/>
+              </filter>
+            </defs>
+            <g filter="url(#ball-shadow)">
+              <circle cx="110" cy="106" r="78" fill="url(#ball-shine)" stroke="#eff8df" stroke-width="3"/>
+              <path d="M110 69l19 14-7 23h-24l-7-23z" fill="#19392c"/>
+              <path d="M110 69l-18 14-23-8 2-25 24-10zM129 83l24-8 18 18-12 22-26-9zM98 106l-7 23-24 8-15-19 12-22zM122 106l19 0 15 21-14 20-24-9zM110 69l8-29 24-1 11 28-24 16z" fill="#31674c" opacity=".92"/>
+              <path d="M78 117c8 13 19 22 32 25m32-25c-8 13-19 22-32 25" fill="none" stroke="#779b5f" stroke-width="3" opacity=".75"/>
+              <ellipse cx="94" cy="119" rx="4" ry="6" fill="#10291f"/>
+              <ellipse cx="127" cy="119" rx="4" ry="6" fill="#10291f"/>
+              <path d="M98 137q12 11 25 0" fill="none" stroke="#315c40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M59 79q8-15 22-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+            </g>
+          </svg>
+          <span class="mascot-shadow"></span>
+        </div>
+        <div class="art-chip chip-one"><span class="chip-icon">01</span><span><b>Recorded events</b><small>Source-linked moments</small></span></div>
+        <div class="art-chip chip-two"><span class="chip-icon">02</span><span><b>Visible evidence</b><small>Only what the camera shows</small></span></div>
+        <div class="art-chip chip-three"><span class="chip-icon">03</span><span><b>Local explanation</b><small>Facts stay separately checkable</small></span></div>
+        <p class="hero-art-caption">A friendly guide to the match lab — the ball is an illustration, not match data.</p>
+      </div>
+    </section>
+
+    <section id="pipeline" class="pipeline" aria-labelledby="pipeline-title">
+      <div class="pipeline-heading">
+        <p class="eyebrow">THE ANALYSIS FLOW</p>
+        <p id="pipeline-title">A source in. An answer you can inspect.</p>
+      </div>
+      <div class="pipeline-track">
+        <div class="pipeline-beam" aria-hidden="true"><span></span></div>
+        <div class="pipeline-node"><span class="pipeline-icon icon-data">◫</span><span><b>StatsBomb</b><small>Events + saved frames</small></span></div>
+        <div class="pipeline-node"><span class="pipeline-icon icon-tools">⌘</span><span><b>MCP tools</b><small>Read-only local tools</small></span></div>
+        <div class="pipeline-node"><span class="pipeline-icon icon-proof">✓</span><span><b>Verified facts</b><small>Numbers from source data</small></span></div>
+        <div class="pipeline-node"><span class="pipeline-icon icon-ai">✦</span><span><b>Local AI draft</b><small>Optional explanation</small></span></div>
+      </div>
+      <p class="pipeline-footnote">The AI can explain the evidence; it cannot replace the measured facts.</p>
+    </section>
+
+    <section id="analysis-workspace" class="workspace-section" aria-labelledby="workspace-title">
+      <div class="workspace-heading">
+        <div><p class="eyebrow">YOUR MATCH DESK</p><h2 id="workspace-title">Choose a match. Explore what the data captured.</h2></div>
+        <span class="workspace-tag"><i></i> READY FOR LOCAL ANALYSIS</span>
+      </div>
+
+      <div class="workspace">
+        <form id="analysis-form" class="card controls">
+          <div class="section-title"><span class="step-number">01</span><h2>Choose a match</h2></div>
+          <label for="search">Search the match catalogue</label>
+          <div class="search-row"><input id="search" placeholder="Team, competition or season" maxlength="80" autocomplete="off"><button id="search-button" type="button" class="text-button">Clear</button></div>
+          <label class="sr-only" for="matches">Select match</label>
+          <select id="matches" disabled><option value="">Loading verified matches…</option></select>
+          <p id="match-count" class="micro">Loading matches with checked moments and sequences.</p>
+          <button id="sample-case" type="button" disabled class="sample-button">Load the guided example <span>Netherlands vs USA ↗</span></button>
+
+          <details id="match-moments" class="match-moments">
+            <summary><span>Key match moments</span><small>Goals · cards · penalties</small></summary>
+            <p class="micro">These are source-recorded events. A saved frame may be available for some moments; none is a video replay.</p>
+            <label for="moment-filter">Filter moments</label>
+            <select id="moment-filter"><option value="all">All key moments</option><option value="goal">Goals · not shootout</option><option value="penalty">Penalties</option><option value="card">Red and yellow cards</option><option value="shootout">Penalty shootout</option></select>
+            <p id="moments-summary" class="micro" role="status">Choose a match first.</p>
+            <div id="moments-list" class="moments-list"></div>
+            <div id="incident-detail" hidden></div>
+            <p class="micro">The event clock is match time from the source, not a video timestamp.</p>
+          </details>
+
+          <div id="sequence-controls">
+            <div class="section-title section-title-compact"><span class="step-number">02</span><h2>Choose a passage</h2></div>
+            <label for="candidates">Complete transition sequences</label>
+            <select id="candidates" disabled><option value="">Choose a match first</option></select>
+            <p class="micro">Each option has three real saved snapshots: Start, Middle and End. Incomplete sequences are hidden; no image is substituted.</p>
+            <p id="selection-meta" class="selection-meta">Select a match to see the available sequences.</p>
+          </div>
+
+          <div class="question-block">
+            <div class="section-title section-title-compact"><span class="step-number">03</span><h2>Ask your question</h2></div>
+            <label class="sr-only" for="question">Your football question</label>
+            <textarea id="question" rows="3" maxlength="1000" placeholder="Ask in your own words…">What can we see about the defenders at the start, middle and end of this sequence? What can we not tell?</textarea>
+            <div class="question-chips" aria-label="Question suggestions">
+              <button type="button" data-question="How many defending players are visible?">Visible defenders</button>
+              <button type="button" data-question="Could I see a goalkeeper?">Goalkeeper</button>
+              <button type="button" data-question="How far was the nearest visible defender?">Nearest defender</button>
+              <button type="button" data-question="Was the player marked under pressure?">Pressure marker</button>
+              <button type="button" data-question="What happened in this sequence?">Summarize the play</button>
+              <button type="button" data-question="Was this a critical moment?">Was it important?</button>
+            </div>
+            <label for="condition">How should TacticsCopilot answer?</label>
+            <select id="condition"><option value="A">Verified facts only</option></select>
+            <p id="model-state" class="micro">Checking the local AI connection…</p>
+            <button id="analyze" type="submit" class="primary">Analyze this sequence <span>↗</span></button>
+            <button id="preview" type="button" class="secondary preview-button" disabled>Explore the three snapshots</button>
+            <p id="ready-hint" class="micro">Choose a match and a complete sequence to begin.</p>
+          </div>
+        </form>
+
+        <div class="results">
+          <section id="activity" class="card activity" hidden aria-live="polite">
+            <div class="activity-heading"><span class="spinner"></span><strong id="activity-title">Preparing evidence…</strong><span id="elapsed"></span></div>
+            <p id="status" role="status">Ready.</p><ol id="progress"></ol>
+          </section>
+
+          <section class="card evidence-card">
+            <div class="section-title evidence-title"><span class="step-number">04</span><h2>Match evidence</h2><span id="result-badge" class="muted-pill">READY WHEN YOU ARE</span></div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-pitch" aria-hidden="true"><span></span><i></i><b></b></div>
+              <h3>Your evidence board is ready.</h3>
+              <p>Select a match and sequence to bring its verified facts, saved moments and optional AI draft together.</p>
+              <div class="empty-tags"><span>Real match records</span><span>Camera-visible players</span><span>Local AI, when enabled</span></div>
+            </div>
+
+            <div id="result" hidden>
+              <div id="case-heading"></div>
+              <section id="verified-answer" class="verified-answer" hidden>
+                <div class="answer-heading"><h3 id="verified-answer-title">What the match records show</h3><span id="verified-answer-badge" class="muted-pill">SOURCE-BASED</span></div>
+                <p id="verified-answer-text"></p>
+                <div id="verified-answer-links" class="answer-source-links" aria-label="Open the source snapshots"></div>
+                <p id="verified-answer-note" class="micro">This answer is built from source records or measured camera-visible facts. It is separate from the AI explanation.</p>
+                <p id="verified-answer-warning" class="micro" hidden></p>
+              </section>
+              <section id="draft-section" hidden>
+                <div class="answer-heading"><h3>AI explanation</h3><span id="draft-mode-badge" class="muted-pill">DRAFT · CHECK AGAINST EVIDENCE</span></div>
+                <p id="route-note" class="micro"></p><p id="draft"></p><div id="draft-source-links" class="answer-source-links" aria-label="Open the source snapshots referenced by this explanation"></div>
+                <p class="micro">This is a written explanation, not a verified conclusion. The original wording is in Source details.</p>
+              </section>
+              <p id="answer-note" class="answer-note" hidden></p>
+
+              <section class="moments-section">
+                <div class="moment-heading"><div><p class="eyebrow">STEP THROUGH THE EVIDENCE</p><h3>A closer look</h3></div><span id="moment-time" class="micro"></span></div>
+                <div class="moment-tabs" role="group" aria-label="Choose a saved match snapshot">
+                  <button type="button" data-moment="0" class="selected" aria-pressed="true"><small>01</small> Start</button>
+                  <button type="button" data-moment="1" aria-pressed="false"><small>02</small> Middle</button>
+                  <button type="button" data-moment="2" aria-pressed="false"><small>03</small> End</button>
+                </div>
+                <div id="moment-facts" class="moment-facts"></div>
+                <div id="metrics" class="metric-grid"></div>
+                <p id="metric-note" class="micro" hidden>These numbers describe the players visible in this one moment. Different players may be visible in another snapshot.</p>
+
+                <section id="sequence-chart" class="sequence-chart" hidden aria-labelledby="chart-title">
+                  <div class="chart-heading"><div><p class="eyebrow">INTERACTIVE MATCH LAB · D3 7.9.0</p><h3 id="chart-title">3D-style snapshot stack</h3></div><span class="chart-stamp">LOCAL · THREE CAPTURES</span></div>
+                  <p class="chart-intro">Focus a moment, rotate or zoom the pitch, or highlight markers in one view. Each plane is a separate saved snapshot; no player paths are drawn.</p>
+                  <div class="spatial-controls">
+                    <div class="spatial-panel-tabs" role="group" aria-label="Focus a saved view"><button type="button" data-spatial-panel="0">Start</button><button type="button" data-spatial-panel="1">Middle</button><button type="button" data-spatial-panel="2">End</button></div>
+                    <div class="spatial-actions"><button id="spatial-play" type="button" aria-pressed="false">Play</button><button id="spatial-select-mode" type="button" aria-pressed="false">Highlight with lasso</button><button id="spatial-clear-selection" type="button" hidden>Clear highlight</button><button id="spatial-zoom-out" type="button" aria-label="Zoom out">−</button><span id="spatial-zoom-level" class="zoom-level" aria-live="polite">100%</span><button id="spatial-zoom-in" type="button" aria-label="Zoom in">+</button><button id="spatial-reset" type="button">Reset view</button></div>
+                  </div>
+                  <div class="spatial-scene-wrap"><svg id="spatial-scene" viewBox="0 0 860 540" role="group" tabindex="0" aria-label="Three stacked pitch snapshots with observed camera polygons and players"></svg><div id="spatial-tooltip" class="spatial-tooltip" hidden></div></div>
+                  <div class="spatial-legend"><span><i class="legend-actor"></i> Action player</span><span><i class="legend-teammate"></i> Action-team marker</span><span><i class="legend-opponent"></i> Opposing marker</span><span><i class="legend-keeper"></i> Goalkeeper marker</span><span><i class="legend-camera"></i> Camera-visible boundary</span></div>
+                  <p id="spatial-caption" class="spatial-caption">Drag to rotate · use the wheel or −/+ to zoom. The spotlight helps you compare saved views; dots stay at their source coordinates.</p><p id="lasso-status" class="micro" role="status" aria-live="polite">Lasso off · drag the diagram to rotate it.</p>
+                  <div class="chart-metric-explorer"><div class="metric-explorer-heading"><div><p class="eyebrow">MEASUREMENTS FROM THESE VIEWS</p><h4>Explore the numbers</h4></div><label for="metric-picker">Measurement<select id="metric-picker"></select></label></div><svg id="metric-chart" viewBox="0 0 860 330" role="img" aria-label="Interactive chart matched to the selected measurement"></svg><p id="metric-definition" class="micro"></p></div>
+                  <p class="chart-note">Chart style changes to fit the measurement. Missing values remain unavailable; each point describes its own saved view.</p>
+                </section>
+
+                <details class="unit-help"><summary>What do the measurements mean?</summary><p>StatsBomb maps the pitch on a <strong>120 by 80 grid</strong>. A distance of 2 means two map units, <strong>not two metres</strong>. Area uses squared map units and describes only the visible group, not the whole team.</p></details>
+                <details id="supplemental"><summary>More measurements · experimental</summary><div id="supplemental-content"></div><p class="micro">These extra per-moment measures cannot establish full-team shape or change over time. Pass-path measurements do not show whether a lane was open or whether a pass would succeed.</p></details>
+              </section>
+
+              <section id="image-section" class="snapshot-section" hidden>
+                <div class="moment-heading"><div><p class="eyebrow">AUTHENTIC CAMERA SNAPSHOT</p><h3>The view on the pitch</h3></div><span class="snapshot-badge">SOURCE FRAME</span></div>
+                <div class="snapshot-stage"><div id="snapshot-loader" class="evidence-loader" role="status" aria-live="polite" hidden><span class="loader-pitch" aria-hidden="true"><i></i><b></b><em></em></span><span data-loader-message>Loading this saved snapshot…</span></div><img id="snapshot-image" alt="Selected real football snapshot, showing only players covered by the camera" decoding="async"><p id="snapshot-caption" class="snapshot-caption"></p></div>
+                <div class="pitch-legend" aria-label="How to read the pitch"><span><i class="legend-team"></i> Team making the action</span><span><i class="legend-opponent"></i> Opponents</span><span><i class="legend-keeper"></i> Goalkeeper</span><span><i class="legend-actor"></i> Player making the action</span><span><i class="legend-camera"></i> Camera-visible area</span></div>
+                <div class="snapshot-controls"><button id="previous-snapshot" type="button" aria-label="Previous snapshot">← Previous</button><button id="play-snapshots" type="button" aria-pressed="false">Play</button><button id="next-snapshot" type="button" aria-label="Next snapshot">Next →</button></div>
+                <button id="sequence-shot-3d" type="button" class="secondary shot3d-open" hidden>Open this shot in 3D</button><p id="sequence-shot-3d-note" class="micro" hidden></p>
+                <label class="playback-speed" for="playback-speed">Time between snapshots <select id="playback-speed"><option value="750">Quick · 0.75 sec</option><option value="950" selected>Balanced · 0.95 sec</option><option value="1250">Relaxed · 1.25 sec</option></select></label>
+                <div class="playback-progress" aria-hidden="true"><span></span></div>
+                <p id="playback-note" class="micro">Each saved view crossfades into the next. Dots stay at their recorded positions; no player paths are invented.</p>
+                <a id="full-storyboard" target="_blank" rel="noopener noreferrer">Open this view at full size</a><img id="storyboard" alt="Original technical three-panel source storyboard" hidden>
+              </section>
+            </div>
+          </section>
+
+          <section id="process-card" class="card process-card">
+            <div class="tabs" role="tablist" aria-label="Evidence details">
+              <button id="tab-trace" class="tab active" role="tab" aria-selected="true" aria-controls="trace" data-tab="trace">What TacticsCopilot did</button>
+              <button id="tab-literature" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="literature" data-tab="literature">Research context</button>
+              <button id="tab-limits" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="limits" data-tab="limits">Sources and limits</button>
+            </div>
+            <div id="trace" class="tab-panel" role="tabpanel" aria-labelledby="tab-trace"><p class="placeholder">The actual analysis steps will appear here.</p></div>
+            <div id="literature" class="tab-panel" role="tabpanel" aria-labelledby="tab-literature" hidden><p class="placeholder">The AI mode can retrieve context from the local research library.</p></div>
+            <div id="limits" class="tab-panel" role="tabpanel" aria-labelledby="tab-limits" hidden><p class="placeholder">Source references, exact values and observation limits appear after analysis.</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="snapshot-modal" aria-labelledby="modal-title">
+    <div class="modal-head"><div><p id="modal-kicker" class="eyebrow">REAL STATSBOMB SNAPSHOT</p><h2 id="modal-title">Snapshot walkthrough</h2><p id="modal-subtitle" class="micro"></p></div><button id="modal-close" class="modal-close" type="button" aria-label="Close viewer">Close</button></div>
+    <div class="modal-image-wrap"><div id="modal-loader" class="evidence-loader" role="status" aria-live="polite" hidden><span class="loader-pitch" aria-hidden="true"><i></i><b></b><em></em></span><span data-loader-message>Preparing the camera view…</span></div><img id="modal-image" alt="Authentic camera-observed football snapshot" decoding="async"><img id="modal-image-next" aria-hidden="true" alt="" decoding="async"><p id="modal-caption" class="snapshot-caption"></p></div>
+    <div id="modal-sequence-controls" class="modal-controls"><button id="modal-previous" type="button">Previous</button><div class="modal-tabs" role="group" aria-label="Choose a saved snapshot"><button type="button" data-modal-moment="0">1 · Start</button><button type="button" data-modal-moment="1">2 · Middle</button><button type="button" data-modal-moment="2">3 · End</button></div><button id="modal-next" type="button">Next</button><button id="modal-play" class="modal-play" type="button">Play</button></div>
+    <p id="modal-evidence-note" class="micro modal-note">The saved views crossfade for easier comparison. No player positions are drawn between captures.</p>
+  </dialog>
+
+  <dialog id="shot3d-modal" aria-labelledby="shot3d-title">
+    <div class="modal-head"><div><p class="eyebrow">MATCH-LINKED 3D SHOT VIEW</p><h2 id="shot3d-title">Recorded shot moment</h2><p id="shot3d-subtitle" class="micro"></p></div><button id="shot3d-close" class="modal-close" type="button" aria-label="Close 3D view">Close</button></div>
+    <div class="shot3d-stage"><div id="shot3d-loader" class="evidence-loader" role="status" aria-live="polite" hidden><span class="loader-pitch" aria-hidden="true"><i></i><b></b><em></em></span><span data-loader-message>Checking this exact shot moment…</span></div><canvas id="shot3d-canvas" width="1200" height="700" aria-label="Interactive pitch view using one real StatsBomb shot endpoint and its event-associated camera snapshot" tabindex="0"></canvas></div>
+    <div class="shot3d-legend"><span><i class="shot3d-actor"></i>Shot actor</span><span><i class="shot3d-team"></i>Observed teammate</span><span><i class="shot3d-opponent"></i>Observed opponent</span><span><i class="shot3d-keeper"></i>Observed goalkeeper</span><span><i class="shot3d-end"></i>Recorded 3D shot endpoint</span><span><i class="shot3d-camera"></i>Camera-visible pitch area</span></div>
+    <div class="shot3d-toolbar"><button id="shot3d-reset" type="button" class="secondary">Reset view</button><span id="shot3d-status" role="status">Loading the selected match moment…</span></div>
+    <p id="shot3d-warning" class="shot3d-warning"></p><p class="micro">Drag to orbit and use the wheel to zoom. Pitch x/y and shot endpoint z stay in their StatsBomb source values. No ball path or between-frame player motion is drawn. StatsBomb Open Data.</p>
+  </dialog>
+
+  <footer><span class="footer-brand"><span class="brand-mark" aria-hidden="true"><span></span><i></i></span><strong>TacticsCopilot</strong></span><span>Local-first football research · StatsBomb Open Data</span><a class="footer-top-button" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

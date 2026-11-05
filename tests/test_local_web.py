@@ -38,10 +38,13 @@ def request(server,method,path,body=None,headers=None):
 def test_web_assets_are_local_and_model_not_implicitly_enabled(http_server):
     server,app=http_server
     status,headers,body=request(server,'GET','/')
-    assert status==200 and b'Evidence explorer' in body
+    assert status==200 and b'Match evidence' in body and b'ANALYSIS FLOW' in body
     assert 'frame-ancestors \'none\'' in headers['Content-Security-Policy']
     assert 'no-store'==headers['Cache-Control']
     assert b'<script src="http' not in body and b'cdn' not in body.lower()
+    css_status,css_headers,css_body=request(server,'GET','/experience.css')
+    assert css_status==200 and css_headers['Content-Type']=='text/css; charset=utf-8'
+    assert b'.sequence-chart' in css_body and b'prefers-reduced-motion' in css_body
     s=json.loads(request(server,'GET','/api/status')[2])
     assert not s['model_enabled'] and s['benchmark']=='PENDING_INDEPENDENT_LABELS'
 

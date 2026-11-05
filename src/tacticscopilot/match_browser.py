@@ -12,6 +12,9 @@ PERIODS = {1: 'First half', 2: 'Second half', 3: 'Extra time, first half',
 SHOT_OUTCOMES = {96: 'Blocked', 97: 'Goal', 98: 'Off T', 99: 'Post',
                  100: 'Saved', 101: 'Wayward', 115: 'Saved Off Target', 116: 'Saved to Post'}
 SHOT_TYPES = {61: 'Corner', 62: 'Free Kick', 65: 'Kick Off', 87: 'Open Play', 88: 'Penalty'}
+# Pinned World Cup records confirm ID 5 = Red and ID 7 = Yellow. ID/name pairs
+# are always checked together; ID 6 is shown only when its source name agrees.
+CARD_TYPES = {5: 'Red Card', 6: 'Second Yellow', 7: 'Yellow Card'}
 
 
 class MatchBrowser:
@@ -58,12 +61,19 @@ def source_clock(event):
 
 def build_overview(match_id, events, frames, candidates):
     """Pure projection; caller authenticates the source before entering here."""
+    candidates = tuple(candidates)
     available = {f['event_uuid'] for f in frames}
     selected = {c[t]['id'] for c in candidates for t in ('T0', 'T1', 'T2')}
+    frames_by_event = {f['event_uuid']: f for f in frames}
     clocks, moments, issues = {}, [], Counter()
+    candidate_shot_3d = {}
     for event in events:
         if event['id'] in selected:
             clocks[event['id']] = source_clock(event)
+            if _pair(event.get('type'), {16: 'Shot'}):
+                from .shot_moment_3d import shot_scene_availability
+                candidate_shot_3d[event['id']] = shot_scene_availability(
+                    match_id, event, frames_by_event.get(event['id']))
         kind = event.get('type')
         categories, title, detail = [], None, ''
         if _pair(kind, {16: 'Shot'}):
@@ -85,11 +95,29 @@ def build_overview(match_id, events, frames, candidates):
             if type(foul) is not dict or any(k in foul and type(foul[k]) is not bool for k in ('penalty', 'advantage')):
                 issues['FOUL_CLASSIFICATION_UNAVAILABLE'] += 1
                 continue
-            categories = ['foul']
-            title = 'Foul committed'
+            categories=[]; title=None; details=[]
+            card=foul.get('card')
+            if card is not None:
+                if not _pair(card,CARD_TYPES):
+                    issues['CARD_CLASSIFICATION_UNAVAILABLE'] += 1
+                else:
+                    categories.append('card'); title=CARD_TYPES[card['id']]
+                    details.append('StatsBomb records this card for the named player.')
             if foul.get('penalty') is True:
-                categories.append('penalty'); title = 'Penalty awarded · foul committed'
-            detail = 'Advantage recorded; this is not necessarily a stoppage.' if foul.get('advantage') is True else 'Source-recorded foul; the team shown committed it.'
+                categories.append('penalty')
+                title=('Penalty awarded · '+title) if title else 'Penalty awarded'
+                details.append('Penalty award recorded on the foul event.')
+            if not categories:
+                continue
+            detail=' '.join(details)
+        elif _pair(kind,{24:'Bad Behaviour'}):
+            behaviour=event.get('bad_behaviour')
+            card=behaviour.get('card') if type(behaviour) is dict else None
+            if not _pair(card,CARD_TYPES):
+                issues['CARD_CLASSIFICATION_UNAVAILABLE'] += 1
+                continue
+            categories=['card']; title=CARD_TYPES[card['id']]
+            detail='StatsBomb records this card for the named player.'
         elif _pair(kind, {20: 'Own Goal Against'}):
             # One side of the paired own-goal annotations, to avoid two goals.
             categories = ['goal']; title = 'Own goal against this team'
@@ -101,15 +129,28 @@ def build_overview(match_id, events, frames, candidates):
         clock = source_clock(event)
         if clock['label'] is None and event['period'] != 5:
             issues['MATCH_CLOCK_UNAVAILABLE'] += 1
+        scene_availability = candidate_shot_3d.get(event['id'])
+        if scene_availability is None and _pair(event.get('type'), {16: 'Shot'}):
+            from .shot_moment_3d import shot_scene_availability
+            scene_availability = shot_scene_availability(
+                match_id, event, frames_by_event.get(event['id']))
         moments.append(dict(event_uuid=event['id'], index=event['index'], period=event['period'],
             timestamp=event['timestamp'], clock=clock, categories=categories, title=title, detail=detail,
             team=dict(id=event['team']['id'], name=event['team']['name']),
-            frame_available=event['id'] in available, benchmark_eligibility='NOT_ASSESSED'))
+            player=({'id':event['player']['id'],'name':event['player']['name']}
+                    if type(event.get('player')) is dict and type(event['player'].get('id')) is int
+                    and type(event['player'].get('name')) is str else None),
+            frame_available=event['id'] in available,
+            three_d_available=bool(scene_availability and scene_availability['available']),
+            three_d_reason=scene_availability['reason'] if scene_availability else 'NOT_A_SHOT_EVENT',
+            benchmark_eligibility='NOT_ASSESSED'))
     moments.sort(key=lambda m: (m['period'], m['index']))
     return dict(version=VERSION, match_id=match_id, candidate_clocks=clocks, moments=moments,
+        candidate_shot_3d=candidate_shot_3d,
         counts=dict(Counter(category for m in moments for category in m['categories'])),
         diagnostics=dict(sorted(issues.items())),
         limitations=['Event catalogue, not match video or new defensive-transition candidates.',
             'Frame availability does not establish observed-player eligibility.',
             'Shootout attempts are separate from match goals.',
+            'Displayed scorer and card recipient are source event actors; they are not independently verified by this view.',
             'Source match clocks are not guaranteed to synchronize with broadcast video.'])

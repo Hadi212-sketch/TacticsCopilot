@@ -8,6 +8,7 @@ import pytest
 from test_intelligence_workflow import engine, CID
 from test_local_web import http_server, request
 from tacticscopilot.web import Prototype
+from tacticscopilot.integration.workflow import verified_visible_defender_count_answer, verified_plain_language_answer
 
 
 class Router:
@@ -16,6 +17,124 @@ class Router:
         self.calls.append(deepcopy((operation,question,packet,image_path)))
         return {'draft':json.dumps({'intent':self.intent}) if operation=='route' else 'Synthetic untrusted draft.',
                 'status':'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
+
+
+def test_visible_defender_count_answer_uses_only_exact_available_metrics():
+    claims=[]
+    for index,value in enumerate((7,6,5)):
+        claims.append(dict(metric_key='observed_defending_outfield_count',value=value,
+            unit='observed_rows',availability='AVAILABLE',source=dict(match_id=3869117,
+            event_uuid=f'00000000-0000-4000-8000-{index+1:012d}',index=636+index,
+            period=1,timestamp=f'00:00:0{index}.000',dataset_revision='pinned')))
+    answer=verified_visible_defender_count_answer('How many players were trying to defend?',claims)
+    assert answer['status']=='AVAILABLE'
+    assert '7 at the start, 6 in the middle and 5 at the end' in answer['text']
+    assert 'visible' in answer['text'] and 'not the full defending team' in answer['text']
+    assert [r['index'] for r in answer['source_references']]==[636,637,638]
+    assert verified_visible_defender_count_answer('How many defenders were under pressure?',claims) is None
+    assert verified_visible_defender_count_answer('How many unseen defenders were there?',claims) is None
+
+
+def test_plain_language_answer_handles_common_questions_from_typed_facts_only():
+    panels=[];trace=[];metrics=[]
+    for i,(pressure,action,outcome) in enumerate((('RECORDED_TRUE','Pass','Complete'),
+            ('NOT_RECORDED','Carry',None),('RECORDED_FALSE','Shot','Saved'))):
+        uid=f'00000000-0000-4000-8000-{i+20:012d}'
+        panels.append(dict(panel=f'T{i}',source=dict(match_id=3869117,event_uuid=uid,index=636+i*2,
+            period=1,timestamp=f'00:00:{i+1:02d}.000',dataset_revision='pinned'),
+            pressure=pressure,action=action,outcome=outcome))
+        trace.append(dict(action='get_360_frame',observation=dict(event_uuid=uid,observed_player_count=5-i,
+            observed_teammate_count=2,observed_opponent_count=3-i,
+            observed_goalkeepers={'same_event_actor_team':int(i==0),'opponent_to_event_actor':int(i==1)})))
+        metrics.append(dict(metric_key='nearest_observed_defender_distance',value=4.5-i,
+            unit='StatsBomb_coordinate_units',availability='AVAILABLE',source=panels[-1]['source']))
+    answer=verified_plain_language_answer('How many players were around the action player?',panels,metrics,trace)
+    assert answer['status']=='AVAILABLE'
+    assert '5 visible player markers total' in answer['text']
+    assert 'no defined distance radius' in answer['text']
+    answer=verified_plain_language_answer('Could I see a goalkeeper?',panels,metrics,trace)
+    assert 'yes' in answer['text'] and 'no goalkeeper marker is visible' in answer['text']
+    answer=verified_plain_language_answer('Was the goalkeeper visible in the camera?',panels,metrics,trace)
+    assert answer['status']=='AVAILABLE' and 'Goalkeeper markers inside each camera view' in answer['text']
+    answer=verified_plain_language_answer('How many defenders were there?',panels,
+        [dict(metric_key='observed_defending_outfield_count',value=v,unit='observed_rows',
+              availability='AVAILABLE',source=panels[i]['source']) for i,v in enumerate((3,2,1))],trace)
+    assert answer['status']=='AVAILABLE' and '3 at the start, 2 in the middle and 1 at the end' in answer['text']
+    answer=verified_plain_language_answer('How far was the nearest defender?',panels,metrics,trace)
+    assert answer['status']=='PARTIAL' and '4.5 pitch-map units' in answer['text'] and 'not metres' in answer['text']
+    answer=verified_plain_language_answer('How far was the nearest player?',panels,metrics,trace)
+    assert answer['status']=='PARTIAL' and 'nearest player of any kind' in answer['text']
+    assert 'nearest camera-observed opposing outfield player' in answer['text']
+    answer=verified_plain_language_answer('How far was the nearest camera-visible opposing defender?',panels,metrics,trace)
+    assert answer['status']=='AVAILABLE' and '4.5 pitch-map units' in answer['text']
+    answer=verified_plain_language_answer('Was the player under pressure?',panels,metrics,trace)
+    assert 'marked under pressure at Start' in answer['text']
+    assert 'not marked under pressure at End' in answer['text']
+    assert 'no pressure marker recorded at Middle' in answer['text']
+    answer=verified_plain_language_answer('What happened in this sequence?',panels,metrics,trace)
+    assert 'source records a pass at the start' in answer['text'] and 'a carry in the middle' in answer['text']
+    answer=verified_plain_language_answer('Was this a critical moment?',panels,metrics,trace)
+    assert answer['status']=='NOT_SUPPORTED' and 'no objective' in answer['text']
+    assert 'location' not in json.dumps(answer) and 'freeze_frame' not in json.dumps(answer)
+
+
+def test_host_answers_general_visible_facts_without_any_model_call(engine):
+    workflow,records=engine;before=deepcopy(records)
+    data=anyio.run(workflow.run,10,CID,'How many players were around the action player?','A').safe()
+    answer=data['verified_direct_answer']
+    assert answer['status']=='AVAILABLE'
+    assert '5 visible player markers total' in answer['text']
+    assert 'no defined distance radius' in answer['text']
+    assert data['model_calls']==0 and records==before
+    encoded=json.dumps(data)
+    assert '121.987654' not in encoded and '84.123456' not in encoded
+    assert 'freeze_frame' not in encoded and 'location' not in encoded
+
+
+def test_general_host_answer_survives_local_model_abstention(engine):
+    workflow,_=engine;workflow.model=Router('abstain');partials=[]
+    async def execute():
+        return await workflow.run_assisted(10,CID,'Was a goalkeeper visible?','B',on_evidence=partials.append)
+    data=anyio.run(execute).safe()
+    assert data['status']=='EVIDENCE_READY_AI_UNAVAILABLE'
+    assert data['verified_direct_answer']['status']=='AVAILABLE'
+    assert 'no goalkeeper marker is visible' in data['verified_direct_answer']['text']
+    assert partials[0]['verified_direct_answer']['status']=='AVAILABLE'
+    assert 'no goalkeeper marker is visible' in partials[0]['verified_direct_answer']['text']
+
+
+def test_verified_visible_count_survives_failed_ai_draft(engine):
+    workflow,_=engine
+    class DraftFailure(Router):
+        def request(self,operation,question,packet,image_path=None):
+            if operation=='draft':raise ValueError('LOCAL_MODEL_REQUEST_FAILED')
+            return super().request(operation,question,packet,image_path)
+    workflow.model=DraftFailure()
+    data=anyio.run(workflow.run_assisted,10,CID,'How many players were trying to defend?','B').safe()
+    assert data['status']=='EVIDENCE_READY_AI_UNAVAILABLE'
+    assert data['error_stage']=='draft_explanation'
+    assert data['verified_direct_answer']['status']=='AVAILABLE'
+    assert 'visible' in data['verified_direct_answer']['text']
+
+
+def test_failed_storyboard_draft_retries_once_as_text_only(engine):
+    workflow,_=engine
+    class ImageDraftFailure(Router):
+        def request(self,operation,question,packet,image_path=None):
+            self.calls.append(deepcopy((operation,question,packet,image_path)))
+            if operation=='draft' and image_path is not None:
+                raise ValueError('LOCAL_MODEL_REQUEST_FAILED')
+            return {'draft':json.dumps({'intent':self.intent}) if operation=='route' else 'Text-only synthetic draft.'}
+    workflow.model=ImageDraftFailure()
+    data=anyio.run(workflow.run_assisted,10,CID,'How many players were trying to defend?','C').safe()
+    drafts=[call for call in workflow.model.calls if call[0]=='draft']
+    assert data['status']=='AVAILABLE_WITH_LIMITATIONS'
+    assert data['draft']['draft']=='Text-only synthetic draft.'
+    assert data['model_calls']==3
+    assert len(drafts)==2 and drafts[0][3] is not None and drafts[1][3] is None
+    assert data['draft_fallback']['mode']=='VERIFIED_TEXT_ONLY_AFTER_IMAGE_FAILURE'
+    assert data['draft_fallback']['visual_inspection']=='UNAVAILABLE'
+    assert data['verified_direct_answer']['status']=='AVAILABLE'
 
 
 @pytest.mark.parametrize('condition',['B','C'])
@@ -34,6 +153,21 @@ def test_evidence_first_route_runs_once_and_keeps_actual_sdk_facts(engine,condit
     assert set({(p['action'],p['step']):p['status'] for p in progress}.values())=={'DONE'}
     assert data['benchmark']=='NOT_ASSESSED' and data['model_quality']=='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF'
     assert all(t['selection']=='DETERMINISTIC' for t in data['trace'][:9])
+
+
+def test_broad_sequence_question_uses_recorded_action_overview_not_narrow_model_route(engine):
+    workflow,_=engine;workflow.model=Router('carry')
+    data=anyio.run(workflow.run_assisted,10,CID,'What happened in this sequence?','B').safe()
+    assert data['route']==dict(intent='result',selection='HOST_BROAD_SEQUENCE_RULE',protocol='RECORDED_ACTION_OVERVIEW')
+    assert data['status']=='AVAILABLE_WITH_LIMITATIONS' and data['draft']
+    assert [call[0] for call in workflow.model.calls]==['draft']
+
+
+def test_specific_action_question_still_uses_model_router(engine):
+    workflow,_=engine;workflow.model=Router('carry')
+    data=anyio.run(workflow.run_assisted,10,CID,'Where did the actor Carry end?','B').safe()
+    assert data['route']==dict(intent='carry',selection='LOCAL_MODEL',protocol='NATIVE_INTENT_ENUM')
+    assert [call[0] for call in workflow.model.calls]==['route','draft']
 
 
 def test_model_abstention_retains_verified_facts_and_is_not_faked_success(engine):
@@ -57,20 +191,58 @@ def test_bad_route_does_not_discard_source_facts(engine):
     assert not data['draft']
 
 
-def test_match_menu_is_source_scoped_and_cached_without_changing_ids():
+def test_match_menu_includes_all_tournament_stages_but_excludes_other_competitions():
     class Tools:
         calls=0
         def invoke(self,name,args):
             self.calls+=1
             return {'ok':True,'result':{'matches':[
-                {'match_id':10,'stage':{'id':33,'name':'Round of 16'}},
-                {'match_id':11,'stage':{'id':1,'name':'Regular Season'}},
-                {'match_id':12,'stage':{'id':25,'name':'3rd Place Final'}}], 'next_offset':None}}
+                {'match_id':10,'stage':{'id':33,'name':'Round of 16'},'competition':{'competition_id':43},'season':{'season_id':106}},
+                {'match_id':11,'stage':{'id':1,'name':'Regular Season'},'competition':{'competition_id':2},'season':{'season_id':1}},
+                {'match_id':12,'stage':{'id':25,'name':'3rd Place Final'},'competition':{'competition_id':43},'season':{'season_id':106}}], 'next_offset':None}}
     class Workflow:model=None;service=Tools()
     app=Prototype(Workflow())
     try:
-        assert [m['match_id'] for m in app.matches()['matches']]==[10]
+        assert [m['match_id'] for m in app.matches()['matches']]==[10,12]
+        assert app.matches()['scope']=='ALL_2022_WORLD_CUP_MATCHES'
+        assert app.matches()['sequence_match_ids']==[]
+        assert app.matches()['moment_match_ids']==[10,12]
         assert app.matches()['source_ids_unchanged'] and app.workflow.service.calls==1
+    finally:app.close()
+
+
+def test_complete_sequence_catalogue_is_pinned_and_scoped_to_verified_matches():
+    from tacticscopilot.web import MATCHES_WITH_COMPLETE_SEQUENCES
+    from tacticscopilot.browse_catalogue import (REVISION as SEQUENCE_AUDIT_REVISION,
+        WORLD_CUP_KNOCKOUT_IDS, WORLD_CUP_GROUP_IDS, EXTERNAL_MATCH_IDS)
+    from tacticscopilot.mcp_tools import REVISION
+    assert REVISION==SEQUENCE_AUDIT_REVISION
+    assert len(WORLD_CUP_KNOCKOUT_IDS)==13
+    assert len(WORLD_CUP_GROUP_IDS)==39
+    assert len(EXTERNAL_MATCH_IDS)==115
+    assert len(MATCHES_WITH_COMPLETE_SEQUENCES)==167
+    assert len(set(MATCHES_WITH_COMPLETE_SEQUENCES))==167
+    assert 3869685 in WORLD_CUP_KNOCKOUT_IDS
+    assert set(WORLD_CUP_KNOCKOUT_IDS).isdisjoint(WORLD_CUP_GROUP_IDS)
+    assert set(WORLD_CUP_KNOCKOUT_IDS+WORLD_CUP_GROUP_IDS).isdisjoint(EXTERNAL_MATCH_IDS)
+    from tacticscopilot.web import MATCHES_WITHOUT_KEY_MOMENTS
+    assert MATCHES_WITHOUT_KEY_MOMENTS==(3857272,)
+
+
+def test_default_world_cup_provider_cannot_advertise_expanded_demo_sequences():
+    class Service:
+        expanded_demo_catalogue=False
+        def local_match_catalogue(self):
+            return [{'match_id':mid} for mid in (3869685,3857276,3773386)]
+    class Workflow:
+        model=None
+        service=Service()
+    app=Prototype(Workflow())
+    try:
+        payload=app.matches()
+        assert [row['match_id'] for row in payload['matches']]==[3869685]
+        assert payload['sequence_match_ids']==[3869685]
+        assert payload['scope']=='VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE'
     finally:app.close()
 
 
@@ -111,12 +283,19 @@ def test_preview_uses_same_bounded_queue_and_exposes_progress_not_image_bytes(ht
     assert data['progress'][-1]['status']=='DONE' and 'image' not in data
 
 
-def test_research_administration_is_collapsed_and_inputs_have_real_feedback():
+def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
     from tacticscopilot.web import ASSETS
     html=(ASSETS/'index.html').read_text(encoding='utf8')
     js=(ASSETS/'app.js').read_text(encoding='utf8')
-    assert '<details id="research-details"' in html and 'A candidate pool is not a benchmark.' not in html
+    assert 'Research context' in html and 'A candidate pool is not a benchmark.' not in html
+    assert 'id="snapshot-loader"' in html and 'id="modal-loader"' in html and 'id="shot3d-loader"' in html
+    assert 'function setEvidenceLoader' in js and 'Loading this saved snapshot' in html
+    assert 'Verifying this shot and building its 3D view' in js
     assert 'AI explanation' not in html.split('<select id="condition">')[1].split('</select>')[0]
     assert "request('/api/matches')" in js and "addEventListener('input',filterMatches)" in js
     assert 'generation!==state.generation' in js and 'e.preventDefault()' in js
+    assert 'verified-answer' in html and 'verified_direct_answer' in js
+    assert 'browse-mode' not in html and 'browse-mode' not in js
+    assert 'Complete transition sequences' in html and 'Key match moments' in html
+    assert 'competition_name' in js and 'season_name' in js and 'sequenceMatchIds' in js
     assert 'innerHTML' not in js and 'eval(' not in js

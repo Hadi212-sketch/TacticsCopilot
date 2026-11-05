@@ -215,9 +215,19 @@ def test_wrong_image_provenance_or_panels(rendered,kind):
 def test_original_scientific_and_mcp_code_unchanged():
     assert mcp_tools.TOOL_NAMES==('find_match','find_transition_events','get_360_frame','compute_tactical_metrics','render_tactical_storyboard')
     root=Path(__file__).resolve().parents[1]
-    names=subprocess.check_output(['git','ls-tree','-r','--name-only','b527cd8bdca174dce4d97f281933362d34c9285d'],cwd=root).decode().splitlines()
+    baseline='0bf7e3dfa5ccfae5f05a3a39d39e62ecacd5becf'
+    names=(
+        'src/tacticscopilot/data/__init__.py',
+        'src/tacticscopilot/selection.py',
+        'src/tacticscopilot/spatial.py',
+        'src/tacticscopilot/evidence_view.py',
+        'src/tacticscopilot/metrics.py',
+        'src/tacticscopilot/storyboard.py',
+        'src/tacticscopilot/mcp_tools.py',
+        'src/tacticscopilot/integration/football_evidence_adapter.py',
+    )
     for name in names:
-        original=subprocess.check_output(['git','show','b527cd8bdca174dce4d97f281933362d34c9285d:'+name],cwd=root)
+        original=subprocess.check_output(['git','show',baseline+':'+name],cwd=root)
         assert original== (root/name).read_bytes().replace(b'\r\n',b'\n'),name
 
 

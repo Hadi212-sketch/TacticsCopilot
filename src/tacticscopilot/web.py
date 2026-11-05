@@ -15,13 +15,27 @@ from tacticscopilot.mcp_server import create_server
 from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
 from tacticscopilot.match_browser import MatchBrowser
+from tacticscopilot.mcp_tools import REVISION
+from tacticscopilot import mcp_tools
+from tacticscopilot.demo_tools import create_demo_football_tools
+from tacticscopilot.browse_catalogue import (
+    MATCHES_WITH_COMPLETE_SEQUENCES as _AUDITED_BROWSE_MATCH_IDS,
+    REVISION as BROWSE_AUDIT_REVISION,
+    WORLD_CUP_KNOCKOUT_IDS,
+)
 
 ASSETS=Path(__file__).with_name('web_assets')
+SEQUENCE_AUDIT_REVISION=BROWSE_AUDIT_REVISION
+MATCHES_WITH_COMPLETE_SEQUENCES = _AUDITED_BROWSE_MATCH_IDS
+# Pinned-source audit: England–USA has no event in the app's goals/cards/
+# penalties catalogue. Hide it only from that browse mode; it remains a valid
+# World Cup match record and is not removed from the source catalogue.
+MATCHES_WITHOUT_KEY_MOMENTS=(3857272,)
 
 
 class Prototype:
     def __init__(self,workflow=None,model_factory=None):
-        self.workflow=workflow or FootballWorkflow()
+        self.workflow=workflow or FootballWorkflow(service=create_demo_football_tools())
         self.match_browser=None  # Optional catalogue is initialized only when requested.
         self.factory=model_factory;self.token=secrets.token_urlsafe(32)
         self.jobs={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1)
@@ -31,29 +45,57 @@ class Prototype:
     def status(self):
         return dict(version='local-web-research-v1',model_enabled=self.factory is not None,
             model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF',benchmark='PENDING_INDEPENDENT_LABELS',
-            rights='LOCAL_BROWSER_ONLY',csrf=self.token)
+            rights='LOCAL_BROWSER_ONLY',csrf=self.token,
+            match_linked_3d_scene='match-linked-shot-scene-v1')
 
     def matches(self):
-        """Bounded metadata-only lookup. UI filtering never changes source IDs."""
-        from tacticscopilot.selection import STAGES
+        """Return only revision-audited matches with both moments and sequences."""
         with self.lock:
             if self.match_cache is None:
-                rows=[];offset=0
-                for _ in range(4):
-                    response=self.workflow.service.invoke('find_match',dict(limit=20,offset=offset))
-                    if not response.get('ok'):raise ValueError('MATCH_METADATA_UNAVAILABLE')
-                    page=response['result'];rows.extend(page['matches'])
-                    offset=page['next_offset']
-                    if offset is None:break
-                self.match_cache=[m for m in rows if STAGES.get(m['stage']['id'])==m['stage']['name']]
-            return dict(matches=self.match_cache,scope='TITLE_ELIMINATION_MATCHES',source_ids_unchanged=True)
+                if hasattr(self.workflow.service,'local_match_catalogue'):
+                    rows=self.workflow.service.local_match_catalogue()
+                    catalogue_ids=(_AUDITED_BROWSE_MATCH_IDS if getattr(self.workflow.service,'expanded_demo_catalogue',False)
+                                   else WORLD_CUP_KNOCKOUT_IDS)
+                    ids=set(catalogue_ids) if REVISION==BROWSE_AUDIT_REVISION else set()
+                    self.match_cache=[m for m in rows if m['match_id'] in ids]
+                else:
+                    rows=[];offset=0
+                    for _ in range(4):
+                        response=self.workflow.service.invoke('find_match',dict(limit=20,offset=offset))
+                        if not response.get('ok'):raise ValueError('MATCH_METADATA_UNAVAILABLE')
+                        page=response['result'];rows.extend(page['matches'])
+                        offset=page['next_offset']
+                        if offset is None:break
+                    self.match_cache=[m for m in rows
+                        if m.get('competition',{}).get('competition_id')==43
+                        and m.get('season',{}).get('season_id')==106]
+            listed_ids={m['match_id'] for m in self.match_cache}
+            sequence_ids=([mid for mid in MATCHES_WITH_COMPLETE_SEQUENCES if mid in listed_ids]
+                          if REVISION==BROWSE_AUDIT_REVISION else [])
+            moment_ids=(list(sequence_ids) if hasattr(self.workflow.service,'local_match_catalogue') else
+                        [m['match_id'] for m in self.match_cache
+                         if m['match_id'] not in MATCHES_WITHOUT_KEY_MOMENTS]
+                        if REVISION==BROWSE_AUDIT_REVISION else [])
+            expanded=bool(getattr(self.workflow.service,'expanded_demo_catalogue',False))
+            scope=('VERIFIED_EXPANDED_SEQUENCE_AND_MOMENT_DEMO' if expanded else
+                   'VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' if hasattr(self.workflow.service,'local_match_catalogue') else
+                   'ALL_2022_WORLD_CUP_MATCHES')
+            return dict(matches=self.match_cache,scope=scope,source_ids_unchanged=True,
+                        match_count=len(self.match_cache),sequence_match_ids=sequence_ids,
+                        moment_match_ids=moment_ids,
+                        sequence_audit_revision=BROWSE_AUDIT_REVISION if sequence_ids else None,
+                        moment_audit_revision=BROWSE_AUDIT_REVISION if moment_ids else None,
+                        complete_sequence_match_count=len(sequence_ids),
+                        key_moment_match_count=len(moment_ids),
+                        catalogue_note=('Every listed match was source-audited to have at least one semantic sequence with all three event-linked 360 frames and at least one recorded key moment. This expanded demo catalogue does not change the World Cup knockout research benchmark.' if scope=='VERIFIED_EXPANDED_SEQUENCE_AND_MOMENT_DEMO' else
+                            'Listed matches are the verified World Cup knockout sequence catalogue.' if scope=='VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' else None))
 
     def _reserve(self,kind):
         if self.closed:raise ValueError('SHUTTING_DOWN')
         if any(j['status']=='RUNNING' for j in self.jobs.values()):raise ValueError('ONE_LOCAL_JOB_AT_A_TIME')
         while len(self.jobs)>=20:self.jobs.pop(next(iter(self.jobs)))
         job=uuid.uuid4().hex
-        self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,display_images=(),progress=[])
+        self.jobs[job]=dict(status='RUNNING',kind=kind,result=None,image=None,display_images=(),incident_image=None,progress=[])
         return job
 
     def moments(self,match_id,offset=0):
@@ -61,6 +103,71 @@ class Prototype:
             if self.match_browser is None:self.match_browser=MatchBrowser(self.workflow.service)
             browser=self.match_browser
         return browser.local_match_moments(match_id,offset=offset)
+
+    def moment_preview(self,req):
+        from uuid import UUID
+        if (type(req) is not dict or set(req)!={'match_id','event_uuid'} or type(req['match_id']) is not int
+                or not 1<=req['match_id']<=99999999 or type(req['event_uuid']) is not str):
+            raise ValueError('INVALID_REQUEST')
+        try:
+            if str(UUID(req['event_uuid']))!=req['event_uuid']:raise ValueError
+        except ValueError:raise ValueError('INVALID_REQUEST') from None
+        with self.lock:
+            job=self._reserve('moment-preview');self.executor.submit(self._moment_preview,job,req)
+        return dict(job_id=job,status='RUNNING')
+
+    def _moment_preview(self,job,req):
+        try:
+            artifacts=self.workflow.service.authenticated_local_artifacts(req['match_id'],event_uuids=[req['event_uuid']])
+            event,frame=artifacts.events[0],artifacts.frames[0]
+            if frame is None:
+                with self.lock:self.jobs[job].update(status='DONE',result=dict(status='NO_360_FRAME',image_available=False))
+                return
+            from tacticscopilot.evidence_view import build_evidence_view
+            from tacticscopilot.presentation import render_event_snapshot
+            from tacticscopilot.match_browser import source_clock
+            view=build_evidence_view(req['match_id'],event,frame)
+            image,provenance=render_event_snapshot(view,match_clock=source_clock(event))
+            with self.lock:self.jobs[job].update(status='DONE',incident_image=image,
+                result=dict(status='AVAILABLE_WITH_LIMITATIONS',image_available=True,provenance=provenance,
+                    limitations=['One authentic event-associated freeze frame; not match video or a goal replay.',
+                                  'Only camera-observed players are drawn; excluded positions stay hidden.']))
+        except Exception:
+            with self.lock:self.jobs[job].update(status='ERROR',result=dict(error='EVENT_SNAPSHOT_UNAVAILABLE'))
+
+    def shot_moment_3d(self,req):
+        from uuid import UUID
+        if (type(req) is not dict or set(req)!={'match_id','event_uuid'}
+                or type(req['match_id']) is not int or not 1<=req['match_id']<=99999999
+                or type(req['event_uuid']) is not str):
+            raise ValueError('INVALID_REQUEST')
+        try:
+            if str(UUID(req['event_uuid'])) != req['event_uuid']:raise ValueError
+        except ValueError:raise ValueError('INVALID_REQUEST') from None
+        with self.lock:
+            job=self._reserve('match-shot-3d')
+            self.executor.submit(self._shot_moment_3d,job,req)
+        return dict(job_id=job,status='RUNNING')
+
+    def _shot_moment_3d(self,job,req):
+        from tacticscopilot.shot_moment_3d import build_shot_moment_scene, ShotSceneUnavailable
+        try:
+            artifacts=self.workflow.service.authenticated_local_artifacts(
+                req['match_id'],event_uuids=[req['event_uuid']])
+            scene=build_shot_moment_scene(req['match_id'],artifacts.events[0],artifacts.frames[0])
+            scene['source']['dataset_revision']=artifacts.dataset_revision
+            scene['source']['events_canonical_sha256']=artifacts.events_sha256
+            scene['source']['frames_canonical_sha256']=artifacts.frames_sha256
+            scene['source']['fingerprint_kind']='PINNED_CANONICAL_JSON_RECORDS_NOT_RAW_HTTP_BYTES'
+            with self.lock:self.jobs[job].update(status='DONE',result=scene)
+        except ShotSceneUnavailable as exc:
+            with self.lock:self.jobs[job].update(status='DONE',result={
+                'status':'UNAVAILABLE','reason':exc.code,
+                'message':'This shot does not have a verified 3D endpoint and camera snapshot for display.'})
+        except Exception:
+            with self.lock:self.jobs[job].update(status='DONE',result={
+                'status':'UNAVAILABLE','reason':'SOURCE_OR_SCENE_UNAVAILABLE',
+                'message':'The selected source could not be verified. No substitute moment was used.'})
 
     def progress(self,job,row):
         with self.lock:self.jobs[job]['progress'].append(row)
@@ -165,8 +272,8 @@ def make_server(port,application=None):
             if not self.trusted():self.reply(403,{'error':'LOCAL_ORIGIN_REQUIRED'});return
             path=urlsplit(self.path).path
             try:
-                if path in ('/','/app.js','/language.js','/style.css'):
-                    name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/language.js':('language.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}[path]
+                if path in ('/','/app.js','/visualizations.js','/language.js','/d3.min.js','/style.css','/experience.css'):
+                    name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/visualizations.js':('visualizations.js','text/javascript; charset=utf-8'),'/language.js':('language.js','text/javascript; charset=utf-8'),'/d3.min.js':('d3.min.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/experience.css':('experience.css','text/css; charset=utf-8')}[path]
                     self.reply(200,(ASSETS/name).read_bytes(),kind)
                 elif path=='/api/status':self.reply(200,app.status())
                 elif path=='/api/matches':self.reply(200,app.matches())
@@ -175,7 +282,7 @@ def make_server(port,application=None):
                     job=path.removeprefix('/api/jobs/')
                     with app.lock:record=app.jobs.get(job)
                     if record is None:self.reply(404,{'error':'UNKNOWN_JOB'})
-                    else:self.reply(200,{k:v for k,v in record.items() if k not in ('image','display_images')})
+                    else:self.reply(200,{k:v for k,v in record.items() if k not in ('image','display_images','incident_image')})
                 elif path.startswith('/api/images/'):
                     parts=path.removeprefix('/api/images/').split('/');job=parts[0]
                     with app.lock:record=app.jobs.get(job)
@@ -184,6 +291,7 @@ def make_server(port,application=None):
                         if len(parts)==1:image=record['image']
                         elif len(parts)==2 and parts[1] in ('0','1','2') and len(record.get('display_images',()))==3:
                             image=record['display_images'][int(parts[1])]
+                        elif len(parts)==2 and parts[1]=='incident':image=record.get('incident_image')
                     if image is None:self.reply(404,{'error':'IMAGE_UNAVAILABLE'})
                     else:self.reply(200,image,'image/png')
                 else:self.reply(404,{'error':'NOT_FOUND'})
@@ -217,6 +325,12 @@ def make_server(port,application=None):
                 elif path=='/api/moments':
                     if type(req) is not dict or set(req)!={'match_id','offset'}:raise ValueError()
                     self.reply(200,app.moments(req['match_id'],offset=req['offset']))
+                elif path=='/api/moment-preview':
+                    if type(req) is not dict or set(req)!={'match_id','event_uuid'}:raise ValueError()
+                    self.reply(202,app.moment_preview(req))
+                elif path=='/api/shot-3d':
+                    if type(req) is not dict or set(req)!={'match_id','event_uuid'}:raise ValueError()
+                    self.reply(202,app.shot_moment_3d(req))
                 elif path=='/api/discover':
                     if type(req) is not dict or set(req)!={'match_id','query','offset'}:raise ValueError()
                     async def discover():
@@ -255,7 +369,8 @@ def main():
         if not all((a.model_python,a.foundation,a.adapter)):p.error('Research model requires explicit model Python, pinned foundation and adapter paths')
         from tacticscopilot.integration.prototype_model import LocalModelProcess
         factory=lambda:LocalModelProcess(a.model_python,a.foundation,a.adapter,a.private_root/('worker-'+uuid.uuid4().hex))
-    app=Prototype(FootballWorkflow(private_root=a.private_root,corpus_root=a.corpus_root),factory)
+    app=Prototype(FootballWorkflow(service=create_demo_football_tools(),
+                                   private_root=a.private_root,corpus_root=a.corpus_root),factory)
     server=make_server(a.port,app)
     print(f'Local research prototype: http://127.0.0.1:{a.port} (not a qualified model release)',flush=True)
     try:server.serve_forever()

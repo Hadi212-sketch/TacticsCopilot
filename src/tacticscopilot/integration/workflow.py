@@ -74,7 +74,211 @@ def readable_scope(question):
         lambda m:{'start':'T0','middle':'T1','end':'T2'}[m[1].lower()],question,flags=re.I)
 
 
-def draft_packet(data,numeric,analysis,literature,condition):
+def broad_sequence_intent(question):
+    """Route an explicit whole-sequence summary to recorded actions, not one action type."""
+    text=re.sub(r'[^a-z0-9]+',' ',question.lower()).strip()
+    broad=(re.search(r'\bwhat happened\b',text)
+        or re.search(r'\bsummarize (?:the |this |selected )?(?:sequence|actions|moments|play)\b',text)
+        or re.search(r'\bwalk me through (?:the |this )?(?:sequence|actions|moments|play)\b',text)
+        or re.search(r'\bwhat actions were recorded\b',text))
+    specific=re.search(r'\b(pressure|defender|defenders|shape|distance|width|carry|pass|lane|compactness|factor|cause|why)\b',text)
+    return 'result' if broad and not specific else None
+
+
+def verified_visible_defender_count_answer(question,numeric_claims):
+    """Build a narrow, deterministic answer from authenticated visible-count metrics.
+
+    This is a host-rendered fact fallback for direct count questions, not model
+    prose and not a count of the complete defending team.
+    """
+    text=re.sub(r'[^a-z0-9]+',' ',question.casefold()).strip()
+    asks_count=bool(re.search(r'\bhow many\b',text) or re.search(r'\b(?:number|count) of\b',text))
+    asks_defenders=bool(re.search(r'\b(?:defend\w*|defender\w*|opponent\w*|opposing players)\b',text))
+    if (not (asks_count and asks_defenders)
+            or re.search(r'\b(?:pressure|pressing|near|nearby|close|distance|lane|unseen|invisible|whole|entire|team|cause|tracking)\b',text)):
+        return None
+    labels=('at the start','in the middle','at the end')
+    rows=[c for c in numeric_claims if c.get('metric_key')=='observed_defending_outfield_count']
+    values=[];refs=[]
+    for i,label in enumerate(labels):
+        claim=rows[i] if i<len(rows) else None
+        source=claim.get('source') if type(claim) is dict else None
+        available=(type(claim) is dict and claim.get('availability')=='AVAILABLE'
+                   and claim.get('unit')=='observed_rows' and type(claim.get('value')) is int
+                   and claim['value']>=0 and type(source) is dict
+                   and type(source.get('event_uuid')) is str)
+        if available:
+            values.append(f"{claim['value']} {label}")
+            refs.append({k:source[k] for k in ('match_id','event_uuid','index','period','timestamp','dataset_revision') if k in source})
+        else:values.append(f"unavailable {label}")
+    if not refs:return dict(status='UNAVAILABLE',text='The selected source does not provide a reliable count of visible opposing players for these moments.',
+        metric_key='observed_defending_outfield_count',unit='visible outfield players',source_references=[],
+        authority='HOST_RENDERED_FROM_AUTHENTICATED_METRIC',benchmark_eligibility='NOT_ASSESSED')
+    listed=', '.join(values[:2])+(' and '+values[2] if len(values)>2 else '')
+    return dict(status='AVAILABLE' if len(refs)==3 else 'PARTIAL',
+        text=(f"The camera shows {listed}. This counts opposing outfield players visible in each saved view, "
+              "not the full defending team; players outside the camera view may also be on the pitch."),
+        metric_key='observed_defending_outfield_count',unit='visible outfield players',source_references=refs,
+        authority='HOST_RENDERED_FROM_AUTHENTICATED_METRIC',benchmark_eligibility='NOT_ASSESSED')
+
+
+def verified_plain_language_answer(question,panels,numeric_claims,trace):
+    """Answer common factual questions from authenticated, non-coordinate evidence.
+
+    This is a bounded UI answer layer, not generated prose or a new football
+    metric. It answers only questions whose meaning maps to existing source
+    annotations or measurements. Spatial claims remain camera-local.
+    """
+    if type(question) is not str or type(panels) is not list:
+        return None
+    text=re.sub(r'[^a-z0-9]+',' ',question.casefold()).strip()
+    refs={p.get('source',{}).get('event_uuid'):p for p in panels
+          if type(p) is dict and type(p.get('source')) is dict}
+    by_uid={}
+    for row in trace if type(trace) is list else []:
+        if type(row) is dict and row.get('action')=='get_360_frame' and type(row.get('observation')) is dict:
+            observation=row['observation']
+            if type(observation.get('event_uuid')) is str:
+                by_uid[observation['event_uuid']]=observation
+    ordered=[p for p in panels if type(p) is dict]
+    ordered.sort(key=lambda p:('T0','T1','T2').index(p['panel']) if p.get('panel') in ('T0','T1','T2') else 3)
+    labels=('at the start','in the middle','at the end')
+    source_refs=[p['source'] for p in ordered if type(p.get('source')) is dict]
+    source_warnings=[{'panel':p.get('panel'),'codes':by_uid.get(p.get('source',{}).get('event_uuid'),{}).get('source_issue_codes',[])}
+                     for p in ordered if by_uid.get(p.get('source',{}).get('event_uuid'),{}).get('source_review_required')]
+
+    def result(status,answer,*,metric_key=None,unit=None,limitations=()):
+        return {'status':status,'text':answer,'metric_key':metric_key,'unit':unit,
+            'source_references':source_refs,'authority':'HOST_RENDERED_FROM_AUTHENTICATED_SOURCE',
+            'benchmark_eligibility':'NOT_ASSESSED','limitations':list(limitations),
+            'source_warnings':source_warnings}
+
+    # User-facing shortcut: answer camera-visible opponent counts, even if the
+    # local language model fails before writing its draft.
+    count=verified_visible_defender_count_answer(question,numeric_claims)
+    if count is not None:
+        return {**count,'authority':'HOST_RENDERED_FROM_AUTHENTICATED_METRIC',
+                'source_warnings':source_warnings}
+
+    if any(word in text.split() for word in ('critical','important')) or 'key moment' in text or 'big moment' in text:
+        return result('NOT_SUPPORTED',
+            'This sequence has no objective “critical moment” score. I can report recorded actions and match events, but the data does not rank how important a moment was.',
+            limitations=('No criticality label or score is present in this dataset.',
+                         'Importance is a human interpretation, not a verified source fact.'))
+
+    if re.search(r'\b(pressure|pressed|pressing)\b',text):
+        if not ordered:return result('UNAVAILABLE','The selected event annotations are unavailable.')
+        grouped={key:[] for key in ('RECORDED_TRUE','RECORDED_FALSE','NOT_RECORDED','UNAVAILABLE')}
+        phase_labels=('Start','Middle','End')
+        for i,p in enumerate(ordered):
+            code=p.get('pressure')
+            grouped[code if code in grouped else 'UNAVAILABLE'].append(phase_labels[i] if i<len(phase_labels) else 'this view')
+        def phase_names(items):
+            return items[0] if len(items)==1 else ' and '.join(items) if len(items)==2 else ', '.join(items[:-1])+', and '+items[-1]
+        if len(grouped['NOT_RECORDED'])==len(ordered):
+            answer='No pressure marker was recorded for any of the three selected actions.'
+        elif len(grouped['RECORDED_TRUE'])==len(ordered):
+            answer='The source marked all three selected actions as under pressure.'
+        elif len(grouped['RECORDED_FALSE'])==len(ordered):
+            answer='None of the three selected actions was marked as under pressure. That does not prove no opponent applied pressure.'
+        else:
+            parts=[]
+            if grouped['RECORDED_TRUE']:parts.append('marked under pressure at '+phase_names(grouped['RECORDED_TRUE']))
+            if grouped['RECORDED_FALSE']:parts.append('not marked under pressure at '+phase_names(grouped['RECORDED_FALSE']))
+            if grouped['NOT_RECORDED']:parts.append('no pressure marker recorded at '+phase_names(grouped['NOT_RECORDED']))
+            if grouped['UNAVAILABLE']:parts.append('pressure data unavailable at '+phase_names(grouped['UNAVAILABLE']))
+            answer='Pressure markers: '+'; '.join(parts)+'.'
+        return result('AVAILABLE',answer+' This is a source annotation, not a measurement of every nearby opponent.',
+            limitations=('A false or missing marker does not prove that no opponent applied pressure.',))
+
+    asks_count=bool(re.search(r'\bhow many\b|\bnumber of\b|\bcount of\b',text))
+    asks_visible=bool(re.search(r'\bvisible\b|\bin the camera\b|\bshown\b',text))
+    asks_near=bool(re.search(r'\b(around|near|nearby|close to)\b',text))
+    asks_keeper=bool(re.search(r'\b(goalkeeper|goalie|keeper)\b',text))
+    if asks_keeper and (asks_visible or asks_count or re.search(r'\b(can i see|could i see|can we see|was there|is there|available)\b',text)):
+        rows=[]
+        for i,p in enumerate(ordered):
+            observation=by_uid.get(p.get('source',{}).get('event_uuid'),{})
+            keepers=observation.get('observed_goalkeepers')
+            if type(keepers) is not dict:
+                rows.append(f"{labels[i]}: unavailable")
+                continue
+            same=keepers.get('same_event_actor_team');opponent=keepers.get('opponent_to_event_actor')
+            if type(same) is not int or type(opponent) is not int:
+                rows.append(f"{labels[i]}: unavailable")
+            elif asks_count:
+                rows.append(f"{labels[i]}: {same} for the event actor's team and {opponent} for the opposing team")
+            else:
+                rows.append(f"{labels[i]}: {'yes' if same or opponent else 'no goalkeeper marker is visible'}")
+        available=sum('unavailable' not in row for row in rows)
+        status='AVAILABLE' if available==len(ordered) and bool(ordered) else 'PARTIAL' if available else 'UNAVAILABLE'
+        return result(status,'Goalkeeper markers inside each camera view: '+'; '.join(rows)+'. A “no” means no goalkeeper marker is visible in that frame; it does not mean the goalkeeper was absent from the pitch.',
+            limitations=('Goalkeeper counts use source flags on camera-observed rows only.',))
+
+    if asks_count and (asks_near or re.search(r'\b(players?|people)\b',text)) and (asks_visible or asks_near or 'defending' in text or 'action player' in text):
+        rows=[]
+        for i,p in enumerate(ordered):
+            observation=by_uid.get(p.get('source',{}).get('event_uuid'),{})
+            visible=observation.get('observed_player_count')
+            teammates=observation.get('observed_teammate_count')
+            opponents=observation.get('observed_opponent_count')
+            if any(type(v) is not int for v in (visible,teammates,opponents)):
+                rows.append(f"{labels[i]}: unavailable")
+            else:
+                rows.append(f"{labels[i]}: {visible} visible player markers total ({teammates} on the event actor's team, {opponents} opponents)")
+        available=sum('unavailable' not in row for row in rows)
+        status='AVAILABLE' if available==len(ordered) and bool(ordered) else 'PARTIAL' if available else 'UNAVAILABLE'
+        tail=(' “Around” has no defined distance radius here, so these are all camera-visible markers, not a count within a chosen distance.'
+              if asks_near else ' This is a camera-visible count, not everyone on the pitch.')
+        return result(status,'The camera shows '+'; '.join(rows)+'.'+tail,
+            metric_key='camera_observed_player_count',unit='visible player markers',
+            limitations=('Anonymous rows are not persistent player identities.','Players outside the camera view may still be on the pitch.'))
+
+    if re.search(r'\b(nearest|closest|how far|distance)\b',text):
+        claims=[c for c in numeric_claims if type(c) is dict and c.get('metric_key')=='nearest_observed_defender_distance']
+        values=[]
+        for i,label in enumerate(labels):
+            c=claims[i] if i<len(claims) else None
+            if type(c) is dict and c.get('availability')=='AVAILABLE' and type(c.get('value')) in (int,float) and c.get('unit')=='StatsBomb_coordinate_units':
+                values.append(f"{label}: {c['value']:g} pitch-map units")
+            else:values.append(f"{label}: unavailable")
+        available=sum('unavailable' not in row for row in values)
+        explicit_scope=bool(re.search(r'\b(defend\w*|opponent\w*|opposing)\b',text)
+                            and re.search(r'\b(camera|visible|observed|shown)\b',text))
+        status=('AVAILABLE' if available==3 and explicit_scope else 'PARTIAL' if available else 'UNAVAILABLE')
+        lead=('Nearest camera-observed opposing outfield player to the event actor: '
+              if explicit_scope else
+              'I cannot identify the nearest player of any kind. The available, narrower measure is the distance from the event actor to the nearest camera-observed opposing outfield player: ')
+        return result(status,lead+'; '.join(values)+'. This is not necessarily the nearest player on the full pitch, and the units are not metres.',
+            metric_key='nearest_observed_defender_distance',unit='StatsBomb coordinate units',
+            limitations=('Only camera-observed opposing outfield rows are considered; a generic nearest-player question therefore receives a partial answer.',
+                         'Separate views do not track the same player over time.'))
+
+    if re.search(r'\b(what happened|summari[sz]e|walk me through|tell me what happened)\b',text):
+        if not ordered:return result('UNAVAILABLE','The selected action records are unavailable.')
+        friendly={'Ball Receipt*':'a ball reception','Ball Recovery':'a ball recovery',
+                  'Dispossessed':'the recorded actor losing the ball','Miscontrol':'a miscontrol',
+                  'Interception':'an interception','Carry':'a carry','Pass':'a pass',
+                  'Shot':'a shot','Duel':'a duel','50/50':'a 50/50 contest'}
+        phase_labels=('Start','Middle','End');groups={}
+        for i,p in enumerate(ordered):
+            action=p.get('action')
+            if type(action) is str:
+                phrase=friendly.get(action,'the recorded action was '+action.casefold())
+                groups.setdefault(phrase,[]).append(phase_labels[i] if i<len(phase_labels) else 'Later')
+        if not groups:return result('UNAVAILABLE','Recorded actions are unavailable for this sequence.')
+        when={'Start':'at the start','Middle':'in the middle','End':'at the end','Later':'later in the sequence'}
+        def phase_group(items):
+            phrases=[when.get(item,'later in the sequence') for item in items]
+            return phrases[0] if len(phrases)==1 else ' and '.join(phrases) if len(phrases)==2 else ', '.join(phrases[:-1])+', and '+phrases[-1]
+        events=[f"{action} {phase_group(phases)}" for action,phases in groups.items()]
+        answer='The source records '+', then '.join(events)+'.'
+        return result('AVAILABLE',answer+' These are three separate event records, not a video replay.',
+            limitations=('The three snapshots do not show movement between events.','Source labels do not establish cause or tactical importance.'))
+    return None
+
+
+def draft_packet(data,numeric,analysis,literature,condition,supplemental_geometry=None):
     """Bounded local projection: values stay literal, full references stay host-owned."""
     panels={p['source']['event_uuid']:p['panel'] for p in data['panels']}
     require(condition in ('B','C'),'GENAI_CONDITION_REQUIRED')
@@ -92,6 +296,7 @@ def draft_packet(data,numeric,analysis,literature,condition):
         source_analysis=dict(selected_panels=analysis['selected_panels'],outcomes=analysis['outcomes'],
             causal_certainty=analysis['causal_certainty'],attacking_success=analysis['attacking_success'],
             claim_types=[dict(kind=c['kind'],status=c['status']) for c in analysis['claims']]),
+        supplemental_geometry=deepcopy(supplemental_geometry or []),
         limitations=LIMITATIONS,source_warnings=data['warnings'],strict_screen=data['screening']['strict_status'])
 
 
@@ -115,6 +320,82 @@ class FootballWorkflow:
     def _authenticate(self,match_id,candidate_id,visual=False):
         return authenticate_case(TrustedFootballArtifacts(self.service),match_id,
                                  candidate_id=candidate_id,include_visual=visual)
+
+    def _supplemental_geometry(self,match_id,candidate_id,case):
+        """Project existing authenticated single-panel geometry without exporting points."""
+        from tacticscopilot.evidence_view import build_evidence_view
+        from tacticscopilot.ai.tactical_geometry import derive_geometry
+        from tacticscopilot.ai.tactical_geometry import UNIT
+        from tacticscopilot.ai.document_extraction import config_hash
+        artifacts=self.service.authenticated_local_artifacts(match_id,candidate_id=candidate_id)
+        summary=case.summary(); rows=[]
+        require(artifacts.dataset_revision==summary['source_revision']
+                and len(artifacts.events)==len(artifacts.frames)==len(summary['panels'])==3,
+                'SUPPLEMENTAL_GEOMETRY_SOURCE_MISMATCH')
+        for label,event,frame,expected in zip(('T0','T1','T2'),artifacts.events,artifacts.frames,summary['panels']):
+            require(event['id']==expected['source']['event_uuid'] and event['index']==expected['source']['index'],
+                    'SUPPLEMENTAL_GEOMETRY_EVENT_MISMATCH')
+            if frame is None:
+                rows.append({'panel':label,'source':expected['source'],'status':'UNAVAILABLE',
+                             'reason':'FRAME_MISSING','geometry_sha256':None})
+                continue
+            view=build_evidence_view(match_id,event,frame)
+            geometry=derive_geometry(view,event)
+            digest=config_hash(geometry)
+            require(digest==expected['geometry_sha256'],'SUPPLEMENTAL_GEOMETRY_DIGEST_MISMATCH')
+            indicators=geometry['indicators'] or {}
+            valid=geometry['status']=='AVAILABLE'
+            distinct_defender_positions={p.location for p in view.observed_defending_outfield}
+            span_available=valid and len(distinct_defender_positions)>=2
+            count=geometry['original_metrics']['observed_defending_outfield_count']
+            segment=indicators.get('recorded_pass_segment',{})
+            def measure(key,value,unit,definition,limitation,available=True):
+                return {'key':key,'status':'AVAILABLE' if available else 'UNAVAILABLE',
+                        'value':value if available else None,'unit':unit,'definition':definition,
+                        'limitation':limitation}
+            rows.append({'panel':label,'source':expected['source'],'status':'AVAILABLE' if valid else 'UNAVAILABLE',
+                'geometry_sha256':digest,'source_issue_codes':geometry['source_issue_codes'],
+                'observed_defender_count':count['value'] if count['status']=='AVAILABLE' else None,
+                'measurements':[
+                    measure('observed_defending_y_span',indicators.get('raw_y_width'),UNIT,
+                        'max(y)-min(y) for camera-observed defending outfield rows in this panel.',
+                        'Observed dots only; not complete-team width or a cross-panel change.',span_available and indicators.get('raw_y_width') is not None),
+                    measure('observed_defending_x_span',indicators.get('raw_x_depth'),UNIT,
+                        'max(x)-min(x) for camera-observed defending outfield rows in this panel.',
+                        'Source x orientation may vary by event; not complete-team depth or movement.',span_available and indicators.get('raw_x_depth') is not None)],
+                'recorded_pass_segment':{'status':segment.get('status','UNAVAILABLE'),
+                    'interior_observed_defenders_within_2_units':segment.get('interior_corridor_observed_defenders'),
+                    'nearest_interior_observed_defender_distance':segment.get('nearest_interior_perpendicular_distance'),
+                    'unit':UNIT,'limitation':'Recorded pass segment only; not an open-lane, interception, or success prediction.'}})
+            measurements=rows[-1]['measurements']
+            if valid:
+                for entry in indicators.get('observed_defenders_within_radii',[]):
+                    radius=entry.get('radius')
+                    if type(radius) in (int,float) and type(entry.get('inclusive_count')) is int:
+                        measurements.append(measure(f'observed_defenders_within_{radius}_units',entry['inclusive_count'],'players',
+                            f'Camera-observed opposing outfield rows no farther than {radius} StatsBomb pitch-map units from the recorded event actor.',
+                            'A local count around the event actor; not a pressure label or a count of every defender.',True))
+                for key,value,definition,limitation in (
+                    ('camera_pitch_coverage_percent',indicators.get('camera_pitch_fraction'),
+                     'Area of the valid camera polygon clipped to the 120 × 80 pitch, divided by pitch area.',
+                     'Describes the camera polygon, not how many players are visible.'),
+                    ('local_window_camera_coverage_percent',indicators.get('local_window_camera_coverage_fraction'),
+                     'Share of the pitch-clipped 10-unit-radius area around the event actor covered by the camera polygon.',
+                     'A geometric camera-coverage estimate around the action; not player presence or tactical control.')):
+                    available=type(value) in (int,float)
+                    measurements.append(measure(key,value*100 if available else None,'percent',definition,limitation,available))
+                if segment.get('status')=='AVAILABLE':
+                    measurements.extend((
+                        measure('recorded_pass_segment_length',segment.get('segment_length'),UNIT,
+                            'Euclidean length from the source pass location to its source end_location.',
+                            'The recorded pass segment only; not ball-flight time or pass success.',segment.get('segment_length') is not None),
+                        measure('observed_defenders_near_recorded_pass_segment',segment.get('interior_observed_defenders_within_2_units'),'players',
+                            'Camera-observed opposing outfield rows within 2 pitch-map units of the interior of the recorded pass segment.',
+                            'Not proof that a passing lane was open, blocked, or interceptable.',segment.get('interior_observed_defenders_within_2_units') is not None),
+                        measure('nearest_observed_defender_to_recorded_pass_segment',segment.get('nearest_interior_perpendicular_distance'),UNIT,
+                            'Smallest perpendicular distance from an observed opposing outfield row to the interior of this recorded pass segment.',
+                            'Not a lane-availability or interception prediction.',segment.get('nearest_interior_perpendicular_distance') is not None)))
+        return rows
 
     def _image(self,match_id,candidate_id):
         a=self.service.authenticated_local_artifacts(match_id,candidate_id=candidate_id)
@@ -259,8 +540,24 @@ class FootballWorkflow:
                             require(value.get('view_version')=='0.1-evidence-view.1' and value.get('coordinates_exported') is False
                                 and all(value['source'].get(k)==expected[k] for k in ('match_id','event_uuid','index','period','timestamp','actor_team_id')),'FRAME_SOURCE_MISMATCH')
                             frames[args['event_uuid']]=value
-                            observation=dict(event_uuid=args['event_uuid'],observed_defenders=value['observed_defending_outfield_count'],
-                                source_review_required=value['source_review_required'])
+                            # The public MCP response deliberately omits player flags.
+                            # The local host derives only bounded counts from the same
+                            # authenticated EvidenceView; no positions leave this scope.
+                            view=self.service._view(match_id,args['event_uuid'])
+                            require(view.match_id==match_id and view.event_uuid==args['event_uuid']
+                                and len(view.observed_defending_outfield)==value['observed_defending_outfield_count'],
+                                'FRAME_SOURCE_MISMATCH')
+                            observation=dict(event_uuid=args['event_uuid'],
+                                observed_player_count=len(view.observed_players),
+                                observed_teammate_count=sum(p.teammate for p in view.observed_players),
+                                observed_opponent_count=sum(not p.teammate for p in view.observed_players),
+                                observed_goalkeepers={
+                                    'same_event_actor_team':sum(p.keeper and p.teammate for p in view.observed_players),
+                                    'opponent_to_event_actor':sum(p.keeper and not p.teammate for p in view.observed_players)},
+                                actor_visible=view.actor_observation is not None,
+                                observed_defenders=value['observed_defending_outfield_count'],
+                                source_review_required=value['source_review_required'],
+                                source_issue_codes=[issue.code for issue in view.issues])
                         elif name=='compute_tactical_metrics':
                             expected=next(p['source'] for p in case.summary()['panels'] if p['source']['event_uuid']==args['event_uuid'])
                             require(value.get('metric_version')=='0.1-panel-metrics.1'
@@ -295,8 +592,16 @@ class FootballWorkflow:
         data=case.summary() if case else None
         numeric=case.bundle.safe_summary()['numeric_claims'] if validated else []
         draft=None
+        supplemental=[]
+        supplemental_status='NOT_COMPUTED'
+        if validated and case is not None:
+            try:
+                supplemental=self._supplemental_geometry(match_id,candidate_id,case)
+                supplemental_status='AVAILABLE'
+            except (ValueError,KeyError,TypeError,OSError):
+                supplemental_status='UNAVAILABLE_SOURCE_CHECK'
         if condition!='A' and not aborted and validated and not source_veto:
-            packet=draft_packet(data,numeric,analysis,literature,condition)
+            packet=draft_packet(data,numeric,analysis,literature,condition,supplemental)
             path=None
             if image is not None:
                 self.private_root.mkdir(parents=True,exist_ok=True)
@@ -315,12 +620,16 @@ class FootballWorkflow:
             panels=data['panels'] if data else [],screening=data['screening'] if data else None,
             literature={k:v for k,v in literature.items() if k!='passages'},
             draft=draft,model_calls=model_calls,model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF' if self.model else 'NOT_USED',
-            source_analysis=analysis,claim_evidence=claim_evidence,unsupported_certainty_veto=source_veto,
+            source_analysis=analysis,claim_evidence=claim_evidence,supplemental_geometry=supplemental,
+            supplemental_geometry_status=supplemental_status,
+            unsupported_certainty_veto=source_veto,
             benchmark='NOT_ASSESSED',human_review='PENDING',semantic_entailment='NOT_EVALUATED',
             limitations=LIMITATIONS,source_warnings=data['warnings'] if data else [],
             error=aborted,seconds=time.monotonic()-started,
             image=dict(available=image is not None,sha256=sha256(image).hexdigest() if image else None,
                        transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
+        direct=verified_plain_language_answer(question,result['panels'],result['numeric_claims'],result['trace'])
+        if direct is not None:result['verified_direct_answer']=direct
         return LocalResult(canonical(result),image)
 
     async def run_assisted(self,match_id,candidate_id,question,condition='C',*,on_progress=None,on_evidence=None):
@@ -338,30 +647,42 @@ class FootballWorkflow:
         result.update(condition=condition,question=question,execution='MODEL_ROUTED_HOST_ORCHESTRATED',model_calls=0,
                       model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF')
         if result['status']!='AVAILABLE_WITH_LIMITATIONS':return LocalResult(canonical(result))
-        if on_evidence:on_evidence(deepcopy(result))
-        image=None;literature={'status':'NOT_REQUESTED','citations':[],'passages':[]}
+        direct=verified_plain_language_answer(question,result['panels'],result['numeric_claims'],result['trace'])
+        if on_evidence:
+            # Publish a useful source-backed answer as soon as facts are ready;
+            # keep the canonical result itself within its unchanged contract.
+            early=deepcopy(result)
+            if direct is not None:early['verified_direct_answer']=direct
+            on_evidence(early)
+        image=None;literature={'status':'NOT_REQUESTED','citations':[],'passages':[]};stage='route_question'
         progress_steps={}
         def progress(name,status='RUNNING'):
             if status=='RUNNING':progress_steps[name]=len(result['trace'])+1
             if on_progress:on_progress(dict(action=name,status=status,step=progress_steps[name]))
         try:
             progress('route_question')
-            route=self.model.request('route',question,dict(panels=[
-                {k:p[k] for k in ('panel','action','pressure','outcome','availability')} for p in result['panels']],
-                observations_available=True))
-            result['model_calls']+=1
-            def unique(pairs):
-                d={}
-                for k,v in pairs:
-                    require(k not in d,'DUPLICATE_INTENT');d[k]=v
-                return d
-            choice=json.loads(route['draft'],object_pairs_hook=unique)
-            require(type(choice) is dict and set(choice)=={'intent'} and choice['intent'] in
-                ('shape','pressure','defender_motion','carry','pass_travel','pass_geometry','result','factors','refuse','outside','abstain'),
-                'INVALID_MODEL_INTENT')
+            fixed_intent=broad_sequence_intent(question)
+            if fixed_intent:
+                choice={'intent':fixed_intent}
+                result['route']=dict(intent=fixed_intent,selection='HOST_BROAD_SEQUENCE_RULE',protocol='RECORDED_ACTION_OVERVIEW')
+            else:
+                route=self.model.request('route',question,dict(panels=[
+                    {k:p[k] for k in ('panel','action','pressure','outcome','availability')} for p in result['panels']],
+                    observations_available=True))
+                result['model_calls']+=1
+                def unique(pairs):
+                    d={}
+                    for k,v in pairs:
+                        require(k not in d,'DUPLICATE_INTENT');d[k]=v
+                    return d
+                choice=json.loads(route['draft'],object_pairs_hook=unique)
+                require(type(choice) is dict and set(choice)=={'intent'} and choice['intent'] in
+                    ('shape','pressure','defender_motion','carry','pass_travel','pass_geometry','result','factors','refuse','outside','abstain'),
+                    'INVALID_MODEL_INTENT')
+                result['route']=dict(intent=choice['intent'],selection='LOCAL_MODEL',protocol='NATIVE_INTENT_ENUM')
             progress('route_question','DONE')
-            result['route']=dict(intent=choice['intent'],selection='LOCAL_MODEL',protocol='NATIVE_INTENT_ENUM')
             require(choice['intent']!='abstain','MODEL_ABSTAINED')
+            stage='source_validation'
             case=self._authenticate(match_id,candidate_id)
             require({k:case.summary()[k] for k in ('records_sha256','authentication_sha256')}==result['authentication_reference'],
                 'AUTHENTICATED_SNAPSHOT_CHANGED')
@@ -386,6 +707,7 @@ class FootballWorkflow:
                     unsupported_certainty_veto=result['unsupported_certainty_veto'],
                     semantic_entailment='NOT_EVALUATED',benchmark='NOT_ASSESSED')
             async with Client(create_agent_server(self.service,search,validate)) as client:
+                stage='local_evidence_tools'
                 calls=[('search_tactical_literature',{}),('validate_evidence',{'intent':choice['intent']})]
                 if condition=='C':calls.append(('render_tactical_storyboard',{'match_id':match_id,'candidate_id':candidate_id}))
                 for name,args in calls:
@@ -404,7 +726,8 @@ class FootballWorkflow:
             result['literature']={k:v for k,v in literature.items() if k!='passages'}
             if not result['unsupported_certainty_veto']:
                 data=dict(panels=result['panels'],warnings=result['source_warnings'],screening=result['screening'])
-                packet=draft_packet(data,result['numeric_claims'],result['source_analysis'],literature,condition)
+                packet=draft_packet(data,result['numeric_claims'],result['source_analysis'],literature,condition,
+                                    result.get('supplemental_geometry',[]))
                 path=None
                 if image:
                     self.private_root.mkdir(parents=True,exist_ok=True)
@@ -412,14 +735,46 @@ class FootballWorkflow:
                     if path.exists():require(path.read_bytes()==image,'LOCAL_IMAGE_COLLISION')
                     else:
                         with path.open('xb') as f:f.write(image)
-                progress('draft_explanation')
-                result['draft']=self.model.request('draft',question,packet,str(path) if path else None)
-                result['model_calls']+=1
-                require(type(result['draft'].get('draft')) is str and bool(result['draft']['draft'].strip()),'EMPTY_MODEL_DRAFT')
+                stage='draft_explanation';progress('draft_explanation')
+                try:
+                    result['model_calls']+=1
+                    draft=self.model.request('draft',question,packet,str(path) if path else None)
+                    require(type(draft) is dict and type(draft.get('draft')) is str
+                            and bool(draft['draft'].strip()),'EMPTY_MODEL_DRAFT')
+                    result['draft']=draft
+                except (ValueError,KeyError,TypeError,OSError):
+                    # If image-conditioned generation fails but the worker is
+                    # still healthy, make one explicitly text-only attempt.
+                    # This cannot be presented as visual analysis.
+                    health=getattr(self.model,'is_alive',None)
+                    try:worker_healthy=health is None or bool(health())
+                    except Exception:worker_healthy=False
+                    if condition!='C' or path is None or not worker_healthy:raise
+                    result['model_calls']+=1
+                    draft=self.model.request('draft',question,packet,None)
+                    require(type(draft) is dict and type(draft.get('draft')) is str
+                            and bool(draft['draft'].strip()),'EMPTY_MODEL_DRAFT')
+                    result['draft']=draft
+                    result['draft_fallback']=dict(
+                        mode='VERIFIED_TEXT_ONLY_AFTER_IMAGE_FAILURE',
+                        visual_inspection='UNAVAILABLE',
+                        reason='IMAGE_CONDITIONED_DRAFT_UNAVAILABLE',
+                        message='The local AI could not use the pitch image. This explanation uses verified text facts only and has not visually inspected the snapshots.')
                 progress('draft_explanation','DONE')
             result.update(status='AVAILABLE_WITH_LIMITATIONS',error=None)
         except (ValueError,KeyError,TypeError,OSError):
-            result.update(status='EVIDENCE_READY_AI_UNAVAILABLE',error='AI_STAGE_UNAVAILABLE',draft=None)
+            result.update(status='EVIDENCE_READY_AI_UNAVAILABLE',error='AI_STAGE_UNAVAILABLE',error_stage=stage,draft=None)
         result.update(seconds=time.monotonic()-started,image=dict(available=image is not None,
             sha256=sha256(image).hexdigest() if image else None,transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
-        return LocalResult(canonical(result),image)
+        encoded=canonical(result)
+        direct=verified_plain_language_answer(question,result.get('panels',[]),
+            result.get('numeric_claims',[]),result.get('trace',[]))
+        if direct is not None:
+            # This bounded server-authored presentation extension is added only
+            # after the normal workflow result passes the existing contract.
+            payload=json.loads(encoded)
+            payload['verified_direct_answer']=direct
+            encoded=json.dumps(payload,sort_keys=True,ensure_ascii=False,
+                separators=(',',':'),allow_nan=False).encode('utf-8')
+            require(len(encoded)<=1_000_000,'DIRECT_ANSWER_SIZE')
+        return LocalResult(encoded,image)

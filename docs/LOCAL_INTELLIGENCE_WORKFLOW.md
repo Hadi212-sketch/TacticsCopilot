@@ -21,9 +21,13 @@ only on IPv4 loopback. Do not change it to a public/LAN address or put it behind
 a public tunnel. No CDN, remote font, analytics, external model or image-upload
 route is used. MCP remains in-process/stdio, without a public MCP port.
 
-1. The 15 eligible knockout matches load automatically. Search either team,
-   both teams (for example **Argentina France**) or a stage. **USA** is an explicit
-   UI search alias for **United States**; exact source identities remain unchanged.
+1. The expanded demo catalogue loads 167 pinned-source matches: 52 World Cup
+   matches and 115 supplementary La Liga, Bundesliga and Ligue 1 matches. Each
+   listed match has at least one sequence with all three event-linked frames and
+   at least one recorded key moment. This browsing catalogue is not the benchmark;
+   the original World Cup research scope and results remain unchanged. Search
+   either team, both teams (for example **Argentina France**) or a stage. **USA**
+   is an explicit UI search alias for **United States**; source identities stay unchanged.
 2. Click **Try an example: Netherlands-USA** for the authentic 636/640/641 case,
    or choose a match and sequence yourself. Missing-frame sequences are explicitly
    marked and cannot produce invented replacement panels.
@@ -47,9 +51,10 @@ values/units. Distances and areas remain source units/squared units, not metres.
 Times say First half, Second half or Extra time in full and now use the original
 `minute`/`second` match clock. For example, second-half `47:43` is shown instead
 of the period-local `02:43`. Original timestamps remain unchanged for analysis.
-Match moments separately lists recorded goals, penalties and fouls; shootouts
-are separate from match goals. Rounded published goal minutes are explicitly
-derived display labels, not video synchronization. Database event indices stay
+Match moments separately lists recorded goals, cards and penalties; ordinary
+fouls are not promoted as key moments, and shootouts are separate from match goals.
+An event preview is one associated snapshot when available, not a replay. Rounded
+published goal minutes are explicitly derived display labels, not video synchronization. Database event indices stay
 in Source details, not the sequence selector. See [WEBSITE_USER_QA.md](WEBSITE_USER_QA.md).
 The unit help explains the 120-by-80 pitch drawing. Pitch-map distance is not
 metres, and visible-group area is not whole-team compactness. The original

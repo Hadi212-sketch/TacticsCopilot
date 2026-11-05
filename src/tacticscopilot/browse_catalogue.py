@@ -1,0 +1,54 @@
+"""Pinned, source-audited match IDs usable for both sequences and key moments.
+
+This is a demonstration catalogue, not a benchmark. IDs are included only when
+the pinned source scan found at least one semantic candidate with all selected
+T0/T1/T2 360 frames and at least one goal/card/penalty moment.
+"""
+
+REVISION = "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+
+WORLD_CUP_KNOCKOUT_IDS = (
+    3869117, 3869118, 3869151, 3869219, 3869220, 3869253, 3869254,
+    3869321, 3869354, 3869420, 3869486, 3869552, 3869685,
+)
+
+# Independently scanned pinned StatsBomb Open Data seasons. Premier League and
+# Champions League were checked but had no 360 frame coverage in this revision.
+EXTERNAL_MATCH_IDS = (
+    3773386, 3773565, 3773457, 3773631, 3773665, 3773497, 3773660, 3773593,
+    3773466, 3773585, 3773552, 3773672, 3773587, 3773656, 3773377, 3773586,
+    3773387, 3773695, 3773369, 3773597, 3773523, 3773571, 3773428, 3764661,
+    3773526, 3773474, 3773625, 3773403, 3773547, 3764440, 3773689, 3773477,
+    3895292, 3895320, 3895107, 3895340, 3895286, 3895302, 3895333, 3895348,
+    3895220, 3895250, 3895275, 3895180, 3895134, 3895121, 3895074, 3895139,
+    3895086, 3895258, 3895244, 3895232, 3895210, 3895202, 3895194, 3895182,
+    3895167, 3895153, 3895113, 3895067, 3895060, 3895052,
+    3802643, 3803000, 3802802, 3802696, 3802699, 3802685, 3802752, 3802809,
+    3802676, 3802983, 3802907, 3802902, 3802818, 3802683, 3802690, 3802904,
+    3802837, 3802984, 3802805, 3802709, 3802948, 3802930, 3802793, 3802839,
+    3838017, 3837987, 3837928, 3837918, 3837902, 3837885, 3837876, 3837839,
+    3837827, 3837818, 3837785, 3837680, 3837659, 3837650, 3838004, 3837998,
+    3837963, 3837954, 3837947, 3837938, 3837896, 3837859, 3837771, 3837752,
+    3837727, 3837717, 3837695, 3837683, 3837662,
+)
+
+# Group-stage candidates passed the same semantic selector with only its
+# competition-stage scope wrapper used for the expanded demo catalogue.
+WORLD_CUP_GROUP_IDS = (
+    3857276, 3857271, 3857296, 3857274, 3857255, 3857278, 3857273, 3857275,
+    3857261, 3857290, 3857298, 3857285, 3857297, 3857294, 3857266, 3857284,
+    3857254, 3857301, 3857268, 3857269, 3857292, 3857256, 3857257, 3857258,
+    3857288, 3857267, 3857287, 3857260, 3857264, 3857270, 3857263, 3857259,
+    3857286, 3857299, 3857293, 3857281, 3857280, 3857279, 3857262,
+)
+
+MATCHES_WITH_COMPLETE_SEQUENCES = WORLD_CUP_KNOCKOUT_IDS + WORLD_CUP_GROUP_IDS + EXTERNAL_MATCH_IDS
+
+if len(EXTERNAL_MATCH_IDS) != 115 or len(set(EXTERNAL_MATCH_IDS)) != 115:
+    raise RuntimeError("Expanded match catalogue integrity check failed")
+if len(WORLD_CUP_KNOCKOUT_IDS) != 13 or len(WORLD_CUP_GROUP_IDS) != 39:
+    raise RuntimeError("World Cup demo catalogue integrity check failed")
+if len(set(MATCHES_WITH_COMPLETE_SEQUENCES)) != len(MATCHES_WITH_COMPLETE_SEQUENCES):
+    raise RuntimeError("Match ID appears in multiple catalogue scopes")
+if len(MATCHES_WITH_COMPLETE_SEQUENCES) != 167:
+    raise RuntimeError("Combined sequence-and-moment catalogue integrity check failed")

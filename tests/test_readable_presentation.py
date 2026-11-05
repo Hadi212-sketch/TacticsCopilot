@@ -48,7 +48,13 @@ def test_readable_snapshots_preserve_exact_observations_polygon_and_orientation(
         assert meta['excluded_rows']==1 and meta['coordinate_transform']=='none'
         assert 'PARTIAL VIEW' in plot['texts']
     assert ([asdict(v) for v in views],metrics)==before
-    assert 'location' not in json.dumps(output.panels) and 'camera_polygon' not in json.dumps(output.panels)
+    for panel in output.panels:
+        payload=panel['spatial_view']
+        assert [row['source_row_index'] for row in payload['observed_players']]==list(range(7))
+        assert payload['visibility']['camera_polygon']==[[20,10],[90,10],[90,70],[20,70],[20,10]]
+        assert payload['excluded_source_rows']==[{'source_row_index':7,'reasons':['OUTSIDE_CAMERA']}]
+        assert '101.234567' not in json.dumps(payload) and '45.678912' not in json.dumps(payload)
+    assert 'location' in json.dumps(output.panels) and 'camera_polygon' in json.dumps(output.panels)
 
 
 def test_display_determinism_does_not_change_canonical_research_storyboard(inputs,renderer_offline):
@@ -102,7 +108,9 @@ def test_browser_image_routes_never_include_binary_arrays_in_job_json(http_serve
 
 def test_viewer_labels_and_motion_are_explicitly_a_slideshow():
     from tacticscopilot.web import ASSETS
-    html=(ASSETS/'index.html').read_text(encoding='utf8');css=(ASSETS/'style.css').read_text(encoding='utf8')
-    assert 'not match video' in html and 'Playback speed does not represent match time' in html
+    html=(ASSETS/'index.html').read_text(encoding='utf8')
+    css=(ASSETS/'style.css').read_text(encoding='utf8')+(ASSETS/'experience.css').read_text(encoding='utf8')
+    assert 'none is a video replay' in html and 'Time between snapshots' in html
+    assert 'No player positions are drawn between captures' in html
     assert 'data-moment="0"' in html and 'data-moment="2"' in html
-    assert 'prefers-reduced-motion:reduce' in css and 'snapshot-appear' in css
+    assert 'prefers-reduced-motion: reduce' in css and 'snapshot-appear' in css
