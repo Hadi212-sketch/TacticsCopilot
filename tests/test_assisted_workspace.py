@@ -19,6 +19,31 @@ class Router:
                 'status':'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
 
 
+def test_literature_projection_keeps_original_excerpts_citations_and_limit_flags(monkeypatch):
+    """Synthetic projection control; does not grant authenticity to a source."""
+    from tacticscopilot.integration import workflow
+    texts=['Short synthetic source paragraph.', 'Original source words. '*80, 'Different original context. '*70]
+    chunks=[{'chunk_id':f'chunk-{i}','text':text} for i,text in enumerate(texts)]
+    hits=[dict(title=f'Synthetic paper {i}',doi=f'10.0000/test-{i}',canonical_url=f'https://example.org/{i}',
+               chunk_id=f'chunk-{i}',references=[{'evidence_id':f'LITERATURE:{i}'}],semantic_status='REVIEW_REQUIRED',
+               source_limitations=['Not event proof.'],source_extraction_warnings=[],source_rights={'status':'SYNTHETIC_ONLY'}) for i in range(3)]
+    class Corpus:
+        def __init__(self,root):pass
+        def search(self,*args):return {'status':'MATCH','results':deepcopy(hits),'warnings':[]}
+    monkeypatch.setattr(workflow,'TrustedLiteratureCorpus',Corpus)
+    monkeypatch.setattr(workflow,'verify_corpus',lambda root:(deepcopy(chunks),{}))
+    result=workflow.FootballWorkflow(service=object())._literature('synthetic local context')
+    assert result['status']=='MATCH' and len(result['citations'])==len(result['passages'])==3
+    for index,(citation,passage) in enumerate(zip(result['citations'],result['passages'])):
+        assert citation['chunk_id']==passage['chunk_id']==chunks[index]['chunk_id']
+        assert citation['references']==hits[index]['references']
+        assert citation['canonical_url']==hits[index]['canonical_url']
+        assert passage['text']==texts[index][:600]
+        assert passage['truncated']==(len(texts[index])>600)
+        assert passage['scientific_status']=='REVIEW_REQUIRED'
+    assert 'BOUNDED_PASSAGE_EXCERPTS_NOT_COMPLETE_ARTICLES' in result['warnings']
+
+
 def test_visible_defender_count_answer_uses_only_exact_available_metrics():
     claims=[]
     for index,value in enumerate((7,6,5)):

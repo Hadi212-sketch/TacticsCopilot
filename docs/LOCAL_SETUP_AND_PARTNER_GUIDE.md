@@ -27,21 +27,26 @@ A/B/C evaluation remain pending.
 In PowerShell, choose a new folder and clone the branch:
 
 ```powershell
-git clone --single-branch --branch hamzzah/step114-balanced-readiness `
+git clone --single-branch --branch hadi/presentation-rag-delivery `
   https://github.com/Hadi212-sketch/TacticsCopilot.git `
   'C:\TacticsCopilot'
 Set-Location -LiteralPath 'C:\TacticsCopilot'
 git status --short --branch
-py -3.14 -m venv .venv
-\.venv\Scripts\python.exe -m pip install -r requirements.txt
-\.venv\Scripts\python.exe -m pip check
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-The tested application environment uses Python 3.14.3 and the versions pinned
-in `requirements.txt` (including StatsBombPy 1.22.0, Shapely 2.1.2, Matplotlib
+The current presentation/RAG checkout was verified with application Python
+3.13.5. Hamzzah's earlier application handoff used Python 3.14.3. Use the versions
+pinned in `requirements.txt` (including StatsBombPy 1.22.0, Shapely 2.1.2, Matplotlib
 3.11.2, and MCP 2.3.0). The app retrieves the public StatsBomb Open Data source
 when needed, so internet access is required for source retrieval. Raw match files
 are not copied into this repository.
+
+For an existing checkout, use the branch-specific commands and private-asset
+checklist in [the current partner handoff](PARTNER_PRESENTATION_RAG_HANDOFF.md).
+An ordinary pull on a different branch does not bring in these changes.
 
 ## Start the deterministic website
 
@@ -50,7 +55,7 @@ measurements without loading the local model:
 
 ```powershell
 $env:PYTHONPATH = 'src;tests'
-\.venv\Scripts\python.exe -m tacticscopilot.web --port 8765
+.\.venv\Scripts\python.exe -m tacticscopilot.web --port 8765
 ```
 
 Open `http://127.0.0.1:8765/`. The catalogue is a demo catalogue, not the frozen
@@ -85,7 +90,7 @@ $adapter = 'D:\TacticsCopilot-Assets\adapter'
 $literature = 'D:\TacticsCopilot-Assets\prototype-literature'
 $privateRun = Join-Path $env:LOCALAPPDATA ('TacticsCopilot\run-' + [guid]::NewGuid().ToString('N'))
 
-\.venv\Scripts\python.exe -m tacticscopilot.web --port 8765 `
+.\.venv\Scripts\python.exe -m tacticscopilot.web --port 8765 `
   --enable-research-model `
   --model-python $modelPython `
   --foundation $foundation `
@@ -103,6 +108,14 @@ the local model worker.
 
 `--private-root` stores local render inputs and worker state. Keep it private and
 outside Git. Use a new path for each run. The browser binds to loopback only.
+
+## Restore local literature retrieval
+
+See [local RAG setup](RAG_LOCAL_SETUP.md) for preparing and verifying the authorized
+four-source literature context. The website automatically selects a prepared
+`.local_corpus/prototype-literature` folder. An explicit `--corpus-root` overrides
+that selection. Every retrieval still requires the original source and index
+checks; the prepared-folder marker alone does not authenticate any content.
 
 ## Use the demo
 
@@ -123,8 +136,8 @@ outside Git. Use a new path for each run. The browser binds to loopback only.
 ## Checks and troubleshooting
 
 ```powershell
-\.venv\Scripts\python.exe -m pytest -q
-\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pip check
 ```
 
 - **`No module named tacticscopilot`:** run from the repository root and set

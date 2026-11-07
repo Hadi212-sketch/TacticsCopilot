@@ -41,7 +41,26 @@ def test_web_assets_are_local_and_model_not_implicitly_enabled(http_server):
     assert status==200 and b'Match evidence' in body and b'ANALYSIS FLOW' in body
     assert 'frame-ancestors \'none\'' in headers['Content-Security-Policy']
     assert 'no-store'==headers['Cache-Control']
-    assert b'<script src="http' not in body and b'cdn' not in body.lower()
+    # Inspect actual resource attributes. The inert manifest includes attribution
+    # URLs and encoded artwork that can contain unrelated character sequences.
+    from html.parser import HTMLParser
+
+    class PageResources(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+
+        def handle_starttag(self, tag, attributes):
+            values = dict(attributes)
+            if tag in {'script', 'img', 'source'} and 'src' in values:
+                self.urls.append(values['src'])
+            if tag == 'link' and 'href' in values:
+                self.urls.append(values['href'])
+
+    resources = PageResources()
+    resources.feed(body.decode('utf-8'))
+    assert {'/app.js', '/experience.css'} <= set(resources.urls)
+    assert all(url.startswith('/') and not url.startswith('//') for url in resources.urls)
     css_status,css_headers,css_body=request(server,'GET','/experience.css')
     assert css_status==200 and css_headers['Content-Type']=='text/css; charset=utf-8'
     assert b'.sequence-chart' in css_body and b'prefers-reduced-motion' in css_body
@@ -97,3 +116,43 @@ def test_ui_never_injects_untrusted_source_or_model_html():
     source=(ASSETS/'app.js').read_text(encoding='utf8')
     assert 'innerHTML' not in source and 'eval(' not in source
     assert '.textContent=' in source and 'm.home_team.name' in source
+
+
+@pytest.mark.parametrize('prepared,explicit', [(False,False),(True,False),(True,True)])
+def test_ai_startup_selects_local_literature_context_without_loading_model(monkeypatch,tmp_path,prepared,explicit):
+    import sys
+    from tacticscopilot import web
+    monkeypatch.setattr(web,'ROOT',tmp_path)
+    monkeypatch.setattr(web,'create_demo_football_tools',lambda:object())
+    context=tmp_path/'.local_corpus/prototype-literature'
+    if prepared:
+        context.mkdir(parents=True)
+        (context/'relocation-verified.json').write_text('{}',encoding='utf8')
+    custom=tmp_path/'explicit-context'
+    args=['tacticscopilot.web','--enable-research-model','--model-python','unused-python',
+          '--foundation','unused-foundation','--adapter','unused-adapter']
+    if explicit:args+=['--corpus-root',str(custom)]
+    monkeypatch.setattr(sys,'argv',args)
+    captured={}
+    class Server:
+        def serve_forever(self):raise KeyboardInterrupt
+        def server_close(self):pass
+    def capture(port,app):
+        captured.update(root=app.workflow.corpus_root,enabled=app.status()['model_enabled'],model=app.workflow.model)
+        return Server()
+    monkeypatch.setattr(web,'make_server',capture)
+    web.main()
+    assert captured['root']==(custom if explicit else context if prepared else tmp_path).resolve()
+    assert captured['enabled'] is True and captured['model'] is None
+
+
+def test_prepared_context_marker_cannot_bypass_literature_authentication(monkeypatch,tmp_path):
+    from tacticscopilot import web
+    from tacticscopilot.integration.workflow import FootballWorkflow
+    monkeypatch.setattr(web,'ROOT',tmp_path)
+    context=tmp_path/'.local_corpus/prototype-literature'
+    context.mkdir(parents=True)
+    (context/'relocation-verified.json').write_text('{}',encoding='utf8')
+    result=FootballWorkflow(service=object(),corpus_root=web.literature_context_root())._literature('defensive transition')
+    assert result['status']=='UNAVAILABLE_AUTHENTICATED_CORPUS'
+    assert result['citations']==[] and result['passages']==[]

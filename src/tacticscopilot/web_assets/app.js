@@ -2,35 +2,249 @@
 const $=id=>document.getElementById(id);
 const L=window.FootballLanguage;
 const state={token:'',busy:false,loading:false,ready:false,shotSceneEnabled:false,matches:[],sequenceMatchIds:new Set(),sequenceCatalogVerified:false,candidates:new Map(),generation:0,lastCase:null,lastResult:null,moment:0,presentation:[],imageJob:null,playTimer:null,spatialTimer:null,modalTimer:null,modalMode:null,modalJob:null,modalMoment:0,modalActiveLayer:'main',modalImageRequest:0,snapshotImageRequest:0,clocks:{},incidents:[],candidateShot3D:{},incidentId:null};
-const names={verified_facts_ready:'Verified numbers are ready · AI is still working',find_match:'Confirming match',find_transition_events:'Loading the selected passage of play',get_360_frame:'Checking a camera snapshot',compute_tactical_metrics:'Computing verified measurements',validate_evidence:'Validating evidence',search_tactical_literature:'Retrieving research context',render_tactical_storyboard:'Rendering the three snapshots',route_question:'Understanding your question',draft_explanation:'Writing the local AI explanation',prepare_readable_snapshots:'Preparing the snapshot viewer',load_local_model:'Loading local AI · first use can take a few minutes'};
+const names={verified_facts_ready:'Verified numbers are ready · AI is still working',find_match:'Confirming match',find_transition_events:'Loading the selected sequence',get_360_frame:'Checking a camera snapshot',compute_tactical_metrics:'Computing verified measurements',validate_evidence:'Validating evidence',search_tactical_literature:'Retrieving research context',render_tactical_storyboard:'Rendering the three snapshots',route_question:'Understanding your question',draft_explanation:'Writing the local AI explanation',prepare_readable_snapshots:'Preparing the snapshot viewer',load_local_model:'Loading local AI · first use can take a few minutes'};
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(className)e.className=className;return e;}
+const themePreference=window.matchMedia('(prefers-color-scheme: dark)');
+let chosenTheme;
+try{chosenTheme=localStorage.getItem('tacticscopilot.theme');}catch{}
+if(!['light','dark'].includes(chosenTheme))chosenTheme=null;
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#101915':'#f3f5ee';
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme)));
+ if($('shot3d-modal').open)drawShotScene();
+}
+document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{
+ chosenTheme=button.dataset.themeChoice;
+ try{localStorage.setItem('tacticscopilot.theme',chosenTheme);}catch{}
+ applyTheme(chosenTheme);
+}));
+themePreference.addEventListener('change',()=>{if(!chosenTheme)applyTheme(themePreference.matches?'dark':'light');});
+applyTheme(chosenTheme||(themePreference.matches?'dark':'light'));
+function teamMonogram(name){
+ const words=name.match(/[\p{L}\p{N}]+/gu)||[];
+ return (words.length>1?words.slice(0,3).map(word=>[...word][0]).join(''):[...(words[0]||'')].slice(0,3).join('')).toUpperCase();
+}
+const footballData=JSON.parse($('football-display-data')?.textContent||'{}');
+const competitionStyles={11:'laliga',7:'ligue1',9:'bundesliga',43:'worldcup'};
+const competitionNames={9:'Bundesliga',43:'FIFA World Cup Qatar 2022'};
+const competitionName=competition=>competitionNames[competition.competition_id]||competition.competition_name;
+const competitionCaption=match=>match.competition.competition_id===43&&match.season.season_id===106
+ ?competitionName(match.competition)
+ :[competitionName(match.competition),match.season.season_name].join(' · ');
+const fixtureDate=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'UTC'});
+let competitionFilter='', activeFixture=-1, svgSerial=0;
+const portraitBitmaps=new Map();
+const competitionBitmaps=new Map();
+const teamBitmaps=new Map();
+function dateLabel(date){
+ const value=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?new Date(date+'T00:00:00Z'):null;
+ return value&&!Number.isNaN(value.getTime())?fixtureDate.format(value):'Date unavailable';
+}
+function vectorMark(markup){
+ const svg=new DOMParser().parseFromString(markup,'image/svg+xml').documentElement;
+ if(svg.localName!=='svg')return null;
+ const prefix='football-mark-'+(++svgSerial)+'-';
+ for(const node of [svg,...svg.querySelectorAll('*')]){
+  for(const attr of [...node.attributes]){
+   if(attr.localName==='id')attr.value=prefix+attr.value;
+   else if(attr.localName==='href')attr.value='#'+prefix+attr.value.slice(1);
+   else if(attr.value.includes('url(#'))attr.value=attr.value.replace(/url\(#([^)]+)\)/g,(_,id)=>'url(#'+prefix+id+')');
+  }
+ }
+ svg.setAttribute('aria-hidden','true');
+ return document.importNode(svg,true);
+}
+function teamMark(team){
+ const mark=element('span',undefined,'identity-mark');
+ mark.setAttribute('aria-hidden','true');
+ const entry=footballData.teams?.[team.id];
+ const asset=entry?.name===team.name?entry:null;
+ const artwork=asset?.svg?vectorMark(asset.svg):null;
+ if(artwork){mark.dataset.identity=asset.kind;mark.append(artwork);}
+ else {
+  mark.dataset.identity='monogram';
+  mark.textContent=teamMonogram(team.name);
+  if(asset?.png)drawArtwork(mark,teamBitmaps,team.id,asset.png,'image/png',()=>{mark.dataset.identity=asset.kind;});
+ }
+ return mark;
+}
+function competitionMark(id,season){
+ const mark=element('span',undefined,'competition-mark');
+ mark.dataset.competition=competitionStyles[id]||'neutral';
+ mark.setAttribute('aria-hidden','true');
+ const entry=footballData.competitions?.[id];
+ const asset=entry&&(!season||entry.seasons.includes(season))?entry:null;
+ const svg=asset?.svg;
+ const artwork=svg?vectorMark(svg):null;
+ if(artwork)mark.append(artwork);
+ else {
+  mark.textContent=({11:'LL',9:'BL',43:'22'})[id]||'◎';
+  if(asset?.png)drawArtwork(mark,competitionBitmaps,id,asset.png,'image/png');
+ }
+ return mark;
+}
+function scoreFor(match){
+ const score=footballData.scores?.[match.match_id];
+ return score&&score.date===match.match_date&&score.teams[0]===match.home_team.id&&score.teams[1]===match.away_team.id&&
+  score.competition===match.competition.competition_id&&score.season===match.season.season_id&&
+  [score.home,score.away].every(value=>Number.isInteger(value)&&value>=0)?score:null;
+}
+function renderFixture(){
+ const match=state.matches.find(row=>String(row.match_id)===$('matches').value);
+ $('fixture').hidden=!match;
+ $('fixture-selected').hidden=!match;
+ $('fixture-moment').textContent='';
+ if(!match){delete $('analysis-workspace').dataset.competition;return;}
+ const competition=match.competition.competition_id;
+ $('analysis-workspace').dataset.competition=competitionStyles[competition]||'neutral';
+ for(const side of ['home','away']){
+  const team=match[side+'_team'];
+  $('fixture-'+side).textContent=team.name;
+  $('fixture-'+side+'-mark').replaceChildren(teamMark(team));
+ }
+ $('fixture-competition').replaceChildren(competitionMark(competition,match.season.season_id),
+  element('span',competitionCaption(match)));
+ $('fixture-date').textContent=[match.stage?.name,dateLabel(match.match_date)].filter(Boolean).join(' · ');
+ const score=scoreFor(match);
+ $('fixture-score').textContent=score?score.home+' – '+score.away:'VS';
+ $('fixture-score-label').textContent=score?'Final score':'Score unavailable';
+ const source=$('fixture-score-source');
+ source.hidden=!score;
+ if(score)source.href=score.source;else source.removeAttribute('href');
+ const chosen=element('div',undefined,'fixture-selected-teams');
+ for(const side of ['home','away']){
+  const team=match[side+'_team'];
+  const identity=element('span',undefined,'fixture-selected-team');
+  identity.append(teamMark(team),element('strong',team.name));
+  if(side==='away')chosen.append(element('span','vs','fixture-selected-vs'));
+  chosen.append(identity);
+ }
+ $('fixture-selected').replaceChildren(element('small','The selected match is'),chosen);
+}
+
 function notify(message,error=false){$('activity').hidden=false;$('status').textContent=message;$('status').className=error?'error':'';$('activity').classList.toggle('failed',error);}
 function setEvidenceLoader(id,visible,message){const loader=$(id);if(!loader)return;if(message){const label=loader.querySelector('[data-loader-message]');if(label)label.textContent=message;}loader.hidden=!visible;}
-function ready(){const selected=state.candidates.get($('candidates').value);const complete=Boolean(selected?.all_selected_frames_available);$('matches').disabled=state.busy||!state.ready;$('candidates').disabled=state.busy||state.loading||!state.candidates.size;$('analyze').disabled=state.busy||!complete||!$('question').value.trim();$('preview').disabled=state.busy||!complete;$('condition').disabled=state.busy;$('sample-case').disabled=state.busy||state.loading||!state.ready;$('search').disabled=state.busy;$('search-button').disabled=state.busy;$('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':!selected?'Choose a match and a passage of play to begin.':!complete?'This sequence is missing a required snapshot. Select another sequence.':!$('question').value.trim()?'Enter a question or choose a suggestion.':'Ready. Analyze for an answer or preview the snapshots first.';}
+function ready(){const selected=state.candidates.get($('candidates').value);const complete=Boolean(selected?.all_selected_frames_available);$('matches').disabled=state.busy||!state.ready;$('candidates').disabled=state.busy||state.loading||!state.candidates.size;$('analyze').disabled=state.busy||!complete||!$('question').value.trim();$('preview').disabled=state.busy||!complete;$('pitch-preview').disabled=$('preview').disabled;$('condition').disabled=state.busy;$('search').disabled=state.busy||!state.ready;$('search-button').disabled=state.busy||!state.ready;for(const button of $('competition-filters').children)button.disabled=state.busy;if(state.busy)closePicker();$('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':!selected?'Choose a match and a sequence to begin.':!complete?'This sequence is missing a required snapshot. Select another sequence.':!$('question').value.trim()?'Enter a question or choose a suggestion.':'Ready. Analyze for an answer or preview the snapshots first.';}
 async function request(path,body,retry=true){const response=await fetch(path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json','X-TacticsCopilot-Token':state.token},body:body===undefined?undefined:JSON.stringify(body)});let data;try{data=await response.json();}catch{throw new Error('The local server returned an unreadable response.');}if(response.status===403&&body!==undefined&&retry){const current=await request('/api/status');state.token=current.csrf;return request(path,body,false);}if(!response.ok)throw new Error(data.error==='ONE_LOCAL_JOB_AT_A_TIME'?'Another local analysis is running. Wait for it to finish, then retry.':data.error==='RESEARCH_MODEL_NOT_ENABLED'?'The local AI is not enabled. Use Verified facts or restart with the documented model setup.':data.error==='LOCAL_SOURCE_UNAVAILABLE'?'The official source could not be reached. Try again when connected.':data.error==='UNKNOWN_JOB'?'This result expired after the server restarted. Run the analysis again.':'The local request could not complete. Please retry.');return data;}
-function normal(text){return text.toLowerCase().replace(/\b(?:usa|u\.s\.a\.?|us)\b/g,'united states').replace(/\b(?:vs|versus|v)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();}
-function filterMatches(){
- const previous=$('matches').value;
- const catalogue=state.sequenceCatalogVerified?state.matches.filter(m=>state.sequenceMatchIds.has(m.match_id)):state.matches;
- const terms=normal($('search').value).split(' ').filter(Boolean);
- const rows=catalogue.filter(m=>terms.every(t=>(terms.length===1&&terms[0]==='final'?m.stage.name==='Final':normal(m.home_team.name+' '+m.away_team.name+' '+m.stage.name+' '+(m.competition?.competition_name||'')+' '+(m.season?.season_name||'')).includes(t))));
- $('matches').replaceChildren(element('option',rows.length?'Choose a match…':'No matches meet this view'));$('matches').firstChild.value='';
- for(const m of rows){const competition=m.competition?.competition_name||'Competition';const season=m.season?.season_name||'Season';const o=element('option',`${competition} · ${season} — ${m.home_team.name} – ${m.away_team.name} · ${m.stage.name}`);o.value=m.match_id;$('matches').append(o);}
- if(rows.some(m=>String(m.match_id)===previous))$('matches').value=previous;else if(previous)resetSelection();
- $('match-count').textContent=state.sequenceCatalogVerified?`${rows.length} of ${catalogue.length} audited matches. Every listed match has at least one complete three-snapshot sequence and at least one recorded goal, card or penalty.`:`${rows.length} source matches. Every passage is checked for three real snapshots; match moments are available where recorded.`;
- ready();
+function normal(text){return text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\b(?:usa|u\.s\.a\.?|us)\b/g,'united states').replace(/\b(?:vs|versus|v)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();}
+function closePicker(){
+ $('fixture-options').hidden=true;
+ $('fixture-search-status').hidden=true;
+ $('search').setAttribute('aria-expanded','false');
+ $('search').removeAttribute('aria-activedescendant');
+ $('fixture-options').querySelector('[data-active]')?.removeAttribute('data-active');
+ activeFixture=-1;
 }
+function fixtureOption(match){
+ const row=element('div',undefined,'fixture-option');
+ row.id='fixture-option-'+match.match_id;
+ row.dataset.match=match.match_id;
+ row.setAttribute('role','option');
+ row.setAttribute('aria-selected',String($('matches').value===String(match.match_id)));
+ const content=element('span',undefined,'fixture-option-content');
+ for(const side of ['home','away']){
+  const team=match[side+'_team'];
+  const line=element('span',undefined,'fixture-option-team');
+  line.append(teamMark(team),element('span',team.name));
+  content.append(line);
+ }
+ const info=element('span',undefined,'fixture-option-meta');
+ info.append(element('span',dateLabel(match.match_date)),element('small',competitionCaption(match)));
+ const score=scoreFor(match);
+ if(score)info.append(element('b',score.home+' – '+score.away,'fixture-option-score'));
+ row.append(content,info);
+ row.addEventListener('click',()=>chooseFixture(match.match_id));
+ return row;
+}
+function chooseFixture(match){
+ if(state.busy||!state.ready)return;
+ $('matches').value=String(match);
+ $('search').focus({preventScroll:true});
+ closePicker();
+ loadCandidates();
+}
+function renderCompetitions(){
+ const catalogue=state.matches;
+ const counts=new Map();
+ for(const match of catalogue){
+  const id=match.competition.competition_id;
+  if(!counts.has(id))counts.set(id,{name:competitionName(match.competition),count:0});
+  counts.get(id).count++;
+ }
+ const filters=[['',{name:'All',count:catalogue.length}],...counts];
+ const updateCount=count=>{$('match-count').textContent=count+' of '+catalogue.length+' fixtures';};
+ updateCount(counts.get(Number(competitionFilter))?.count??catalogue.length);
+ $('competition-filters').replaceChildren(...filters.map(([id,{name,count}])=>{
+  const button=element('button',undefined,'competition-filter');
+  button.type='button';
+  button.dataset.competitionFilter=String(id);
+  button.dataset.competition=competitionStyles[id]||'';
+  button.setAttribute('aria-pressed',String(String(id)===competitionFilter));
+  if(id)button.append(competitionMark(id));
+  button.append(element('span',name),element('small',count));
+  button.addEventListener('click',()=>{
+   competitionFilter=String(id);
+   updateCount(count);
+   for(const filter of $('competition-filters').children)filter.setAttribute('aria-pressed',String(filter===button));
+   $('search').focus({preventScroll:true});
+   filterMatches();
+  });
+  return button;
+ }));
+}
+function filterMatches(){
+ if(!state.ready||state.busy)return;
+ const terms=normal($('search').value).split(' ').filter(Boolean);
+ const rows=state.matches.filter(match=>{
+  if(competitionFilter&&String(match.competition.competition_id)!==competitionFilter)return false;
+  const content=normal([match.home_team.name,match.away_team.name,match.stage.name,match.competition.competition_name,competitionName(match.competition),
+   match.season.season_name,match.match_date,dateLabel(match.match_date)].join(' '));
+  return terms.length===1&&terms[0]==='final'?match.stage.name==='Final':terms.every(term=>content.includes(term));
+ });
+ closePicker();
+ $('fixture-options').replaceChildren(...rows.map(fixtureOption));
+ if(rows.length){$('fixture-options').hidden=false;$('search').setAttribute('aria-expanded','true');}
+ if(!rows.length){
+  $('fixture-search-status').hidden=false;
+  $('fixture-search-status').textContent='No matching fixtures. Try another team, season or date.';
+ }
+}
+function browseFixtures(event){
+ const options=$('fixture-options');
+ if(event.key==='Escape'||event.key==='Tab'){
+  if(event.key==='Escape'&&!options.hidden)event.preventDefault();
+  closePicker();
+ }else if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+  event.preventDefault();
+  if(options.hidden)filterMatches();
+  const rows=options.children;
+  if(!rows.length)return;
+  if(activeFixture<0)activeFixture=event.key==='ArrowDown'?0:rows.length-1;
+  else activeFixture=Math.max(0,Math.min(rows.length-1,activeFixture+(event.key==='ArrowDown'?1:-1)));
+  options.querySelector('[data-active]')?.removeAttribute('data-active');
+  const row=rows[activeFixture];row.dataset.active='';
+  $('search').setAttribute('aria-activedescendant',row.id);
+  row.scrollIntoView({block:'nearest'});
+ }else if(event.key==='Enter'){
+  event.preventDefault();
+  if(options.hidden)filterMatches();
+  else if(activeFixture>=0||options.children.length===1)chooseFixture(options.children[Math.max(0,activeFixture)].dataset.match);
+ }
+}
+
 function resetResult(){stopSlideshow();stopSpatialPlayback();closeSnapshotModal();setEvidenceLoader('snapshot-loader',false);setEvidenceLoader('shot3d-loader',false);state.moment=0;state.presentation=[];state.imageJob=null;window.TacticsVisualizations?.clearSelection();window.TacticsVisualizations?.setLasso(false);window.TacticsVisualizations?.resetAngle();$('snapshot-image').removeAttribute('src');$('moment-facts').replaceChildren();state.lastCase=null;state.lastResult=null;$('empty-state').hidden=false;$('result').hidden=true;$('image-section').hidden=true;$('sequence-chart').hidden=true;$('storyboard').removeAttribute('src');$('draft-section').hidden=true;$('draft-source-links').replaceChildren();$('verified-answer').hidden=true;$('verified-answer-text').textContent='';$('verified-answer-links').replaceChildren();$('metrics').replaceChildren();$('metric-note').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='READY WHEN YOU ARE';for(const id of ['trace','literature','limits'])$(id).replaceChildren(element('p',id==='trace'?'Actual operations will appear as the analysis runs.':'No sequence analyzed yet.','placeholder'));}
-function resetSelection(){state.generation++;state.loading=false;state.candidates.clear();state.clocks={};state.incidents=[];state.candidateShot3D={};renderIncidents();$('incident-detail').hidden=true;$('candidates').replaceChildren(element('option','Choose a match first'));$('candidates').firstChild.value='';$('selection-meta').textContent='Three saved moments: Start, Middle and End.';resetResult();ready();}
+function resetSelection(){state.generation++;state.loading=false;state.candidates.clear();state.clocks={};state.incidents=[];state.incidentId=null;state.candidateShot3D={};$('activity').hidden=true;closeShot3D();renderFixture();renderIncidents();$('incident-detail').replaceChildren();$('incident-detail').hidden=true;$('candidates').replaceChildren(element('option','Choose a match first'));$('candidates').firstChild.value='';$('selection-meta').textContent='Three saved moments: Start, Middle and End.';resetResult();ready();}
 function timed(ref){return {...ref,clock:state.clocks[ref.event_uuid]||ref.clock};}
 function panelTime(ref){return L.timeLabel(timed(ref));}
 function clockTime(timestamp){return timestamp?.replace(/^00:/,'').replace(/\.\d+$/,'')||'time unavailable';}
 async function loadCandidates(){
- resetSelection();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';
+ resetSelection();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
+ const incidents=loadIncidents(Number(match),generation);
  try{
   let offset=0;const rows=[];
   for(let page=0;page<50;page++){const data=await request('/api/discover',{match_id:Number(match),query:'',offset});if(generation!==state.generation)return;if(!data.ok)throw new Error('Could not retrieve candidate sequences.');rows.push(...data.result.candidates);offset=data.result.next_offset;if(offset===null)break;}
-  if(generation!==state.generation)return;await loadIncidents(Number(match),generation);if(generation!==state.generation)return;
+  await incidents;if(generation!==state.generation)return;
   const complete=rows.filter(c=>c.all_selected_frames_available===true),omitted=rows.length-complete.length;
   $('candidates').replaceChildren(element('option',complete.length?'Choose a complete sequence…':'No complete sequence in this match'));$('candidates').firstChild.value='';
   for(const [index,c] of complete.entries()){state.candidates.set(c.candidate_id,c);const o=element('option',L.sequence({...c,panels:Object.fromEntries(Object.entries(c.panels).map(([k,v])=>[k,timed(v)]))},index));o.value=c.candidate_id;$('candidates').append(o);}
@@ -102,8 +316,19 @@ function animateCount(node,value){
 }
 function renderSequenceChart(){
  const chart=$('sequence-chart'),panels=state.lastResult?.panels||[];
- if(panels.length!==3){chart.hidden=true;return;}
+ const hasMeasurements=panels.length===3, hasPitch=state.presentation.length===3;
+ $('evidence-jumps').hidden=!hasMeasurements&&!hasPitch;
+ $('jump-pitch').hidden=!hasPitch;
+ $('jump-snapshot').hidden=!hasPitch;
+ $('jump-chart').hidden=!hasMeasurements;
+ document.querySelector('.moment-tabs').hidden=hasPitch;
+ if(!hasMeasurements&&!hasPitch){chart.hidden=true;return;}
  chart.hidden=false;
+ $('metric-explorer').hidden=!hasMeasurements;
+ $('pitch-unavailable').hidden=hasPitch;
+ for(const selector of ['.spatial-controls','.spatial-scene-wrap','.spatial-legend','#spatial-caption','#lasso-status','#active-pitch-caption']){
+  chart.querySelector(selector).hidden=!hasPitch;
+ }
  if(window.TacticsVisualizations)window.TacticsVisualizations.render(state.lastResult,state.presentation,state.moment);
 }
 function configureSnapshots(panels,job){stopSlideshow();state.presentation=panels;state.imageJob=job;state.displayCase=panels.length?$('candidates').value:null;$('image-section').hidden=panels.length!==3;}
@@ -118,6 +343,8 @@ function showMoment(index,playing=false){
  if(shotStatus?.available)$('sequence-shot-3d').onclick=()=>openShot3D(Number($('matches').value),shotRef);
  const label=L.panel(p?.panel||meta?.label||['T0','T1','T2'][state.moment]);
  $('moment-time').textContent=p?.source?panelTime(p.source):'';
+ $('active-pitch-caption').textContent=p?.source?`${label} · ${panelTime(p.source)} · ${L.action(p.action)}`:'';
+ if(p?.source)$('fixture-moment').textContent=$('active-pitch-caption').textContent;
  $('moment-facts').replaceChildren();
  if(p){$('moment-facts').append(element('strong',L.action(p.action)),element('p',p.pressure?L.pressure(p.pressure):'Analyze this sequence for its pressure information.'));}
  const labels=['Defenders shown','Closest visible defender','Visible group’s area'];
@@ -165,12 +392,12 @@ function showModalMoment(index,animate=true){
  incoming.src=src;
  if(incoming.complete&&incoming.naturalWidth)incoming.onload();
 }
-function openSequencePlayback(){if(state.presentation.length!==3||!state.imageJob)return;stopModalPlayback();state.modalMode='sequence';state.modalJob=state.imageJob;$('modal-kicker').textContent='THREE GENUINE EVENT SNAPSHOTS';$('modal-sequence-controls').hidden=false;$('modal-evidence-note').textContent='The saved views crossfade for easier comparison. No player positions are drawn between captures.';if(!$('snapshot-modal').open)$('snapshot-modal').showModal();showModalMoment(state.moment,false);}
+function openSequencePlayback(){if(state.presentation.length!==3||!state.imageJob)return;stopModalPlayback();state.modalMode='sequence';state.modalJob=state.imageJob;$('modal-kicker').textContent='THREE RECORDED SNAPSHOT DIAGRAMS';$('modal-sequence-controls').hidden=false;$('modal-evidence-note').textContent='The saved views crossfade for easier comparison. No player positions are drawn between captures.';if(!$('snapshot-modal').open)$('snapshot-modal').showModal();showModalMoment(state.moment,false);}
 function stopModalPlayback(){if(state.modalTimer){clearInterval(state.modalTimer);state.modalTimer=null;}$('modal-play').textContent='Play';$('modal-play').setAttribute('aria-pressed','false');$('play-snapshots').textContent='Play';$('play-snapshots').setAttribute('aria-pressed','false');}
 function toggleModalPlayback(){if(state.modalTimer){stopModalPlayback();return;}if(state.modalMoment===2)showModalMoment(0,false);$('modal-play').textContent='Pause';$('modal-play').setAttribute('aria-pressed','true');$('play-snapshots').textContent='Pause';$('play-snapshots').setAttribute('aria-pressed','true');state.modalTimer=setInterval(()=>{if(state.modalMoment<2)showModalMoment(state.modalMoment+1,true);else stopModalPlayback();},Number($('playback-speed').value));}
 async function openIncidentSnapshot(moment){
  if(state.busy){notify('Wait for the current analysis to finish before opening another source image.',true);return;}
- const requestId=++state.modalImageRequest;const dialog=$('snapshot-modal');stopModalPlayback();state.modalMode='incident';state.modalJob=null;state.modalActiveLayer='main';setEvidenceLoader('modal-loader',true,'Checking this event and preparing its camera snapshot…');$('modal-kicker').textContent='ONE AUTHENTIC EVENT-ASSOCIATED SNAPSHOT';$('modal-title').textContent=moment.title;$('modal-subtitle').textContent=(moment.player?.name?moment.player.name+' · ':'')+moment.team.name+' · '+L.incidentLabel(moment);$('modal-caption').textContent='Loading the exact event-associated view…';$('modal-sequence-controls').hidden=true;$('modal-evidence-note').textContent='One camera snapshot, not a replay. No missing frames or player movement are filled in.';$('modal-image-next').removeAttribute('src');$('modal-image-next').classList.remove('is-active');$('modal-image').classList.add('is-active');$('modal-image').removeAttribute('src');if(!dialog.open)dialog.showModal();
+ const requestId=++state.modalImageRequest;const dialog=$('snapshot-modal');stopModalPlayback();state.modalMode='incident';state.modalJob=null;state.modalActiveLayer='main';setEvidenceLoader('modal-loader',true,'Checking this event and preparing its camera snapshot…');$('modal-kicker').textContent='RECORDED EVENT SNAPSHOT';$('modal-title').textContent=moment.title;$('modal-subtitle').textContent=(moment.player?.name?moment.player.name+' · ':'')+moment.team.name+' · '+L.incidentLabel(moment);$('modal-caption').textContent='Loading the exact event-associated view…';$('modal-sequence-controls').hidden=true;$('modal-evidence-note').textContent='One camera snapshot, not a replay. No missing frames or player movement are filled in.';$('modal-image-next').removeAttribute('src');$('modal-image-next').classList.remove('is-active');$('modal-image').classList.add('is-active');$('modal-image').removeAttribute('src');if(!dialog.open)dialog.showModal();
  try{const started=await request('/api/moment-preview',{match_id:Number($('matches').value),event_uuid:moment.event_uuid});let done=null;for(let i=0;i<120;i++){await new Promise(resolve=>setTimeout(resolve,500));if(requestId!==state.modalImageRequest)return;const record=await request('/api/jobs/'+started.job_id);if(record.status==='ERROR')throw new Error('This event snapshot could not be prepared from its source.');if(record.status==='DONE'){done=record;break;}}if(!done)throw new Error('The source snapshot is taking too long. Try again.');state.modalJob=started.job_id;if(!done.result?.image_available){setEvidenceLoader('modal-loader',false);$('modal-caption').textContent='There is no 360 snapshot attached to this event. No substitute was selected.';return;}const image=$('modal-image');image.onload=()=>{if(requestId!==state.modalImageRequest)return;setEvidenceLoader('modal-loader',false);image.classList.add('modal-fade-in');};image.onerror=()=>{if(requestId===state.modalImageRequest){setEvidenceLoader('modal-loader',false);$('modal-caption').textContent='This camera snapshot could not be loaded. No replacement was used.';}};image.src='/api/images/'+state.modalJob+'/incident';$('modal-caption').textContent=`${moment.player?.name||moment.team.name} · ${moment.detail}`;$('modal-evidence-note').textContent=done.result.limitations.join(' ');if(image.complete&&image.naturalWidth)image.onload();
  }catch(e){if(requestId!==state.modalImageRequest)return;setEvidenceLoader('modal-loader',false);$('modal-caption').textContent=e.message;}
 }
@@ -201,7 +428,9 @@ async function openShot3D(matchId,eventUuid){
 function drawShotScene(){
  const canvas=$('shot3d-canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
  const box=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);if(box.width&&canvas.width!==Math.round(box.width*ratio)){canvas.width=Math.round(box.width*ratio);canvas.height=Math.round(box.height*ratio);}
- const w=canvas.width,h=canvas.height;ctx.fillStyle='#0b1c24';ctx.fillRect(0,0,w,h);ctx.font=`${12*ratio}px system-ui`;ctx.fillStyle='#d3e0dc';
+ const palette=getComputedStyle(canvas);
+ const colour=(name,fallback)=>palette.getPropertyValue(name).trim()||fallback;
+ const w=canvas.width,h=canvas.height;ctx.fillStyle=colour('--shot-stage','#0b1c24');ctx.fillRect(0,0,w,h);ctx.font=`${12*ratio}px system-ui`;ctx.fillStyle=colour('--shot-text','#d3e0dc');
  if(!shotScene.data){ctx.fillText('A source-verified shot scene will appear here when available.',22*ratio,36*ratio);return;}
  const d=shotScene.data,c=d.coordinates,players=c.observed_players,endpoint=c.shot_end_location_3d,event=c.event_location;
  const yaw=shotScene.yaw,elev=shotScene.elevation,cz=Math.cos(yaw),sz=Math.sin(yaw),ce=Math.cos(elev),se=Math.sin(elev),zDisplay=5;
@@ -226,17 +455,69 @@ function drawShotScene(){
  for(const p of dots){const r=(p.actor?8:5.5)*ratio,colour=p.goalkeeper?'#efefdc':p.teammate?'#55b7ec':'#ef805a';ctx.beginPath();if(p.goalkeeper){ctx.rect(p.screen.x-r,p.screen.y-r,2*r,2*r);}else ctx.arc(p.screen.x,p.screen.y,r,0,Math.PI*2);ctx.fillStyle=colour;ctx.fill();ctx.strokeStyle=p.actor?'#ffd04d':'#10251d';ctx.lineWidth=(p.actor?3:1.3)*ratio;ctx.stroke();}
  const start=screen(event[0],event[1]);ctx.beginPath();ctx.moveTo(start.x,start.y-9*ratio);ctx.lineTo(start.x+9*ratio,start.y);ctx.lineTo(start.x,start.y+9*ratio);ctx.lineTo(start.x-9*ratio,start.y);ctx.closePath();ctx.fillStyle='#ffcf4d';ctx.fill();ctx.strokeStyle='#fff2c2';ctx.lineWidth=ratio;ctx.stroke();
  const end=screen(endpoint[0],endpoint[1],endpoint[2]);ctx.beginPath();ctx.arc(end.x,end.y,9*ratio,0,Math.PI*2);ctx.fillStyle='#fff1ad';ctx.fill();ctx.strokeStyle='#58451a';ctx.lineWidth=2*ratio;ctx.stroke();
- ctx.fillStyle='#eef5ef';ctx.font=`600 ${13*ratio}px system-ui`;ctx.fillText('Shot event location',18*ratio,25*ratio);ctx.fillStyle='#ffcf4d';ctx.fillText(`x ${event[0]} · y ${event[1]}`,18*ratio,45*ratio);
- ctx.fillStyle='#fff1ad';ctx.fillText(`Recorded endpoint · x ${endpoint[0]} · y ${endpoint[1]} · z ${endpoint[2]}`,18*ratio,67*ratio);
- ctx.fillStyle='#c7d5ce';ctx.font=`${11*ratio}px system-ui`;ctx.fillText('Ground pitch: source x/y · Endpoint height display enlarged 5× for visibility (raw z unchanged)',18*ratio,h-17*ratio);
+ ctx.fillStyle=colour('--shot-text','#eef5ef');ctx.font=`600 ${13*ratio}px system-ui`;ctx.fillText('Shot event location',18*ratio,25*ratio);
+ ctx.fillStyle=colour('--shot-accent','#fff1ad');ctx.fillText(`x ${event[0]} · y ${event[1]}`,18*ratio,45*ratio,w-36*ratio);
+ ctx.fillText(`Endpoint · x ${endpoint[0]} · y ${endpoint[1]} · z ${endpoint[2]}`,18*ratio,67*ratio,w-36*ratio);
+ ctx.fillStyle=colour('--shot-text','#c7d5ce');ctx.font=`${11*ratio}px system-ui`;ctx.fillText('Endpoint height shown at 5× · raw z unchanged',18*ratio,h-17*ratio,w-36*ratio);
 }
-function showTrace(rows){$('trace').replaceChildren();if(!rows.length){$('trace').append(element('p','No completed operations yet.','placeholder'));return;}for(const t of rows){const row=element('div',undefined,'trace-row');const body=element('div');body.append(element('strong',names[t.action]||t.action),element('small',`Completed in ${t.seconds.toFixed(2)} seconds`));const technical=element('details');technical.append(element('summary','Technical details'),element('p',`${t.action} · ${t.selection} · ${t.transport}`));body.append(technical);row.append(element('span',t.step,'number'),body);$('trace').append(row);}}
+function showTrace(rows){
+ const trace=$('trace');
+ trace.replaceChildren();
+ if(!rows.length){trace.append(element('p','No completed operations yet.','placeholder'));return;}
+ for(const t of rows){
+  const row=element('div',undefined,'trace-row');
+  const body=element('div');
+  const heading=element('div',undefined,'trace-step-heading');
+  heading.append(element('strong',names[t.action]||t.action),element('small',t.seconds.toFixed(2)+' s','trace-duration'));
+  const technical=element('details');
+  technical.append(element('summary','Technical details'),element('p',[t.action,t.selection,t.transport].join(' · ')));
+  body.append(heading,technical);
+  row.append(element('span',String(t.step).padStart(2,'0'),'number'),body);
+  trace.append(row);
+ }
+}
 function showSources(data){$('literature').replaceChildren(element('p',data.literature?.status==='MATCH'?'Retrieved local research context. Citation authenticity does not prove relevance.':data.literature?.status==='NOT_REQUESTED'?'Research retrieval is used in AI modes. Verified-facts mode does not request it.':'No authenticated matching context is available.','placeholder'));for(const c of data.literature?.citations||[]){const row=element('div',undefined,'citation');let title=element('strong',c.title);try{const url=new URL(c.canonical_url);if(url.protocol==='https:'){title=element('a',c.title);title.href=url.href;title.target='_blank';title.rel='noopener noreferrer';}}catch{}row.append(title,element('small',c.doi||''));$('literature').append(row);}const list=element('ul');for(const warning of [...(data.limitations||[]),...(data.source_warnings||[]),...(data.literature?.warnings||[])])list.append(element('li',warning));$('limits').replaceChildren(element('p',`Source revision: ${data.source_revision}`,'source-ref'),element('p',`Strict research screen: ${data.screening?.strict_status||'unavailable'}. Benchmark: not assessed. This does not change whether an available arithmetic value is verified.`,'micro'));for(const p of data.panels||[]){const d=element('details');d.append(element('summary',`${L.panel(p.panel)} · ${L.action(p.action)} · technical reference`),element('p',`${p.source.event_uuid} · ${p.source.timestamp}`,'source-ref'));d.append(element('p',L.pressure(p.pressure)));const exact=(data.numeric_claims||[]).filter(c=>c.source.event_uuid===p.source.event_uuid);d.append(element('pre',exact.map(c=>`${c.metric_key}: ${c.value} ${c.unit} (${c.availability})`).join('\n')));$('limits').append(d);}$('limits').append(list);if(data.draft){const raw=element('details');raw.append(element('summary','Original AI wording · technical audit'),element('pre',data.draft.draft));$('limits').append(raw);}if(data.image?.available&&state.imageJob){const link=element('a','Original three-panel audit image · technical');link.href='/api/images/'+state.imageJob;link.target='_blank';link.rel='noopener noreferrer';$('limits').append(link);}}
-function updateProgress(rows){const latest=new Map();for(const row of rows)latest.set((row.step||0)+':'+row.action,row);$('progress').replaceChildren();for(const row of latest.values())$('progress').append(element('li',names[row.action]||row.action,row.status==='RUNNING'?'pending':''));const last=rows.at(-1);if(last)$('activity-title').textContent=last.status==='RUNNING'?(names[last.action]||last.action):'Working through the evidence…';}
-async function runJob(preview=false){if(state.busy)return;const c=state.candidates.get($('candidates').value);if(!c?.all_selected_frames_available)return;state.busy=true;ready();if(!preview){$('draft-section').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='WORKING';}$('activity').hidden=false;$('activity').classList.remove('finished','failed');$('progress').replaceChildren();$('activity-title').textContent=preview?'Preparing snapshots…':'Preparing your answer…';notify('Processing locally. You can follow each stage below.');$('activity').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const began=Date.now();const timer=setInterval(()=>$('elapsed').textContent=`${Math.floor((Date.now()-began)/1000)}s`,1000);let failed=false,partialShown=false;try{const req={match_id:Number($('matches').value),candidate_id:$('candidates').value};if(!preview)Object.assign(req,{question:$('question').value.trim(),condition:$('condition').value});const job=await request(preview?'/api/preview':'/api/analyze',req);let finished=false;for(let n=0;n<3600;n++){await new Promise(resolve=>setTimeout(resolve,500));const record=await request('/api/jobs/'+job.job_id);updateProgress(record.progress||[]);if(!preview&&record.status!=='DONE'&&record.partial_result&&!partialShown){showResult(record.partial_result,null,true);partialShown=true;}if(record.status==='ERROR')throw new Error(preview?'This storyboard could not be rendered from the selected evidence.':'The local workflow could not complete. Check the source connection or local model setup.');if(record.status==='DONE'){if(preview){caseHeading();if(state.lastResult?.question)$('case-heading').append(element('p','Answer shown for: '+state.lastResult.question,'micro'));$('empty-state').hidden=true;$('result').hidden=false;$('image-section').hidden=false;configureSnapshots(record.result.presentation||[],job.job_id);showMoment(0);renderAnswerLinks('verified-answer-links',state.lastResult?.verified_direct_answer?.source_references||[]);renderAnswerLinks('draft-source-links',state.lastResult?.draft?(state.lastResult.panels||[]).map(p=>p.source):[]);$('result-badge').textContent='MOMENTS READY';notify('Your three snapshots are ready. Use Start, Middle and End, or press Play snapshots.');}else showResult(record.result,job.job_id);finished=true;break;}}if(!finished)throw new Error('This job is still running. Check the server before starting another job.');}catch(e){failed=true;if(!preview){$('result-badge').textContent=partialShown?'FACTS READY · AI UNAVAILABLE':'REQUEST INCOMPLETE';if(partialShown)$('answer-note').textContent='Your verified facts are ready, but the local AI could not finish this time. The saved measurements and snapshots remain available below; no explanation was invented.';}notify(e.message,true);}finally{clearInterval(timer);state.busy=false;$('activity').classList.add(failed?'failed':'finished');$('activity-title').textContent=failed?'Could not finish · see the message below':'Local operation finished';ready();}}
-async function sample(){if(state.busy)return;$('search').value='';filterMatches();const match=state.matches.find(m=>m.match_id===3869117);if(!match){notify('The example match is not available in this source.',true);return;}$('matches').value=String(match.match_id);await loadCandidates();const candidate=[...state.candidates.values()].find(c=>c.panels.T0.index===636&&c.panels.T1.index===640&&c.panels.T2.index===641);if(!candidate){notify('The exact example sequence is unavailable. No substitute was selected.',true);return;}$('candidates').value=candidate.candidate_id;selectCandidate();$('question').focus();}
-$('analysis-form').addEventListener('submit',e=>{e.preventDefault();runJob();});$('preview').addEventListener('click',()=>runJob(true));$('sample-case').addEventListener('click',sample);$('search').addEventListener('input',filterMatches);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('matches').options.length===2){$('matches').selectedIndex=1;loadCandidates();}else $('matches').focus();}});$('search-button').addEventListener('click',()=>{$('search').value='';filterMatches();$('search').focus();});$('matches').addEventListener('change',loadCandidates);$('candidates').addEventListener('change',selectCandidate);$('question').addEventListener('input',ready);document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();ready();}));document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab));x.tabIndex=x===tab?0:-1;});document.querySelectorAll('.tab-panel').forEach(x=>x.hidden=x.id!==tab.dataset.tab);}));
-(async()=>{try{const config=await request('/api/status');state.token=config.csrf;state.shotSceneEnabled=config.match_linked_3d_scene==='match-linked-shot-scene-v1';if(config.model_enabled){for(const [value,label] of [['B','AI explanation + supporting research'],['C','AI explanation + research + pitch views']]){const o=element('option',label);o.value=value;$('condition').append(o);}$('condition').value='B';$('model-state').textContent='The fine-tuned Qwen model runs on this laptop. It uses the selected source facts and local research library; it does not search the internet.';}else $('model-state').textContent='Verified facts and previews are ready. AI is not enabled in this server session; no inactive AI options are shown.';const data=await request('/api/matches');state.matches=data.matches;animateCount($('hero-match-count'),data.match_count??data.matches.length);state.sequenceCatalogVerified=Array.isArray(data.sequence_match_ids);state.sequenceMatchIds=new Set(data.sequence_match_ids||[]);state.ready=true;filterMatches();}catch(e){notify('Could not initialize the local workspace. Reload to retry. '+e.message,true);}finally{ready();}})();
+function updateProgress(rows){
+ const latest=new Map();
+ for(const row of rows)latest.set((row.step||0)+':'+row.action,row);
+ const list=$('progress');
+ if(list.dataset.count===String(rows.length))return;
+ const follow=list.scrollHeight-list.clientHeight-list.scrollTop<20;
+ const scroll=list.scrollTop;
+ list.dataset.count=String(rows.length);
+ list.replaceChildren(...[...latest.values()].map((row,index)=>{
+  const item=element('li',undefined,'activity-step');
+  item.dataset.status=row.status.toLowerCase();
+  const status={RUNNING:'In progress',DONE:'Complete',ERROR:'Error',FAILED:'Failed'}[row.status]||row.status;
+  item.append(element('span',String(index+1).padStart(2,'0'),'activity-index'),
+   element('span',names[row.action]||row.action,'activity-action'),element('span',status,'activity-state'));
+  return item;
+ }));
+ list.scrollTop=follow?list.scrollHeight:scroll;
+ const last=rows.at(-1);
+ const title=last?.status==='RUNNING'?(names[last.action]||last.action):'Working through the evidence…';
+ if(last&&$('activity-title').textContent!==title)$('activity-title').textContent=title;
+}
+function showElapsed(start){
+ const seconds=Math.floor((Date.now()-start)/1000);
+ $('elapsed').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+async function runJob(preview=false){if(state.busy)return;const c=state.candidates.get($('candidates').value);if(!c?.all_selected_frames_available)return;state.busy=true;ready();if(!preview){$('draft-section').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='WORKING';}$('activity').hidden=false;$('activity').classList.remove('finished','failed');$('progress').replaceChildren();delete $('progress').dataset.count;$('activity-title').textContent=preview?'Preparing snapshots…':'Preparing your answer…';notify('Processing locally. You can follow each stage below.');$('activity').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const began=Date.now();showElapsed(began);const timer=setInterval(()=>showElapsed(began),1000);let failed=false,partialShown=false;try{const req={match_id:Number($('matches').value),candidate_id:$('candidates').value};if(!preview)Object.assign(req,{question:$('question').value.trim(),condition:$('condition').value});const job=await request(preview?'/api/preview':'/api/analyze',req);let finished=false;for(let n=0;n<3600;n++){await new Promise(resolve=>setTimeout(resolve,500));const record=await request('/api/jobs/'+job.job_id);updateProgress(record.progress||[]);if(!preview&&record.status!=='DONE'&&record.partial_result&&!partialShown){showResult(record.partial_result,null,true);partialShown=true;}if(record.status==='ERROR')throw new Error(preview?'This storyboard could not be rendered from the selected evidence.':'The local workflow could not complete. Check the source connection or local model setup.');if(record.status==='DONE'){if(preview){caseHeading();if(state.lastResult?.question)$('case-heading').append(element('p','Answer shown for: '+state.lastResult.question,'micro'));$('empty-state').hidden=true;$('result').hidden=false;$('image-section').hidden=false;configureSnapshots(record.result.presentation||[],job.job_id);showMoment(0);renderAnswerLinks('verified-answer-links',state.lastResult?.verified_direct_answer?.source_references||[]);renderAnswerLinks('draft-source-links',state.lastResult?.draft?(state.lastResult.panels||[]).map(p=>p.source):[]);$('result-badge').textContent='MOMENTS READY';notify('Your three snapshots are ready. Use Start, Middle and End, or press Play snapshots.');}else showResult(record.result,job.job_id);finished=true;break;}}if(!finished)throw new Error('This job is still running. Check the server before starting another job.');}catch(e){failed=true;if(!preview){$('result-badge').textContent=partialShown?'FACTS READY · AI UNAVAILABLE':'REQUEST INCOMPLETE';if(partialShown)$('answer-note').textContent='Your verified facts are ready, but the local AI could not finish this time. The saved measurements and snapshots remain available below; no explanation was invented.';}notify(e.message,true);}finally{clearInterval(timer);showElapsed(began);state.busy=false;$('activity').classList.add(failed?'failed':'finished');$('activity-title').textContent=failed?'Could not finish · see the message below':'Local operation finished';ready();}}
+$('analysis-form').addEventListener('submit',e=>{e.preventDefault();runJob();});$('preview').addEventListener('click',()=>runJob(true));$('pitch-preview').addEventListener('click',()=>runJob(true));$('search').addEventListener('input',filterMatches);$('search').addEventListener('focus',filterMatches);$('search').addEventListener('click',()=>{if($('fixture-options').hidden)filterMatches();});$('search').addEventListener('keydown',browseFixtures);
+$('search-button').addEventListener('click',()=>{$('search').value='';competitionFilter='';renderCompetitions();$('search').focus();filterMatches();});
+$('fixture-picker').addEventListener('focusout',event=>{if(!$('fixture-picker').contains(event.relatedTarget)&&event.relatedTarget)closePicker();});
+document.addEventListener('pointerdown',event=>{if(!$('fixture-picker').contains(event.target))closePicker();});
+$('candidates').addEventListener('change',selectCandidate);
+const questionStarters=document.querySelectorAll('.question-tiles [data-question]');
+function updateQuestion(){
+ for(const button of questionStarters)button.setAttribute('aria-pressed',String(button.dataset.question===$('question').value.trim()));
+ ready();
+}
+$('question').addEventListener('input',updateQuestion);
+updateQuestion();
+questionStarters.forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();updateQuestion();}));
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab));x.tabIndex=x===tab?0:-1;});document.querySelectorAll('.tab-panel').forEach(x=>x.hidden=x.id!==tab.dataset.tab);}));
+(async()=>{try{const config=await request('/api/status');state.token=config.csrf;state.shotSceneEnabled=config.match_linked_3d_scene==='match-linked-shot-scene-v1';if(config.model_enabled){for(const [value,label] of [['B','AI explanation + supporting research'],['C','AI explanation + research + pitch views']]){const o=element('option',label);o.value=value;$('condition').append(o);}$('condition').value='B';$('model-state').textContent='The fine-tuned Qwen model runs on this laptop. It uses the selected match evidence and any available local research context.';}else $('model-state').textContent='Verified facts and previews are ready. AI is not enabled in this server session; no inactive AI options are shown.';const data=await request('/api/matches');state.matches=data.matches;animateCount($('hero-match-count'),data.match_count??data.matches.length);state.sequenceCatalogVerified=Array.isArray(data.sequence_match_ids);state.sequenceMatchIds=new Set(data.sequence_match_ids||[]);state.ready=true;for(const match of state.matches){const option=element('option',match.match_id);option.value=match.match_id;$('matches').append(option);}renderCompetitions();}catch(e){notify('Could not initialize the local workspace. Reload to retry. '+e.message,true);}finally{ready();}})();
 
 document.querySelectorAll('[data-tab]').forEach((tab,index)=>tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')];const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[next].click();tabs[next].focus();}));
 
@@ -259,25 +540,117 @@ async function loadIncidents(match,generation){
  if(generation!==state.generation)return;state.clocks=overview.candidate_clocks;state.candidateShot3D=overview.candidate_shot_3d||{};state.incidents=rows;renderIncidents();
  }catch(e){if(generation===state.generation){$('moments-summary').textContent='Match moments could not load. The transition list can still be used; reselect the match to retry.';}}
 }
-function renderIncidents(){
- const selected=$('moment-filter').value;const rows=state.incidents.filter(m=>selected==='all'||m.categories.includes(selected));
- $('moments-summary').textContent=state.incidents.length?`${rows.length} key moment${rows.length===1?'':'s'} shown. Penalty award and penalty kick may be separate records. Shootout scores are separate from match goals.`:'No key moments in the source for this match. Choose another match.';
- $('moments-list').replaceChildren();$('incident-detail').hidden=true;
- for(const m of rows){const button=element('button',undefined,'incident-button');button.type='button';button.setAttribute('aria-pressed','false');
- button.append(element('strong',L.incidentLabel(m)),element('span',m.title),element('small',(m.player?.name?m.player.name+' · ':'')+m.team.name));
- button.addEventListener('click',()=>{document.querySelectorAll('.incident-button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const detail=$('incident-detail');detail.hidden=false;detail.replaceChildren(element('strong',m.title+' · '+L.incidentLabel(m)),element('p',m.player?.name?'Player recorded by StatsBomb: '+m.player.name:'No player name is attached to this event in the source.'),element('p',m.team.name+' · '+m.detail));
- detail.append(element('p',m.clock?.label?'StatsBomb event clock: '+m.clock.label+'. This is source match time, not broadcast-video time.':'Exact match clock unavailable; the source period timestamp is '+m.timestamp+'.','micro'));
- detail.append(element('p',m.frame_available?'A genuine event-associated 360 view is available. Open it below; it is one snapshot, not a replay.':'No 360 view is available for this event. No substitute image or animation is created.'));
- if(m.frame_available){const view=element('button','Open this event snapshot','secondary');view.type='button';view.addEventListener('click',()=>openIncidentSnapshot(m));detail.append(view);}
- if(state.shotSceneEnabled&&m.three_d_available){const view3d=element('button','Open this shot in 3D','secondary shot3d-open');view3d.type='button';view3d.addEventListener('click',()=>openShot3D(Number($('matches').value),m.event_uuid));detail.append(view3d);}
- const source=element('details');source.append(element('summary','Source reference'),element('p',m.event_uuid+' · event '+m.index));detail.append(source);});$('moments-list').append(button);}
+function portraitFor(player,team,season){
+ const archive=footballData.players?.[player?.id];
+ if(!archive||archive.name!==player.name)return null;
+ return archive.variants?.[team?.id+':'+season?.season_id]||archive;
 }
+function decodeArtwork(encoded,type){
+ const bytes=Uint8Array.from(atob(encoded),character=>character.charCodeAt(0));
+ return createImageBitmap(new Blob([bytes],{type}));
+}
+function drawArtwork(mark,bitmaps,key,encoded,type,onDraw){
+ if(typeof createImageBitmap!=='function')return;
+ if(!bitmaps.has(key))bitmaps.set(key,decodeArtwork(encoded,type).catch(()=>null));
+ bitmaps.get(key).then(bitmap=>{
+  if(!bitmap)return;
+  const canvas=document.createElement('canvas');
+  canvas.width=bitmap.width;canvas.height=bitmap.height;
+  const ctx=canvas.getContext('2d');
+  if(ctx){ctx.drawImage(bitmap,0,0);mark.replaceChildren(canvas);onDraw?.();}
+ });
+}
+function playerMark(player,photo,caption){
+ const mark=element('span',player?.name?teamMonogram(player.name):'—','player-mark');
+ mark.setAttribute('aria-hidden','true');
+ if(photo?.jpeg)drawArtwork(mark,portraitBitmaps,photo.source,photo.jpeg,'image/jpeg',()=>{
+  mark.dataset.identity='portrait';
+  if(caption)caption.hidden=false;
+ });
+ return mark;
+}
+function eventStyle(m){
+ if(m.categories.includes('card'))return /red|second yellow/i.test(m.title)?['red','▮']:['yellow','▮'];
+ if(m.categories.includes('shootout'))return ['penalty','◎'];
+ if(m.categories.includes('goal'))return ['goal','⚽︎'];
+ if(m.categories.includes('penalty'))return ['penalty','◎'];
+ return ['event','◇'];
+}
+function eventGlyph(symbol){
+ const icon=element('span',symbol,'event-glyph');
+ icon.setAttribute('aria-hidden','true');
+ return icon;
+}
+function showIncident(m,button){
+ state.incidentId=m.event_uuid;
+ document.querySelectorAll('.incident-button').forEach(row=>row.setAttribute('aria-pressed',String(row===button)));
+ $('fixture-moment').textContent=[L.incidentLabel(m),m.title,m.player?.name,m.team.name].filter(Boolean).join(' · ');
+ const detail=$('incident-detail');
+ const [style,symbol]=eventStyle(m);detail.dataset.eventCategory=style;
+ const match=state.matches.find(row=>String(row.match_id)===$('matches').value);
+ const photo=portraitFor(m.player,m.team,match?.season);
+ const hero=element('div',undefined,'event-hero');
+ const headline=element('div',undefined,'event-headline');
+ const strap=element('p',undefined,'event-strap');
+ strap.append(eventGlyph(symbol),element('span',L.incidentLabel(m)));
+ headline.append(strap,element('h3',m.title,'case-title'),element('p',m.player?.name||'Player name unavailable','event-player'));
+ const team=element('p',undefined,'event-team');
+ team.append(teamMark(m.team),element('span',m.team.name));headline.append(team);
+ if(match)headline.append(element('p',competitionCaption(match),'event-competition'));
+ const portrait=element('div',undefined,'event-portrait');
+ const caption=photo?.jpeg?element('small',photo.context||'Archive portrait'):null;
+ portrait.append(playerMark(m.player,photo,caption));
+ if(caption){caption.hidden=true;portrait.append(caption);}
+ else portrait.append(element('small','Archive portrait unavailable'));
+ hero.append(portrait,headline);
+ const context=element('div',undefined,'event-context');
+ context.append(element('p',m.detail,'event-description'),element('p',m.clock?.label?'StatsBomb match clock · '+m.clock.label:'Source period timestamp · '+m.timestamp,'micro'));
+ const controls=element('div',undefined,'event-evidence-controls');
+ controls.append(element('span',m.frame_available?'360 snapshot available':'Event record only','event-availability'));
+ if(m.frame_available){const view=element('button','Open this event snapshot','secondary');view.type='button';view.addEventListener('click',()=>openIncidentSnapshot(m));controls.append(view);}
+ if(state.shotSceneEnabled&&m.three_d_available){const view=element('button','Open this shot in 3D','secondary shot3d-open');view.type='button';view.addEventListener('click',()=>openShot3D(Number($('matches').value),m.event_uuid));controls.append(view);}
+ const source=element('details',undefined,'event-source');
+ source.append(element('summary','Source and image credits'),element('p',m.event_uuid+' · event '+m.index,'source-ref'));
+ if(photo?.jpeg){
+  const credit=element('p',photo.credit+' · Archive photo, resized for display. ','micro');
+  for(const [label,url] of [['Image source',photo.source],[photo.license,photo.terms]]){
+   const link=element('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';credit.append(link,' ');
+  }
+  source.append(credit);
+ }
+ detail.replaceChildren(hero,context,controls,source);detail.hidden=false;detail.focus();
+}
+function renderIncidents(){
+ const selected=$('moment-filter').value;
+ const rows=state.incidents.filter(m=>selected==='all'||m.categories.includes(selected));
+ if(state.incidentId){state.incidentId=null;$('fixture-moment').textContent='';}
+ $('moments-summary').textContent=state.incidents.length?rows.length+' recorded moment'+(rows.length===1?'':'s')+' shown. Shootout events are separate.':$('matches').value?'No recorded moments loaded for this match.':'Choose a match to see its event timeline.';
+ $('incident-detail').hidden=true;$('incident-detail').replaceChildren();
+ const match=state.matches.find(row=>String(row.match_id)===$('matches').value);
+ const buttons=rows.map(m=>{
+  const button=element('button',undefined,'incident-button');button.type='button';button.setAttribute('aria-pressed','false');
+  const [style,symbol]=eventStyle(m);button.dataset.eventCategory=style;button.dataset.eventId=m.event_uuid;
+  const time=element('span',undefined,'incident-clock');time.append(eventGlyph(symbol),element('b',L.incidentLabel(m)));
+  const identity=element('span',undefined,'incident-identity');
+  const team=element('small',undefined,'incident-team');team.append(teamMark(m.team),element('span',m.team.name));
+  identity.append(element('b',m.title),element('span',m.player?.name||'Player name unavailable','incident-player'),team);
+  button.append(time,playerMark(m.player,portraitFor(m.player,m.team,match?.season)),identity);
+  if(m.frame_available)button.append(element('span','360','incident-evidence'));
+  button.addEventListener('click',()=>showIncident(m,button));
+  return button;
+ });
+ $('moments-list').replaceChildren(...buttons);
+}
+
 $('moment-filter').addEventListener('change',renderIncidents);
 $('playback-speed').addEventListener('change',()=>{const playing=Boolean(state.modalTimer);stopModalPlayback();if(playing)toggleModalPlayback();});
 
 $('shot3d-close').addEventListener('click',closeShot3D);
 $('shot3d-modal').addEventListener('close',()=>{shotScene.generation++;shotScene.data=null;});
 $('shot3d-reset').addEventListener('click',()=>{shotScene.yaw=-.43;shotScene.elevation=.58;shotScene.zoom=1;drawShotScene();});
+for(const [id,turn,scale] of [['left',-.16,1],['right',.16,1],['out',0,.9],['in',0,1.1]]){
+ $('shot3d-'+id).addEventListener('click',()=>{shotScene.yaw+=turn;shotScene.zoom=Math.max(.65,Math.min(2.5,shotScene.zoom*scale));drawShotScene();});
+}
 $('shot3d-canvas').addEventListener('pointerdown',event=>{shotScene.drag={x:event.clientX,y:event.clientY};$('shot3d-canvas').setPointerCapture(event.pointerId);});
 $('shot3d-canvas').addEventListener('pointermove',event=>{if(!shotScene.drag)return;const dx=event.clientX-shotScene.drag.x,dy=event.clientY-shotScene.drag.y;shotScene.drag={x:event.clientX,y:event.clientY};shotScene.yaw+=dx*.006;shotScene.elevation=Math.max(.2,Math.min(1.2,shotScene.elevation+dy*.004));drawShotScene();});
 $('shot3d-canvas').addEventListener('pointerup',()=>shotScene.drag=null);

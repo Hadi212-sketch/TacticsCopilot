@@ -26,6 +26,8 @@ from .agent_tools import create_agent_server,LITERATURE_SCOPE
 
 VERSION='local-react-research-v1'
 ROOT=Path(__file__).resolve().parents[3]
+# Bounded original excerpts leave room for the existing model's answer budget.
+LOCAL_LITERATURE_EXCERPT_CHARACTERS=600
 LIMITATIONS=[
     'Camera-observed anonymous rows are not the complete team.',
     'Separate snapshots do not establish continuous tracking or persistent identity.',
@@ -428,8 +430,8 @@ class FootballWorkflow:
             passages=[]; citations=[]
             for hit in results['results']:
                 chunk=by_id[hit['chunk_id']]
-                passages.append(dict(chunk_id=hit['chunk_id'],text=chunk['text'][:1200],
-                    scientific_status='REVIEW_REQUIRED',truncated=len(chunk['text'])>1200))
+                passages.append(dict(chunk_id=hit['chunk_id'],text=chunk['text'][:LOCAL_LITERATURE_EXCERPT_CHARACTERS],
+                    scientific_status='REVIEW_REQUIRED',truncated=len(chunk['text'])>LOCAL_LITERATURE_EXCERPT_CHARACTERS))
                 citations.append({**{k:deepcopy(hit[k]) for k in ('title','doi','canonical_url','chunk_id','references','semantic_status')},
                     'limitations':deepcopy(hit['source_limitations']),
                     'source_warnings':deepcopy(hit['source_extraction_warnings']),

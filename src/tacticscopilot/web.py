@@ -33,9 +33,18 @@ MATCHES_WITH_COMPLETE_SEQUENCES = _AUDITED_BROWSE_MATCH_IDS
 MATCHES_WITHOUT_KEY_MOMENTS=(3857272,)
 
 
+def literature_context_root(explicit_root=None):
+    """Select the prepared local context; authentication remains the reader's job."""
+    if explicit_root is not None:
+        return Path(explicit_root)
+    prepared=ROOT/'.local_corpus/prototype-literature'
+    return prepared if (prepared/'relocation-verified.json').is_file() else ROOT
+
+
 class Prototype:
     def __init__(self,workflow=None,model_factory=None):
-        self.workflow=workflow or FootballWorkflow(service=create_demo_football_tools())
+        self.workflow=workflow or FootballWorkflow(service=create_demo_football_tools(),
+                                                  corpus_root=literature_context_root())
         self.match_browser=None  # Optional catalogue is initialized only when requested.
         self.factory=model_factory;self.token=secrets.token_urlsafe(32)
         self.jobs={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1)
@@ -360,7 +369,7 @@ def main():
     p.add_argument('--model-python',type=Path)
     p.add_argument('--foundation',type=Path)
     p.add_argument('--adapter',type=Path)
-    p.add_argument('--corpus-root',type=Path,help='Explicit verified offline literature context, including its corpus metadata and .local_corpus.')
+    p.add_argument('--corpus-root',type=Path,help='Verified offline literature context. Defaults to a prepared .local_corpus/prototype-literature context when present; otherwise the repository root. All source/index checks remain required.')
     p.add_argument('--private-root',type=Path,default=ROOT/'.local_corpus/prototype')
     a=p.parse_args()
     if not 1024<=a.port<=65535:p.error('Use an unprivileged loopback port')
@@ -370,7 +379,7 @@ def main():
         from tacticscopilot.integration.prototype_model import LocalModelProcess
         factory=lambda:LocalModelProcess(a.model_python,a.foundation,a.adapter,a.private_root/('worker-'+uuid.uuid4().hex))
     app=Prototype(FootballWorkflow(service=create_demo_football_tools(),
-                                   private_root=a.private_root,corpus_root=a.corpus_root),factory)
+                                   private_root=a.private_root,corpus_root=literature_context_root(a.corpus_root)),factory)
     server=make_server(a.port,app)
     print(f'Local research prototype: http://127.0.0.1:{a.port} (not a qualified model release)',flush=True)
     try:server.serve_forever()
