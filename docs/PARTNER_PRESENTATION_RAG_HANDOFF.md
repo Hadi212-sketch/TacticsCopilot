@@ -12,6 +12,7 @@ existing single-branch clone:
 
 ```powershell
 git status --short --branch
+git remote set-branches --add origin hadi/presentation-rag-delivery
 git fetch origin refs/heads/hadi/presentation-rag-delivery:refs/remotes/origin/hadi/presentation-rag-delivery
 git switch --track origin/hadi/presentation-rag-delivery
 git rev-parse HEAD
@@ -21,7 +22,8 @@ Do not switch over unreviewed local changes. Preserve them first; do not reset o
 force-pull. If this local branch already exists, use `git switch
 hadi/presentation-rag-delivery` followed by `git pull --ff-only origin
 hadi/presentation-rag-delivery`. Compare `git rev-parse HEAD` with Hadi's shared
-handoff commit before running.
+handoff commit before running. The `set-branches` step adds this branch to a
+single-branch clone's fetch configuration; it preserves the old branch mapping.
 
 ## Included in Git
 
