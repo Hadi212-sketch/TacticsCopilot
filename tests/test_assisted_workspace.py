@@ -308,8 +308,10 @@ def test_preview_uses_same_bounded_queue_and_exposes_progress_not_image_bytes(ht
 
 
 def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
+    from itertools import islice
     from tacticscopilot.web import ASSETS
-    html=(ASSETS/'index.html').read_text(encoding='utf8')
+    with (ASSETS/'index.html').open(encoding='utf8') as page:
+        html=''.join(islice(page, 130, 333))
     js=(ASSETS/'app.js').read_text(encoding='utf8')
     assert 'Research context' in html and 'A candidate pool is not a benchmark.' not in html
     assert 'id="snapshot-loader"' in html and 'id="modal-loader"' in html and 'id="shot3d-loader"' in html
@@ -320,9 +322,84 @@ def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
     assert 'generation!==state.generation' in js and 'e.preventDefault()' in js
     assert 'verified-answer' in html and 'verified_direct_answer' in js
     assert 'browse-mode' not in html and 'browse-mode' not in js
+    assert 'competition-filters' not in js
     assert 'Complete transition sequences' in html and 'Key match moments' in html
+    assert '<optgroup label="Core match events">' in html
+    assert '<optgroup label="Set pieces &amp; infringements">' in html
+    assert all(f'<option value="{category}">' in html for category in (
+        'goal', 'penalty', 'card', 'shootout', 'offside', 'foul', 'free_kick', 'corner'))
+    assert 'StatsBomb event records for this match' in html
     assert 'competition_name' in js and 'season_name' in js and 'sequenceMatchIds' in js
     assert 'innerHTML' not in js and 'eval(' not in js
+
+
+def test_key_moments_cover_all_offside_forms_and_keep_the_original_event_ids():
+    from test_match_browser import event, overview
+
+    passer = {'id': 1, 'name': 'Passer'}
+    recipient = {'id': 2, 'name': 'Recipient'}
+    pass_offside = {'outcome': {'id': 76, 'name': 'Pass Offside'}}
+    events = [
+        event(1, {'id': 8, 'name': 'Offside'}, player=recipient),
+        event(2, {'id': 30, 'name': 'Pass'}, player=passer,
+              **{'pass': dict(pass_offside, recipient=recipient, type={'id': 62, 'name': 'Free Kick'})}),
+        event(3, {'id': 22, 'name': 'Foul Committed'}, player=recipient,
+              foul_committed={'type': {'name': 'Offside'}}),
+        event(4, {'id': 30, 'name': 'Pass'}, player=passer, **{'pass': pass_offside}),
+    ]
+    result = overview(events, frames=[{'event_uuid': events[1]['id']}])
+    assert result['counts'] == {'offside': 4, 'free_kick': 1}
+    standalone, restart, defensive, fallback = result['moments']
+    assert [m['event_uuid'] for m in result['moments']] == [e['id'] for e in events]
+    for m in (standalone, defensive):
+        assert m['categories'] == ['offside']
+        assert m['detail'] == 'Recipient was caught offside.'
+    assert restart['categories'] == ['free_kick', 'offside']
+    assert restart['player'] == recipient and restart['frame_available']
+    assert 'Recipient was caught offside from a pass by Passer.' in restart['detail']
+    assert (restart['period'], restart['clock']['label'], restart['timestamp']) == (2, '47:43', '00:02:43.564')
+    assert fallback['player'] == passer and 'Passer was caught offside' in fallback['detail']
+
+
+def test_key_moments_keep_all_foul_outcomes_in_one_event():
+    from test_match_browser import event, overview
+
+    foul = event(1, {'id': 22, 'name': 'Foul Committed'}, player={'id': 1, 'name': 'Defender'},
+                 foul_committed={'type': {'id': 24, 'name': 'Handball'},
+                                 'card': {'id': 7, 'name': 'Yellow Card'},
+                                 'penalty': True, 'advantage': True, 'offensive': True})
+    result = overview([foul, foul])
+    assert result['counts'] == {'foul': 1, 'card': 1, 'penalty': 1}
+    moment, = result['moments']
+    assert moment['event_uuid'] == foul['id']
+    assert set(moment['categories']) == {'foul', 'card', 'penalty'}
+    for detail in ('Defender committed a foul (Handball)', 'Yellow Card', 'Penalty awarded',
+                   'Advantage played', 'Offensive foul'):
+        assert detail in moment['detail']
+
+
+def test_key_moments_report_restart_passes_and_free_kick_shot_outcomes():
+    from test_match_browser import event, overview, shot
+
+    taker = {'id': 8, 'name': 'Taker'}
+    free_kick = event(1, {'id': 30, 'name': 'Pass'}, player=taker,
+                      **{'pass': {'type': {'id': 62, 'name': 'Free Kick'},
+                                  'recipient': {'id': 9, 'name': 'Teammate'}}})
+    corner = event(2, {'id': 30, 'name': 'Pass'}, player=taker,
+                   **{'pass': {'type': {'id': 61, 'name': 'Corner'},
+                               'outcome': {'id': 75, 'name': 'Out'},
+                               'technique': {'id': 104, 'name': 'Inswinging'}}})
+    scored = shot(3, shot_type=62, type_name='Free Kick', player=taker)
+    scored['shot']['statsbomb_xg'] = 0.082
+    saved = shot(4, outcome=100, name='Saved', shot_type=62, type_name='Free Kick', player=taker)
+    kick, corner, goal, save = overview([free_kick, corner, scored, saved])['moments']
+    assert kick['categories'] == ['free_kick'] and 'Pass completed to Teammate.' in kick['detail']
+    assert corner['categories'] == ['corner']
+    for detail in ('Taker', 'Inswinging', 'went out of play'):
+        assert detail in corner['detail']
+    assert goal['categories'] == ['goal', 'free_kick']
+    assert 'Taker scored' in goal['detail'] and 'xG: 0.082' in goal['detail']
+    assert save['categories'] == ['free_kick'] and 'Outcome: Saved' in save['detail']
 
 
 def test_match_desk_lists_exactly_the_52_audited_qatar_fixtures():

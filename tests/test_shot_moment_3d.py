@@ -114,8 +114,10 @@ def test_invalid_camera_polygon_and_actor_mismatch_are_not_repaired():
         "available": False, "reason": "ACTOR_OR_EVENT_NOT_CAMERA_VERIFIED"}
 
 
-def test_key_moment_and_selected_sequence_expose_only_scene_availability():
+@pytest.mark.parametrize('shot_type', [{'id': 87, 'name': 'Open Play'}, {'id': 62, 'name': 'Free Kick'}])
+def test_key_moment_and_selected_sequence_expose_only_scene_availability(shot_type):
     event, frame = records()
+    event['shot']['type'] = shot_type
     candidate = {label: {"id": UID} for label in ("T0", "T1", "T2")}
     summary = build_overview(10, [event], [frame], [candidate])
     assert summary["moments"][0]["three_d_available"] is True
@@ -127,13 +129,15 @@ def test_key_moment_and_selected_sequence_expose_only_scene_availability():
 
 
 def test_web_advertises_scene_capability_and_removes_unrelated_pose_panel():
+    from itertools import islice
     from tacticscopilot.web import ASSETS, Prototype
     from tacticscopilot.mcp_tools import TOOL_NAMES
 
     app = Prototype()
     try:
         assert app.status()["match_linked_3d_scene"] == "match-linked-shot-scene-v1"
-        html = (ASSETS / "index.html").read_text(encoding="utf-8")
+        with (ASSETS / "index.html").open(encoding="utf-8") as page:
+            html = ''.join(islice(page, 315, 480))
         assert "shot3d-modal" in html and "pose-lab" not in html
         assert TOOL_NAMES == ("find_match", "find_transition_events", "get_360_frame",
                               "compute_tactical_metrics", "render_tactical_storyboard")

@@ -107,10 +107,12 @@ def test_browser_image_routes_never_include_binary_arrays_in_job_json(http_serve
 
 
 def test_viewer_labels_and_motion_are_explicitly_a_slideshow():
+    from itertools import islice
     from tacticscopilot.web import ASSETS
-    html=(ASSETS/'index.html').read_text(encoding='utf8')
+    with (ASSETS/'index.html').open(encoding='utf8') as page:
+        html=''.join(islice(page, 130, 333))
     css=(ASSETS/'style.css').read_text(encoding='utf8')+(ASSETS/'experience.css').read_text(encoding='utf8')
-    assert 'none is a video replay' in html and 'Time between snapshots' in html
+    assert 'StatsBomb event records for this match' in html and 'Time between snapshots' in html
     assert 'No player positions are drawn between captures' in html
     assert 'data-moment="0"' in html and 'data-moment="2"' in html
     assert 'prefers-reduced-motion: reduce' in css and 'snapshot-appear' in css

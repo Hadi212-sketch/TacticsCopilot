@@ -1,10 +1,11 @@
 """Metadata-only browser projections of authenticated local event records.
 
-Not a selector, benchmark gate or MCP tool. No positions, identities or raw
-records are exported. Classification uses paired source IDs AND names.
+Not a selector, benchmark gate or MCP tool. No positions or raw records are
+exported. Player names are source annotations.
 """
 from collections import Counter
 from .mcp_tools import FootballTools, _integer, REVISION
+from .selection import PASS_OUTCOMES, PASS_TYPES
 
 VERSION = 'match-moments-v1'
 PERIODS = {1: 'First half', 2: 'Second half', 3: 'Extra time, first half',
@@ -41,7 +42,62 @@ class MatchBrowser:
 
 def _pair(value, mapping):
     return (type(value) is dict and type(value.get('id')) is int
-            and mapping.get(value['id']) == value.get('name'))
+            and value['id'] in mapping and mapping[value['id']] == value.get('name'))
+
+
+def _name(value):
+    name = value.get('name') if type(value) is dict else None
+    return name if isinstance(name, str) and name.strip() else None
+
+
+def _offside_detail(player, passer=None):
+    detail = f'{player} was caught offside' if player else 'A player was caught offside'
+    return f'{detail} from a pass by {passer}.' if passer else f'{detail}.'
+
+
+def _pass_moment(passing, actor, issues):
+    """Describe restart passes and offsides using the same source event."""
+    outcome = passing.get('outcome')
+    outcome_name = outcome['name'] if _pair(outcome, PASS_OUTCOMES) else None
+    offside = outcome_name == 'Pass Offside'
+    restart = passing.get('type')
+    restart_name = restart['name'] if _pair(restart, PASS_TYPES) else None
+    categories, title, details = [], None, []
+    recipient = passing.get('recipient')
+    player = actor
+    if restart_name in ('Corner', 'Free Kick'):
+        corner = restart_name == 'Corner'
+        categories.append('corner' if corner else 'free_kick')
+        title = 'Corner kick' if corner else 'Free kick pass'
+        kick = 'corner kick' if corner else 'free kick'
+        technique = _name(passing.get('technique')) if corner else None
+        taker = _name(actor) or 'Unknown taker'
+        details.append(f'{taker} took the {kick} ({technique}).' if technique else
+                       f'{taker} took the {kick}.')
+        if 'outcome' not in passing:
+            name = _name(recipient)
+            details.append(f'Pass completed to {name}.' if name else 'Pass completed.')
+        elif outcome_name:
+            descriptions = {'Incomplete': 'Pass incomplete.',
+                            'Injury Clearance': 'Ball cleared for an injury stoppage.',
+                            'Out': 'Pass went out of play.',
+                            'Unknown': 'Pass outcome recorded as unknown.'}
+            if not offside:
+                details.append(descriptions[outcome_name])
+        else:
+            issues['PASS_OUTCOME_UNAVAILABLE'] += 1
+            details.append('Pass outcome unavailable.')
+    if offside:
+        categories.append('offside')
+        title = title + ' · Offside' if title else 'Offside'
+        if _name(recipient):
+            player = recipient
+            details.append(_offside_detail(_name(player), _name(actor)))
+        else:
+            details.append(_offside_detail(_name(actor)))
+            if _name(actor):
+                details.append('StatsBomb names this player as the passer and gives no recipient.')
+    return categories, title, ' '.join(details), player
 
 
 def source_clock(event):
@@ -65,7 +121,7 @@ def build_overview(match_id, events, frames, candidates):
     available = {f['event_uuid'] for f in frames}
     selected = {c[t]['id'] for c in candidates for t in ('T0', 'T1', 'T2')}
     frames_by_event = {f['event_uuid']: f for f in frames}
-    clocks, moments, issues = {}, [], Counter()
+    clocks, moments, issues = {}, {}, Counter()
     candidate_shot_3d = {}
     for event in events:
         if event['id'] in selected:
@@ -75,6 +131,7 @@ def build_overview(match_id, events, frames, candidates):
                 candidate_shot_3d[event['id']] = shot_scene_availability(
                     match_id, event, frames_by_event.get(event['id']))
         kind = event.get('type')
+        player = event.get('player')
         categories, title, detail = [], None, ''
         if _pair(kind, {16: 'Shot'}):
             shot = event.get('shot')
@@ -90,25 +147,59 @@ def build_overview(match_id, events, frames, candidates):
                 categories = (['goal'] if goal else []) + (['penalty'] if penalty else [])
                 title = 'Penalty goal' if goal and penalty else 'Goal' if goal else 'Penalty attempt'
                 detail = 'Recorded shot outcome: ' + shot['outcome']['name']
+            if event['period'] != 5 and shot['type']['id'] == 62:
+                categories.append('free_kick')
+                title = 'Free kick goal' if goal else 'Free kick shot'
+                shooter = _name(player) or 'Unknown shooter'
+                outcome = shot['outcome']['name']
+                outcome = 'Off target' if outcome == 'Off T' else outcome
+                detail = (f'{shooter} scored from a free kick.' if goal else
+                          f'{shooter} shot from a free kick. Outcome: {outcome}.')
+                xg = shot.get('statsbomb_xg')
+                if type(xg) in (int, float) and 0 <= xg <= 1:
+                    detail += f' StatsBomb xG: {xg}.'
+        elif _pair(kind, {8: 'Offside'}):
+            categories = ['offside']
+            title = 'Offside'
+            detail = _offside_detail(_name(player))
+        elif _pair(kind, {30: 'Pass'}):
+            passing = event.get('pass')
+            if type(passing) is dict:
+                categories, title, detail, player = _pass_moment(passing, player, issues)
         elif _pair(kind, {22: 'Foul Committed'}):
             foul = event.get('foul_committed', {})
-            if type(foul) is not dict or any(k in foul and type(foul[k]) is not bool for k in ('penalty', 'advantage')):
+            if type(foul) is not dict or any(
+                    k in foul and type(foul[k]) is not bool
+                    for k in ('penalty', 'advantage')):
                 issues['FOUL_CLASSIFICATION_UNAVAILABLE'] += 1
                 continue
-            categories=[]; title=None; details=[]
+            foul_type = _name(foul.get('type'))
+            offside = foul_type == 'Offside'
+            categories.append('offside' if offside else 'foul')
+            actor = _name(player) or 'An unnamed player'
+            description = f'{actor} committed a foul'
+            if foul_type:
+                description += f' ({foul_type})'
+            details = [_offside_detail(_name(player)) if offside else description + '.']
             card=foul.get('card')
             if card is not None:
                 if not _pair(card,CARD_TYPES):
                     issues['CARD_CLASSIFICATION_UNAVAILABLE'] += 1
                 else:
                     categories.append('card'); title=CARD_TYPES[card['id']]
-                    details.append('StatsBomb records this card for the named player.')
+                    details.append(f'Card: {title}.')
             if foul.get('penalty') is True:
                 categories.append('penalty')
                 title=('Penalty awarded · '+title) if title else 'Penalty awarded'
-                details.append('Penalty award recorded on the foul event.')
-            if not categories:
-                continue
+                details.append('Penalty awarded.')
+            if foul.get('advantage') is True:
+                details.append('Advantage played.')
+            if foul.get('offensive') is True:
+                details.append('Offensive foul.')
+            if offside:
+                title = 'Offside · ' + title if title else 'Offside'
+            elif not title:
+                title = f'Foul · {foul_type}' if foul_type else 'Foul'
             detail=' '.join(details)
         elif _pair(kind,{24:'Bad Behaviour'}):
             behaviour=event.get('bad_behaviour')
@@ -122,7 +213,7 @@ def build_overview(match_id, events, frames, candidates):
             # One side of the paired own-goal annotations, to avoid two goals.
             categories = ['goal']; title = 'Own goal against this team'
             detail = 'Team shown conceded the own goal.'
-        if not categories:
+        if not categories or event['id'] in moments:
             continue
         if event.get('period') not in PERIODS:
             issues['UNKNOWN_PERIOD'] += 1; continue
@@ -134,17 +225,16 @@ def build_overview(match_id, events, frames, candidates):
             from .shot_moment_3d import shot_scene_availability
             scene_availability = shot_scene_availability(
                 match_id, event, frames_by_event.get(event['id']))
-        moments.append(dict(event_uuid=event['id'], index=event['index'], period=event['period'],
+        moments[event['id']] = dict(event_uuid=event['id'], index=event['index'], period=event['period'],
             timestamp=event['timestamp'], clock=clock, categories=categories, title=title, detail=detail,
             team=dict(id=event['team']['id'], name=event['team']['name']),
-            player=({'id':event['player']['id'],'name':event['player']['name']}
-                    if type(event.get('player')) is dict and type(event['player'].get('id')) is int
-                    and type(event['player'].get('name')) is str else None),
+            player=({'id': player.get('id') if type(player.get('id')) is int else None,
+                     'name': _name(player)} if _name(player) else None),
             frame_available=event['id'] in available,
             three_d_available=bool(scene_availability and scene_availability['available']),
             three_d_reason=scene_availability['reason'] if scene_availability else 'NOT_A_SHOT_EVENT',
-            benchmark_eligibility='NOT_ASSESSED'))
-    moments.sort(key=lambda m: (m['period'], m['index']))
+            benchmark_eligibility='NOT_ASSESSED')
+    moments = sorted(moments.values(), key=lambda m: (m['period'], m['index']))
     return dict(version=VERSION, match_id=match_id, candidate_clocks=clocks, moments=moments,
         candidate_shot_3d=candidate_shot_3d,
         counts=dict(Counter(category for m in moments for category in m['categories'])),

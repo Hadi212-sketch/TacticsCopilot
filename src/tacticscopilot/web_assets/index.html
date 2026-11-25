@@ -131,12 +131,26 @@
 
           <details id="match-moments" class="match-moments">
             <summary><span>Key match moments</span><small>Recorded events</small></summary>
-            <p class="micro">These are source-recorded events. A saved frame may be available for some moments; none is a video replay.</p>
+            <p class="micro">StatsBomb event records for this match. Pick a moment to see its details and any available pitch snapshot.</p>
             <label for="moment-filter">Filter moments</label>
-            <select id="moment-filter"><option value="all">All key moments</option><option value="goal">Goals · not shootout</option><option value="penalty">Penalties</option><option value="card">Red and yellow cards</option><option value="shootout">Penalty shootout</option></select>
+            <select id="moment-filter">
+              <option value="all">All key moments</option>
+              <optgroup label="Core match events">
+                <option value="goal">Goals (excluding shootouts)</option>
+                <option value="penalty">Penalties</option>
+                <option value="card">Red and yellow cards</option>
+                <option value="shootout">Penalty shootout</option>
+              </optgroup>
+              <optgroup label="Set pieces &amp; infringements">
+                <option value="offside">Offsides</option>
+                <option value="foul">Fouls</option>
+                <option value="free_kick">Free kicks</option>
+                <option value="corner">Corner kicks</option>
+              </optgroup>
+            </select>
             <p id="moments-summary" class="micro" role="status">Choose a match first.</p>
             <div id="moments-list" class="moments-list"></div>
-            <p class="micro">The event clock is match time from the source, not a video timestamp.</p>
+            <p class="micro">Times use the StatsBomb match clock when available.</p>
           </details>
 
           <div id="sequence-controls">

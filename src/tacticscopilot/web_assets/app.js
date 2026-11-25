@@ -125,7 +125,7 @@ function renderFixture(){
 
 function notify(message,error=false){$('activity').hidden=false;$('status').textContent=message;$('status').className=error?'error':'';$('activity').classList.toggle('failed',error);}
 function setEvidenceLoader(id,visible,message){const loader=$(id);if(!loader)return;if(message){const label=loader.querySelector('[data-loader-message]');if(label)label.textContent=message;}loader.hidden=!visible;}
-function ready(){const selected=state.candidates.get($('candidates').value);const complete=Boolean(selected?.all_selected_frames_available);$('matches').disabled=state.busy||!state.ready;$('candidates').disabled=state.busy||state.loading||!state.candidates.size;$('analyze').disabled=state.busy||!complete||!$('question').value.trim();$('preview').disabled=state.busy||!complete;$('pitch-preview').disabled=$('preview').disabled;$('condition').disabled=state.busy;$('search').disabled=state.busy||!state.ready;$('search-button').disabled=state.busy||!state.ready;for(const button of $('competition-filters').children)button.disabled=state.busy;if(state.busy)closePicker();$('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':!selected?'Choose a match and a sequence to begin.':!complete?'This sequence is missing a required snapshot. Select another sequence.':!$('question').value.trim()?'Enter a question or choose a suggestion.':'Ready. Analyze for an answer or preview the snapshots first.';}
+function ready(){const selected=state.candidates.get($('candidates').value);const complete=Boolean(selected?.all_selected_frames_available);$('matches').disabled=state.busy||!state.ready;$('candidates').disabled=state.busy||state.loading||!state.candidates.size;$('analyze').disabled=state.busy||!complete||!$('question').value.trim();$('preview').disabled=state.busy||!complete;$('pitch-preview').disabled=$('preview').disabled;$('condition').disabled=state.busy;$('search').disabled=state.busy||!state.ready;$('search-button').disabled=state.busy||!state.ready;$('stage-filter').disabled=state.busy;if(state.busy)closePicker();$('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':!selected?'Choose a match and a sequence to begin.':!complete?'This sequence is missing a required snapshot. Select another sequence.':!$('question').value.trim()?'Enter a question or choose a suggestion.':'Ready. Analyze for an answer or preview the snapshots first.';}
 async function request(path,body,retry=true){const response=await fetch(path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json','X-TacticsCopilot-Token':state.token},body:body===undefined?undefined:JSON.stringify(body)});let data;try{data=await response.json();}catch{throw new Error('The local server returned an unreadable response.');}if(response.status===403&&body!==undefined&&retry){const current=await request('/api/status');state.token=current.csrf;return request(path,body,false);}if(!response.ok)throw new Error(data.error==='ONE_LOCAL_JOB_AT_A_TIME'?'Another local analysis is running. Wait for it to finish, then retry.':data.error==='RESEARCH_MODEL_NOT_ENABLED'?'The local AI is not enabled. Use Verified facts or restart with the documented model setup.':data.error==='LOCAL_SOURCE_UNAVAILABLE'?'The official source could not be reached. Try again when connected.':data.error==='UNKNOWN_JOB'?'This result expired after the server restarted. Run the analysis again.':'The local request could not complete. Please retry.');return data;}
 function normal(text){return text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\b(?:usa|u\.s\.a\.?|us)\b/g,'united states').replace(/\b(?:vs|versus|v)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();}
 function closePicker(){
@@ -233,7 +233,7 @@ async function loadCandidates(){
   for(const [index,c] of complete.entries()){state.candidates.set(c.candidate_id,c);const o=element('option',L.sequence({...c,panels:Object.fromEntries(Object.entries(c.panels).map(([k,v])=>[k,timed(v)]))},index));o.value=c.candidate_id;$('candidates').append(o);}
   if(complete.length)$('selection-meta').textContent=`${complete.length} sequence${complete.length===1?'':'s'} have all three real snapshots.${omitted?` ${omitted} incomplete sequence${omitted===1?' was':'s were'} hidden; no replacement frames are used.`:''}`;
   else if(rows.length)$('selection-meta').textContent=`${rows.length} sequence${rows.length===1?'':'s'} matched the discovery rules, but each is missing at least one saved snapshot. No replacement image is used.`;
-  else $('selection-meta').textContent='The current approved method found no defensive-transition sequence in this match. You can still browse its goals, cards and penalties under Match moments.';
+  else $('selection-meta').textContent='The current approved method found no defensive-transition sequence in this match. You can still browse its recorded events under Key match moments.';
  }catch(e){if(generation===state.generation){$('selection-meta').textContent='Could not load sequences. Choose the match again to retry.';notify(e.message,true);}}
  finally{if(generation===state.generation){state.loading=false;ready();}}
 }
@@ -605,10 +605,22 @@ function showIncident(m,button){
  detail.replaceChildren(hero,context,controls,source);detail.hidden=false;detail.focus();
 }
 function renderIncidents(){
- const selected=$('moment-filter').value;
+ const filter=$('moment-filter');
+ const selected=filter.value;
  const rows=state.incidents.filter(m=>selected==='all'||m.categories.includes(selected));
+ const counts={all:state.incidents.length};
+ for(const moment of state.incidents){
+  for(const category of moment.categories)counts[category]=(counts[category]||0)+1;
+ }
+ for(const option of filter.options){
+  const label=option.dataset.label??option.textContent.trim();
+  option.dataset.label=label;
+  option.textContent=state.incidents.length?`${label} (${counts[option.value]||0})`:label;
+ }
  if(state.incidentId){state.incidentId=null;$('fixture-moment').textContent='';}
- $('moments-summary').textContent=state.incidents.length?rows.length+' recorded moment'+(rows.length===1?'':'s')+' shown. Shootout events are separate.':$('matches').value?'No recorded moments loaded for this match.':'Choose a match to see its event timeline.';
+ if(rows.length)$('moments-summary').textContent=`${rows.length} recorded moment${rows.length===1?'':'s'} shown.`;
+ else if(state.incidents.length)$('moments-summary').textContent='No recorded moments in this category.';
+ else $('moments-summary').textContent=$('matches').value?'No recorded moments loaded for this match.':'Choose a match to see its event timeline.';
  $('incident-detail').hidden=true;$('incident-detail').replaceChildren();
  const match=state.matches.find(row=>String(row.match_id)===$('matches').value);
  const buttons=rows.map(m=>{
@@ -624,6 +636,7 @@ function renderIncidents(){
   return button;
  });
  $('moments-list').replaceChildren(...buttons);
+ $('moments-list').scrollTop=0;
 }
 
 $('moment-filter').addEventListener('change',renderIncidents);

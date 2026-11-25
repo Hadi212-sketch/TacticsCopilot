@@ -1,7 +1,9 @@
-"""Local HTTP safety and job lifecycle; no match retrieval/model inference."""
+"""Local HTTP safety and job lifecycle, with an opt-in pinned match smoke test."""
+from collections import Counter
 from hashlib import sha256
 from http.client import HTTPConnection
 import json
+import os
 import threading
 import time
 
@@ -109,6 +111,62 @@ def test_arbitrary_paths_and_unknown_jobs_not_read(http_server):
     assert request(server,'GET','/../../.env')[0]==404
     assert request(server,'GET','/api/jobs/not-found')[0]==404
     assert request(server,'GET','/api/images/not-found')[0]==404
+
+
+@pytest.mark.skipif(os.getenv('TACTICSCOPILOT_REAL_MOMENTS_SMOKE') != '1',
+                    reason='Opt-in smoke test warms the cache from pinned StatsBomb Open Data')
+def test_world_cup_final_moments_use_one_cached_event_per_row(http_server, monkeypatch):
+    from tacticscopilot.demo_tools import create_demo_football_tools
+
+    server, app = http_server
+    service = app.workflow.service = create_demo_football_tools()
+    match_id = 3869685
+    entry = service._load(match_id)
+    assert service._cache[match_id] is entry
+
+    def block_network(*args, **kwargs):
+        raise AssertionError('The browser should use the warmed match cache')
+
+    headers = {'Content-Type': 'application/json', 'X-TacticsCopilot-Token': app.token}
+    with monkeypatch.context() as offline:
+        offline.setattr('requests.sessions.Session.request', block_network)
+        rows, offset = [], 0
+        while offset is not None:
+            body = json.dumps({'match_id': match_id, 'offset': offset})
+            status, _, raw = request(server, 'POST', '/api/moments', body, headers)
+            assert status == 200
+            page = json.loads(raw)
+            rows.extend(page['moments'])
+            offset = page['next_offset']
+
+    assert len(rows) == len({m['event_uuid'] for m in rows}) == page['total']
+    assert page['counts'] == Counter(cat for m in rows for cat in m['categories'])
+    assert {cat: page['counts'][cat] for cat in ('offside', 'foul', 'free_kick', 'corner')} == {
+        'offside': 8, 'foul': 48, 'free_kick': 51, 'corner': 11}
+    assert any(entry['by_event'][m['event_uuid']]['type']['name'] == 'Offside'
+               for m in rows if 'offside' in m['categories'])
+    assert any('Inswinging' in m['detail'] for m in rows if 'corner' in m['categories'])
+    assert any('from a pass by' in m['detail'] for m in rows if 'offside' in m['categories'])
+    for moment in rows:
+        source = entry['by_event'][moment['event_uuid']]
+        assert moment['period'] == source['period'] and moment['timestamp'] == source['timestamp']
+        assert (moment['clock']['minute'], moment['clock']['second']) == (source['minute'], source['second'])
+        assert moment['frame_available'] == (moment['event_uuid'] in entry['by_frame'])
+
+    # Exercise the same event-preview endpoint the detail card opens.
+    sample = next(m for m in rows if m['frame_available'] and 'corner' in m['categories'])
+    body = json.dumps({'match_id': match_id, 'event_uuid': sample['event_uuid']})
+    status, _, raw = request(server, 'POST', '/api/moment-preview', body, headers)
+    assert status == 202
+    job = json.loads(raw)['job_id']
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        record = json.loads(request(server, 'GET', '/api/jobs/' + job)[2])
+        if record['status'] != 'RUNNING':
+            break
+        time.sleep(.1)
+    assert record['status'] == 'DONE' and record['result']['image_available']
+    assert record['result']['provenance']['source']['event_uuid'] == sample['event_uuid']
 
 
 def test_ui_never_injects_untrusted_source_or_model_html():
