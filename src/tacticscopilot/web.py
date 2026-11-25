@@ -17,6 +17,7 @@ from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
 from tacticscopilot.match_browser import MatchBrowser
 from tacticscopilot.media_sync import MediaError, MediaSync
+from tacticscopilot.player_portraits import MIME_TYPES, PORTRAIT_URL, portrait_path, public_manifest, storage_root
 from tacticscopilot.mcp_tools import REVISION
 from tacticscopilot import mcp_tools
 from tacticscopilot.demo_tools import create_demo_football_tools
@@ -314,18 +315,19 @@ def _byte_range(value, size):
     return (start, end) if start <= end else None
 
 
-def make_server(port,application=None,*,media_root=None):
+def make_server(port,application=None,*,media_root=None,portrait_root=None):
     app=application or Prototype()
     media=MediaSync(media_root)
+    portraits=storage_root(portrait_root)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass  # Questions, source identifiers and private paths are not logged.
 
-        def reply(self,status,body,kind='application/json'):
+        def reply(self,status,body,kind='application/json',*,cache_control='no-store'):
             if kind=='application/json':body=json.dumps(body,allow_nan=False).encode('utf8')
             self.send_response(status)
             self.send_header('Content-Type',kind)
             self.send_header('Content-Length',str(len(body)))
-            self.send_header('Cache-Control','no-store')
+            self.send_header('Cache-Control',cache_control)
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Referrer-Policy','no-referrer')
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src https:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -404,6 +406,16 @@ def make_server(port,application=None,*,media_root=None):
                 elif path=='/api/status':self.reply(200,app.status())
                 elif path=='/api/matches':self.reply(200,app.matches())
                 elif path=='/api/benchmark':self.reply(200,historical_inventory())
+                elif path=='/api/media/portraits/manifest':
+                    self.reply(200,public_manifest(portraits))
+                elif path.startswith(PORTRAIT_URL):
+                    image=portrait_path(portraits,path.removeprefix(PORTRAIT_URL))
+                    try:
+                        content=image.read_bytes() if image else None
+                    except OSError:
+                        content=None
+                    if not content:self.reply(404,{'error':'PORTRAIT_UNAVAILABLE'})
+                    else:self.reply(200,content,MIME_TYPES[image.suffix],cache_control='public, max-age=86400')
                 elif path in ('/api/media/status', '/api/media/frame', '/api/media/clip'):
                     self.serve_media(path, url.query)
                 elif path.startswith('/api/jobs/'):

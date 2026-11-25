@@ -133,6 +133,10 @@ function teamMonogram(name){
  return (words.length>1?words.slice(0,3).map(word=>[...word][0]).join(''):[...(words[0]||'')].slice(0,3).join('')).toUpperCase();
 }
 const footballData=JSON.parse($('football-display-data')?.textContent||'{}');
+let localPortraits={};
+const localPortraitsReady=fetch('/api/media/portraits/manifest',{
+ credentials:'same-origin',signal:AbortSignal.timeout(2500)
+}).then(response=>response.ok?response.json():{}).then(data=>{localPortraits=data||{};}).catch(()=>{});
 const competitionStyles={43:'worldcup'};
 const competitionNames={43:'FIFA World Cup Qatar 2022'};
 const competitionName=competition=>competitionNames[competition.competition_id]||competition.competition_name;
@@ -949,13 +953,22 @@ async function loadIncidents(match,generation){
  }).catch(()=>{});
  const rows=[];let offset=0;let overview;
  try{for(let page=0;page<100;page++){overview=await request('/api/moments',{match_id:match,offset});if(generation!==state.generation)return;rows.push(...overview.moments);offset=overview.next_offset;if(offset===null)break;}
+ await localPortraitsReady;
  if(generation!==state.generation)return;state.clocks=overview.candidate_clocks;state.candidateShot3D=overview.candidate_shot_3d||{};state.incidents=rows;renderIncidents();
  }catch(e){if(generation===state.generation){$('moments-summary').textContent='Match moments could not load. The transition list can still be used; reselect the match to retry.';}}
 }
 function portraitFor(player,team,season){
  const archive=footballData.players?.[player?.id];
- if(!archive||archive.name!==player.name)return null;
- return archive.variants?.[team?.id+':'+season?.season_id]||archive;
+ if(archive?.name===player?.name){
+  const variant=archive?.variants?.[team?.id+':'+season?.season_id];
+  if(variant?.jpeg)return variant;
+  if(archive?.jpeg)return archive;
+ }
+ if(!player?.name)return null;
+ const key=player.name.toLowerCase().normalize('NFKD').replace(/\p{M}+/gu,'')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const url=localPortraits[player.name]||localPortraits[key];
+ return typeof url==='string'&&/^\/api\/media\/portrait\/[a-z0-9][a-z0-9_-]*\.(?:jpe?g|png|webp)$/.test(url)?{url}:null;
 }
 function decodeArtwork(encoded,type){
  const bytes=Uint8Array.from(atob(encoded),character=>character.charCodeAt(0));
@@ -973,12 +986,27 @@ function drawArtwork(mark,bitmaps,key,encoded,type,onDraw){
  });
 }
 function playerMark(player,photo,caption){
- const mark=element('span',player?.name?teamMonogram(player.name):'—','player-mark');
+ const mark=element('span',undefined,'player-mark');
+ const initials=element('span',player?.name?teamMonogram(player.name):'—');
+ mark.append(initials);
  mark.setAttribute('aria-hidden','true');
  if(photo?.jpeg)drawArtwork(mark,portraitBitmaps,photo.source,photo.jpeg,'image/jpeg',()=>{
   mark.dataset.identity='portrait';
-  if(caption)caption.hidden=false;
+  if(caption)caption.textContent=photo.context||'Archive portrait';
  });
+ else if(photo?.url){
+  const image=element('img');
+  image.alt=player.name;
+  image.loading='lazy';
+  image.addEventListener('load',()=>{
+   mark.dataset.identity='portrait';
+   initials.hidden=true;
+   if(caption)caption.textContent='Local archive portrait';
+  },{once:true});
+  image.addEventListener('error',()=>image.remove(),{once:true});
+  image.src=photo.url;
+  mark.append(image);
+ }
  return mark;
 }
 function eventStyle(m){
@@ -1023,10 +1051,9 @@ function showIncident(m,button){
  team.append(teamMark(m.team),element('span',m.team.name));headline.append(team);
  if(match)headline.append(element('p',competitionCaption(match),'event-competition'));
  const portrait=element('div',undefined,'event-portrait');
- const caption=photo?.jpeg?element('small',photo.context||'Archive portrait'):null;
+ const caption=element('small','Archive portrait unavailable');
  portrait.append(playerMark(m.player,photo,caption));
- if(caption){caption.hidden=true;portrait.append(caption);}
- else portrait.append(element('small','Archive portrait unavailable'));
+ portrait.append(caption);
  hero.append(portrait,headline);
  const context=element('div',undefined,'event-context');
  context.append(element('p',m.detail,'event-description'),element('p',m.clock?.label?'StatsBomb match clock · '+m.clock.label:'Source period timestamp · '+m.timestamp,'micro'));

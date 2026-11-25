@@ -6,6 +6,35 @@ unconfirmed reuse rights from the embedded display manifest. Those players use
 the initials fallback. The remaining credited portraits, competition and team
 artwork, and generated coach illustration are still embedded in the interface.
 
+## Local World Cup portraits
+
+The Key Match Moments list and detail card prefer an embedded portrait with an
+exact StatsBomb identity match. Other players can use licensed Wikimedia
+portraits in the ignored `.local_media/portraits/` cache. Without a cached
+image, or if it fails to load, the card shows initials.
+
+From the repository root with Ripgrep available, run:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m tacticscopilot.player_portraits --audit
+.\.venv\Scripts\python.exe -m tacticscopilot.player_portraits
+```
+
+The audit reads the 52 pinned StatsBomb event files and reports coverage across
+all eight categories. The sync also reads the corresponding lineups for
+nicknames and can resume using the local manifest. Use `--names` to retry
+specific StatsBomb names, or `--lineups-root` to reuse local lineup JSON files.
+An optional `--identity-index` argument accepts a Reep CSV to batch-check
+Wikidata identities by name and country before searching Wikipedia.
+The sync also checks the published tournament squad by national team and shirt
+number when a player's lineup name differs from the Wikipedia article title.
+
+`portrait_manifest.json` records each thumbnail's Commons file link, license,
+attribution and lookup title. The website uses same-origin image URLs and does
+not contact Wikimedia during browsing. The portrait cache stays on the machine
+where the sync ran, outside Git and the submission archive.
+
 This local presentation pass builds on Hamza's checkout at
 `edd768e0a4e7c45ed78f3e97cc2546dbd57dd807`. The branded fixture picker,
 scoreboards and incident cards use the existing catalogue and events.

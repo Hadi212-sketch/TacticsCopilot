@@ -12,4 +12,4 @@ Complete one task per fresh chat. Preserve the invariants and frozen assets in S
 - [x] **Task 7 — Pillar D** [GPT-6.2 Sol (Medium)]: Dual-mode broadcast sync using `.local_media/`, ffmpeg and optional iframe modal. Verify frame/clip sync, optional embed and graceful fallback; keep media private.
 - [x] **Task 8 — Final delivery** [GPT-6.2 Sol (High)]: End-to-end live smoke, versioned three-page report PDF/ZIP update, strict rubric and Git hygiene audit. Verify live flows, report and archive, attribution, private asset exclusion and final Git state.
 - [x] **Task 9 — Full-match player rollups, chronological stage order and universal question starters**: Ground player questions in StatsBomb event actors, order the World Cup stages, redesign the starters and improve Key Match Moments wrapping.
-- [ ] **Task 10 — Local player portraits**: Add local player portrait fetching for the match browser.
+- [x] **Task 10 — Local player portraits**: Audit all 52 match timelines, sync licensed Wikimedia photos for missing players, serve the local cache with initials fallback, and refresh the clean submission ZIP.
