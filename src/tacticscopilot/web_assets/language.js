@@ -82,6 +82,20 @@ function plainDraft(text){if(typeof text!=='string')return '';return text
 .replace(/defending[- ]cohort/g,'visible defending group').replace(/convex[- ]hull area/g,'area inside the outermost visible players')
 .replace(/\bcohort\b/gi,'visible group').replace(/freeze[- ]frames?/gi,'saved snapshots').replace(/cross[- ]panel/gi,'between snapshots')
 .replace(/(^|[.!?]\s+)(the (?:start|middle|end) snapshot)/g,(_,prefix,label)=>prefix+label[0].toUpperCase()+label.slice(1));}
-const api=Object.freeze({panel,period,clock,eventClock,timeLabel,reportedMinute,incidentLabel,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
+function fullMatchStarters(match){
+ const home=match?.home_team?.name,away=match?.away_team?.name;
+ const teams=home&&away?home+' and '+away:'both teams';
+ return [
+  'What happened at 46:20?',
+  'Summarize the goals, cards, offsides and set pieces.',
+  `How did ${teams} create chances in the second half?`,
+  'Which players were involved in fouls, free kicks or corners?'
+ ];
+}
+const analysisCopy=Object.freeze({
+ fullMatch:Object.freeze({cta:'Analyze full match',placeholder:'Ask about 90 or 120 minutes, including stoppage time (46:20 or 45+2)…'}),
+ sequence:Object.freeze({cta:'Analyze selected sequence',placeholder:'Ask about the Start, Middle or End of this sequence…'})
+});
+const api=Object.freeze({fullMatchStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -640,3 +640,22 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
  #fixture-score-source { font-size:9px; }
  .event-evidence-controls button { margin:0; }
 }
+
+.scope-clear { margin-top: 8px; }
+.question-scope { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.question-scope .micro { margin: 0; }
+.question-scope .secondary { width: auto; min-height: 34px; margin: 0; }
+.full-match-focus {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px;
+  margin: 12px 0; padding: 10px 14px; border: 1px solid var(--line);
+  border-left: 3px solid var(--info); border-radius: 6px; background: var(--raised);
+}
+.full-match-focus h3, .full-match-focus p, .pitch-snapshot-card h4, .pitch-snapshot-card p { margin: 0; }
+.full-match-focus p { flex-basis: 100%; }
+.full-match-snapshots { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 235px),1fr)); gap: 12px; }
+.pitch-snapshot-card {
+  display: grid; align-content: start; gap: 6px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--raised);
+}
+.pitch-snapshot-card img { width: 100%; height: auto; border-radius: 4px; }
+.pitch-snapshot-card a { justify-self: start; }

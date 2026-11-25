@@ -163,20 +163,26 @@
           </details>
 
           <div id="sequence-controls">
-            <div class="section-title section-title-compact"><span class="step-number">02</span><h2>Choose a sequence</h2></div>
+            <div class="section-title section-title-compact"><span class="step-number">02</span><h2>Choose a sequence (optional)</h2></div>
             <label for="candidates">Complete transition sequences</label>
             <select id="candidates" disabled><option value="">Choose a match first</option></select>
-              <p class="micro">Each listed sequence has a recorded Start, Middle and End snapshot.</p>
+            <button id="clear-sequence" type="button" class="secondary scope-clear" disabled>Full match (no sequence)</button>
+            <p class="micro">Skip this step to ask about any moment in the 90-minute match, 120 minutes with extra time, or stoppage time. Each sequence has a recorded Start, Middle and End snapshot.</p>
             <p id="selection-meta" class="selection-meta">Select a match to see the available sequences.</p>
           </div>
 
           <div class="question-block">
             <div class="section-title section-title-compact"><span class="step-number">03</span><h2>Ask your question</h2></div>
             <label class="sr-only" for="question">Your football question</label>
-            <textarea id="question" rows="3" maxlength="1000" placeholder="Ask in your own words…">What can we see about the defenders at the start, middle and end of this sequence? What can we not tell?</textarea>
+            <textarea id="question" rows="3" maxlength="1000" placeholder="Ask about 90 or 120 minutes, including stoppage time (46:20 or 45+2)…" disabled></textarea>
+            <div class="question-scope">
+              <p id="question-scope" class="micro" aria-live="polite">Full match</p>
+              <button id="switch-full-match" type="button" class="secondary" hidden>Switch to full match</button>
+            </div>
             <div class="question-starters" role="group" aria-labelledby="question-starters-title">
               <h3 id="question-starters-title">Question starters</h3>
-              <div class="question-tiles">
+              <div id="full-match-starters" class="question-tiles"></div>
+              <div id="sequence-starters" class="question-tiles" hidden>
                 <button type="button" data-question="How many defending players are visible?"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 13 4v4c0 2.5-2 4.5-5 6-3-1.5-5-3.5-5-6V4z"/><path d="m6 8 1.5 1.5L10 7"/></svg><span>Visible defenders</span></button>
                 <button type="button" data-question="Could I see a goalkeeper?"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V4h12v9M5 4v9m6-9v9M2 7h12"/><circle cx="8" cy="10" r="1"/></svg><span>Goalkeeper</span></button>
                 <button type="button" data-question="How far was the nearest visible defender?"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12 13 4M8 4h5v5m-5 3H3V7"/></svg><span>Nearest defender</span></button>
@@ -193,9 +199,9 @@
             <label for="condition">How should TacticsCopilot answer?</label>
             <select id="condition"><option value="A">Verified facts only</option></select>
             <p id="model-state" class="micro">Checking the local AI connection…</p>
-            <button id="analyze" type="submit" class="primary">Analyze this sequence <span>↗</span></button>
+            <button id="analyze" type="submit" class="primary" disabled><span id="analyze-label">Analyze full match</span> <span aria-hidden="true">↗</span></button>
             <button id="preview" type="button" class="secondary preview-button" disabled>Explore the three snapshots</button>
-            <p id="ready-hint" class="micro">Choose a match and a complete sequence to begin.</p>
+            <p id="ready-hint" class="micro">Choose a match to start asking questions.</p>
           </div>
         </form>
 
@@ -242,12 +248,13 @@
                 <g fill="#e4f2db"><circle cx="217" cy="98" r="2"/><circle cx="215" cy="151" r="1.7"/><circle cx="219" cy="56" r="1.5"/></g>
               </svg>
               <h3>No sequence selected</h3>
-              <p>Choose a match and sequence to open the pitch views. Select a key event for its own available evidence.</p>
+              <p>Ask about the full match, choose a sequence to explore three snapshots, or open a key match moment.</p>
               <div class="empty-tags"><span>Real match records</span><span>Camera-visible players</span><span>Local AI, when enabled</span></div>
             </div>
 
             <div id="result" hidden>
               <header id="case-heading" class="evidence-case"></header>
+              <section id="full-match-focus" class="full-match-focus" aria-label="Full match focus" hidden></section>
               <nav id="evidence-jumps" class="evidence-jumps" aria-label="Views for this sequence" hidden>
                 <a id="jump-pitch" href="#sequence-chart">Tactical pitch</a>
                 <a id="jump-snapshot" href="#image-section">Snapshot diagram</a>
@@ -267,7 +274,7 @@
               </section>
               <p id="answer-note" class="answer-note" hidden></p>
 
-              <section class="moments-section">
+              <section id="sequence-moments" class="moments-section">
                 <div class="moment-heading"><h3>Sequence snapshots</h3><span id="moment-time" class="micro moment-clock"></span></div>
                 <div class="moment-tabs" role="group" aria-label="Choose a saved match snapshot">
                   <button type="button" data-moment="0" class="selected" aria-pressed="true"><small>01</small> Start</button>
@@ -307,6 +314,11 @@
                 <div class="playback-progress" aria-hidden="true"><span></span></div>
                 <p id="playback-note" class="micro">Each saved view crossfades into the next. Dots stay at their recorded positions; no player paths are invented.</p>
                 <a id="full-storyboard" target="_blank" rel="noopener noreferrer">Open this view at full size</a><img id="storyboard" alt="Original technical three-panel source storyboard" hidden>
+              </section>
+              <section id="full-match-pitch" class="snapshot-section" aria-labelledby="full-match-pitch-title" hidden>
+                <div class="moment-heading"><h3 id="full-match-pitch-title">The view on the pitch</h3></div>
+                <p id="full-match-pitch-note" class="micro" hidden></p>
+                <div id="full-match-snapshots" class="full-match-snapshots"></div>
               </section>
             </div>
           </section>

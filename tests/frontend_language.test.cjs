@@ -146,3 +146,197 @@ test('evidence tabs show distinct passages and place raw audit codes behind a cl
  assert.equal(audit.children[0].text,'Technical audit flags');
  assert.match(JSON.stringify(audit),/Strict research screen: REJECT.*OUTSIDE_CAMERA/);
 });
+
+
+test('analysis controls and starters use the correct scope',()=>{
+ assert.equal(L.analysisCopy.fullMatch.cta,'Analyze full match');
+ assert.equal(L.analysisCopy.sequence.cta,'Analyze selected sequence');
+ assert.match(L.analysisCopy.fullMatch.placeholder,/90 or 120.*stoppage.*46:20.*45\+2/);
+ assert.match(L.analysisCopy.sequence.placeholder,/Start, Middle or End/);
+ const starters=L.fullMatchStarters({home_team:{name:'Argentina'},away_team:{name:'France'}});
+ assert.equal(starters.length,4);
+ assert.match(starters[0],/46:20/);
+ assert.match(starters[1],/goals, cards, offsides and set pieces/);
+ assert.match(starters[2],/Argentina and France.*second half/);
+ assert.match(starters[3],/players.*fouls, free kicks or corners/);
+ assert.match(L.fullMatchStarters()[2],/both teams/);
+});
+
+const workspaceUrl=process.env.TACTICSCOPILOT_TEST_URL;
+test('Chromium workspace switches between full-match and sequence analysis', {
+ skip:!workspaceUrl, timeout:90000
+},async t=>{
+ const {spawn}=require('node:child_process');
+ const {once}=require('node:events');
+ const {setTimeout:delay}=require('node:timers/promises');
+ const profile=process.env.TACTICSCOPILOT_BROWSER_PROFILE;
+ const browser=spawn(process.env.TACTICSCOPILOT_CHROMIUM,[
+  '--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check',
+  '--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'
+ ],{stdio:'ignore',windowsHide:true});
+ t.after(()=>browser.kill());
+
+ async function until(probe,description){
+  for(let i=0;i<150;i++){
+   const result=await probe();
+   if(result)return result;
+   await delay(100);
+  }
+  assert.fail('Timed out waiting for '+description);
+ }
+
+ const portFile=path.join(profile,'DevToolsActivePort');
+ const port=await until(()=>fs.existsSync(portFile)&&fs.readFileSync(portFile,'utf8').split(/\r?\n/)[0],
+  'Chromium debugging port');
+ const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ const socket=new WebSocket(targets.find(target=>target.type==='page').webSocketDebuggerUrl);
+ t.after(()=>socket.close());
+ await once(socket,'open');
+ let id=0;
+ const pending=new Map();
+ socket.addEventListener('message',({data})=>{
+  const message=JSON.parse(data);
+  const finish=pending.get(message.id);
+  if(finish){pending.delete(message.id);finish(message);}
+ });
+ async function command(method,params){
+  const response=await new Promise(resolve=>{
+   pending.set(++id,resolve);
+   socket.send(JSON.stringify({id,method,params}));
+  });
+  assert.equal(response.error,undefined,JSON.stringify(response.error));
+  return response.result;
+ }
+ async function evaluate(expression){
+  const response=await command('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+  assert.equal(response.exceptionDetails,undefined,response.exceptionDetails?.exception?.description);
+  return response.result.value;
+ }
+
+ async function waitForAnalysis(description){
+  await until(()=>evaluate(`
+   (() => {
+    if(get('activity').classList.contains('failed'))throw new Error(get('status').textContent);
+    return get('activity').classList.contains('finished');
+   })()
+  `),description);
+ }
+
+ await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await command('Page.navigate',{url:workspaceUrl});
+ await until(()=>evaluate('document.querySelector("#matches")?.options.length > 1'),'match catalogue');
+ await evaluate(`
+  window.sentAnalyses=[];
+  const originalFetch=window.fetch;
+  const discoveryGate=new Promise(resolve=>window.finishDiscovery=resolve);
+  window.fetch=async (url,options)=>{
+   if(url==='/api/discover')await discoveryGate;
+   if(url==='/api/analyze')window.sentAnalyses.push(JSON.parse(options.body));
+   return originalFetch(url,options);
+  };
+  window.get=id=>document.getElementById(id);
+  window.setQuestion=value=>{
+   get('question').value=value;
+   get('question').dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  get('search').click();
+  document.querySelector('[data-match="10"]').click();
+ `);
+ assert.deepEqual(await evaluate(`[
+  get('question').disabled,get('condition').disabled,get('candidates').disabled,
+  get('analyze').disabled,get('analyze-label').textContent,get('sequence-starters').hidden
+ ]`),[false,false,true,true,'Analyze full match',true]);
+ assert.match(await evaluate("get('full-match-starters').textContent"),/Argentina and France.*second half/);
+ await evaluate("get('full-match-starters').querySelector('button').click()");
+ assert.equal(await evaluate("get('question').value"),'What happened at 46:20?');
+ assert.equal(await evaluate("get('analyze').disabled"),false);
+ await evaluate("get('analyze').click()");
+ assert.equal(await evaluate("get('analyze').disabled"),true);
+ await waitForAnalysis('the full-match answer');
+ await until(()=>evaluate(`
+  [...document.querySelectorAll('.pitch-snapshot-card img')].filter(image=>image.complete&&image.naturalWidth>0).length===3
+ `),'the three decoded PNGs');
+ assert.deepEqual(await evaluate('sentAnalyses[0]'),{
+  match_id:10,question:'What happened at 46:20?',condition:'B'
+ });
+ assert.match(await evaluate("get('full-match-focus').textContent"),/46:20.*Second half.*matching events.*source events/);
+ assert.match(await evaluate("get('verified-answer-text').textContent"),/France.*recovery/i);
+ assert.equal(await evaluate("get('draft').textContent"),'Synthetic text for contract verification.');
+ assert.match(await evaluate("get('literature').textContent"),/Synthetic counterattack study/);
+ assert.match(await evaluate("get('limits').textContent"),/StatsBomb 360/);
+ const cards=await evaluate(`[...document.querySelectorAll('.pitch-snapshot-card')].map(card=>({
+  ...card.dataset, text:card.textContent,src:card.querySelector('img').getAttribute('src'),
+  loaded:card.querySelector('img').naturalWidth>0,href:card.querySelector('a').getAttribute('href'),
+  linkText:card.querySelector('a').textContent
+ }))`);
+ assert.equal(cards.length,3);
+ for(const [index,card] of cards.entries()){
+  assert.equal(card.matchId,'10');
+  assert.equal(card.period,'2');
+  assert.match(card.timestamp,/^00:01:\d{2}\.000$/);
+  assert.match(card.matchClock,/^46:2\d$/);
+  assert.match(card.text,new RegExp(card.matchClock));
+  assert.match(card.text,/France/);
+  assert.match(card.src,new RegExp('^/api/images/[a-f0-9]{32}/'+index+'$'));
+  assert.equal(card.loaded,true);
+  assert.equal(card.href,card.src);
+  assert.equal(card.linkText,'Open this view at full size');
+ }
+
+ await evaluate("setQuestion('When was Griezmann shown a yellow card?');get('analyze').click()");
+ await waitForAnalysis('the event-only answer');
+ assert.match(await evaluate("get('full-match-pitch-note').textContent"),/No StatsBomb 360 freeze frame was recorded/);
+ assert.match(await evaluate("get('verified-answer-text').textContent"),/yellow card/i);
+ assert.equal(await evaluate("get('full-match-snapshots').children.length"),0);
+ assert.match(await evaluate("get('literature').textContent"),/Synthetic counterattack study/);
+ assert.equal(await evaluate("get('draft-section').hidden"),false);
+
+ await evaluate('finishDiscovery()');
+ await until(()=>evaluate("!get('candidates').disabled"),'the sequence list');
+ await until(()=>evaluate("document.querySelector('.incident-button')"),'Key match moments');
+ const candidate=await evaluate(`
+  get('candidates').selectedIndex=1;
+  get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
+  get('candidates').value
+ `);
+ assert.equal(await evaluate("get('analyze-label').textContent"),'Analyze selected sequence');
+ assert.deepEqual(await evaluate("[get('full-match-starters').hidden,get('sequence-starters').hidden]"),[true,false]);
+ assert.equal(await evaluate("get('sequence-starters').querySelectorAll('button').length"),11);
+ await evaluate("get('sequence-starters').querySelector('button').click()");
+ for(const mode of ['A','B','C']){
+  await evaluate(`get('condition').value='${mode}';get('analyze').click()`);
+  await waitForAnalysis('sequence Mode '+mode);
+  assert.deepEqual(await evaluate('sentAnalyses.at(-1)'),{
+   match_id:10,candidate_id:candidate,question:'How many defending players are visible?',condition:mode
+  });
+ }
+ assert.equal(await evaluate("get('sequence-chart').hidden"),false);
+ assert.equal(await evaluate("get('metric-picker').options.length"),17);
+ const layers=await evaluate("[...document.querySelectorAll('.spatial-layer')].map(layer=>({...layer.dataset}))");
+ assert.equal(layers.length,3);
+ await evaluate("get('metric-picker').selectedIndex=3;get('metric-picker').dispatchEvent(new Event('change'))");
+ assert.match(await evaluate("get('metric-definition').textContent"),/Anonymous rows/);
+ for(const [index,layer] of layers.entries()){
+  if(index)await evaluate("get('next-snapshot').click()");
+  const snapshot=await evaluate("({...get('image-section').dataset})");
+  assert.equal(snapshot.matchId,'10');
+  assert.equal(snapshot.period,'2');
+  assert.deepEqual(snapshot,layer);
+  assert.match(await evaluate("get('snapshot-caption').textContent"),new RegExp(['Start','Middle','End'][index]));
+ }
+ await evaluate("get('clear-sequence').click()");
+ assert.deepEqual(await evaluate(`[
+  get('candidates').value,get('analyze-label').textContent,get('sequence-starters').hidden,
+  get('full-match-starters').hidden,get('result').hidden,get('question').value
+ ]`),['','Analyze full match',true,false,true,'']);
+ await evaluate(`
+  get('candidates').selectedIndex=1;
+  get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
+  setQuestion('My own question');
+  get('switch-full-match').click();
+ `);
+ assert.deepEqual(await evaluate(`[
+  get('candidates').value,get('question-scope').textContent,get('switch-full-match').hidden,
+  get('question').value,document.activeElement.id
+ ]`),['','Full match',true,'My own question','question']);
+});

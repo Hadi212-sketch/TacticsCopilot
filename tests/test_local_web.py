@@ -95,6 +95,79 @@ def test_web_assets_are_local_and_model_not_implicitly_enabled(http_server):
     assert not s['model_enabled'] and s['benchmark']=='PENDING_INDEPENDENT_LABELS'
 
 
+def test_optional_sequence_and_scope_markup():
+    markup = workspace_markup()
+    for value in (
+        'Choose a sequence (optional)', '90-minute match', '120 minutes with extra time',
+        'stoppage time', 'Full match (no sequence)', 'Analyze full match',
+        'id="full-match-starters"', 'id="sequence-starters"', 'id="full-match-focus"',
+        'The view on the pitch', 'How many defending players are visible?', 'Switch to full match',
+    ):
+        assert value in markup
+
+
+def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path):
+    from pathlib import Path
+    import shutil
+    import subprocess
+
+    from tacticscopilot.integration.workflow import FootballWorkflow
+    from test_full_match_qa import Model, long_literature
+    from test_mcp_tools import fixture_source, install_source
+    from test_selection import event
+
+    browser = next((candidate for candidate in (
+        os.getenv('TACTICSCOPILOT_CHROMIUM'), shutil.which('chromium'), shutil.which('google-chrome'),
+        r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+        r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+    ) if candidate and Path(candidate).is_file()), None)
+    node = shutil.which('node')
+    if not browser or not node:
+        pytest.skip('Chromium and Node.js with WebSocket support are required for the browser test')
+
+    matches, events, frames = fixture_source()
+    matches[0]['home_team']['home_team_name'] = 'Argentina'
+    matches[0]['away_team']['away_team_name'] = 'France'
+    for row, name, second in zip(events, ('Pass', 'Ball Recovery', 'Carry', 'Carry'), (19, 20, 22, 25)):
+        row.update(period=2, minute=46, second=second, timestamp=f'00:01:{second:02d}.000')
+        row['type']['name'] = name
+        row['team']['name'] = 'Argentina' if row['team']['id'] == 7 else 'France'
+    card = event(5, 600000, 24, period=2)
+    card.update(id='00000000-0000-4000-8000-000000000005', minute=55, second=0,
+                type={'id': 24, 'name': 'Bad Behaviour'}, team={'id': 8, 'name': 'France'},
+                player={'id': 4, 'name': 'Griezmann'}, bad_behaviour={'card': {'id': 7, 'name': 'Yellow Card'}})
+    events.append(card)
+    install_source(monkeypatch, (matches, events, frames))
+    workflow = FootballWorkflow(private_root=tmp_path)
+    def synthetic_literature(question):
+        research = long_literature()
+        for i, (citation, passage) in enumerate(zip(research['citations'], research['passages'])):
+            citation.update(doi=f'10.0000/test-{i}', canonical_url=f'https://example.org/{i}',
+                            references=[], semantic_status='REVIEW_REQUIRED', limitations=[],
+                            source_warnings=[], rights={'status': 'SYNTHETIC_ONLY'})
+            passage['scientific_status'] = 'REVIEW_REQUIRED'
+        return research
+
+    monkeypatch.setattr(workflow, '_literature', synthetic_literature)
+    app = Prototype(workflow, Model)
+    server = make_server(0, app)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        result = subprocess.run(
+            [node, '--test', '--test-name-pattern=Chromium workspace', str(Path(__file__).with_name('frontend_language.test.cjs'))],
+            env={**os.environ, 'TACTICSCOPILOT_TEST_URL': f'http://127.0.0.1:{server.server_port}',
+                 'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path/'chromium')},
+            capture_output=True, text=True, encoding='utf-8', timeout=100)
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert 'pass 1' in result.stdout and 'skipped 0' in result.stdout, result.stdout
+    finally:
+        server.shutdown()
+        server.server_close()
+        app.close()
+        thread.join(timeout=5)
+
+
 @pytest.mark.parametrize('headers',[{'Host':'evil.example'}, {'Origin':'https://evil.example'}, {'Sec-Fetch-Site':'cross-site'}])
 def test_cross_origin_requests_rejected(http_server,headers):
     assert request(http_server[0],'GET','/api/status',headers=headers)[0]==403
@@ -229,7 +302,8 @@ def test_ui_never_injects_untrusted_source_or_model_html():
     from tacticscopilot.web import ASSETS
     source=(ASSETS/'app.js').read_text(encoding='utf8')
     assert 'innerHTML' not in source and 'eval(' not in source
-    assert '.textContent=' in source and 'm.home_team.name' in source
+    assert '.textContent=' in source and 'match.home_team.name' in source
+    assert "element('h3',title,'case-title')" in source
 
 
 @pytest.mark.parametrize('prepared,explicit', [(False,False),(True,False),(True,True)])

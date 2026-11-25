@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const L=window.FootballLanguage;
 const state={token:'',busy:false,loading:false,ready:false,shotSceneEnabled:false,matches:[],sequenceMatchIds:new Set(),sequenceCatalogVerified:false,candidates:new Map(),generation:0,lastCase:null,lastResult:null,moment:0,presentation:[],imageJob:null,playTimer:null,spatialTimer:null,modalTimer:null,modalMode:null,modalJob:null,modalMoment:0,modalActiveLayer:'main',modalImageRequest:0,snapshotImageRequest:0,clocks:{},incidents:[],candidateShot3D:{},incidentId:null};
-const names={verified_facts_ready:'Verified numbers are ready · AI is still working',find_match:'Confirming match',find_transition_events:'Loading the selected sequence',get_360_frame:'Checking a camera snapshot',compute_tactical_metrics:'Computing verified measurements',validate_evidence:'Validating evidence',search_tactical_literature:'Retrieving research context',render_tactical_storyboard:'Rendering the three snapshots',route_question:'Understanding your question',draft_explanation:'Writing the local AI explanation',prepare_readable_snapshots:'Preparing the snapshot viewer',load_local_model:'Loading local AI · first use can take a few minutes'};
+const names={verified_facts_ready:'Verified numbers are ready · AI is still working',find_match:'Confirming match',locate_full_match:'Finding events across the match',find_transition_events:'Loading the selected sequence',get_360_frame:'Checking a camera snapshot',compute_tactical_metrics:'Computing verified measurements',validate_evidence:'Validating evidence',search_tactical_literature:'Retrieving research context',render_tactical_storyboard:'Rendering the three snapshots',route_question:'Understanding your question',draft_explanation:'Writing the local AI explanation',prepare_readable_snapshots:'Preparing the snapshot viewer',load_local_model:'Loading local AI · first use can take a few minutes'};
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(className)e.className=className;return e;}
 const themePreference=window.matchMedia('(prefers-color-scheme: dark)');
 let chosenTheme;
@@ -125,7 +125,55 @@ function renderFixture(){
 
 function notify(message,error=false){$('activity').hidden=false;$('status').textContent=message;$('status').className=error?'error':'';$('activity').classList.toggle('failed',error);}
 function setEvidenceLoader(id,visible,message){const loader=$(id);if(!loader)return;if(message){const label=loader.querySelector('[data-loader-message]');if(label)label.textContent=message;}loader.hidden=!visible;}
-function ready(){const selected=state.candidates.get($('candidates').value);const complete=Boolean(selected?.all_selected_frames_available);$('matches').disabled=state.busy||!state.ready;$('candidates').disabled=state.busy||state.loading||!state.candidates.size;$('analyze').disabled=state.busy||!complete||!$('question').value.trim();$('preview').disabled=state.busy||!complete;$('pitch-preview').disabled=$('preview').disabled;$('condition').disabled=state.busy;$('search').disabled=state.busy||!state.ready;$('search-button').disabled=state.busy||!state.ready;$('stage-filter').disabled=state.busy;if(state.busy)closePicker();$('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':!selected?'Choose a match and a sequence to begin.':!complete?'This sequence is missing a required snapshot. Select another sequence.':!$('question').value.trim()?'Enter a question or choose a suggestion.':'Ready. Analyze for an answer or preview the snapshots first.';}
+function selectedMatch(){return state.matches.find(match=>String(match.match_id)===$('matches').value);}
+function ready(){
+ const match=selectedMatch(),sequence=state.candidates.get($('candidates').value);
+ const copy=sequence?L.analysisCopy.sequence:L.analysisCopy.fullMatch;
+ const controlsDisabled=state.busy||!match;
+ $('matches').disabled=state.busy||!state.ready;
+ $('candidates').disabled=state.busy||state.loading||!state.candidates.size;
+ $('clear-sequence').disabled=controlsDisabled||!sequence;
+ $('question').disabled=controlsDisabled;
+ $('question').placeholder=copy.placeholder;
+ $('question-scope').textContent=sequence?'Selected sequence':'Full match';
+ $('switch-full-match').hidden=!sequence;
+ $('switch-full-match').disabled=controlsDisabled;
+ $('analyze-label').textContent=copy.cta;
+ $('condition').disabled=controlsDisabled;
+ $('full-match-starters').hidden=Boolean(sequence);
+ $('sequence-starters').hidden=!sequence;
+ const starterGroup=sequence?$('sequence-starters'):$('full-match-starters');
+ if(!sequence&&starterGroup.dataset.match!==String(match?.match_id??'')){
+  starterGroup.dataset.match=String(match?.match_id??'');
+  starterGroup.replaceChildren(...L.fullMatchStarters(match).map(question=>{
+   const button=element('button',question);
+   button.type='button';
+   button.dataset.question=question;
+   return button;
+  }));
+ }
+ const starters=[...starterGroup.querySelectorAll('[data-question]')];
+ if(state.starterQuestion&&!starters.some(button=>button.dataset.question===state.starterQuestion)){
+  $('question').value='';
+  state.starterQuestion=null;
+ }
+ const question=$('question').value.trim();
+ for(const button of starters){
+  button.disabled=controlsDisabled;
+  button.setAttribute('aria-pressed',String(button.dataset.question===question));
+ }
+ $('analyze').disabled=controlsDisabled||!question;
+ $('preview').disabled=state.busy||!sequence?.all_selected_frames_available;
+ $('pitch-preview').disabled=$('preview').disabled;
+ $('search').disabled=state.busy||!state.ready;
+ $('search-button').disabled=state.busy||!state.ready;
+ $('stage-filter').disabled=state.busy;
+ if(state.busy)closePicker();
+ $('ready-hint').textContent=state.busy?'Working locally. Progress is shown alongside.':
+  !match?'Choose a match to start asking questions.':
+  !question?'Enter a question or choose a starter.':
+  sequence?'Analyze your question or preview the three snapshots.':'Ready to analyze your full-match question.';
+}
 async function request(path,body,retry=true){const response=await fetch(path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json','X-TacticsCopilot-Token':state.token},body:body===undefined?undefined:JSON.stringify(body)});let data;try{data=await response.json();}catch{throw new Error('The local server returned an unreadable response.');}if(response.status===403&&body!==undefined&&retry){const current=await request('/api/status');state.token=current.csrf;return request(path,body,false);}if(!response.ok)throw new Error(data.error==='ONE_LOCAL_JOB_AT_A_TIME'?'Another local analysis is running. Wait for it to finish, then retry.':data.error==='RESEARCH_MODEL_NOT_ENABLED'?'The local AI is not enabled. Use Verified facts or restart with the documented model setup.':data.error==='LOCAL_SOURCE_UNAVAILABLE'?'The official source could not be reached. Try again when connected.':data.error==='UNKNOWN_JOB'?'This result expired after the server restarted. Run the analysis again.':'The local request could not complete. Please retry.');return data;}
 function normal(text){return text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\b(?:usa|u\.s\.a\.?|us)\b/g,'united states').replace(/\b(?:vs|versus|v)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();}
 function closePicker(){
@@ -216,7 +264,7 @@ function browseFixtures(event){
  }
 }
 
-function resetResult(){stopSlideshow();stopSpatialPlayback();closeSnapshotModal();setEvidenceLoader('snapshot-loader',false);setEvidenceLoader('shot3d-loader',false);state.moment=0;state.presentation=[];state.imageJob=null;window.TacticsVisualizations?.clearSelection();window.TacticsVisualizations?.setLasso(false);window.TacticsVisualizations?.resetAngle();$('snapshot-image').removeAttribute('src');$('moment-facts').replaceChildren();state.lastCase=null;state.lastResult=null;$('empty-state').hidden=false;$('result').hidden=true;$('image-section').hidden=true;$('sequence-chart').hidden=true;$('storyboard').removeAttribute('src');$('draft-section').hidden=true;$('draft-source-links').replaceChildren();$('verified-answer').hidden=true;$('verified-answer-text').textContent='';$('verified-answer-links').replaceChildren();$('metrics').replaceChildren();$('metric-note').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='NO ANALYSIS YET';for(const id of ['trace','literature','limits'])$(id).replaceChildren(element('p',id==='trace'?'Actual operations will appear as the analysis runs.':'No sequence analyzed yet.','placeholder'));}
+function resetResult(){stopSlideshow();stopSpatialPlayback();closeSnapshotModal();setEvidenceLoader('snapshot-loader',false);setEvidenceLoader('shot3d-loader',false);state.moment=0;state.presentation=[];state.imageJob=null;window.TacticsVisualizations?.clearSelection();window.TacticsVisualizations?.setLasso(false);window.TacticsVisualizations?.resetAngle();$('snapshot-image').removeAttribute('src');$('moment-facts').replaceChildren();state.lastCase=null;state.lastResult=null;$('empty-state').hidden=false;$('result').hidden=true;$('image-section').hidden=true;$('sequence-chart').hidden=true;renderFullMatch(null);$('storyboard').removeAttribute('src');$('draft-section').hidden=true;$('draft-source-links').replaceChildren();$('verified-answer').hidden=true;$('verified-answer-text').textContent='';$('verified-answer-links').replaceChildren();$('metrics').replaceChildren();$('metric-note').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='NO ANALYSIS YET';for(const id of ['trace','literature','limits'])$(id).replaceChildren(element('p',id==='trace'?'Actual operations will appear as the analysis runs.':'No question analyzed yet.','placeholder'));}
 function resetSelection(){state.generation++;state.loading=false;state.candidates.clear();state.clocks={};state.incidents=[];state.incidentId=null;state.candidateShot3D={};$('activity').hidden=true;closeShot3D();renderFixture();renderIncidents();$('incident-detail').replaceChildren();$('incident-detail').hidden=true;$('candidates').replaceChildren(element('option','Choose a match first'));$('candidates').firstChild.value='';$('selection-meta').textContent='Three saved moments: Start, Middle and End.';resetResult();ready();}
 function timed(ref){return {...ref,clock:state.clocks[ref.event_uuid]||ref.clock};}
 function panelTime(ref){return L.timeLabel(timed(ref));}
@@ -228,7 +276,7 @@ async function loadCandidates(){
   for(let page=0;page<50;page++){const data=await request('/api/discover',{match_id:Number(match),query:'',offset});if(generation!==state.generation)return;if(!data.ok)throw new Error('Could not retrieve candidate sequences.');rows.push(...data.result.candidates);offset=data.result.next_offset;if(offset===null)break;}
   await incidents;if(generation!==state.generation)return;
   const complete=rows.filter(c=>c.all_selected_frames_available===true),omitted=rows.length-complete.length;
-  $('candidates').replaceChildren(element('option',complete.length?'Choose a complete sequence…':'No complete sequence in this match'));$('candidates').firstChild.value='';
+  $('candidates').replaceChildren(element('option',complete.length?'Full match (no sequence)':'No complete sequence in this match'));$('candidates').firstChild.value='';
   for(const [index,c] of complete.entries()){state.candidates.set(c.candidate_id,c);const o=element('option',L.sequence({...c,panels:Object.fromEntries(Object.entries(c.panels).map(([k,v])=>[k,timed(v)]))},index));o.value=c.candidate_id;$('candidates').append(o);}
   if(complete.length)$('selection-meta').textContent=`${complete.length} sequence${complete.length===1?'':'s'} have all three real snapshots.${omitted?` ${omitted} incomplete sequence${omitted===1?' was':'s were'} hidden; no replacement frames are used.`:''}`;
   else if(rows.length)$('selection-meta').textContent=`${rows.length} sequence${rows.length===1?'':'s'} matched the discovery rules, but each is missing at least one saved snapshot. No replacement image is used.`;
@@ -236,8 +284,14 @@ async function loadCandidates(){
  }catch(e){if(generation===state.generation){$('selection-meta').textContent='Could not load sequences. Choose the match again to retry.';notify(e.message,true);}}
  finally{if(generation===state.generation){state.loading=false;ready();}}
 }
-function selectCandidate(){resetResult();const c=state.candidates.get($('candidates').value);const duration=c?L.duration(c):null;$('selection-meta').textContent=c?(c.all_selected_frames_available?`Three recorded snapshots${duration===null?'':` spanning about ${Math.round(duration)} seconds`}. Preview to see the Start, Middle and End.`:'An image was not captured for one of these moments. Choose another sequence.'):'Choose a sequence to continue.';ready();}
-function caseHeading(){const m=state.matches.find(m=>String(m.match_id)===$('matches').value);const c=state.candidates.get($('candidates').value);$('case-heading').replaceChildren(element('h3',m?`${m.home_team.name} – ${m.away_team.name}`:'Selected sequence','case-title'),element('p',c?`${m.stage.name} · ${panelTime(c.panels.T0)} to ${panelTime(c.panels.T2)}`:'','case-subtitle'));}
+function selectCandidate(){resetResult();const c=state.candidates.get($('candidates').value);const duration=c?L.duration(c):null;$('selection-meta').textContent=c?(c.all_selected_frames_available?`Three recorded snapshots${duration===null?'':` spanning about ${Math.round(duration)} seconds`}. Preview to see the Start, Middle and End.`:'An image was not captured for one of these moments. Choose another sequence.'):'Full match selected. Choose a sequence to focus on three snapshots.';if(!state.incidentId)$('fixture-moment').textContent='';ready();}
+function caseHeading(){
+ const match=selectedMatch(),sequence=state.candidates.get($('candidates').value);
+ const title=match?`${match.home_team.name} – ${match.away_team.name}`:'Selected match';
+ const subtitle=sequence?`${match.stage.name} · ${panelTime(sequence.panels.T0)} to ${panelTime(sequence.panels.T2)}`:
+  match?`${match.stage.name} · Full match`:'';
+ $('case-heading').replaceChildren(element('h3',title,'case-title'),element('p',subtitle,'case-subtitle'));
+}
 function formatValue(c){return c?.availability==='AVAILABLE'?new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(c.value):'Unavailable';}
 function showSupplemental(data,panel){
  const box=$('supplemental'),content=$('supplemental-content');content.replaceChildren();
@@ -271,17 +325,86 @@ function renderAnswerLinks(containerId,references){
  }
 }
 function aiFailure(stage){const labels={route_question:'choosing a focus for your question',source_validation:'checking the selected source',local_evidence_tools:'checking evidence for the answer',draft_explanation:'finishing its explanation'};return `Your verified match facts are ready, but the local AI could not finish ${labels[stage]||'this request'} this time. No answer was invented. The measurements are still below; try a shorter question or choose “Verified facts only.”`;}
+function setSnapshotMetadata(card,source){
+ const ref=timed(source);
+ Object.assign(card.dataset,{
+  matchId:source.match_id??$('matches').value,
+  period:source.period,
+  timestamp:source.timestamp,
+  matchClock:L.matchClock(ref)??''
+ });
+}
+function renderFullMatch(data,job){
+ const scope=$('full-match-focus'),pitch=$('full-match-pitch'),note=$('full-match-pitch-note');
+ const cards=$('full-match-snapshots');
+ scope.hidden=pitch.hidden=!data;
+ $('sequence-moments').hidden=Boolean(data);
+ scope.replaceChildren();
+ cards.replaceChildren();
+ note.hidden=true;
+ if(!data)return;
+
+ const focus=data.full_match_focus;
+ const count=focus.matched_event_count;
+ scope.append(element('h3',focus.clock_window_label),
+  element('span',`${count} matching event${count===1?'':'s'}`),
+  element('p',focus.summary_note,'micro'));
+
+ const snapshots=data.snapshots||[],facts=data.verified_facts;
+ if(!snapshots.length||focus.has_360_geometry===false){
+  note.hidden=false;
+  note.textContent=snapshots.length?'StatsBomb 360 freeze frames are available, but spatial measurements could not be calculated.':
+   facts?.focal_event?.frame_available===false?'No StatsBomb 360 freeze frame was recorded for this event.':
+   count?'No StatsBomb 360 freeze frame is available for the matched event records.':
+   'There are no matching events to show on the pitch.';
+ }
+ const events=new Map([
+  ...(facts?.context_events||[]),...(facts?.matched_events||[]),
+  ...(facts?.focal_event?[facts.focal_event]:[])
+ ].map(event=>[event.event_uuid,event]));
+ for(const snapshot of snapshots){
+  const {source,image_index}=snapshot;
+  const focal=facts?.focal_event;
+  const title=snapshot.title==='Focal event'&&focal&&focal.event_uuid!==source.event_uuid?'Nearby event':snapshot.title;
+  const clock=panelTime(source);
+  const event=events.get(source.event_uuid);
+  const summary=[event?.team,event?.detail||L.action(snapshot.action)].filter(Boolean).join(' · ');
+  const card=element('article',undefined,'pitch-snapshot-card');
+  setSnapshotMetadata(card,source);
+  const image=element('img');
+  const src='/api/images/'+job+'/'+image_index;
+  image.alt=title+' · '+clock;
+  image.decoding='async';
+  image.src=src;
+  const link=element('a','Open this view at full size');
+  link.href=src;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  card.append(element('h4',title),element('p',clock,'micro'),element('p',summary),image,link);
+  cards.append(card);
+ }
+}
 function showResult(data,job,pending=false){
  state.lastResult=data;state.lastCase=data.candidate_id;$('empty-state').hidden=true;$('result').hidden=false;caseHeading();
  $('case-heading').append(element('p','Your question: '+data.question,'micro'));
  $('result-badge').textContent=pending?'FACTS READY · AI WORKING':data.status==='AVAILABLE_WITH_LIMITATIONS'?'READY TO EXPLORE':data.numeric_claims?.length?'FACTS READY · AI UNAVAILABLE':'INCOMPLETE';
- const claims=data.numeric_claims||[];
+ const claims=data.numeric_claims||[],fullMatch=data.analysis_scope==='full_match';
  const direct=data.verified_direct_answer;$('verified-answer').hidden=!(direct&&direct.status!=='UNAVAILABLE');$('verified-answer-text').textContent=direct?.text||'';$('verified-answer-title').textContent=direct?.status==='NOT_SUPPORTED'?'What the data cannot tell us':'What the match records show';$('verified-answer-badge').textContent=direct?.status==='NOT_SUPPORTED'?'LIMIT OF THE DATA':direct?.status==='PARTIAL'?'PARTIAL SOURCE':'SOURCE-BASED';$('verified-answer-warning').hidden=!(direct?.source_warnings?.length);$('verified-answer-warning').textContent=direct?.source_warnings?.length?'Source flags still need review: '+direct.source_warnings.map(w=>`${L.panel(w.panel)} · ${(w.codes||[]).join(', ')}`).join('; '):'';$('verified-answer-note').textContent=direct?.status==='NOT_SUPPORTED'?'No objective score or source fact answers this question. The AI must not invent one.':'This short answer uses saved event records or measured camera-visible facts. It is separate from the AI explanation below.';$('draft-section').hidden=!data.draft;if(data.draft)$('draft').textContent=L.plainDraft(data.draft.draft);$('draft-mode-badge').textContent=data.draft_fallback?'MATCH-FACTS DRAFT':'DRAFT · CHECK AGAINST EVIDENCE';$('draft-mode-badge').classList.toggle('text-only',Boolean(data.draft_fallback));$('route-note').textContent=data.draft_fallback?'Verified match facts and measurements · text-based.':data.route?(data.route.selection?.startsWith('HOST_')?'A built-in evidence rule chose this response; no model judgment is involved.':'AI selected: '+L.intent(data.route.intent)+'. Check that this focus matches your question.') :'';
- $('metric-note').hidden=!claims.length;
- showSupplemental(data,data.panels?.[state.moment||0]);
- if(data.presentation?.length)configureSnapshots(data.presentation,job);else if(state.displayCase!==data.candidate_id||!state.presentation.length)configureSnapshots([],job);showMoment(0);
- renderAnswerLinks('verified-answer-links',direct?.source_references||[]);renderAnswerLinks('draft-source-links',(data.draft&&data.panels||[]).map(p=>p.source));
- $('answer-note').hidden=Boolean(data.draft_fallback);if(!data.draft_fallback){$('answer-note').hidden=false;$('answer-note').textContent=pending?'Verified numbers are ready. The local AI is still working; its explanation will appear here when complete.':data.unsupported_certainty_veto?'The data cannot support that level of certainty. You can still explore the recorded facts below.':data.error?(direct&&direct.status!=='UNAVAILABLE'?'The local AI explanation did not finish. The verified answer above is still available.':aiFailure(data.error_stage)):data.condition==='A'?'This mode shows recorded facts without AI. Select an AI mode for a written explanation.':'These views show part of the pitch. Players outside the camera view may still be present.';}
+ renderFullMatch(fullMatch?data:null,job);
+ if(fullMatch){
+  configureSnapshots([],job);
+  $('sequence-chart').hidden=true;
+  $('evidence-jumps').hidden=true;
+ }else{
+  $('metric-note').hidden=!claims.length;
+  showSupplemental(data,data.panels?.[state.moment||0]);
+  if(data.presentation?.length)configureSnapshots(data.presentation,job);
+  else if(state.displayCase!==data.candidate_id||!state.presentation.length)configureSnapshots([],job);
+  showMoment(0);
+ }
+ renderAnswerLinks('verified-answer-links',direct?.source_references||[]);
+ renderAnswerLinks('draft-source-links',(data.draft&&data.panels||[]).map(p=>p.source));
+ $('answer-note').hidden=Boolean(data.draft_fallback);if(!data.draft_fallback){$('answer-note').hidden=false;$('answer-note').textContent=pending?'Verified facts are ready. The local AI explanation is still being prepared.':data.unsupported_certainty_veto?'The data cannot support that level of certainty. You can still explore the recorded facts below.':data.error?(direct&&direct.status!=='UNAVAILABLE'?'The local AI explanation did not finish. The verified answer above is still available.':aiFailure(data.error_stage)):data.condition==='A'?'This mode shows recorded facts without AI. Select an AI mode for a written explanation.':fullMatch?'The explanation uses the match evidence and any available research context.':'These views show part of the pitch. Players outside the camera view may still be present.';}
  showTrace(data.trace||[]);showSources(data);if(!pending)notify(data.error?'Your facts are ready, but the AI explanation did not complete.':'Analysis complete.',Boolean(data.error));
 }
 const metricKeys=['observed_defending_outfield_count','nearest_observed_defender_distance','observed_defending_cohort_hull_area'];
@@ -334,7 +457,7 @@ function showMoment(index,playing=false){
  $('metrics').replaceChildren();
  metricKeys.forEach((key,i)=>{const claim=state.lastResult?.numeric_claims?.find(c=>c.metric_key===key&&c.source.event_uuid===p?.source?.event_uuid);const tile=element('div',undefined,'metric');tile.append(element('small',labels[i]),element('strong',formatValue(claim)),element('small',units[i]),element('p',help[i],'metric-help'));if(claim)tile.title=`Exact: ${claim.value} ${claim.unit}`;$('metrics').append(tile);});
  showSupplemental(state.lastResult||{},p);
- if(meta){const image=$('snapshot-image'),requestId=++state.snapshotImageRequest,src='/api/images/'+state.imageJob+'/'+state.moment;setEvidenceLoader('snapshot-loader',true,'Loading the '+label.toLowerCase()+' snapshot…');image.classList.remove('snapshot-enter');image.onload=()=>{if(requestId!==state.snapshotImageRequest)return;setEvidenceLoader('snapshot-loader',false);image.classList.add('snapshot-enter');};image.onerror=()=>{if(requestId!==state.snapshotImageRequest)return;setEvidenceLoader('snapshot-loader',false);$('snapshot-caption').textContent='This saved snapshot could not be loaded. No replacement image was used.';};image.src=src;image.alt=label+' snapshot · '+panelTime(meta.source);$('snapshot-caption').textContent=label+' · '+L.eventClock(timed(meta.source))+(meta.excluded_rows?' · Some recorded positions were left out because they are not reliably visible.':' · Only players inside the camera boundary are shown.');$('full-storyboard').href=image.src;if(image.complete&&image.naturalWidth)image.onload();}else setEvidenceLoader('snapshot-loader',false);
+ if(meta){setSnapshotMetadata($('image-section'),meta.source);const image=$('snapshot-image'),requestId=++state.snapshotImageRequest,src='/api/images/'+state.imageJob+'/'+state.moment;setEvidenceLoader('snapshot-loader',true,'Loading the '+label.toLowerCase()+' snapshot…');image.classList.remove('snapshot-enter');image.onload=()=>{if(requestId!==state.snapshotImageRequest)return;setEvidenceLoader('snapshot-loader',false);image.classList.add('snapshot-enter');};image.onerror=()=>{if(requestId!==state.snapshotImageRequest)return;setEvidenceLoader('snapshot-loader',false);$('snapshot-caption').textContent='This saved snapshot could not be loaded. No replacement image was used.';};image.src=src;image.alt=label+' snapshot · '+panelTime(meta.source);$('snapshot-caption').textContent=label+' · '+L.eventClock(timed(meta.source))+(meta.excluded_rows?' · Some recorded positions were left out because they are not reliably visible.':' · Only players inside the camera boundary are shown.');$('full-storyboard').href=image.src;if(image.complete&&image.naturalWidth)image.onload();}else setEvidenceLoader('snapshot-loader',false);
  $('image-section').classList.remove('phase-0','phase-1','phase-2');$('image-section').classList.add('phase-'+state.moment);
  $('previous-snapshot').disabled=state.moment===0;$('next-snapshot').disabled=state.moment===2;
  if(!state.modalTimer){$('play-snapshots').textContent='Play';$('play-snapshots').setAttribute('aria-pressed','false');}
@@ -448,7 +571,8 @@ function showTrace(rows){
   const row=element('div',undefined,'trace-row');
   const body=element('div');
   const heading=element('div',undefined,'trace-step-heading');
-  heading.append(element('strong',names[t.action]||t.action),element('small',t.seconds.toFixed(2)+' s','trace-duration'));
+  heading.append(element('strong',names[t.action]||t.action));
+  if(Number.isFinite(t.seconds))heading.append(element('small',t.seconds.toFixed(2)+' s','trace-duration'));
   const technical=element('details');
   technical.append(element('summary','Technical details'),element('p',[t.action,t.selection,t.transport].join(' · ')));
   body.append(heading,technical);
@@ -458,7 +582,8 @@ function showTrace(rows){
 }
 function showSources(data){
  const literature=$('literature'),research=data.literature;
- const guidance=research?.status==='MATCH'?'These passages give background for the question. Check their relevance to the selected sequence.':
+ const fullMatch=data.analysis_scope==='full_match';
+ const guidance=research?.status==='MATCH'?(fullMatch?'These passages give background for the full-match question.':'These passages give background for the question. Check their relevance to the selected sequence.'):
   research?.status==='NOT_REQUESTED'?'Research retrieval is available in the AI modes.':'No matching passages from the local research library are available.';
  literature.replaceChildren(element('p',guidance,'placeholder'));
  for(const citation of research?.citations||[]){
@@ -494,7 +619,7 @@ function showSources(data){
   ...(data.source_warnings||[]),...(research?.warnings||[]),
   ...(research?.citations||[]).flatMap(citation=>citation.source_warnings||[]),
   ...(data.panels||[]).flatMap(panel=>panel.source_issue_codes||[]),
-  ...state.presentation.flatMap(panel=>panel.source_issue_codes||[])
+  ...(fullMatch?data.snapshots||[]:state.presentation).flatMap(panel=>panel.source_issue_codes||[])
  ].map(warning=>typeof warning==='string'?warning:JSON.stringify(warning)));
  if(warnings.size){
   const list=element('ul');
@@ -516,7 +641,7 @@ function showSources(data){
   audit.append(raw);
  }
  if(data.image?.available&&state.imageJob){
-  const link=element('a','Original three-panel audit image');
+  const link=element('a',fullMatch?'Original full-match audit image':'Original three-panel audit image');
   link.href='/api/images/'+state.imageJob;link.target='_blank';link.rel='noopener noreferrer';
   audit.append(link);
  }
@@ -547,21 +672,102 @@ function showElapsed(start){
  const seconds=Math.floor((Date.now()-start)/1000);
  $('elapsed').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 }
-async function runJob(preview=false){if(state.busy)return;const c=state.candidates.get($('candidates').value);if(!c?.all_selected_frames_available)return;state.busy=true;ready();if(!preview){$('draft-section').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='WORKING';}$('activity').hidden=false;$('activity').classList.remove('finished','failed');$('progress').replaceChildren();delete $('progress').dataset.count;$('activity-title').textContent=preview?'Preparing snapshots…':'Preparing your answer…';notify('Processing locally. You can follow each stage below.');$('activity').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const began=Date.now();showElapsed(began);const timer=setInterval(()=>showElapsed(began),1000);let failed=false,partialShown=false;try{const req={match_id:Number($('matches').value),candidate_id:$('candidates').value};if(!preview)Object.assign(req,{question:$('question').value.trim(),condition:$('condition').value});const job=await request(preview?'/api/preview':'/api/analyze',req);let finished=false;for(let n=0;n<3600;n++){await new Promise(resolve=>setTimeout(resolve,500));const record=await request('/api/jobs/'+job.job_id);updateProgress(record.progress||[]);if(!preview&&record.status!=='DONE'&&record.partial_result&&!partialShown){showResult(record.partial_result,null,true);partialShown=true;}if(record.status==='ERROR')throw new Error(preview?'This storyboard could not be rendered from the selected evidence.':'The local workflow could not complete. Check the source connection or local model setup.');if(record.status==='DONE'){if(preview){caseHeading();if(state.lastResult?.question)$('case-heading').append(element('p','Answer shown for: '+state.lastResult.question,'micro'));$('empty-state').hidden=true;$('result').hidden=false;$('image-section').hidden=false;configureSnapshots(record.result.presentation||[],job.job_id);showMoment(0);renderAnswerLinks('verified-answer-links',state.lastResult?.verified_direct_answer?.source_references||[]);renderAnswerLinks('draft-source-links',state.lastResult?.draft?(state.lastResult.panels||[]).map(p=>p.source):[]);$('result-badge').textContent='MOMENTS READY';notify('Your three snapshots are ready. Use Start, Middle and End, or press Play snapshots.');}else showResult(record.result,job.job_id);finished=true;break;}}if(!finished)throw new Error('This job is still running. Check the server before starting another job.');}catch(e){failed=true;if(!preview){$('result-badge').textContent=partialShown?'FACTS READY · AI UNAVAILABLE':'REQUEST INCOMPLETE';if(partialShown)$('answer-note').textContent='Your verified facts are ready, but the local AI could not finish this time. The saved measurements and snapshots remain available below; no explanation was invented.';}notify(e.message,true);}finally{clearInterval(timer);showElapsed(began);state.busy=false;$('activity').classList.add(failed?'failed':'finished');$('activity-title').textContent=failed?'Could not finish · see the message below':'Local operation finished';ready();}}
+async function runJob(preview=false){
+ const match=selectedMatch(),candidate=$('candidates').value,question=$('question').value.trim();
+ if(state.busy||!match||(preview?!state.candidates.get(candidate)?.all_selected_frames_available:!question))return;
+ const req={match_id:match.match_id};
+ if(candidate)req.candidate_id=candidate;
+ if(!preview)Object.assign(req,{question,condition:$('condition').value});
+ state.busy=true;
+ ready();
+ if(!preview){
+  $('draft-section').hidden=true;
+  $('answer-note').hidden=true;
+  $('result-badge').textContent='WORKING';
+ }
+ const activity=$('activity'),activityTitle=$('activity-title');
+ activity.hidden=false;
+ activity.classList.remove('finished','failed');
+ $('progress').replaceChildren();
+ delete $('progress').dataset.count;
+ activityTitle.textContent=preview?'Preparing snapshots…':'Preparing your answer…';
+ notify('Processing locally. You can follow each stage below.');
+ activity.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const began=Date.now();
+ showElapsed(began);
+ const timer=setInterval(()=>showElapsed(began),1000);
+ let failed=false,partialShown=false;
+ try{
+  const job=await request(preview?'/api/preview':'/api/analyze',req);
+  for(let n=0;n<3600;n++){
+   await new Promise(resolve=>setTimeout(resolve,500));
+   const record=await request('/api/jobs/'+job.job_id);
+   updateProgress(record.progress||[]);
+   if(!preview&&record.status!=='DONE'&&record.partial_result&&!partialShown){
+    showResult(record.partial_result,record.partial_result.analysis_scope==='full_match'?job.job_id:null,true);
+    partialShown=true;
+   }
+   if(record.status==='ERROR'){
+    throw new Error(preview?'This storyboard could not be rendered from the selected evidence.':'The local workflow could not complete. Check the source connection or local model setup.');
+   }
+   if(record.status!=='DONE')continue;
+   if(!preview){
+    showResult(record.result,job.job_id);
+    return;
+   }
+   caseHeading();
+   if(state.lastResult?.question)$('case-heading').append(element('p','Answer shown for: '+state.lastResult.question,'micro'));
+   $('empty-state').hidden=true;
+   $('result').hidden=false;
+   $('image-section').hidden=false;
+   configureSnapshots(record.result.presentation||[],job.job_id);
+   showMoment(0);
+   renderAnswerLinks('verified-answer-links',state.lastResult?.verified_direct_answer?.source_references||[]);
+   renderAnswerLinks('draft-source-links',state.lastResult?.draft?(state.lastResult.panels||[]).map(p=>p.source):[]);
+   $('result-badge').textContent='MOMENTS READY';
+   notify('Your three snapshots are ready. Use Start, Middle and End, or press Play snapshots.');
+   return;
+  }
+  throw new Error('This job is still running. Check the server before starting another job.');
+ }catch(e){
+  failed=true;
+  if(!preview){
+   $('result-badge').textContent=partialShown?'FACTS READY · AI UNAVAILABLE':'REQUEST INCOMPLETE';
+   if(partialShown)$('answer-note').textContent='Your verified facts are available above. The local AI explanation did not finish.';
+  }
+  notify(e.message,true);
+ }finally{
+  clearInterval(timer);
+  showElapsed(began);
+  state.busy=false;
+  activity.classList.add(failed?'failed':'finished');
+  activityTitle.textContent=failed?'Could not finish · see the message below':'Local operation finished';
+  ready();
+ }
+}
 $('analysis-form').addEventListener('submit',e=>{e.preventDefault();runJob();});$('preview').addEventListener('click',()=>runJob(true));$('pitch-preview').addEventListener('click',()=>runJob(true));$('search').addEventListener('input',filterMatches);$('search').addEventListener('focus',filterMatches);$('search').addEventListener('click',()=>{if($('fixture-options').hidden)filterMatches();});$('search').addEventListener('keydown',browseFixtures);
 $('stage-filter').addEventListener('change',filterMatches);
 $('search-button').addEventListener('click',()=>{$('search').value='';$('stage-filter').value='';$('search').focus();filterMatches();});
 $('fixture-picker').addEventListener('focusout',event=>{if(!$('fixture-picker').contains(event.relatedTarget)&&event.relatedTarget)closePicker();});
 document.addEventListener('pointerdown',event=>{if(!$('fixture-picker').contains(event.target))closePicker();});
 $('candidates').addEventListener('change',selectCandidate);
-const questionStarters=document.querySelectorAll('.question-tiles [data-question]');
-function updateQuestion(){
- for(const button of questionStarters)button.setAttribute('aria-pressed',String(button.dataset.question===$('question').value.trim()));
+for(const id of ['clear-sequence','switch-full-match'])$(id).addEventListener('click',()=>{
+ $('candidates').value='';
+ selectCandidate();
+ $('question').focus();
+});
+$('question').addEventListener('input',()=>{
+ state.starterQuestion=null;
  ready();
-}
-$('question').addEventListener('input',updateQuestion);
-updateQuestion();
-questionStarters.forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();updateQuestion();}));
+});
+document.querySelector('.question-starters').addEventListener('click',event=>{
+ const button=event.target.closest('[data-question]');
+ if(!button||button.disabled)return;
+ state.starterQuestion=$('question').value=button.dataset.question;
+ $('question').focus();
+ ready();
+});
+ready();
 document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab));x.tabIndex=x===tab?0:-1;});document.querySelectorAll('.tab-panel').forEach(x=>x.hidden=x.id!==tab.dataset.tab);}));
 (async()=>{try{const config=await request('/api/status');state.token=config.csrf;state.shotSceneEnabled=config.match_linked_3d_scene==='match-linked-shot-scene-v1';if(config.model_enabled){for(const [value,label] of [['B','AI explanation + supporting research'],['C','AI explanation + research + pitch views']]){const o=element('option',label);o.value=value;$('condition').append(o);}$('condition').value='B';$('model-state').textContent='The fine-tuned Qwen model runs on this laptop. It uses the selected match evidence and any available local research context.';}else $('model-state').textContent='Verified facts and previews are ready. AI is not enabled in this server session; no inactive AI options are shown.';const data=await request('/api/matches');state.matches=data.matches;animateCount($('hero-match-count'),data.match_count??data.matches.length);state.sequenceCatalogVerified=Array.isArray(data.sequence_match_ids);state.sequenceMatchIds=new Set(data.sequence_match_ids||[]);state.ready=true;for(const match of state.matches){const option=element('option',match.match_id);option.value=match.match_id;$('matches').append(option);}renderStages();}catch(e){notify('Could not initialize the local workspace. Reload to retry. '+e.message,true);}finally{ready();}})();
 
@@ -570,7 +776,7 @@ document.querySelectorAll('[data-tab]').forEach((tab,index)=>tab.addEventListene
 document.querySelectorAll('[data-moment]').forEach(button=>button.addEventListener('click',()=>showMoment(Number(button.dataset.moment))));
 $('previous-snapshot').addEventListener('click',()=>showMoment(state.moment-1));$('next-snapshot').addEventListener('click',()=>showMoment(state.moment+1));$('play-snapshots').addEventListener('click',toggleSlideshow);$('modal-close').addEventListener('click',closeSnapshotModal);$('modal-previous').addEventListener('click',()=>showModalMoment(state.modalMoment-1));$('modal-next').addEventListener('click',()=>showModalMoment(state.modalMoment+1));$('modal-play').addEventListener('click',toggleModalPlayback);document.querySelectorAll('[data-modal-moment]').forEach(b=>b.addEventListener('click',()=>showModalMoment(Number(b.dataset.modalMoment))));$('snapshot-modal').addEventListener('close',()=>{stopModalPlayback();state.modalImageRequest++;state.modalMode=null;});$('snapshot-modal').addEventListener('click',event=>{if(event.target===$('snapshot-modal'))closeSnapshotModal();});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSlideshow();stopModalPlayback();}});
 
-window.TacticsVisualizations?.bind({onSelect:index=>showMoment(index),clockForSource:source=>L.eventClock(timed(source))});
+window.TacticsVisualizations?.bind({onSelect:index=>showMoment(index),clockForSource:source=>L.eventClock(timed(source)),matchClockForSource:source=>L.matchClock(timed(source))});
 document.querySelectorAll('[data-spatial-panel]').forEach(button=>button.addEventListener('click',()=>showMoment(Number(button.dataset.spatialPanel))));
 $('spatial-play').addEventListener('click',toggleSpatialPlayback);
 $('spatial-select-mode').addEventListener('click',()=>window.TacticsVisualizations?.setLasso($('spatial-select-mode').getAttribute('aria-pressed')!=='true'));

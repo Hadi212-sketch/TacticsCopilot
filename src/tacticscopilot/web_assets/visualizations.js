@@ -4,7 +4,7 @@
 const d3=root.d3,L=root.FootballLanguage;
 const labels=['Start','Middle','End'];
 const colours=['var(--chart-a)','var(--chart-b)','var(--chart-c)'];
-let config={onSelect:()=>{},clockForSource:source=>L.eventClock(source)};
+let config={onSelect:()=>{},clockForSource:source=>L.eventClock(source),matchClockForSource:source=>L.matchClock(source)};
 let model=[];
 let chartMetrics=[];
 let chartResizeObserver=null;
@@ -130,6 +130,7 @@ function renderStack(){
   const issues=(view.source_issues||[]).map(x=>x.code);
   layer.classed('is-focused',d.index===activeIndex).classed('has-source-issues',issues.length>0)
     .attr('data-period',d.panel.source.period).attr('data-timestamp',d.panel.source.timestamp)
+    .attr('data-match-id',d.panel.source.match_id).attr('data-match-clock',config.matchClockForSource(d.panel.source)??'')
     .attr('aria-label',`${moment}, ${d.panel.action}, ${clock}. ${view.observed_players.length} observed rows. ${issues.length?'Source review warning present.':'No source issue code.'}`);
   const [focusX,focusY]=project(60,40,d.index),scale=d.index===activeIndex?1.045:.985;
   transition(layer).attr('transform',`translate(${focusX*(1-scale)},${focusY*(1-scale)}) scale(${scale})`)
