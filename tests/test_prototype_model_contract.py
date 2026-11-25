@@ -3,7 +3,9 @@ from copy import deepcopy
 import json
 import pytest
 from PIL import Image
-from tacticscopilot.integration.prototype_model import workflow_messages,model_identity
+from tacticscopilot.integration.prototype_model import (
+    MODE_C_MAX_NEW_TOKENS, STORYBOARD_EDGE, WORKER_TOKEN_LIMIT, generation_cap, workflow_messages, model_identity,
+)
 from tacticscopilot.ai.readiness_experiment import fingerprint
 from tacticscopilot.integration.prototype_model import action_choices,choice_callback
 from tacticscopilot.integration.local_research_adapter import validate_input
@@ -43,7 +45,7 @@ def test_worker_bounded_copy_is_local_resized_and_source_immutable(tmp_path):
     before=sha256(source.read_bytes()).hexdigest();private=tmp_path/'private'
     bounded=_bounded_storyboard_file(source,private,'request-1')
     with Image.open(bounded) as image:
-        assert image.format=='PNG' and image.mode=='RGB' and image.size==(1280,711)
+        assert image.format=='PNG' and image.mode=='RGB' and image.size==(STORYBOARD_EDGE,533)
     assert bounded.parent==private/'bounded-inputs'
     assert sha256(source.read_bytes()).hexdigest()==before
 
@@ -107,3 +109,20 @@ def test_choices_are_catalog_bound_not_gold_selected():
     choices=[json.loads(s) for s in action_choices(packet)]
     assert [x['action'] for x in choices]==['find_match','abstain']
     assert all(x['summary'].startswith('Request ') for x in choices)
+
+
+def test_mode_c_prompt_carries_bounded_evidence_and_requires_the_declared_image(tmp_path):
+    path = tmp_path / 'synthetic.png'
+    Image.new('RGB', (60, 40)).save(path)
+    synthesis = dict(visual=True, choices=['proximity'], panels=[], research={'passages': []})
+    packet = dict(workflow_operation='draft', synthesis=synthesis, supplemental_geometry=['omitted'])
+    case = dict(question='Describe the visible space.', packet=packet)
+    messages = workflow_messages(case, [path])
+    image, text = messages[1]['content']
+    assert image == {'type': 'image', 'path': str(path.resolve())}
+    assert json.loads(text['text'])['permitted_evidence'] == synthesis
+    assert 'only {"reading"' in messages[0]['content']
+    assert generation_cap('draft', packet) == MODE_C_MAX_NEW_TOKENS < generation_cap('draft', {})
+    assert WORKER_TOKEN_LIMIT < 6144
+    with pytest.raises(ValueError, match='MODE_C_VISUAL_SCOPE_MISMATCH'):
+        workflow_messages(case, [])

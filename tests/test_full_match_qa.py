@@ -15,9 +15,10 @@ import pytest
 
 from tacticscopilot import mcp_tools
 from tacticscopilot.full_match_locator import MAX_EVENT_SUMMARIES, locate_full_match
+from tacticscopilot.integration.mode_c_synthesis import reading_choices
 from tacticscopilot.integration.prototype_model import (
     FULL_MATCH_EVIDENCE_BYTES, FULL_MATCH_TEXT_BYTES, _bounded_storyboard_file,
-    workflow_messages,
+    WORKER_TOKEN_LIMIT, generation_cap, workflow_messages,
 )
 from tacticscopilot.integration.workflow import FootballWorkflow, LOCAL_LITERATURE_EXCERPT_CHARACTERS
 from tacticscopilot.web import Prototype, make_server
@@ -248,7 +249,8 @@ class Model:
             assert self.release.wait(5)
         if self.fails:
             raise ValueError('LOCAL_MODEL_TIMEOUT')
-        return {'draft': 'Synthetic text for contract verification.', 'status': 'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
+        draft = reading_choices(packet['synthesis'])[0] if 'synthesis' in packet else 'Synthetic text for contract verification.'
+        return {'draft': draft, 'status': 'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
 
     def close(self):
         pass
@@ -338,16 +340,25 @@ def test_full_match_http_modes_without_sequence(serve, match_workflow, condition
         assert not model.calls and result['draft'] is None and result['literature']['status'] == 'NOT_REQUESTED'
     else:
         assert result['draft']['status'] == 'UNTRUSTED_DRAFT_REVIEW_REQUIRED'
-        assert result['literature']['status'] == 'MATCH'
-        assert all(0 < len(c['excerpt']) <= 241 for c in result['literature']['citations'])
+        if condition == 'C':
+            assert result['literature']['status'] == 'REJECTED_MATCH_CONTEXT_RELEVANCE'
+            assert result['literature']['citations'] == []
+            assert result['draft']['visual_inspection']
+            assert 'strict match-context relevance threshold' in result['draft']['draft']
+            assert 'The matched snapshots show' in result['draft']['draft']
+        else:
+            assert result['literature']['status'] == 'MATCH'
+            assert all(0 < len(c['excerpt']) <= 241 for c in result['literature']['citations'])
         assert len(model.calls) == 1 and model.calls[0][0] == 'draft'
         assert model.calls[0][1]['analysis_scope'] == 'full_match'
         assert model.calls[0][2] == (board if condition == 'C' else None)
 
 
-def test_no_360_frame_returns_card_facts_and_empty_spatial_fields(serve, match_workflow):
-    server, app = serve(match_workflow, None)
-    job = start_analysis(server, app, 'A', 'When was Griezmann shown a yellow card?', sequence_id='')
+@pytest.mark.parametrize('condition', ['A', 'C'])
+def test_no_360_frame_returns_card_facts_and_empty_spatial_fields(serve, match_workflow, condition):
+    model = Model()
+    server, app = serve(match_workflow, lambda: model)
+    job = start_analysis(server, app, condition, 'When was Griezmann shown a yellow card?', sequence_id='')
     result = poll(server, job)['result']
     assert result['status'] == 'AVAILABLE_WITH_LIMITATIONS'
     assert result['analysis_scope'] == 'full_match'
@@ -358,6 +369,11 @@ def test_no_360_frame_returns_card_facts_and_empty_spatial_fields(serve, match_w
     assert card['card'] == 'Yellow Card' and card['player'] == GRIEZMANN['name']
     assert (card['clock']['label'], card['period'], card['timestamp']) == ('52:14', 2, '00:07:14.125')
     assert request(server, 'GET', f'/api/images/{job}')[0] == 404
+    if condition == 'C':
+        assert result['draft']['visual_inspection'] is False
+        assert '52:14' in result['draft']['draft']
+        assert 'No storyboard was available' in result['draft']['draft']
+        assert model.calls[0][1]['synthesis']['choices'] == ['events']
 
 
 def test_timeout_keeps_partial_facts_and_assets(serve, match_workflow):
@@ -430,18 +446,21 @@ def check_prompt(packet, question, image_path):
     assert LOCAL_LITERATURE_EXCERPT_CHARACTERS == 600
     assert len(packet['evidence'].encode()) <= FULL_MATCH_EVIDENCE_BYTES
     assert len(packet['evidence'].splitlines()) <= 2 + 2 + 9 + 8
-    assert {len(p['text']) for p in packet['literature']['passages']} == {600}
-    messages = workflow_messages(dict(question=question, packet=dict(packet, workflow_operation='draft')), [image_path])
+    assert all(len(p['text']) <= 600 for p in packet['literature']['passages'])
+    paths = [image_path] if image_path else []
+    messages = workflow_messages(dict(question=question, packet=dict(packet, workflow_operation='draft')), paths)
     wire = messages[1]['content'][-1]['text']
     assert len((messages[0]['content'] + wire).encode()) <= FULL_MATCH_TEXT_BYTES
     projected = json.loads(wire)['permitted_evidence']
-    assert all(len(p['text']) <= 600 for p in projected['literature']['passages'])
-    with Image.open(image_path) as image:
-        width, height = image.size
-    # Even one token per text byte, reserve 128 for chat framing, 224 generated
-    # tokens and up to 1,000 merged image tokens for this bounded picture.
-    assert ((width + 31) // 32) * ((height + 31) // 32) < 1000
-    assert len((messages[0]['content'] + wire).encode()) + 128 + 224 + 1000 < 6144
+    projected_literature = projected['research' if 'synthesis' in packet else 'literature']
+    assert all(len(p['text']) <= 600 for p in projected_literature['passages'])
+    visual_budget = 0
+    if image_path:
+        with Image.open(image_path) as image:
+            width, height = image.size
+        # Qwen merges 32-by-32 patches after factor-aligned resizing.
+        visual_budget = ((width + 31) // 32) * ((height + 31) // 32)
+    assert len((messages[0]['content'] + wire).encode()) + 128 + generation_cap('draft', packet) + visual_budget < 6144
     return messages
 
 
@@ -463,10 +482,14 @@ def test_prompt_pack_is_bounded_on_large_offline_match(tmp_path, match_workflow,
     raw.write_bytes(result.png)
     bounded = _bounded_storyboard_file(raw, tmp_path, 'test')
     check_prompt(packet, question, bounded)
+    anyio.run(match_workflow.run_full_match, MID, question, 'B')
+    packet = model.calls[-1][1]
+    assert {len(p['text']) for p in packet['literature']['passages']} == {600}
+    check_prompt(packet, question, None)
 
 
 @pytest.mark.skipif(not os.getenv('TACTICSCOPILOT_REAL_FULL_MATCH_SMOKE'),
-                    reason='Opt-in pinned StatsBomb log and local tokenizer/processor smoke')
+                    reason='Opt-in pinned StatsBomb and Qwen processor check')
 def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch):
     from tacticscopilot.web import literature_context_root
 
@@ -489,30 +512,47 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
         assert any(e['period'] == 1 and (e['minute'], e['second']) == (46, 20) for e in source.events)
         awards = locate_full_match(3869685, source.events, source.frames, TEAMS, 'How many penalties were awarded?')
         assert awards['category_counts']['counts'] == {'penalty_awarded': 3}
-        # Use three full-length passages to exercise the cap even when BM25
-        # legitimately returns fewer than three matches for this question.
-        monkeypatch.setattr(app.workflow, '_literature', lambda _: long_literature())
-        question = 'Summarize the tactical story of the full match. ' + 'Consider the events in context. ' * 26
-        result = anyio.run(app.workflow.run_full_match, 3869685, question, 'C')
-        assert result.safe()['full_match_focus']['matched_event_count'] > 4300
-        raw = tmp_path / 'final.png'
-        raw.write_bytes(result.png)
-        bounded = _bounded_storyboard_file(raw, tmp_path, 'world-cup-final')
-        messages = check_prompt(model.calls[-1][1], question, bounded)
+        inputs = []
+        candidate = '3857259:2:671b9f57-dfe1-479d-84fd-8b7a9130cbce'
+        cases = [
+            ('sequence', 3857259, candidate, 'Explain how the defense broke down during this transition'),
+            ('full-match', 3869685, None,
+             'Compare shooting chances in extra time for Argentina and France. What does the visible space show?'),
+        ]
+        for label, match, candidate, question in cases:
+            for mode in ('B', 'C'):
+                result = anyio.run(app.workflow.run_assisted, match, candidate, question, mode)
+                assert result.safe()['status'] == 'AVAILABLE_WITH_LIMITATIONS'
+                packet, image = model.calls[-1][1:]
+                paths = []
+                if mode == 'C':
+                    assert result.safe()['draft']['visual_inspection']
+                    assert '[L1]' in result.safe()['draft']['draft']
+                    raw = tmp_path / f'{label}.png'
+                    raw.write_bytes(image)
+                    paths = [_bounded_storyboard_file(raw, tmp_path, label)]
+                messages = workflow_messages(
+                    dict(question=question, packet=dict(packet, workflow_operation='draft')), paths)
+                inputs.append((f'{label}-{mode}', messages, generation_cap('draft', packet)))
         code = """
 import json, sys
 from transformers import AutoProcessor
 processor = AutoProcessor.from_pretrained(sys.argv[1], local_files_only=True)
-messages = json.load(sys.stdin)
-batch = processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
-                                      return_dict=True, return_tensors='pt')
-print(json.dumps(dict(input_tokens=batch['input_ids'].shape[1], image_grid=batch['image_grid_thw'].tolist())))
+results = {}
+for label, messages, cap in json.load(sys.stdin):
+    batch = processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+                                          return_dict=True, return_tensors='pt')
+    ids = batch['input_ids']
+    visual = int((ids == processor.tokenizer.convert_tokens_to_ids('<|image_pad|>')).sum())
+    results[label] = (ids.shape[1], visual, cap)
+print(json.dumps(results))
 """
         reply = subprocess.run([os.environ['TACTICSCOPILOT_TOKENIZER_PYTHON'], '-c', code,
-                                os.environ['TACTICSCOPILOT_QWEN_FOUNDATION']], input=json.dumps(messages),
+                                os.environ['TACTICSCOPILOT_QWEN_FOUNDATION']], input=json.dumps(inputs),
                                text=True, capture_output=True, check=True, timeout=120)
-        accounting = json.loads(reply.stdout)
-        print(f"Pinned Qwen prompt (text and image): {accounting['input_tokens']} tokens, plus 224 for generation.")
-        assert accounting['image_grid'] and accounting['input_tokens'] + 224 < 5000
+        for label, (tokens, visual, cap) in json.loads(reply.stdout).items():
+            print(f'Pinned Qwen {label}: {tokens} input ({visual} visual) + {cap} generation = {tokens + cap}.')
+            assert bool(visual) == label.endswith('-C')
+            assert tokens + cap < WORKER_TOKEN_LIMIT
     finally:
         app.close()

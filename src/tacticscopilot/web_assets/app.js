@@ -389,7 +389,7 @@ function showResult(data,job,pending=false){
  $('case-heading').append(element('p','Your question: '+data.question,'micro'));
  $('result-badge').textContent=pending?'FACTS READY · AI WORKING':data.status==='AVAILABLE_WITH_LIMITATIONS'?'READY TO EXPLORE':data.numeric_claims?.length?'FACTS READY · AI UNAVAILABLE':'INCOMPLETE';
  const claims=data.numeric_claims||[],fullMatch=data.analysis_scope==='full_match';
- const direct=data.verified_direct_answer;$('verified-answer').hidden=!(direct&&direct.status!=='UNAVAILABLE');$('verified-answer-text').textContent=direct?.text||'';$('verified-answer-title').textContent=direct?.status==='NOT_SUPPORTED'?'What the data cannot tell us':'What the match records show';$('verified-answer-badge').textContent=direct?.status==='NOT_SUPPORTED'?'LIMIT OF THE DATA':direct?.status==='PARTIAL'?'PARTIAL SOURCE':'SOURCE-BASED';$('verified-answer-warning').hidden=!(direct?.source_warnings?.length);$('verified-answer-warning').textContent=direct?.source_warnings?.length?'Source flags still need review: '+direct.source_warnings.map(w=>`${L.panel(w.panel)} · ${(w.codes||[]).join(', ')}`).join('; '):'';$('verified-answer-note').textContent=direct?.status==='NOT_SUPPORTED'?'No objective score or source fact answers this question. The AI must not invent one.':'This short answer uses saved event records or measured camera-visible facts. It is separate from the AI explanation below.';$('draft-section').hidden=!data.draft;if(data.draft)$('draft').textContent=L.plainDraft(data.draft.draft);$('draft-mode-badge').textContent=data.draft_fallback?'MATCH-FACTS DRAFT':'DRAFT · CHECK AGAINST EVIDENCE';$('draft-mode-badge').classList.toggle('text-only',Boolean(data.draft_fallback));$('route-note').textContent=data.draft_fallback?'Verified match facts and measurements · text-based.':data.route?(data.route.selection?.startsWith('HOST_')?'A built-in evidence rule chose this response; no model judgment is involved.':'AI selected: '+L.intent(data.route.intent)+'. Check that this focus matches your question.') :'';
+ const direct=data.verified_direct_answer;$('verified-answer').hidden=!(direct&&direct.status!=='UNAVAILABLE');$('verified-answer-text').textContent=direct?.text||'';$('verified-answer-title').textContent=direct?.status==='NOT_SUPPORTED'?'What the data cannot tell us':'What the match records show';$('verified-answer-badge').textContent=direct?.status==='NOT_SUPPORTED'?'LIMIT OF THE DATA':direct?.status==='PARTIAL'?'PARTIAL SOURCE':'SOURCE-BASED';$('verified-answer-warning').hidden=!(direct?.source_warnings?.length);$('verified-answer-warning').textContent=direct?.source_warnings?.length?'Source flags still need review: '+direct.source_warnings.map(w=>`${L.panel(w.panel)} · ${(w.codes||[]).join(', ')}`).join('; '):'';$('verified-answer-note').textContent=direct?.status==='NOT_SUPPORTED'?'No objective score or source fact answers this question. The AI must not invent one.':'This short answer uses saved event records or measured camera-visible facts. It is separate from the AI explanation below.';$('draft-section').hidden=!data.draft;if(data.draft){$('draft').textContent=L.plainDraft(data.draft.draft);$('draft').style.whiteSpace='pre-line';}$('draft-mode-badge').textContent=data.draft_fallback?'MATCH-FACTS DRAFT':'DRAFT · CHECK AGAINST EVIDENCE';$('draft-mode-badge').classList.toggle('text-only',Boolean(data.draft_fallback));$('route-note').textContent=data.draft_fallback?'Verified match facts and measurements · text-based.':data.route?(data.route.selection?.startsWith('HOST_')?'A built-in rule selected the focus: '+L.intent(data.route.intent)+'.':'AI selected: '+L.intent(data.route.intent)+'. Check that this focus matches your question.') :'';
  renderFullMatch(fullMatch?data:null,job);
  if(fullMatch){
   configureSnapshots([],job);
@@ -584,15 +584,17 @@ function showSources(data){
  const literature=$('literature'),research=data.literature;
  const fullMatch=data.analysis_scope==='full_match';
  const guidance=research?.status==='MATCH'?(fullMatch?'These passages give background for the full-match question.':'These passages give background for the question. Check their relevance to the selected sequence.'):
+  research?.status==='REJECTED_MATCH_CONTEXT_RELEVANCE'?'The retrieved passages did not meet the strict match-context relevance threshold.':
   research?.status==='NOT_REQUESTED'?'Research retrieval is available in the AI modes.':'No matching passages from the local research library are available.';
  literature.replaceChildren(element('p',guidance,'placeholder'));
  for(const citation of research?.citations||[]){
+  const citationTitle=citation.alias?'['+citation.alias+'] '+citation.title:citation.title;
   const card=element('article',undefined,'citation');
-  let title=element('strong',citation.title);
+  let title=element('strong',citationTitle);
   try{
    const url=new URL(citation.canonical_url);
    if(url.protocol==='https:'){
-    title=element('a',citation.title);
+    title=element('a',citationTitle);
     title.href=url.href;title.target='_blank';title.rel='noopener noreferrer';
    }
   }catch{}

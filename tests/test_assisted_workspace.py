@@ -9,14 +9,20 @@ from test_intelligence_workflow import engine, CID
 from test_local_web import http_server, request, workspace_markup
 from tacticscopilot.web import Prototype
 from tacticscopilot.integration.workflow import verified_visible_defender_count_answer, verified_plain_language_answer
+from tacticscopilot.integration.mode_c_synthesis import reading_choices
 
 
 class Router:
     def __init__(self,intent='shape'):self.intent=intent;self.calls=[]
     def request(self,operation,question,packet,image_path=None):
         self.calls.append(deepcopy((operation,question,packet,image_path)))
-        return {'draft':json.dumps({'intent':self.intent}) if operation=='route' else 'Synthetic untrusted draft.',
-                'status':'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
+        if operation == 'route':
+            draft = json.dumps({'intent': self.intent})
+        elif 'synthesis' in packet:
+            draft = reading_choices(packet['synthesis'])[0]
+        else:
+            draft = 'Synthetic untrusted draft.'
+        return {'draft': draft, 'status': 'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
 
 
 def test_literature_projection_keeps_original_excerpts_citations_and_limit_flags(monkeypatch):
@@ -146,15 +152,16 @@ def test_failed_storyboard_draft_retries_once_as_text_only(engine):
     workflow,_=engine
     class ImageDraftFailure(Router):
         def request(self,operation,question,packet,image_path=None):
-            self.calls.append(deepcopy((operation,question,packet,image_path)))
             if operation=='draft' and image_path is not None:
+                self.calls.append(deepcopy((operation, question, packet, image_path)))
                 raise ValueError('LOCAL_MODEL_REQUEST_FAILED')
-            return {'draft':json.dumps({'intent':self.intent}) if operation=='route' else 'Text-only synthetic draft.'}
+            return super().request(operation, question, packet, image_path)
     workflow.model=ImageDraftFailure()
     data=anyio.run(workflow.run_assisted,10,CID,'How many players were trying to defend?','C').safe()
     drafts=[call for call in workflow.model.calls if call[0]=='draft']
     assert data['status']=='AVAILABLE_WITH_LIMITATIONS'
-    assert data['draft']['draft']=='Text-only synthetic draft.'
+    assert data['draft']['visual_inspection'] is False
+    assert 'The pitch views show' not in data['draft']['draft']
     assert data['model_calls']==3
     assert len(drafts)==2 and drafts[0][3] is not None and drafts[1][3] is None
     assert data['draft_fallback']['mode']=='VERIFIED_TEXT_ONLY_AFTER_IMAGE_FAILURE'

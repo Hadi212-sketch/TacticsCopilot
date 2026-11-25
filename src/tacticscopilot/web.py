@@ -221,7 +221,7 @@ class Prototype:
     def _run(self,job,req):
         try:
             full_match=req['candidate_id'] is None
-            if not full_match and req['condition']!='A':
+            if not isinstance(self.workflow, FootballWorkflow) and not full_match and req['condition']!='A':
                 self._ensure_model(job)
             async def execute():
                 if isinstance(self.workflow,FootballWorkflow):
@@ -231,8 +231,9 @@ class Prototype:
                             on_evidence=lambda data,png,images:self.publish_evidence(job,data,png,images),
                             ensure_model=lambda:self._ensure_model(job))
                     return await self.workflow.run_assisted(req['match_id'],req['candidate_id'],req['question'],req['condition'],
-                        on_progress=lambda row:self.progress(job,row),
-                        on_evidence=lambda data:self.publish_evidence(job,dict(data,analysis_scope='sequence')))
+                            on_progress=lambda row:self.progress(job,row),
+                            on_evidence=lambda data:self.publish_evidence(job,dict(data,analysis_scope='sequence')),
+                            ensure_model=lambda:self._ensure_model(job))
                 return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
             result=anyio.run(execute)
             summary=result.safe();display_images=result.display_images

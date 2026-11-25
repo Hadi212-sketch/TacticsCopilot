@@ -23,6 +23,7 @@ from tacticscopilot.ai.evidence_contracts import canonical
 from tacticscopilot.ai import evidence_binding, case_evidence
 from tacticscopilot.integration.football_evidence_adapter import TrustedFootballArtifacts
 from .agent_tools import create_agent_server,LITERATURE_SCOPE
+from .mode_c_synthesis import research_query, screen_literature, synthesis_packet, render_synthesis
 
 VERSION='local-react-research-v1'
 ROOT=Path(__file__).resolve().parents[3]
@@ -78,14 +79,33 @@ def readable_scope(question):
 
 
 def broad_sequence_intent(question):
-    """Route an explicit whole-sequence summary to recorded actions, not one action type."""
-    text=re.sub(r'[^a-z0-9]+',' ',question.lower()).strip()
-    broad=(re.search(r'\bwhat happened\b',text)
-        or re.search(r'\bsummarize (?:the |this |selected )?(?:sequence|actions|moments|play)\b',text)
-        or re.search(r'\bwalk me through (?:the |this )?(?:sequence|actions|moments|play)\b',text)
-        or re.search(r'\bwhat actions were recorded\b',text))
-    specific=re.search(r'\b(pressure|defender|defenders|shape|distance|width|carry|pass|lane|compactness|factor|cause|why)\b',text)
-    return 'result' if broad and not specific else None
+    """Keep explicit overviews on the recorded actions across the selected panels."""
+    text = re.sub(r'[^a-z0-9]+', ' ', question.lower()).strip()
+    scope = (r'(?:(?:this|the|selected|whole|entire) )*'
+             r'(?:sequence|transition|attack|actions|moments|play|spatial (?:shift|change\w*))')
+    if re.search(r'\b(?:summari[sz]e|describe|explain|review|walk me through) ' + scope + r'\b'
+                 r'|\b(?:explain )?how the defen[cs]\w* (?:broke down|shifted|recovered)\b'
+                 r'|\bhow (?:did|does) ' + scope + r' (?:unfold|develop)\w*\b'
+                 r'|\bwhat actions were recorded\b', text):
+        return 'result'
+    if re.fullmatch(r'what happened(?: (?:here|(?:in|during) ' + scope + r'|across the snapshots))?', text):
+        return 'result'
+    return None
+
+
+def explicit_action_intent(question):
+    """Resolve clear requests that otherwise compete with a more generic model label."""
+    text = re.sub(r'[^a-z0-9]+', ' ', question.lower()).strip()
+    domains = {
+        'carry': r'\bcarrying (?:the )?ball\b|\b(?:space|room)\b.{0,45}\b(?:ball carrier|carry)\b',
+        'shot': r'\b(?:shot|shots|shooting)\b',
+        'pass_geometry': r'\b(?:passing lane|pass lane|pass options|passing options|pass geometry|passing corridor)\b',
+        'pass_travel': r'\b(?:how far|where did)\b.{0,35}\bpass\b|\bpass (?:endpoints|travel distance)\b',
+        'pressure': r'\b(?:pressing|under pressure|pressure marker|pressure annotation)\b',
+        'shape': r'\b(?:how many|number of|count of)\b.{0,50}\b(?:defenders?|opponents?)\b',
+    }
+    matches = [intent for intent, pattern in domains.items() if re.search(pattern, text)]
+    return matches[0] if len(matches) == 1 else None
 
 
 def verified_visible_defender_count_answer(question,numeric_claims):
@@ -448,6 +468,12 @@ class FootballWorkflow:
                         warnings=['AUTHENTICATED_CORPUS_UNAVAILABLE'],
                         semantic_entailment='NOT_EVALUATED')
 
+    def _mode_c_literature(self, question, numeric):
+        observed_space = any(c['metric_key'] in ('nearest_observed_defender_distance',
+                            'observed_defending_cohort_hull_area') and c['availability'] == 'AVAILABLE'
+                             for c in numeric)
+        return screen_literature(question, self._literature(research_query(question)), observed_space=observed_space)
+
     async def run_full_match(self, match_id, question, condition='A', *,
                              on_progress=None, on_evidence=None, ensure_model=None):
         from tacticscopilot.full_match_locator import locate_full_match
@@ -503,7 +529,7 @@ class FootballWorkflow:
             if on_evidence:
                 on_evidence(deepcopy(dict(result, literature=dict(status='NOT_REQUESTED', citations=[]))), png, images)
             progress('search_tactical_literature', 'RUNNING')
-            literature = self._literature(question)
+            literature = self._mode_c_literature(question, numeric) if condition == 'C' else self._literature(question)
             progress('search_tactical_literature', 'DONE', {'status': literature['status']})
             if not result['unsupported_certainty_veto'] and focus['matched_event_count']:
                 stage = 'load_local_model'
@@ -513,6 +539,9 @@ class FootballWorkflow:
                     require(self.model is not None, 'LOCAL_MODEL_UNAVAILABLE')
                     stage = 'draft_explanation'
                     packet = full_match_draft_packet(focus, numeric, literature, LOCAL_LITERATURE_EXCERPT_CHARACTERS)
+                    if condition == 'C':
+                        packet['synthesis'] = synthesis_packet(panels, numeric, literature, question=question,
+                                                              intent='result', visual=bool(png), full_match=True)
                     progress(stage, 'RUNNING')
                     result['model_calls'] += 1
                     if png:
@@ -524,6 +553,8 @@ class FootballWorkflow:
                             draft = self.model.request('draft', question.strip(), packet, str(path))
                     else:
                         draft = self.model.request('draft', question.strip(), packet)
+                    if condition == 'C':
+                        draft = render_synthesis(draft, packet['synthesis'], literature, focus)
                     require(type(draft) is dict and type(draft.get('draft')) is str
                             and draft['draft'].strip(), 'EMPTY_MODEL_DRAFT')
                     result['draft'] = draft
@@ -532,7 +563,8 @@ class FootballWorkflow:
                     # Worker startup, timeout and failed drafts all leave the same verified facts.
                     error = str(exc) if isinstance(exc, ValueError) else ''
                     result.update(status='EVIDENCE_READY_AI_UNAVAILABLE', error_stage=stage,
-                                  error=error if error in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE')
+                                  error=error if error in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE',
+                                                           'MODE_C_READING_VALIDATION_FAILED')
                                   else 'AI_STAGE_UNAVAILABLE')
                     progress(stage, 'UNAVAILABLE')
         result.update(literature={k: v for k, v in literature.items() if k != 'passages'},
@@ -734,19 +766,22 @@ class FootballWorkflow:
         if direct is not None:result['verified_direct_answer']=direct
         return LocalResult(canonical(result),image)
 
-    async def run_assisted(self,match_id,candidate_id=None,question=None,condition='C',*,on_progress=None,on_evidence=None):
+    async def run_assisted(self,match_id,candidate_id=None,question=None,condition='C',*,on_progress=None,
+                           on_evidence=None,ensure_model=None):
         """Evidence-first product path, distinct from experimental autonomous run().
 
         Required factual retrieval is host orchestration. The local model chooses
         a bounded analytical intent and drafts after genuine SDK observations.
         No failed model decision is replaced by an invented successful decision.
         """
+        from .prototype_model import ROUTE_INTENTS
+
         if candidate_id is None:
             return await self.run_full_match(match_id, question, condition,
-                on_progress=on_progress, on_evidence=(lambda data, _png, _images: on_evidence(data)) if on_evidence else None)
+                on_progress=on_progress, ensure_model=ensure_model,
+                on_evidence=(lambda data, _png, _images: on_evidence(data)) if on_evidence else None)
         validate_request(match_id,candidate_id,question,condition)
         if condition=='A':return await self.run(match_id,candidate_id,question,'A',on_progress=on_progress)
-        require(self.model is not None,'LOCAL_MODEL_NOT_CONFIGURED')
         started=time.monotonic()
         result=(await self.run(match_id,candidate_id,'What do the observed T0, T1 and T2 measurements show?','A',on_progress=on_progress)).safe()
         result.update(condition=condition,question=question,execution='MODEL_ROUTED_HOST_ORCHESTRATED',model_calls=0,
@@ -765,11 +800,20 @@ class FootballWorkflow:
             if status=='RUNNING':progress_steps[name]=len(result['trace'])+1
             if on_progress:on_progress(dict(action=name,status=status,step=progress_steps[name]))
         try:
+            if self.model is None and ensure_model is not None:
+                stage = 'load_local_model'
+                ensure_model()
+            require(self.model is not None, 'LOCAL_MODEL_UNAVAILABLE')
+            stage = 'route_question'
             progress('route_question')
-            fixed_intent=broad_sequence_intent(question)
-            if fixed_intent:
-                choice={'intent':fixed_intent}
-                result['route']=dict(intent=fixed_intent,selection='HOST_BROAD_SEQUENCE_RULE',protocol='RECORDED_ACTION_OVERVIEW')
+            broad_intent = broad_sequence_intent(question)
+            action_intent = explicit_action_intent(question)
+            if broad_intent:
+                choice={'intent':broad_intent}
+                result['route']=dict(intent=broad_intent,selection='HOST_BROAD_SEQUENCE_RULE',protocol='RECORDED_ACTION_OVERVIEW')
+            elif action_intent and not evidence_binding.safety_veto(question):
+                choice={'intent':action_intent}
+                result['route']=dict(intent=action_intent,selection='HOST_EXPLICIT_ACTION_RULE',protocol='EXPLICIT_ACTION_FOCUS')
             else:
                 route=self.model.request('route',question,dict(panels=[
                     {k:p[k] for k in ('panel','action','pressure','outcome','availability')} for p in result['panels']],
@@ -781,8 +825,7 @@ class FootballWorkflow:
                         require(k not in d,'DUPLICATE_INTENT');d[k]=v
                     return d
                 choice=json.loads(route['draft'],object_pairs_hook=unique)
-                require(type(choice) is dict and set(choice)=={'intent'} and choice['intent'] in
-                    ('shape','pressure','defender_motion','carry','pass_travel','pass_geometry','result','factors','refuse','outside','abstain'),
+                require(type(choice) is dict and set(choice)=={'intent'} and choice['intent'] in ROUTE_INTENTS,
                     'INVALID_MODEL_INTENT')
                 result['route']=dict(intent=choice['intent'],selection='LOCAL_MODEL',protocol='NATIVE_INTENT_ENUM')
             progress('route_question','DONE')
@@ -793,8 +836,12 @@ class FootballWorkflow:
                 'AUTHENTICATED_SNAPSHOT_CHANGED')
             def search():
                 nonlocal literature
-                literature=self._literature(question)
-                return {k:v for k,v in literature.items() if k!='passages'}
+                literature=(self._mode_c_literature(question, result['numeric_claims']) if condition == 'C'
+                            else self._literature(question))
+                return {k:v for k,v in literature.items() if k not in ('passages', 'citations')} | {
+                    'citations': [{k:v for k,v in citation.items() if k != 'alias'}
+                                  for citation in literature['citations']],
+                }
             def validate(intent):
                 scoped_question=readable_scope(question)
                 try:scope=evidence_binding.selected_panels(scoped_question)
@@ -811,14 +858,18 @@ class FootballWorkflow:
                     source_claim_types=[c['kind'] for c in analysis['claims']],
                     unsupported_certainty_veto=result['unsupported_certainty_veto'],
                     semantic_entailment='NOT_EVALUATED',benchmark='NOT_ASSESSED')
+            tool_unavailable = False
             async with Client(create_agent_server(self.service,search,validate)) as client:
                 stage='local_evidence_tools'
-                calls=[('search_tactical_literature',{}),('validate_evidence',{'intent':choice['intent']})]
+                binding_intent = 'result' if choice['intent'] == 'shot' else choice['intent']
+                calls=[('search_tactical_literature',{}),('validate_evidence',{'intent':binding_intent})]
                 if condition=='C':calls.append(('render_tactical_storyboard',{'match_id':match_id,'candidate_id':candidate_id}))
                 for name,args in calls:
                     progress(name);tick=time.monotonic()
                     response=await client.call_tool(name,args);payload=response.structured_content
-                    require(type(payload) is dict and payload.get('ok') is True,'LOCAL_TOOL_UNAVAILABLE')
+                    if type(payload) is not dict or payload.get('ok') is not True:
+                        tool_unavailable = True
+                        break
                     if name=='render_tactical_storyboard':
                         image=self._image(match_id,candidate_id)
                         require(sha256(image).hexdigest()==payload['result']['png_sha256'],'RENDER_SNAPSHOT_CHANGED')
@@ -828,11 +879,18 @@ class FootballWorkflow:
                         transport='MCP_IN_PROCESS_SDK',summary_authority='HOST_OPERATIONAL_DESCRIPTION',
                         planning_protocol='EVIDENCE_FIRST_ASSISTED',eligible_action_count=1,seconds=time.monotonic()-tick))
                     progress(name,'DONE')
+            require(not tool_unavailable, 'LOCAL_TOOL_UNAVAILABLE')
             result['literature']={k:v for k,v in literature.items() if k!='passages'}
             if not result['unsupported_certainty_veto']:
-                data=dict(panels=result['panels'],warnings=result['source_warnings'],screening=result['screening'])
-                packet=draft_packet(data,result['numeric_claims'],result['source_analysis'],literature,condition,
-                                    result.get('supplemental_geometry',[]))
+                if condition == 'C':
+                    packet = dict(synthesis=synthesis_packet(
+                        result['panels'], result['numeric_claims'], literature, question=question, intent=choice['intent'],
+                        selected=result['source_analysis']['selected_panels'], visual=image is not None,
+                        supplemental=result['supplemental_geometry']))
+                else:
+                    data=dict(panels=result['panels'],warnings=result['source_warnings'],screening=result['screening'])
+                    packet=draft_packet(data,result['numeric_claims'],result['source_analysis'],literature,condition,
+                                        result.get('supplemental_geometry',[]))
                 path=None
                 if image:
                     self.private_root.mkdir(parents=True,exist_ok=True)
@@ -844,31 +902,36 @@ class FootballWorkflow:
                 try:
                     result['model_calls']+=1
                     draft=self.model.request('draft',question,packet,str(path) if path else None)
-                    require(type(draft) is dict and type(draft.get('draft')) is str
-                            and bool(draft['draft'].strip()),'EMPTY_MODEL_DRAFT')
-                    result['draft']=draft
-                except (ValueError,KeyError,TypeError,OSError):
+                except (ValueError,KeyError,TypeError,OSError) as exc:
                     # If image-conditioned generation fails but the worker is
                     # still healthy, make one explicitly text-only attempt.
                     # This cannot be presented as visual analysis.
                     health=getattr(self.model,'is_alive',None)
                     try:worker_healthy=health is None or bool(health())
                     except Exception:worker_healthy=False
-                    if condition!='C' or path is None or not worker_healthy:raise
+                    if (condition!='C' or path is None or not worker_healthy
+                            or str(exc) in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE')):raise
                     result['model_calls']+=1
+                    packet = dict(packet, synthesis=dict(packet['synthesis'], visual=False))
                     draft=self.model.request('draft',question,packet,None)
-                    require(type(draft) is dict and type(draft.get('draft')) is str
-                            and bool(draft['draft'].strip()),'EMPTY_MODEL_DRAFT')
-                    result['draft']=draft
                     result['draft_fallback']=dict(
                         mode='VERIFIED_TEXT_ONLY_AFTER_IMAGE_FAILURE',
                         visual_inspection='UNAVAILABLE',
                         reason='IMAGE_CONDITIONED_DRAFT_UNAVAILABLE',
                         message='The local AI could not use the pitch image. This explanation uses verified text facts only and has not visually inspected the snapshots.')
+                if condition == 'C':
+                    draft = render_synthesis(draft, packet['synthesis'], literature)
+                require(type(draft) is dict and type(draft.get('draft')) is str
+                        and bool(draft['draft'].strip()),'EMPTY_MODEL_DRAFT')
+                result['draft']=draft
                 progress('draft_explanation','DONE')
             result.update(status='AVAILABLE_WITH_LIMITATIONS',error=None)
-        except (ValueError,KeyError,TypeError,OSError):
-            result.update(status='EVIDENCE_READY_AI_UNAVAILABLE',error='AI_STAGE_UNAVAILABLE',error_stage=stage,draft=None)
+        except (ValueError,KeyError,TypeError,OSError,RuntimeError) as exc:
+            error = str(exc)
+            result.pop('draft_fallback', None)
+            result.update(status='EVIDENCE_READY_AI_UNAVAILABLE', error_stage=stage, draft=None,
+                          error=error if error in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE',
+                                                   'MODE_C_READING_VALIDATION_FAILED') else 'AI_STAGE_UNAVAILABLE')
         result.update(seconds=time.monotonic()-started,image=dict(available=image is not None,
             sha256=sha256(image).hexdigest() if image else None,transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
         encoded=canonical(result)

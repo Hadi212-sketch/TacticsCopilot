@@ -178,3 +178,126 @@ def test_review_counts_use_authenticated_exclusion_metadata_not_missing_data_fie
     case=engine[0]._authenticate(10,CID)
     assert observation_totals(case)==dict(panels=3,observed_rows=15,excluded_rows=3)
     assert 'excluded_source_rows' not in case.bundle.records()[0]['payload']
+
+
+class ModeCModel:
+    def __init__(self, response=None):
+        self.response = response
+        self.calls = []
+
+    def request(self, operation, question, packet, image_path=None):
+        from tacticscopilot.integration.mode_c_synthesis import reading_choices
+        self.calls.append((operation, packet, image_path))
+        if operation == 'route':
+            return {'draft': '{"intent":"carry"}'}
+        if isinstance(self.response, Exception):
+            raise self.response
+        return {'draft': self.response if self.response is not None else reading_choices(packet['synthesis'])[0]}
+
+
+@pytest.mark.parametrize(('question', 'intent'), [
+    ('What happened in this sequence?', 'result'),
+    ('Explain how the defense broke down during this transition', 'result'),
+    ('Summarize the spatial shift across Start, Middle, and End', 'result'),
+    ('Walk me through this attack', 'result'),
+    ('Summarize this transition from the regain to the shot', 'result'),
+    ('How much space did the ball carrier have while carrying the ball?', 'carry'),
+    ('How far did the pass travel?', 'pass_travel'),
+    ('What does the passing lane look like?', 'pass_geometry'),
+    ('What happened on the shot?', 'shot'),
+    ('Was there pressing in the middle snapshot?', 'pressure'),
+])
+def test_assisted_mode_c_routes_clear_questions_before_the_model_can_narrow_them(engine, question, intent):
+    app, records = engine
+    if intent in ('pass_travel', 'pass_geometry'):
+        event = records[1][2]
+        event['type'] = {'id': 30, 'name': 'Pass'}
+        event['pass'] = event.pop('carry')
+    app.model = ModeCModel()
+    data = anyio.run(app.run_assisted, 10, CID, question, 'C').safe()
+    assert data['route']['intent'] == intent
+    assert data['draft']['synthesis'] == 'EVIDENCE_BOUND_MODE_C'
+    assert [call[0] for call in app.model.calls] == ['draft']
+    assert app.model.calls[0][2] is not None
+    if intent == 'pass_travel':
+        assert 'recorded pass length was 1.00 pitch-map units' in data['draft']['draft']
+    if intent == 'pass_geometry':
+        assert 'cannot establish whether the passing lane was open' in data['draft']['draft']
+    if intent == 'pressure':
+        assert [panel['label'] for panel in app.model.calls[0][1]['synthesis']['panels']] == ['Middle']
+
+
+def _transition_literature(passage_text):
+    chunk = 'synthetic-reviewed-transition-excerpt'
+    return dict(status='MATCH', warnings=[], semantic_entailment='NOT_EVALUATED', citations=[
+        dict(title='Synthetic citation control', doi='10.3390/sports4040054', chunk_id=chunk,
+             canonical_url='https://example.invalid/transition', references=[{'evidence_id': 'synthetic'}],
+             semantic_status='TRACEABLE_SEMANTIC_REVIEW_REQUIRED', limitations=[], source_warnings=[], rights={}),
+    ], passages=[dict(chunk_id=chunk, text=passage_text, scientific_status='REVIEW_REQUIRED', truncated=False)])
+
+
+@pytest.mark.parametrize('relevant', [True, False])
+def test_mode_c_weaves_scoped_visual_facts_and_only_admitted_research(engine, monkeypatch, relevant):
+    import re
+    app, _ = engine
+    app.model = ModeCModel()
+    phrase = ('A team responds after losing possession while it is repositioning itself defensively.'
+              if relevant else 'An unrelated passage on training-load monitoring.')
+    monkeypatch.setattr(app, '_literature', lambda _: _transition_literature(phrase))
+    data = anyio.run(app.run_assisted, 10, CID, 'Explain how the defense broke down during this transition', 'C').safe()
+    draft = data['draft']['draft']
+    assert 'draft_fallback' not in data and data['draft']['visual_inspection']
+    assert all(label.lower() in draft.lower() for label in ('Start', 'Middle', 'End'))
+    assert 'The pitch views' in draft or 'In the pitch view' in draft
+    assert 'pitch-map units' in draft
+    assert 'camera-visible' in draft and 'anonymous' in draft and 'explain why' in draft
+    assert 2 <= len(draft.split('\n\n')) <= 3
+    assert len(re.split(r'(?<=\.)\s+(?=[A-Z])', draft)) >= 6
+    available = [c['value'] for c in data['numeric_claims'] if c['availability'] == 'AVAILABLE']
+    assert {'360'} | {str(v) if isinstance(v, int) else f'{v:.2f}' for v in available} >= set(
+        re.findall(r'(?<!\w)\d+(?:\.\d+)?', draft))
+    assert ('[L1]' in draft) is relevant
+    assert ('strict match-context relevance threshold' in draft) is not relevant
+    assert data['literature']['status'] == ('MATCH' if relevant else 'REJECTED_MATCH_CONTEXT_RELEVANCE')
+    assert bool(data['literature']['citations']) is relevant
+
+
+@pytest.mark.parametrize(('response', 'error'), [
+    ('{"reading":"proximity","claim":"Player 99 caused the goal"}', 'MODE_C_READING_VALIDATION_FAILED'),
+    ('{"reading":"invented","reading":"proximity"}', 'MODE_C_READING_VALIDATION_FAILED'),
+    (ValueError('LOCAL_MODEL_TIMEOUT'), 'LOCAL_MODEL_TIMEOUT'),
+    (ValueError('LOCAL_MODEL_UNAVAILABLE'), 'LOCAL_MODEL_UNAVAILABLE'),
+])
+def test_mode_c_rejects_unguarded_output_and_keeps_verified_facts(engine, response, error):
+    app, _ = engine
+    app.model = ModeCModel(response)
+    result = anyio.run(app.run_assisted, 10, CID, 'What happened in this sequence?', 'C')
+    data = result.safe()
+    assert data['status'] == 'EVIDENCE_READY_AI_UNAVAILABLE'
+    assert data['error'] == error and data['draft'] is None and 'draft_fallback' not in data
+    assert data['numeric_claims'] and data['verified_direct_answer']
+    assert result.png and len(app.model.calls) == 1
+
+
+def test_mode_c_worker_startup_failure_keeps_sequence_facts(engine):
+    app, _ = engine
+    partials = []
+
+    def offline():
+        assert partials and partials[0]['numeric_claims']
+        raise OSError('Worker executable unavailable')
+
+    result = anyio.run(lambda: app.run_assisted(
+        10, CID, 'What happened in this sequence?', 'C', ensure_model=offline, on_evidence=partials.append)).safe()
+    assert result['error_stage'] == 'load_local_model' and result['draft'] is None
+    assert result['status'] == 'EVIDENCE_READY_AI_UNAVAILABLE'
+    assert result['numeric_claims'] == partials[0]['numeric_claims']
+
+
+def test_mode_c_keeps_a_requested_count_in_the_draft(engine):
+    app, _ = engine
+    app.model = ModeCModel()
+    data = anyio.run(app.run_assisted, 10, CID, 'How many defenders were visible?', 'C').safe()
+    assert data['route']['intent'] == 'shape'
+    assert data['draft']['structured_draft'] == {'reading': 'visibility'}
+    assert 'opposing outfield players' in data['draft']['draft']
