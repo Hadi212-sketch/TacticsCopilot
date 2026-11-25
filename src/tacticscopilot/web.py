@@ -66,7 +66,9 @@ class Prototype:
                     catalogue_ids=(_AUDITED_BROWSE_MATCH_IDS if getattr(self.workflow.service,'expanded_demo_catalogue',False)
                                    else WORLD_CUP_KNOCKOUT_IDS)
                     ids=set(catalogue_ids) if REVISION==BROWSE_AUDIT_REVISION else set()
-                    self.match_cache=[m for m in rows if m['match_id'] in ids]
+                    self.match_cache=[m for m in rows if m['match_id'] in ids
+                        and m.get('competition', {}).get('competition_id') == 43
+                        and m.get('season', {}).get('season_id') == 106]
                 else:
                     rows=[];offset=0
                     for _ in range(4):
@@ -85,9 +87,7 @@ class Prototype:
                         [m['match_id'] for m in self.match_cache
                          if m['match_id'] not in MATCHES_WITHOUT_KEY_MOMENTS]
                         if REVISION==BROWSE_AUDIT_REVISION else [])
-            expanded=bool(getattr(self.workflow.service,'expanded_demo_catalogue',False))
-            scope=('VERIFIED_EXPANDED_SEQUENCE_AND_MOMENT_DEMO' if expanded else
-                   'VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' if hasattr(self.workflow.service,'local_match_catalogue') else
+            scope=('VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' if hasattr(self.workflow.service,'local_match_catalogue') else
                    'ALL_2022_WORLD_CUP_MATCHES')
             return dict(matches=self.match_cache,scope=scope,source_ids_unchanged=True,
                         match_count=len(self.match_cache),sequence_match_ids=sequence_ids,
@@ -96,8 +96,7 @@ class Prototype:
                         moment_audit_revision=BROWSE_AUDIT_REVISION if moment_ids else None,
                         complete_sequence_match_count=len(sequence_ids),
                         key_moment_match_count=len(moment_ids),
-                        catalogue_note=('Every listed match was source-audited to have at least one semantic sequence with all three event-linked 360 frames and at least one recorded key moment. This expanded demo catalogue does not change the World Cup knockout research benchmark.' if scope=='VERIFIED_EXPANDED_SEQUENCE_AND_MOMENT_DEMO' else
-                            'Listed matches are the verified World Cup knockout sequence catalogue.' if scope=='VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' else None))
+                        catalogue_note=('Listed FIFA World Cup Qatar 2022 matches were audited for three-snapshot sequences and key moments.' if scope=='VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' else None))
 
     def _reserve(self,kind):
         if self.closed:raise ValueError('SHUTTING_DOWN')

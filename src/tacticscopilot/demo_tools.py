@@ -45,7 +45,7 @@ class DemoFootballTools(FootballTools):
     def _metadata(self):
         if self._matches is None:
             matches=self._pinned_match_rows()
-            if len(matches)!=191 or len({m["match_id"] for m in matches})!=191:
+            if len(matches)!=64 or len({m["match_id"] for m in matches})!=64:
                 raise ToolFailure("SOURCE_INTEGRITY")
             self._matches={m["match_id"]:m for m in matches}
             self._metadata_rows=matches

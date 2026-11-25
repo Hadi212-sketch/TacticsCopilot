@@ -1,4 +1,4 @@
-"""Explicit extra StatsBomb sources for the interactive demo only.
+"""Explicit World Cup StatsBomb sources for the interactive demo only.
 
 The approved World Cup data API stays unchanged. This narrow adapter calls its
 existing validation helpers but only after the caller supplies an allowlisted
@@ -8,7 +8,7 @@ from copy import deepcopy
 
 from tacticscopilot import data
 
-DEMO_COMPETITION_SEASONS = ((43, 106), (11, 90), (9, 281), (7, 108), (7, 235))
+DEMO_COMPETITION_SEASONS = ((data.COMPETITION_ID, data.SEASON_ID),)
 
 
 def list_competition_matches(competition_id, season_id):

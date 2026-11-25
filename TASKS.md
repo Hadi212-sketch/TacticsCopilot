@@ -3,7 +3,7 @@
 Complete one task per fresh chat. Preserve the invariants and frozen assets in SPEC.md; run relevant targeted checks and record exact results in the handoff.
 
 - [x] **Task 0 — Backup and baseline** [GPT-6.1 Terra (Medium)]: Create `backup/pre-feedback-working` and annotated tag `backup-pre-feedback-0f4618e`, switch to `feat/interim-feedback`, create AGENTS.md, SPEC.md and TASKS.md, and run the baseline suite. Verify refs, baseline counts, external deliverables and clean commit.
-- [ ] **Task 1 — Pillar B** [GPT-6.2 Sol (Low)]: Scope catalogue to World Cup Qatar 2022. Verify only intended competition and matches are available and browsing still works.
+- [x] **Task 1 — Pillar B** [GPT-6.2 Sol (Low)]: Scope catalogue to World Cup Qatar 2022. Verify only intended competition and matches are available and browsing still works.
 - [ ] **Task 2 — Pillar C** [GPT-6.2 Sol (Medium)]: Add key moments for all three StatsBomb offside forms, fouls, free kicks and corners. Verify source fields and classifications against real examples and tests.
 - [ ] **Task 3 — Pillar E.1–E.3** [GPT-6.2 Sol (Low)]: Natural human copy, five-stage SVG pipeline bar and three live UI display bug fixes. Verify displays and existing frontend behavior.
 - [ ] **Task 4 — Pillar A backend** [GPT-6.2 Sol (High)]: Optional sequence selection, full-match 90/120-minute and stoppage locator, compact prompt grounding. Verify time boundaries, optional scope and token limits.

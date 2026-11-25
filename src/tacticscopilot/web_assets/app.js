@@ -26,14 +26,14 @@ function teamMonogram(name){
  return (words.length>1?words.slice(0,3).map(word=>[...word][0]).join(''):[...(words[0]||'')].slice(0,3).join('')).toUpperCase();
 }
 const footballData=JSON.parse($('football-display-data')?.textContent||'{}');
-const competitionStyles={11:'laliga',7:'ligue1',9:'bundesliga',43:'worldcup'};
-const competitionNames={9:'Bundesliga',43:'FIFA World Cup Qatar 2022'};
+const competitionStyles={43:'worldcup'};
+const competitionNames={43:'FIFA World Cup Qatar 2022'};
 const competitionName=competition=>competitionNames[competition.competition_id]||competition.competition_name;
 const competitionCaption=match=>match.competition.competition_id===43&&match.season.season_id===106
  ?competitionName(match.competition)
  :[competitionName(match.competition),match.season.season_name].join(' · ');
 const fixtureDate=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'UTC'});
-let competitionFilter='', activeFixture=-1, svgSerial=0;
+let activeFixture=-1, svgSerial=0;
 const portraitBitmaps=new Map();
 const competitionBitmaps=new Map();
 const teamBitmaps=new Map();
@@ -79,7 +79,7 @@ function competitionMark(id,season){
  const artwork=svg?vectorMark(svg):null;
  if(artwork)mark.append(artwork);
  else {
-  mark.textContent=({11:'LL',9:'BL',43:'22'})[id]||'◎';
+  mark.textContent=({43:'22'})[id]||'◎';
   if(asset?.png)drawArtwork(mark,competitionBitmaps,id,asset.png,'image/png');
  }
  return mark;
@@ -164,40 +164,23 @@ function chooseFixture(match){
  closePicker();
  loadCandidates();
 }
-function renderCompetitions(){
- const catalogue=state.matches;
- const counts=new Map();
- for(const match of catalogue){
-  const id=match.competition.competition_id;
-  if(!counts.has(id))counts.set(id,{name:competitionName(match.competition),count:0});
-  counts.get(id).count++;
- }
- const filters=[['',{name:'All',count:catalogue.length}],...counts];
- const updateCount=count=>{$('match-count').textContent=count+' of '+catalogue.length+' fixtures';};
- updateCount(counts.get(Number(competitionFilter))?.count??catalogue.length);
- $('competition-filters').replaceChildren(...filters.map(([id,{name,count}])=>{
-  const button=element('button',undefined,'competition-filter');
-  button.type='button';
-  button.dataset.competitionFilter=String(id);
-  button.dataset.competition=competitionStyles[id]||'';
-  button.setAttribute('aria-pressed',String(String(id)===competitionFilter));
-  if(id)button.append(competitionMark(id));
-  button.append(element('span',name),element('small',count));
-  button.addEventListener('click',()=>{
-   competitionFilter=String(id);
-   updateCount(count);
-   for(const filter of $('competition-filters').children)filter.setAttribute('aria-pressed',String(filter===button));
-   $('search').focus({preventScroll:true});
-   filterMatches();
-  });
-  return button;
+function renderStages(){
+ const stages=new Map(state.matches.map(match=>[match.stage.id,match.stage.name]));
+ const filter=$('stage-filter');
+ filter.replaceChildren(element('option','All stages'),...[...stages].sort(([a],[b])=>a-b).map(([id,name])=>{
+  const option=element('option',name);
+  option.value=String(id);
+  return option;
  }));
+ filter.options[0].value='';
+ $('match-count').textContent=state.matches.length+' FIFA World Cup Qatar 2022 fixtures';
 }
 function filterMatches(){
  if(!state.ready||state.busy)return;
+ const stage=$('stage-filter').value;
  const terms=normal($('search').value).split(' ').filter(Boolean);
  const rows=state.matches.filter(match=>{
-  if(competitionFilter&&String(match.competition.competition_id)!==competitionFilter)return false;
+  if(stage&&String(match.stage.id)!==stage)return false;
   const content=normal([match.home_team.name,match.away_team.name,match.stage.name,match.competition.competition_name,competitionName(match.competition),
    match.season.season_name,match.match_date,dateLabel(match.match_date)].join(' '));
   return terms.length===1&&terms[0]==='final'?match.stage.name==='Final':terms.every(term=>content.includes(term));
@@ -207,7 +190,7 @@ function filterMatches(){
  if(rows.length){$('fixture-options').hidden=false;$('search').setAttribute('aria-expanded','true');}
  if(!rows.length){
   $('fixture-search-status').hidden=false;
-  $('fixture-search-status').textContent='No matching fixtures. Try another team, season or date.';
+  $('fixture-search-status').textContent='No matching fixtures. Try another team, stage or date.';
  }
 }
 function browseFixtures(event){
@@ -504,7 +487,8 @@ function showElapsed(start){
 }
 async function runJob(preview=false){if(state.busy)return;const c=state.candidates.get($('candidates').value);if(!c?.all_selected_frames_available)return;state.busy=true;ready();if(!preview){$('draft-section').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='WORKING';}$('activity').hidden=false;$('activity').classList.remove('finished','failed');$('progress').replaceChildren();delete $('progress').dataset.count;$('activity-title').textContent=preview?'Preparing snapshots…':'Preparing your answer…';notify('Processing locally. You can follow each stage below.');$('activity').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const began=Date.now();showElapsed(began);const timer=setInterval(()=>showElapsed(began),1000);let failed=false,partialShown=false;try{const req={match_id:Number($('matches').value),candidate_id:$('candidates').value};if(!preview)Object.assign(req,{question:$('question').value.trim(),condition:$('condition').value});const job=await request(preview?'/api/preview':'/api/analyze',req);let finished=false;for(let n=0;n<3600;n++){await new Promise(resolve=>setTimeout(resolve,500));const record=await request('/api/jobs/'+job.job_id);updateProgress(record.progress||[]);if(!preview&&record.status!=='DONE'&&record.partial_result&&!partialShown){showResult(record.partial_result,null,true);partialShown=true;}if(record.status==='ERROR')throw new Error(preview?'This storyboard could not be rendered from the selected evidence.':'The local workflow could not complete. Check the source connection or local model setup.');if(record.status==='DONE'){if(preview){caseHeading();if(state.lastResult?.question)$('case-heading').append(element('p','Answer shown for: '+state.lastResult.question,'micro'));$('empty-state').hidden=true;$('result').hidden=false;$('image-section').hidden=false;configureSnapshots(record.result.presentation||[],job.job_id);showMoment(0);renderAnswerLinks('verified-answer-links',state.lastResult?.verified_direct_answer?.source_references||[]);renderAnswerLinks('draft-source-links',state.lastResult?.draft?(state.lastResult.panels||[]).map(p=>p.source):[]);$('result-badge').textContent='MOMENTS READY';notify('Your three snapshots are ready. Use Start, Middle and End, or press Play snapshots.');}else showResult(record.result,job.job_id);finished=true;break;}}if(!finished)throw new Error('This job is still running. Check the server before starting another job.');}catch(e){failed=true;if(!preview){$('result-badge').textContent=partialShown?'FACTS READY · AI UNAVAILABLE':'REQUEST INCOMPLETE';if(partialShown)$('answer-note').textContent='Your verified facts are ready, but the local AI could not finish this time. The saved measurements and snapshots remain available below; no explanation was invented.';}notify(e.message,true);}finally{clearInterval(timer);showElapsed(began);state.busy=false;$('activity').classList.add(failed?'failed':'finished');$('activity-title').textContent=failed?'Could not finish · see the message below':'Local operation finished';ready();}}
 $('analysis-form').addEventListener('submit',e=>{e.preventDefault();runJob();});$('preview').addEventListener('click',()=>runJob(true));$('pitch-preview').addEventListener('click',()=>runJob(true));$('search').addEventListener('input',filterMatches);$('search').addEventListener('focus',filterMatches);$('search').addEventListener('click',()=>{if($('fixture-options').hidden)filterMatches();});$('search').addEventListener('keydown',browseFixtures);
-$('search-button').addEventListener('click',()=>{$('search').value='';competitionFilter='';renderCompetitions();$('search').focus();filterMatches();});
+$('stage-filter').addEventListener('change',filterMatches);
+$('search-button').addEventListener('click',()=>{$('search').value='';$('stage-filter').value='';$('search').focus();filterMatches();});
 $('fixture-picker').addEventListener('focusout',event=>{if(!$('fixture-picker').contains(event.relatedTarget)&&event.relatedTarget)closePicker();});
 document.addEventListener('pointerdown',event=>{if(!$('fixture-picker').contains(event.target))closePicker();});
 $('candidates').addEventListener('change',selectCandidate);
@@ -517,7 +501,7 @@ $('question').addEventListener('input',updateQuestion);
 updateQuestion();
 questionStarters.forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();updateQuestion();}));
 document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab));x.tabIndex=x===tab?0:-1;});document.querySelectorAll('.tab-panel').forEach(x=>x.hidden=x.id!==tab.dataset.tab);}));
-(async()=>{try{const config=await request('/api/status');state.token=config.csrf;state.shotSceneEnabled=config.match_linked_3d_scene==='match-linked-shot-scene-v1';if(config.model_enabled){for(const [value,label] of [['B','AI explanation + supporting research'],['C','AI explanation + research + pitch views']]){const o=element('option',label);o.value=value;$('condition').append(o);}$('condition').value='B';$('model-state').textContent='The fine-tuned Qwen model runs on this laptop. It uses the selected match evidence and any available local research context.';}else $('model-state').textContent='Verified facts and previews are ready. AI is not enabled in this server session; no inactive AI options are shown.';const data=await request('/api/matches');state.matches=data.matches;animateCount($('hero-match-count'),data.match_count??data.matches.length);state.sequenceCatalogVerified=Array.isArray(data.sequence_match_ids);state.sequenceMatchIds=new Set(data.sequence_match_ids||[]);state.ready=true;for(const match of state.matches){const option=element('option',match.match_id);option.value=match.match_id;$('matches').append(option);}renderCompetitions();}catch(e){notify('Could not initialize the local workspace. Reload to retry. '+e.message,true);}finally{ready();}})();
+(async()=>{try{const config=await request('/api/status');state.token=config.csrf;state.shotSceneEnabled=config.match_linked_3d_scene==='match-linked-shot-scene-v1';if(config.model_enabled){for(const [value,label] of [['B','AI explanation + supporting research'],['C','AI explanation + research + pitch views']]){const o=element('option',label);o.value=value;$('condition').append(o);}$('condition').value='B';$('model-state').textContent='The fine-tuned Qwen model runs on this laptop. It uses the selected match evidence and any available local research context.';}else $('model-state').textContent='Verified facts and previews are ready. AI is not enabled in this server session; no inactive AI options are shown.';const data=await request('/api/matches');state.matches=data.matches;animateCount($('hero-match-count'),data.match_count??data.matches.length);state.sequenceCatalogVerified=Array.isArray(data.sequence_match_ids);state.sequenceMatchIds=new Set(data.sequence_match_ids||[]);state.ready=true;for(const match of state.matches){const option=element('option',match.match_id);option.value=match.match_id;$('matches').append(option);}renderStages();}catch(e){notify('Could not initialize the local workspace. Reload to retry. '+e.message,true);}finally{ready();}})();
 
 document.querySelectorAll('[data-tab]').forEach((tab,index)=>tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')];const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[next].click();tabs[next].focus();}));
 

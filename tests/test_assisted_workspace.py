@@ -239,17 +239,15 @@ def test_match_menu_includes_all_tournament_stages_but_excludes_other_competitio
 def test_complete_sequence_catalogue_is_pinned_and_scoped_to_verified_matches():
     from tacticscopilot.web import MATCHES_WITH_COMPLETE_SEQUENCES
     from tacticscopilot.browse_catalogue import (REVISION as SEQUENCE_AUDIT_REVISION,
-        WORLD_CUP_KNOCKOUT_IDS, WORLD_CUP_GROUP_IDS, EXTERNAL_MATCH_IDS)
+        WORLD_CUP_KNOCKOUT_IDS, WORLD_CUP_GROUP_IDS)
     from tacticscopilot.mcp_tools import REVISION
     assert REVISION==SEQUENCE_AUDIT_REVISION
     assert len(WORLD_CUP_KNOCKOUT_IDS)==13
     assert len(WORLD_CUP_GROUP_IDS)==39
-    assert len(EXTERNAL_MATCH_IDS)==115
-    assert len(MATCHES_WITH_COMPLETE_SEQUENCES)==167
-    assert len(set(MATCHES_WITH_COMPLETE_SEQUENCES))==167
+    assert len(MATCHES_WITH_COMPLETE_SEQUENCES)==52
+    assert len(set(MATCHES_WITH_COMPLETE_SEQUENCES))==52
     assert 3869685 in WORLD_CUP_KNOCKOUT_IDS
     assert set(WORLD_CUP_KNOCKOUT_IDS).isdisjoint(WORLD_CUP_GROUP_IDS)
-    assert set(WORLD_CUP_KNOCKOUT_IDS+WORLD_CUP_GROUP_IDS).isdisjoint(EXTERNAL_MATCH_IDS)
     from tacticscopilot.web import MATCHES_WITHOUT_KEY_MOMENTS
     assert MATCHES_WITHOUT_KEY_MOMENTS==(3857272,)
 
@@ -258,7 +256,8 @@ def test_default_world_cup_provider_cannot_advertise_expanded_demo_sequences():
     class Service:
         expanded_demo_catalogue=False
         def local_match_catalogue(self):
-            return [{'match_id':mid} for mid in (3869685,3857276,3773386)]
+            return [dict(match_id=mid, competition={'competition_id':43}, season={'season_id':106})
+                    for mid in (3869685,3857276,3773386)]
     class Workflow:
         model=None
         service=Service()
@@ -324,3 +323,25 @@ def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
     assert 'Complete transition sequences' in html and 'Key match moments' in html
     assert 'competition_name' in js and 'season_name' in js and 'sequenceMatchIds' in js
     assert 'innerHTML' not in js and 'eval(' not in js
+
+
+def test_match_desk_lists_exactly_the_52_audited_qatar_fixtures():
+    from tacticscopilot.web import MATCHES_WITH_COMPLETE_SEQUENCES
+
+    app = Prototype()
+    service = app.workflow.service
+    service.local_match_catalogue = lambda: [
+        dict(match_id=mid, competition={'competition_id': cid}, season={'season_id': sid})
+        for mid, cid, sid in [
+            *((mid, 43, 106) for mid in MATCHES_WITH_COMPLETE_SEQUENCES),
+            (3773386, 11, 90), (3838017, 7, 235), (3895292, 9, 281), (3857272, 43, 106),
+        ]
+    ]
+    try:
+        payload = app.matches()
+        assert payload['match_count'] == payload['complete_sequence_match_count'] == 52
+        assert {row['match_id'] for row in payload['matches']} == set(MATCHES_WITH_COMPLETE_SEQUENCES)
+        assert {(row['competition']['competition_id'], row['season']['season_id'])
+                for row in payload['matches']} == {(43, 106)}
+    finally:
+        app.close()
