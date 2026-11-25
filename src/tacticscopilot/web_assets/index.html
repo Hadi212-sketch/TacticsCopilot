@@ -186,7 +186,7 @@
               <button id="starters-toggle" class="starters-toggle" type="button" aria-expanded="false">Show more starters (+4)</button>
             </div>
             <label for="condition">How should TacticsCopilot answer?</label>
-            <select id="condition"><option value="A">Verified facts only</option></select>
+            <select id="condition"><option value="B">AI explanation + supporting research</option><option value="C" selected>AI explanation + research + pitch views</option></select>
             <p id="model-state" class="micro">Checking the local AI connection…</p>
             <button id="analyze" type="submit" class="primary" disabled><span id="analyze-label">Analyze full match</span> <span aria-hidden="true">↗</span></button>
             <button id="preview" type="button" class="secondary preview-button" disabled>Explore the three snapshots</button>
@@ -249,17 +249,10 @@
                 <a id="jump-snapshot" href="#image-section">Snapshot diagram</a>
                 <a id="jump-chart" href="#metric-explorer">Metric chart</a>
               </nav>
-              <section id="verified-answer" class="verified-answer" hidden>
-                <div class="answer-heading"><h3 id="verified-answer-title">What the match records show</h3><span id="verified-answer-badge" class="muted-pill">SOURCE-BASED</span></div>
-                <p id="verified-answer-text"></p>
-                <div id="verified-answer-links" class="answer-source-links" aria-label="Open the source snapshots"></div>
-                <p id="verified-answer-note" class="micro">This answer is built from source records or measured camera-visible facts. It is separate from the AI explanation.</p>
-                <p id="verified-answer-warning" class="micro" hidden></p>
-              </section>
               <section id="draft-section" hidden>
                 <div class="answer-heading"><h3>AI explanation</h3><span id="draft-mode-badge" class="muted-pill">DRAFT · CHECK AGAINST EVIDENCE</span></div>
-                <p id="route-note" class="micro"></p><p id="draft"></p><div id="draft-source-links" class="answer-source-links" aria-label="Open the source snapshots referenced by this explanation"></div>
-                <p class="micro">Check this explanation against the match evidence. The original wording is under Sources and limits.</p>
+                <p id="route-note" class="micro"></p><p id="draft"></p><p id="draft-warning" class="micro" hidden></p><div id="draft-source-links" class="answer-source-links" aria-label="Open the source snapshots referenced by this explanation"></div>
+                <p id="draft-review-note" class="micro">Check this explanation against the match evidence. The original wording is under Sources and limits.</p>
               </section>
               <p id="answer-note" class="answer-note" hidden></p>
 
@@ -274,6 +267,7 @@
                 <div id="metrics" class="metric-grid"></div>
                 <p id="metric-note" class="micro" hidden>These numbers describe the players visible in this one moment. Different players may be visible in another snapshot.</p>
 
+                <div id="sequence-stack-home"></div>
                 <section id="sequence-chart" class="sequence-chart" hidden aria-labelledby="chart-title">
                   <div class="chart-heading"><div><p class="eyebrow">Tactical evidence</p><h3 id="chart-title">3D-style snapshot stack</h3></div><span class="chart-stamp">3 recorded views</span></div>
                   <p class="chart-intro">Focus a moment, rotate or zoom the pitch, or highlight markers in one view. Each plane is a separate saved snapshot; no player paths are drawn.</p>
@@ -304,6 +298,7 @@
                 <p id="playback-note" class="micro">Each saved view crossfades into the next. Dots stay at their recorded positions; no player paths are invented.</p>
                 <a id="full-storyboard" target="_blank" rel="noopener noreferrer">Open this view at full size</a><img id="storyboard" alt="Original technical three-panel source storyboard" hidden>
               </section>
+              <div id="full-match-stack-home"></div>
               <section id="full-match-pitch" class="snapshot-section" aria-labelledby="full-match-pitch-title" hidden>
                 <div class="moment-heading"><h3 id="full-match-pitch-title">The view on the pitch</h3></div>
                 <p id="full-match-pitch-note" class="micro" hidden></p>

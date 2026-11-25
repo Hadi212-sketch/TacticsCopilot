@@ -15,6 +15,7 @@ import pytest
 
 from tacticscopilot import mcp_tools
 from tacticscopilot.full_match_locator import MAX_EVENT_SUMMARIES, locate_full_match
+from tacticscopilot.integration.full_match_evidence import fallback_match_prose
 from tacticscopilot.integration.mode_c_synthesis import reading_choices
 from tacticscopilot.integration.prototype_model import (
     FULL_MATCH_EVIDENCE_BYTES, FULL_MATCH_TEXT_BYTES, _bounded_storyboard_file,
@@ -36,6 +37,13 @@ DI_MARIA = {'id': 3, 'name': 'Ángel Fabián Di María Hernández'}
 GRIEZMANN = {'id': 4, 'name': 'Antoine Griezmann'}
 TEAMS = ('Argentina', 'France')
 PLAYER_QUESTION = 'Which players were involved in fouls, free kicks, or corners in this match please?'
+GOAL_QUESTION = 'who scored more than two goals in this match and what are the exact timestamps?'
+FINAL_ANSWER = (
+    'Only Kylian Mbappé scored more than two goals in Argentina vs. France (excluding the penalty shootout), '
+    'finishing with three goals at 79:24 (penalty), 80:59 (open play), and 117:05 (penalty). '
+    'Lionel Messi scored twice (22:24 and 107:58) and Ángel Di María scored once (35:22), so neither exceeded '
+    'two goals. StatsBomb 360 shows only camera-visible players and cannot establish why the goals were scored.'
+)
 ACTOR_CAVEAT = ('Named event actors come from StatsBomb event records. Surrounding players in StatsBomb 360 '
                 'freeze frames are anonymous and limited to the broadcast camera view.')
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
@@ -212,6 +220,67 @@ def test_ordinals_comparison_and_broad_match_question(match_records):
     assert len(broad['matched_events']) <= MAX_EVENT_SUMMARIES
 
 
+@pytest.fixture
+def final_scorers(match_records):
+    events, frames = match_records
+    goals = [event for event in events if event.get('shot', {}).get('outcome', {}).get('name') == 'Goal'
+             and event['period'] < 5]
+    penalty = {'id': 88, 'name': 'Penalty'}
+    goals[0].update(minute=35, second=22, timestamp='00:35:22.647')
+    goals[1].update(minute=79, second=24, timestamp='00:34:24.975', shot=dict(goals[1]['shot'], type=penalty))
+    goals[2].update(minute=117, second=5, timestamp='00:12:05.189', shot=dict(goals[2]['shot'], type=penalty))
+    for i, (template, player, team, period, minute, second, time, shot_type) in enumerate((
+        (goals[0], MESSI, ARGENTINA, 1, 22, 24, '00:22:24.114', penalty),
+        (goals[1], MBAPPE, FRANCE, 2, 80, 59, '00:35:59.025', goals[0]['shot']['type']),
+        (goals[2], MESSI, ARGENTINA, 4, 107, 58, '00:02:58.079', goals[0]['shot']['type']),
+    ), start=50):
+        uid = f'12345678-0000-4000-8000-{i:012d}'
+        events.append(dict(template, id=uid, index=i, player=player, team=team, period=period, minute=minute,
+                           second=second, timestamp=time, shot=dict(template['shot'], type=shot_type)))
+        template_frame = next(frame for frame in frames if frame['event_uuid'] == template['id'])
+        frames.append(dict(template_frame, event_uuid=uid))
+    events.sort(key=lambda e: (e['period'], e['minute'], e['second'], e['index']))
+    for i, event in enumerate(events, 1):
+        event['index'] = i
+    return events, frames
+
+
+@pytest.mark.parametrize(('phrase', 'expected'), [
+    ('more than two goals', [MBAPPE]), ('over 2 goals', [MBAPPE]), ('greater than two goals', [MBAPPE]),
+    ('above 2 goals', [MBAPPE]), ('> 2 goals', [MBAPPE]), ('at least two goals', [MBAPPE, MESSI]),
+    ('2 or more goals', [MBAPPE, MESSI]), ('two goals or more', [MBAPPE, MESSI]),
+    ('>= 2 goals', [MBAPPE, MESSI]), ('a brace', [MBAPPE, MESSI]), ('a hat-trick', [MBAPPE]),
+    ('fewer than two goals', [DI_MARIA]), ('less than 2 goals', [DI_MARIA]), ('under two goals', [DI_MARIA]),
+    ('at most two goals', [MESSI, DI_MARIA]), ('<= 2 goals', [MESSI, DI_MARIA]), ('exactly two goals', [MESSI]),
+    ('the most goals', [MBAPPE]), ('the highest number of goals', [MBAPPE]), ('more than five goals', []),
+])
+def test_goal_comparators_do_not_mix_qualifiers_and_other_scorers(final_scorers, phrase, expected):
+    result = focus(final_scorers, 'Who scored ' + phrase + '?')
+    names = [player['name'] for player in expected]
+    assert [row['player'] for row in result['filtered_matches']] == names
+    assert {row['player'] for row in result['excluded_context']} == {
+        player['name'] for player in (MBAPPE, MESSI, DI_MARIA) if player['name'] not in names
+    }
+    assert {event['player'] for event in result['matched_events']} == set(names)
+    assert result['shootout_scope'] == 'excluded'
+
+
+def test_comparison_categories_ties_and_explicit_shootout(final_scorers):
+    assert focus(final_scorers, 'Who was the top scorer?')['filtered_matches'][0]['player'] == MBAPPE['name']
+    assert focus(final_scorers, 'Who was the goal leader?')['filtered_matches'][0]['player'] == MBAPPE['name']
+    assert focus(final_scorers, 'Who committed the most fouls?')['filtered_matches'][0]['player'] == GRIEZMANN['name']
+    assert not focus(final_scorers, 'Who took at least 3 corners?')['filtered_matches']
+    assert focus(final_scorers, 'Which team took the most corners?')['filtered_matches'][0]['team'] == 'Argentina'
+    shootout = focus(final_scorers, 'Who scored the most goals in the penalty shootout?')
+    assert shootout['shootout_scope'] == 'shootout_only'
+    assert shootout['filtered_matches'][0]['moments'] == [
+        dict(clock='Shootout 00:30', period=5, kind='shootout kick')]
+    inclusive = focus(final_scorers, 'Who scored the most goals including the shootout?')
+    assert inclusive['shootout_scope'] == 'included'
+    assert [row['player'] for row in inclusive['filtered_matches']] == [MBAPPE['name'], MESSI['name']]
+    assert [row['count'] for row in inclusive['filtered_matches']] == [3, 3]
+
+
 def test_player_rollup_offside_recipients_cards_and_assists(match_records):
     question = 'Who was caught offside, received cards, or gave assists?'
     found = focus(match_records, question)
@@ -274,7 +343,13 @@ class Model:
             assert self.release.wait(5)
         if self.fails:
             raise ValueError('LOCAL_MODEL_TIMEOUT')
-        draft = reading_choices(packet['synthesis'])[0] if 'synthesis' in packet else 'Synthetic text for contract verification.'
+        if 'prose' in packet:
+            prose = deepcopy(packet['prose'])
+            if prose['optional'] and len(prose['context']) < 2:
+                prose['context'].append(prose['optional'][0])
+            draft = fallback_match_prose(prose)
+        else:
+            draft = reading_choices(packet['synthesis'])[0] if 'synthesis' in packet else 'Synthetic text for contract verification.'
         return {'draft': draft, 'status': 'UNTRUSTED_DRAFT_REVIEW_REQUIRED'}
 
     def close(self):
@@ -348,6 +423,7 @@ def test_full_match_http_modes_without_sequence(serve, match_workflow, condition
     assert result['verified_facts']['counts_by_team']['France']['counts'] == {'shot': 2, 'goal': 1}
     assert len(result['numeric_claims']) == 6
     assert len(result['presentation']) == len(result['snapshots']) == 2
+    assert len(result['layers']) == 2
     assert 'image' not in record and 'display_images' not in record
     for index, panel in enumerate(result['snapshots']):
         status, headers, image = request(server, 'GET', f'/api/images/{job}/{index}')
@@ -355,6 +431,12 @@ def test_full_match_http_modes_without_sequence(serve, match_workflow, condition
         assert image.startswith(PNG_SIGNATURE) and sha256(image).hexdigest() == panel['sha256']
         assert panel['source']['period'] in (3, 4) and panel['source']['timestamp']
         assert panel['source']['clock']['label'] in ('91:42', '118:05')
+        layer = result['layers'][index]
+        assert layer['source'] == panel['source']
+        assert layer['spatial_view'] == panel['spatial_view']
+        assert layer['spatial_view']['visibility']['camera_polygon'][0] == [0, 0]
+        assert any(player['actor'] and player['teammate'] for player in layer['spatial_view']['observed_players'])
+        assert any(not player['teammate'] for player in layer['spatial_view']['observed_players'])
     assert request(server, 'GET', f'/api/images/{job}/2')[0] == 404
     board_status, _, board = request(server, 'GET', f'/api/images/{job}')
     if condition == 'B':
@@ -369,7 +451,6 @@ def test_full_match_http_modes_without_sequence(serve, match_workflow, condition
             assert result['literature']['status'] == 'REJECTED_MATCH_CONTEXT_RELEVANCE'
             assert result['literature']['citations'] == []
             assert result['draft']['visual_inspection']
-            assert 'strict match-context relevance threshold' in result['draft']['draft']
             assert 'The matched snapshots show' in result['draft']['draft']
         else:
             assert result['literature']['status'] == 'MATCH'
@@ -389,7 +470,7 @@ def test_no_360_frame_returns_card_facts_and_empty_spatial_fields(serve, match_w
     assert result['analysis_scope'] == 'full_match'
     assert result['full_match_focus']['has_360_geometry'] is False
     assert 'No StatsBomb 360 freeze frame was recorded' in result['verified_direct_answer']['text']
-    assert result['snapshots'] == result['presentation'] == result['numeric_claims'] == []
+    assert result['snapshots'] == result['presentation'] == result['numeric_claims'] == result['layers'] == []
     card = result['verified_facts']['matched_events'][0]
     assert card['card'] == 'Yellow Card' and card['player'] == GRIEZMANN['name']
     assert (card['clock']['label'], card['period'], card['timestamp']) == ('52:14', 2, '00:07:14.125')
@@ -397,8 +478,8 @@ def test_no_360_frame_returns_card_facts_and_empty_spatial_fields(serve, match_w
     if condition == 'C':
         assert result['draft']['visual_inspection'] is False
         assert '52:14' in result['draft']['draft']
-        assert 'No storyboard was available' in result['draft']['draft']
-        assert model.calls[0][1]['synthesis']['choices'] == ['events']
+        assert 'No StatsBomb 360 freeze frame was recorded for this event' in result['draft']['draft']
+        assert model.calls[0][1]['prose']['context']
 
 
 def test_timeout_keeps_partial_facts_and_assets(serve, match_workflow):
@@ -420,6 +501,7 @@ def test_timeout_keeps_partial_facts_and_assets(serve, match_workflow):
     final = poll(server, job)['result']
     assert final['status'] == 'EVIDENCE_READY_AI_UNAVAILABLE' and final['error'] == 'LOCAL_MODEL_TIMEOUT'
     assert final['draft'] is None and final['numeric_claims'] == running['partial_result']['numeric_claims']
+    assert 'Ángel Di María' in final['answer_fallback'] and '20:15' in final['answer_fallback']
 
 
 def test_player_question_rolls_up_unsampled_events_and_mode_c_uses_event_actors(
@@ -442,13 +524,14 @@ def test_player_question_rolls_up_unsampled_events_and_mode_c_uses_event_actors(
     )
     verified, draft = result['verified_direct_answer']['text'], result['draft']['draft']
     for snippet in expected:
-        assert snippet in verified and snippet in draft
+        assert snippet in verified
     assert 'France recorded 26 fouls committed' in verified
-    assert draft.startswith('Fouls committed\nFrance\n• Antoine Griezmann')
-    assert 'pitch snapshots illustrate selected records' in draft
+    assert draft.startswith('Antoine Griezmann recorded 26 fouls committed')
+    assert 'Lionel Messi recorded 2 corners taken' in draft
+    assert 'anonymous players inside the camera view' in draft
     assert not any(phrase in draft for phrase in ('pitch-map units', 'nearest visible opponent', 'footprint'))
     packet = model.calls[-1][1]
-    assert packet['synthesis']['choices'] == ['events'] and 'panels' not in packet['synthesis']
+    assert packet['prose']['lead'] and 'synthesis' not in packet
     assert f"foul · France · {GRIEZMANN['name']}=26 (78:30)" in packet['evidence']
     assert 'hull area' not in packet['evidence']
 
@@ -461,7 +544,42 @@ def test_offline_startup_keeps_verified_facts_and_literature(serve, match_workfl
     result = poll(server, start_analysis(server, app, 'B', 'First goal'))['result']
     assert result['status'] == 'EVIDENCE_READY_AI_UNAVAILABLE'
     assert result['error'] == 'LOCAL_MODEL_UNAVAILABLE' and result['draft'] is None
+    assert 'Ángel Di María' in result['answer_fallback']
     assert result['literature']['status'] == 'MATCH' and result['full_match_focus']['matched_event_count'] == 1
+
+
+@pytest.mark.parametrize('condition', ['B', 'C'])
+def test_comparative_prose_filters_goals_and_rejects_invented_details(
+        serve, match_workflow, final_scorers, condition):
+    class DraftModel(Model):
+        replacement = None
+
+        def request(self, *args):
+            reply = super().request(*args)
+            if self.replacement:
+                before, after = self.replacement
+                reply['draft'] = reply['draft'].replace(before, after, 1)
+            return reply
+
+    model = DraftModel()
+    server, app = serve(match_workflow, lambda: model)
+    result = poll(server, start_analysis(server, app, condition, GOAL_QUESTION))['result']
+    facts = result['verified_facts']
+    assert [row['player'] for row in facts['filtered_matches']] == [MBAPPE['name']]
+    assert [row['count'] for row in facts['excluded_context']] == [2, 1]
+    assert [layer['source']['clock']['label'] for layer in result['layers']] == ['79:24', '80:59', '117:05']
+    assert result['draft']['draft'] == result['answer_fallback'] == FINAL_ANSWER
+    model.replacement = (' StatsBomb 360 shows only camera-visible players and cannot establish why the goals were scored.', '')
+    short = poll(server, start_analysis(server, app, condition, GOAL_QUESTION))['result']
+    assert short['draft']['draft'] == FINAL_ANSWER and short['error'] is None
+    for model.replacement in [('117:05', '117:30'), ('Kylian Mbappé', 'Lionel Messi'), ('three goals', 'four goals')]:
+        rejected = poll(server, start_analysis(server, app, condition, GOAL_QUESTION))['result']
+        assert rejected['draft'] is None and rejected['error'] == 'FULL_MATCH_PROSE_VALIDATION_FAILED'
+        assert rejected['answer_fallback'] == FINAL_ANSWER
+    model.replacement = None
+    no_results = poll(server, start_analysis(server, app, condition, 'Who scored more than five goals?'))['result']
+    assert no_results['verified_facts']['filtered_matches'] == [] and no_results['layers'] == []
+    assert no_results['draft']['draft'].startswith('No player met the threshold (> 5) in this match')
 
 
 def test_invalid_full_match_requests_and_alias_conflicts(serve, match_workflow):
@@ -508,7 +626,7 @@ def check_prompt(packet, question, image_path):
     wire = messages[1]['content'][-1]['text']
     assert len((messages[0]['content'] + wire).encode()) <= FULL_MATCH_TEXT_BYTES
     projected = json.loads(wire)['permitted_evidence']
-    projected_literature = projected['research' if 'synthesis' in packet else 'literature']
+    projected_literature = projected['literature']
     assert all(len(p['text']) <= 600 for p in projected_literature['passages'])
     visual_budget = 0
     if image_path:
@@ -574,6 +692,15 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
         assert any(e['period'] == 1 and (e['minute'], e['second']) == (46, 20) for e in source.events)
         awards = locate_full_match(3869685, source.events, source.frames, TEAMS, 'How many penalties were awarded?')
         assert awards['category_counts']['counts'] == {'penalty_awarded': 3}
+        for question, expected in (
+            (GOAL_QUESTION, [(MBAPPE['name'], 3)]),
+            ('Who scored at least two goals?', [(MBAPPE['name'], 3), (MESSI['name'], 2)]),
+            ('Who scored more than five goals?', []),
+            ('Who committed the most fouls?', [('Julián Álvarez', 8)]),
+            ('Who took at least 3 corners?', [(MESSI['name'], 6), ('Kingsley Coman', 3)]),
+        ):
+            found = locate_full_match(3869685, source.events, source.frames, TEAMS, question)
+            assert [(row['player'], row['count']) for row in found['filtered_matches']] == expected
         inputs = []
         candidate = '3857259:2:671b9f57-dfe1-479d-84fd-8b7a9130cbce'
         cases = [
@@ -581,6 +708,7 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
             ('full-match', 3869685, None,
              'Compare shooting chances in extra time for Argentina and France. What does the visible space show?'),
             ('player-rollups', 3869354, None, PLAYER_QUESTION),
+            ('comparative-goals', 3869685, None, GOAL_QUESTION),
         ]
         for label, match, candidate, question in cases:
             for mode in ('B', 'C'):
@@ -596,14 +724,18 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
                                                ('Antoine Griezmann', 3, '38:40'), ('Philip Foden', 4, '29:19')):
                         assert f'{name} ({count} · {clock}' in verified
                         assert f'{name}={count} ({clock}' in packet['evidence']
-                        if mode == 'C':
-                            assert f'{name} ({count} · {clock}' in safe['draft']['draft']
                     if mode == 'C':
-                        assert ACTOR_CAVEAT in safe['draft']['draft']
+                        assert 'anonymous players inside the camera view' in safe['draft']['draft']
                         assert 'pitch-map units' not in safe['draft']['draft']
+                if label == 'comparative-goals':
+                    safe = result.safe()
+                    assert safe['draft']['draft'] == FINAL_ANSWER
+                    assert [(layer['source']['period'], layer['source']['timestamp']) for layer in safe['layers']] == [
+                        (2, '00:34:24.975'), (2, '00:35:59.025'), (4, '00:12:05.189'),
+                    ]
                 if mode == 'C':
                     assert result.safe()['draft']['visual_inspection']
-                    if label != 'player-rollups':
+                    if label == 'sequence':
                         assert '[L1]' in result.safe()['draft']['draft']
                     raw = tmp_path / f'{label}.png'
                     raw.write_bytes(image)
@@ -613,6 +745,8 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
                 if label == 'player-rollups':
                     messages = check_prompt(packet, question, paths[0] if paths else None)
                     assert 'Philip Foden=4' in messages[1]['content'][-1]['text']
+                if label == 'comparative-goals':
+                    check_prompt(packet, question, paths[0] if paths else None)
                 inputs.append((f'{label}-{mode}', messages, generation_cap('draft', packet)))
         code = """
 import json, sys

@@ -287,6 +287,10 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('question').disabled,get('condition').disabled,get('candidates').disabled,
   get('analyze').disabled,get('analyze-label').textContent,get('sequence-starters').hidden
  ]`),[false,false,true,true,'Analyze full match',true]);
+ assert.deepEqual(await evaluate("[...get('condition').options].map(option=>[option.value,option.text,option.selected])"),[
+  ['B','AI explanation + supporting research',false],
+  ['C','AI explanation + research + pitch views',true]
+ ]);
  assert.deepEqual(await evaluate("[...get('stage-filter').options].map(option=>[option.value,option.textContent])"),[
   ['','All stages'],['10','Group Stage'],['33','Round of 16'],['11','Quarter-finals'],
   ['15','Semi-finals'],['26','Final']
@@ -302,12 +306,12 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   [...document.querySelectorAll('.pitch-snapshot-card img')].filter(image=>image.complete&&image.naturalWidth>0).length===3
  `),'the three decoded PNGs');
  assert.deepEqual(await evaluate('sentAnalyses[0]'),{
-  match_id:10,question:'What happened around minute 46:20?',condition:'B'
+  match_id:10,question:'What happened around minute 46:20?',condition:'C'
  });
  assert.match(await evaluate("get('full-match-focus').textContent"),/46:20.*Second half.*matching events.*source events/);
- assert.match(await evaluate("get('verified-answer-text').textContent"),/France.*recovery/i);
- assert.equal(await evaluate("get('draft').textContent"),'Synthetic text for contract verification.');
- assert.match(await evaluate("get('literature').textContent"),/Synthetic counterattack study/);
+ assert.equal(await evaluate("get('verified-answer')"),null);
+ assert.equal(await evaluate("get('draft-section').querySelector('h3').textContent"),'AI explanation');
+ assert.match(await evaluate("get('draft').textContent"),/France recovered the ball at 46:20/i);
  assert.match(await evaluate("get('limits').textContent"),/StatsBomb 360/);
  const cards=await evaluate(`[...document.querySelectorAll('.pitch-snapshot-card')].map(card=>({
   ...card.dataset, text:card.textContent,src:card.querySelector('img').getAttribute('src'),
@@ -315,6 +319,22 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   linkText:card.querySelector('a').textContent,preview:card.querySelector('.broadcast-actions button').textContent
  }))`);
  assert.equal(cards.length,3);
+ assert.equal(await evaluate("get('candidates').value"),'');
+ assert.equal(await evaluate("get('sequence-chart').nextElementSibling.id"),'full-match-pitch');
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-spatial-panel]:not([hidden])')].map(el=>el.textContent)"),
+  ['Layer 1','Layer 2','Layer 3']);
+ const stack=await evaluate("[...get('spatial-scene').querySelectorAll('.spatial-layer')].map(layer=>[layer.dataset.matchClock,layer.dataset.period,layer.dataset.timestamp])");
+ assert.deepEqual(stack,cards.map(card=>[card.matchClock,card.period,card.timestamp]));
+ await evaluate("document.querySelector('[data-spatial-panel=\"2\"]').click()");
+ assert.match(await evaluate("get('active-pitch-caption').textContent"),new RegExp('Layer 3.*'+cards[2].matchClock));
+ const inspectMark="get('spatial-scene').querySelector('.is-focused .spatial-player')";
+ await evaluate(`${inspectMark}.dispatchEvent(new PointerEvent('pointerenter',{clientX:300,clientY:300}))`);
+ assert.equal(await evaluate("get('spatial-tooltip').hidden"),false);
+ assert.match(await evaluate("get('spatial-tooltip').textContent"),/Layer 3 snapshot.*anonymous row/);
+ await evaluate("get('spatial-zoom-in').click()");
+ assert.equal(await evaluate("get('spatial-zoom-level').textContent"),'112%');
+ await evaluate("get('spatial-reset').click()");
+ assert.equal(await evaluate("get('spatial-zoom-level').textContent"),'100%');
  for(const [index,card] of cards.entries()){
   assert.equal(card.matchId,'10');
   assert.equal(card.period,'2');
@@ -351,13 +371,30 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   await evaluate("get('broadcast-close').click()");
  }
 
+ await evaluate("get('condition').value='B';setQuestion('Who carried the ball?');get('analyze').click()");
+ await waitForAnalysis('the two-layer answer');
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-spatial-panel]:not([hidden])')].map(el=>el.textContent)"),
+  ['Layer 1','Layer 2']);
+ await evaluate("setQuestion('When was the last carry?');get('analyze').click()");
+ await waitForAnalysis('the one-layer answer');
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-spatial-panel]:not([hidden])')].map(el=>el.textContent)"),
+  ['Layer 1']);
+ assert.equal(await evaluate("get('spatial-play').hidden"),true);
+
  await evaluate("setQuestion('When was Upamecano shown a yellow card?');get('analyze').click()");
  await waitForAnalysis('the event-only answer');
  assert.match(await evaluate("get('full-match-pitch-note').textContent"),/No StatsBomb 360 freeze frame was recorded/);
- assert.match(await evaluate("get('verified-answer-text').textContent"),/yellow card/i);
+ assert.match(await evaluate("get('draft').textContent"),/yellow card/i);
+ assert.equal(await evaluate("get('sequence-chart').hidden"),true);
+ assert.equal(await evaluate("get('spatial-scene').querySelectorAll('.spatial-layer').length"),0);
  assert.equal(await evaluate("get('full-match-snapshots').children.length"),0);
  assert.match(await evaluate("get('literature').textContent"),/Synthetic counterattack study/);
  assert.equal(await evaluate("get('draft-section').hidden"),false);
+ await evaluate("setQuestion('When was Upamecano shown a yellow card? Let the model time out.');get('analyze').click()");
+ await waitForAnalysis('the full-match timeout fallback');
+ assert.equal(await evaluate("get('draft-mode-badge').textContent"),L.answerCopy.fallback);
+ assert.match(await evaluate("get('draft').textContent"),/yellow card at 55:00/i);
+ assert.equal(await evaluate("get('verified-answer')"),null);
 
  await evaluate('finishDiscovery()');
  await until(()=>evaluate("!get('candidates').disabled"),'the sequence list');
@@ -417,12 +454,14 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  assert.deepEqual(await evaluate("[get('full-match-starters').hidden,get('sequence-starters').hidden]"),[true,false]);
  await checkStarters('sequence',L.questionStarters.sequence);
  await evaluate("get('sequence-starters').querySelector('button').click()");
- for(const mode of ['A','B','C']){
+ for(const mode of ['B','C']){
   await evaluate(`get('condition').value='${mode}';get('analyze').click()`);
   await waitForAnalysis('sequence Mode '+mode);
   assert.deepEqual(await evaluate('sentAnalyses.at(-1)'),{
    match_id:10,candidate_id:candidate,question:L.questionStarters.sequence[0][1],condition:mode
   });
+  assert.equal(await evaluate("get('verified-answer')"),null);
+  assert.equal(await evaluate("get('draft-section').hidden"),false);
  }
  assert.equal(await evaluate("get('sequence-chart').hidden"),false);
  assert.equal(await evaluate("get('metric-picker').options.length"),17);
@@ -450,7 +489,12 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.equal(span.end_timestamp,layers[2].timestamp);
   await evaluate("get('broadcast-close').click()");
  }
- await evaluate("get('clear-sequence').click()");
+ await evaluate("setQuestion('How many defenders are visible at the start? Let the model time out.');get('analyze').click()");
+ await waitForAnalysis('the sequence timeout fallback');
+ assert.equal(await evaluate("get('verified-answer')"),null);
+ assert.equal(await evaluate("get('draft-mode-badge').textContent"),L.answerCopy.fallback);
+ assert.match(await evaluate("get('draft').textContent"),/4 at the start.*opposing outfield players/i);
+ await evaluate("get('sequence-starters').querySelector('button').click();get('clear-sequence').click()");
  assert.deepEqual(await evaluate(`[
   get('candidates').value,get('analyze-label').textContent,get('sequence-starters').hidden,
   get('full-match-starters').hidden,get('result').hidden,get('question').value

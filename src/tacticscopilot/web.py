@@ -210,7 +210,8 @@ class Prototype:
             candidate_id=value
         req={key:req[key] for key in required} | {'candidate_id':candidate_id}
         validate_request(**req,allow_full_match=True)
-        if candidate_id is not None and req['condition']!='A' and self.factory is None:
+        if (candidate_id is not None and req['condition']!='A' and self.factory is None
+                and not isinstance(self.workflow, FootballWorkflow)):
             raise ValueError('RESEARCH_MODEL_NOT_ENABLED')
         if candidate_id is None and not any(row['match_id']==req['match_id'] for row in self.matches()['matches']):
             raise ValueError('INVALID_MATCH')
@@ -257,13 +258,20 @@ class Prototype:
                 for citation in summary['literature']['citations']:
                     if citation['chunk_id'] in excerpts:
                         citation['excerpt']=excerpts[citation['chunk_id']]
-            if result.png and not full_match and isinstance(self.workflow,FootballWorkflow):
+            fallback_views = req['condition'] == 'C' and summary.get('error') and len(summary.get('panels', [])) == 3
+            if not full_match and isinstance(self.workflow,FootballWorkflow) and (result.png or fallback_views):
                 self.progress(job,dict(action='prepare_readable_snapshots',status='RUNNING'))
-                display=self.workflow._display_panels(req['match_id'],req['candidate_id'])
-                if [p['source']['event_uuid'] for p in display.panels]!=[p['source']['event_uuid'] for p in summary['panels']]:
-                    raise ValueError('DISPLAY_SOURCE_MISMATCH')
-                summary['presentation']=list(display.panels);display_images=display.images
-                self.progress(job,dict(action='prepare_readable_snapshots',status='DONE'))
+                try:
+                    display=self.workflow._display_panels(req['match_id'],req['candidate_id'])
+                    if [p['source']['event_uuid'] for p in display.panels]!=[p['source']['event_uuid'] for p in summary['panels']]:
+                        raise ValueError('DISPLAY_SOURCE_MISMATCH')
+                except (ValueError, OSError, KeyError, RuntimeError):
+                    if not fallback_views:
+                        raise
+                    self.progress(job,dict(action='prepare_readable_snapshots',status='UNAVAILABLE'))
+                else:
+                    summary['presentation']=list(display.panels);display_images=display.images
+                    self.progress(job,dict(action='prepare_readable_snapshots',status='DONE'))
             with self.lock:self.jobs[job].update(status='DONE',result=summary,image=result.png,display_images=display_images)
         except Exception:
             with self.lock:self.jobs[job].update(status='ERROR',result={'error':'LOCAL_WORKFLOW_UNAVAILABLE'},image=None)

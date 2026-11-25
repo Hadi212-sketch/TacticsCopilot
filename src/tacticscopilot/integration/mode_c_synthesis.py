@@ -61,13 +61,8 @@ def screen_literature(question, literature, *, observed_space):
     return dict(literature, status=status, citations=citations, passages=accepted)
 
 
-def synthesis_packet(panels, numeric, literature, *, question, intent, selected=None, visual, full_match=False,
-                     supplemental=(), event_actors=False):
+def synthesis_packet(panels, numeric, literature, *, question, intent, selected=None, visual, supplemental=()):
     """Keep only scoped facts and source-verified numbers in the synthesis prompt."""
-    if event_actors:
-        return dict(intent='event_actors', visual=visual, choices=['events'],
-                    example_clocks=[p['source']['clock']['label'] for p in panels],
-                    research={'status': literature['status'], 'passages': []})
     readings = []
     for panel in panels:
         label = panel['panel']
@@ -86,7 +81,7 @@ def synthesis_packet(panels, numeric, literature, *, question, intent, selected=
             and c['validation']['status'] == 'VERIFIED_DETERMINISTIC_FACT'
         }
         readings.append(dict(
-            label=source['clock']['label'] if full_match else SEQUENCE_LABELS[label],
+            label=SEQUENCE_LABELS[label],
             action=panel['action'], outcome=panel['outcome'], pressure=panel['pressure'],
             measurements={key: facts.get(metric[0]) for key, metric in METRICS.items()},
         ))
@@ -116,6 +111,33 @@ def synthesis_packet(panels, numeric, literature, *, question, intent, selected=
 
 def reading_choices(packet):
     return [json.dumps({'reading': choice}, separators=(',', ':')) for choice in packet['choices']]
+
+
+def verify_match_prose(draft, sentences, *, visual):
+    """Verify complete factual sentences, including actor/count/clock relationships."""
+    raw = draft.get('draft') if isinstance(draft, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError('EMPTY_MODEL_DRAFT')
+    prose = ' '.join(raw.split())
+
+    def after_prefix(text, choices):
+        for sentence in sorted(choices, key=len, reverse=True):
+            if text == sentence or text.startswith(sentence + ' '):
+                return text[len(sentence):].lstrip()
+        raise ValueError('FULL_MATCH_PROSE_VALIDATION_FAILED')
+
+    remainder = after_prefix(prose, sentences['lead'])
+    for sentence in sentences['context']:
+        remainder = after_prefix(remainder, [sentence])
+    if remainder and remainder not in sentences['limits'] and len(sentences['context']) < 2:
+        remainder = after_prefix(remainder, sentences['optional'])
+    if not remainder and sentences['context']:
+        # A complete factual answer can end before the visibility sentence.
+        # Add the host-authored limit after verifying every generated claim.
+        prose += ' ' + sentences['limits'][0]
+    elif remainder not in sentences['limits']:
+        raise ValueError('FULL_MATCH_PROSE_VALIDATION_FAILED')
+    return dict(draft, draft=prose, synthesis='EVIDENCE_BOUND_FULL_MATCH_PROSE', visual_inspection=visual)
 
 
 def _join(parts):
@@ -150,28 +172,14 @@ def _format_measurement(value):
     return str(value)
 
 
-def render_synthesis(draft, packet, literature, focus=None):
+def render_synthesis(draft, packet, literature):
     """Accept only a known selection. Display no generated claims or citations."""
     raw = draft.get('draft') if isinstance(draft, dict) else None
     if raw not in reading_choices(packet):
         raise ValueError('MODE_C_READING_VALIDATION_FAILED')
     primary = json.loads(raw)['reading']
-    if packet['intent'] == 'event_actors':
-        from .full_match_evidence import ACTOR_VISIBILITY_LIMIT, player_breakdown
-
-        examples = packet['example_clocks']
-        visual_note = ('The pitch snapshots illustrate selected records at ' + _join(examples) + '.' if examples
-                       else 'No storyboard was available for the matched events.')
-        text = f"{player_breakdown(focus['player_rollups'])}\n\n{visual_note} {ACTOR_VISIBILITY_LIMIT}"
-        return dict(draft, draft=text, structured_draft={'reading': primary},
-                    synthesis='EVIDENCE_BOUND_MODE_C', visual_inspection=packet['visual'])
     panels, visual = packet['panels'], packet['visual']
-    if focus is not None:
-        from .full_match_evidence import count_phrase
-        counts = count_phrase(focus['category_counts']['counts'])
-        events = f"The StatsBomb event log records {_join(counts.split(', '))} in the requested match window." if counts else (
-            'The StatsBomb event log contains the matching actions for this match window.')
-    elif panels:
+    if panels:
         events = 'The event log records ' + _join([
             f"{_action(p)} {_position(p['label'])}" for p in panels
         ]) + '.'
@@ -180,18 +188,6 @@ def render_synthesis(draft, packet, literature, focus=None):
             'carry': 'carry', 'pass_geometry': 'pass', 'pass_travel': 'pass', 'shot': 'shot',
         }[packet['intent']] + '.'
     visual_notes = []
-    if focus is not None and len(focus['matched_events']) == 1:
-        event = focus['matched_events'][0]
-        visual_notes.append(f"The matching event was recorded at {event['clock']['label']}.")
-    if panels and focus is not None:
-        visual_notes.append('The matched snapshots show ' + _join([
-            f"{_action(p)} {_position(p['label'])}" for p in panels
-        ]) + '.')
-    if focus is not None and len(focus['counts_by_team']) > 1:
-        teams = [f"{team} ({count_phrase(values['counts'])})" for team, values in focus['counts_by_team'].items()
-                 if values['counts']]
-        if len(teams) > 1:
-            visual_notes.insert(0, f"The logged actions break down by team as {_join(teams)}.")
     if visual and panels and primary != 'events':
         description, comparison = {
             'proximity': ('The pitch views show the smallest gap to a visible opponent', 'the largest gap'),
@@ -207,8 +203,6 @@ def render_synthesis(draft, packet, literature, focus=None):
             visual_notes.append(f'{description} {low_labels} and {comparison} {high_labels}.')
         else:
             visual_notes.append('In the pitch view, the camera boundary shows the area where player positions were recorded.')
-    if not visual and focus is not None:
-        visual_notes.append('No storyboard was available for visual comparison in this match window.')
 
     measurements = []
     if packet['intent'] in ('pass_geometry', 'pass_travel'):

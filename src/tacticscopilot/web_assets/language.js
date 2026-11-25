@@ -21,6 +21,7 @@ function clock(timestamp){return typeof timestamp==='string'&&/^\d{2}:\d{2}:\d{2
 function seconds(timestamp){if(typeof timestamp!=='string'||!/^\d{2}:\d{2}:\d{2}\.\d{3}$/.test(timestamp))return null;const [h,m,s]=timestamp.split(':').map(Number);return h*3600+m*60+s;}
 function duration(candidate){const a=seconds(candidate.panels.T0.timestamp),b=seconds(candidate.panels.T2.timestamp);return a===null||b===null||b<a||candidate.panels.T0.period!==candidate.panels.T2.period?null:b-a;}
 function matchClock(ref){
+ if(ref?.period===5&&/^Shootout \d+:\d{2}$/.test(ref.clock?.label||''))return ref.clock.label;
  const bounds=matchPeriods[ref?.period];
  if(!bounds)return null;
  const [start,end]=bounds;
@@ -44,6 +45,7 @@ function matchClock(ref){
 function eventClock(ref){return matchClock(ref)??clock(ref?.timestamp);}
 function timeLabel(ref){
  const match=matchClock(ref),elapsed=clock(ref?.timestamp);
+ if(ref.period===5&&match)return match;
  return period(ref.period)+' · '+(match?match+' match clock':elapsed+(elapsed==='Time unavailable'?'':' into this period'));
 }
 function words(key){
@@ -111,6 +113,12 @@ const analysisCopy=Object.freeze({
  fullMatch:Object.freeze({cta:'Analyze full match',placeholder:'Ask about 90 or 120 minutes, including stoppage time (46:20 or 45+2)…'}),
  sequence:Object.freeze({cta:'Analyze selected sequence',placeholder:'Ask about the Start, Middle or End of this sequence…'})
 });
-const api=Object.freeze({questionStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
+const answerCopy=Object.freeze({
+ online:'The local Qwen model uses match evidence and available research.',
+ offline:'The local AI is offline. Answers will use the recorded match evidence.',
+ fallback:'LOCAL-MODEL FALLBACK'
+});
+function layerLabel(index){return 'Layer '+(index+1);}
+const api=Object.freeze({questionStarters,analysisCopy,answerCopy,layerLabel,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);

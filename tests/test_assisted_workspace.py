@@ -323,10 +323,12 @@ def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
     assert 'id="snapshot-loader"' in html and 'id="modal-loader"' in html and 'id="shot3d-loader"' in html
     assert 'function setEvidenceLoader' in js and 'Loading this saved snapshot' in html
     assert 'Verifying this shot and building its 3D view' in js
-    assert 'AI explanation' not in html.split('<select id="condition">')[1].split('</select>')[0]
+    options = html.split('<select id="condition">', 1)[1].split('</select>', 1)[0]
+    assert options == ('<option value="B">AI explanation + supporting research</option>'
+                       '<option value="C" selected>AI explanation + research + pitch views</option>')
     assert "request('/api/matches')" in js and "addEventListener('input',filterMatches)" in js
     assert 'generation!==state.generation' in js and 'e.preventDefault()' in js
-    assert 'verified-answer' in html and 'verified_direct_answer' in js
+    assert 'id="verified-answer"' not in html and 'verified_direct_answer' in js
     assert 'browse-mode' not in html and 'browse-mode' not in js
     assert 'competition-filters' not in js
     assert 'Complete transition sequences' in html and 'Key match moments' in html

@@ -181,7 +181,13 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
         return research
 
     monkeypatch.setattr(workflow, '_literature', synthetic_literature)
-    app = Prototype(workflow, Model)
+    class BrowserModel(Model):
+        def request(self, operation, question, packet, image_path=None):
+            if 'time out' in question:
+                raise ValueError('LOCAL_MODEL_TIMEOUT')
+            return super().request(operation, question, packet, image_path)
+
+    app = Prototype(workflow, BrowserModel)
     media_root = tmp_path / 'media'
     ffmpeg = shutil.which('ffmpeg')
     if ffmpeg:

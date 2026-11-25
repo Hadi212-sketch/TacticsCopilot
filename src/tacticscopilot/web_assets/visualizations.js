@@ -6,6 +6,7 @@ const labels=['Start','Middle','End'];
 const colours=['var(--chart-a)','var(--chart-b)','var(--chart-c)'];
 let config={onSelect:()=>{},clockForSource:source=>L.eventClock(source),matchClockForSource:source=>L.matchClock(source)};
 let model=[];
+let fullMatch=false;
 let chartMetrics=[];
 let chartResizeObserver=null;
 let yaw=-.38,tilt=.72,zoom=1,lassoEnabled=false,selectedRows=new Set(),drag=null,dragFrame=0,activeIndex=0;
@@ -15,7 +16,8 @@ function reduced(){return root.matchMedia?.('(prefers-reduced-motion: reduce)').
 function transition(selection){return reduced()?selection:selection.transition('evidence').duration(270).ease(d3.easeCubicOut);}
 function numberText(value){return typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(value):'Unavailable';}
 function sourceName(index){return L?.panel?.(['T0','T1','T2'][index])||labels[index];}
-function validView(presentation,panel,index){
+function layerName(index){return fullMatch?L.layerLabel(index):sourceName(index);}
+function validView(presentation,panel){
  const view=presentation?.spatial_view,s=view?.source,v=view?.visibility;
  if(!view||s?.event_uuid!==panel?.source?.event_uuid||s?.match_id!==panel?.source?.match_id||!Array.isArray(view.observed_players)||!Array.isArray(v?.camera_polygon)||v.camera_polygon.length<4)return null;
  if(v.camera_polygon[0]?.[0]!==v.camera_polygon.at(-1)?.[0]||v.camera_polygon[0]?.[1]!==v.camera_polygon.at(-1)?.[1])return null;
@@ -78,7 +80,7 @@ function metricData(result,presentation,panels){
 }
 function project(x,y,index){
  const dx=x-60,dy=y-40,c=Math.cos(yaw),s=Math.sin(yaw),rx=dx*c-dy*s,ry=dx*s+dy*c;
- const depth=(index-1)*117,foreshortening=Math.sin(tilt),height=Math.cos(tilt);
+ const depth=(index-(fullMatch?(model.length-1)/2:1))*117,foreshortening=Math.sin(tilt),height=Math.cos(tilt);
  return [430+(rx*3.75+depth*.82)*zoom,263+(ry*2.65*foreshortening-depth*height*.74)*zoom];
 }
 function pathPoints(points,index,close=false){
@@ -93,14 +95,15 @@ function updateSelectedStyle(){
  const count=selectedRows.size,button=document.getElementById('spatial-clear-selection');
  if(button)button.hidden=!count;
  const status=document.getElementById('lasso-status');
- if(status)status.textContent=count?`${count} anonymous row${count===1?'':'s'} highlighted in ${labels[activeIndex]}. Selection is limited to this snapshot.`:lassoEnabled?'Drag a rectangle over the active snapshot to highlight visible rows.':'Lasso off · drag the diagram to rotate it.';
+ if(status)status.textContent=count?`${count} anonymous row${count===1?'':'s'} highlighted in ${layerName(activeIndex)}. Selection is limited to this snapshot.`:lassoEnabled?'Drag a rectangle over the active snapshot to highlight visible rows.':'Lasso off · drag the diagram to rotate it.';
 }
 function renderStack(){
  const node=document.getElementById('spatial-scene');if(!node)return;
  if(!d3){node.textContent='Interactive diagram unavailable.';return;}
  const svg=d3.select(node);
  const data=model.map((item,index)=>({index,panel:item.panel,view:item.view})).filter(d=>d.view);
- svg.attr('class',lassoEnabled?'lasso-enabled':'rotate-enabled').attr('aria-label','Three separate observed snapshots, stacked as layers. No player identity links or movement paths are shown.');
+ svg.attr('class',lassoEnabled?'lasso-enabled':'rotate-enabled')
+  .attr('aria-label',data.length+' recorded pitch '+(data.length===1?'snapshot.':'snapshots, stacked as layers.'));
  const valid=data.length;
  const emptyBinding=svg.selectAll('.spatial-empty').data(valid?[]:[1]);
  emptyBinding.exit().remove();
@@ -125,7 +128,7 @@ function renderStack(){
   const layer=d3.select(this),view=d.view,polygon=view.visibility.camera_polygon;
   const floor=[[0,0],[120,0],[120,80],[0,80]],mid=[[60,0],[60,80]],circle=[];
   for(let j=0;j<=48;j++){const a=2*Math.PI*j/48;circle.push([60+10*Math.cos(a),40+10*Math.sin(a)]);}
-  const labelPoint=project(0,0,d.index),moment=L.panel(d.panel.panel),clock=config.clockForSource(d.panel.source);
+  const labelPoint=project(0,0,d.index),moment=layerName(d.index),clock=config.clockForSource(d.panel.source);
   const pressure=pressureLabel(d.panel.pressure);
   const issues=(view.source_issues||[]).map(x=>x.code);
   layer.classed('is-focused',d.index===activeIndex).classed('has-source-issues',issues.length>0)
@@ -298,14 +301,25 @@ function renderMetricChart(){
   chartResizeObserver.observe(chart);
  }
  const scene=d3?.select('#spatial-scene');
- if(scene){scene.on('keydown.focus',event=>{if(event.target!==scene.node())return;if(event.key==='ArrowLeft'){event.preventDefault();config.onSelect(Math.max(0,activeIndex-1));}else if(event.key==='ArrowRight'){event.preventDefault();config.onSelect(Math.min(2,activeIndex+1));}});}
+ if(scene){scene.on('keydown.focus',event=>{if(event.target!==scene.node()||!model.length)return;if(event.key==='ArrowLeft'){event.preventDefault();config.onSelect(Math.max(0,activeIndex-1));}else if(event.key==='ArrowRight'){event.preventDefault();config.onSelect(Math.min(model.length-1,activeIndex+1));}});}
 }
-function render(result,presentation,active){
- if(active!==activeIndex)selectedRows.clear();activeIndex=active;const panels=result?.panels||presentation.map(view=>({...view,panel:view.label}));
- model=panels.map((panel,index)=>({panel,view:validView(presentation?.[index],panel,index)}));
- metricData(result,presentation,panels);
- document.querySelectorAll('[data-spatial-panel]').forEach(button=>{const i=Number(button.dataset.spatialPanel),selected=i===activeIndex;button.setAttribute('aria-pressed',String(selected));button.classList.toggle('selected',selected);});
- renderStack();renderMetricChart();
+function render(result,presentation,active,options={}){
+ const matchScope=Boolean(options.fullMatch);
+ if(active!==activeIndex||fullMatch!==matchScope||
+    model[active]?.panel.source?.event_uuid!==presentation[active]?.source?.event_uuid)selectedRows.clear();
+ fullMatch=matchScope;
+ activeIndex=active;
+ const panels=fullMatch?result.layers:result?.panels||presentation.map(view=>({...view,panel:view.label}));
+ model=panels.map((panel,index)=>({panel,view:validView(presentation?.[index],panel)}));
+ document.querySelectorAll('[data-spatial-panel]').forEach(button=>{
+  const i=Number(button.dataset.spatialPanel),selected=i===activeIndex;
+  button.textContent=layerName(i);
+  button.hidden=fullMatch&&i>=model.length;
+  button.setAttribute('aria-pressed',String(selected));
+  button.classList.toggle('selected',selected);
+ });
+ renderStack();
+ if(!fullMatch){metricData(result,presentation,panels);renderMetricChart();}
 }
 function setLasso(enabled){lassoEnabled=Boolean(enabled);selectedRows.clear();const button=document.getElementById('spatial-select-mode');if(button){button.setAttribute('aria-pressed',String(lassoEnabled));button.textContent=lassoEnabled?'Lasso is on · drag to highlight':'Highlight with lasso';}renderStack();}
 function clearSelection(){selectedRows.clear();if(activeBrush&&d3)d3.select('.spatial-brush').call(activeBrush.move,null);updateSelectedStyle();}

@@ -257,10 +257,11 @@ textarea { min-height: 92px; }
 .metric { border-color: var(--line); border-radius: 6px; background: var(--field); }
 .metric strong { color: var(--text); font-size: clamp(23px,3vw,35px); line-height: 1.22; font-variant-numeric: tabular-nums; }
 .metric-help { margin-bottom: 0; }
-.verified-answer, #draft-section { padding: clamp(13px,2vw,20px); border: 1px solid var(--line); border-left: 3px solid var(--info); border-radius: 6px; background: var(--raised); color: var(--text); }
+#draft-section { padding: clamp(13px,2vw,20px); border: 1px solid var(--line); border-left: 3px solid var(--info); border-radius: 6px; background: var(--raised); color: var(--text); }
 #draft-section, .answer-note { border-color: var(--line); border-left-color: var(--warning); background: var(--warning-bg); color: var(--text); }
-#draft, #verified-answer-text { color: var(--text); font-size: 15px; overflow-wrap: anywhere; }
-#verified-answer-text { white-space: pre-line; }
+#draft { color: var(--text); font-size: 15px; overflow-wrap: anywhere; white-space: pre-line; }
+#draft-mode-badge.text-only { color: var(--muted); }
+#sequence-stack-home, #full-match-stack-home { display: none; }
 .answer-heading { flex-wrap: wrap; }
 .answer-heading .muted-pill { margin-left: 0; }
 .moment-heading, .chart-heading, .metric-explorer-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px; }

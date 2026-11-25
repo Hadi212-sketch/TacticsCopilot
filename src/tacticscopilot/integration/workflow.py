@@ -477,7 +477,10 @@ class FootballWorkflow:
     async def run_full_match(self, match_id, question, condition='A', *,
                              on_progress=None, on_evidence=None, ensure_model=None):
         from tacticscopilot.full_match_locator import locate_full_match
-        from .full_match_evidence import match_snapshots, verified_match_answer
+        from .full_match_evidence import (
+            fallback_match_prose, match_answer_sentences, match_snapshots, snapshot_layers, verified_match_answer,
+        )
+        from .mode_c_synthesis import verify_match_prose
         from .prototype_model import full_match_draft_packet
 
         validate_request(match_id, None, question, condition, allow_full_match=True)
@@ -507,6 +510,9 @@ class FootballWorkflow:
             'player_rollups')}
         facts['reported_event_count'] = len(facts['matched_events'])
         facts['event_summary_sampled'] = facts['reported_event_count'] < focus['matched_event_count']
+        for key in ('count_constraint', 'filtered_matches', 'excluded_context', 'shootout_scope'):
+            if key in focus:
+                facts[key] = focus[key]
         result = dict(version=VERSION, analysis_scope='full_match', condition=condition,
                       match_id=match_id, candidate_id=None, question=question, trace=trace,
                       status='AVAILABLE_WITH_LIMITATIONS', error=None, draft=None, model_calls=0,
@@ -514,6 +520,7 @@ class FootballWorkflow:
                           'locator_kind', 'clock_window_label', 'matched_event_count', 'has_360_geometry', 'summary_note')},
                       verified_facts=facts, verified_direct_answer=verified_match_answer(focus),
                       panels=panels, presentation=presentation, snapshots=presentation, numeric_claims=numeric,
+                      layers=snapshot_layers(panels, presentation),
                       supplemental_geometry=[], supplemental_geometry_status='NOT_REQUESTED',
                       source_revision=artifacts.source['dataset_revision'], authentication_reference=artifacts.source,
                       source_analysis=None, claim_evidence=[], screening=None,
@@ -527,23 +534,22 @@ class FootballWorkflow:
                       image=dict(available=png is not None, sha256=sha256(png).hexdigest() if png else None,
                                  transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
         if condition != 'A':
+            result['answer_fallback'] = fallback_match_prose(match_answer_sentences(focus, panels))
             if on_evidence:
                 on_evidence(deepcopy(dict(result, literature=dict(status='NOT_REQUESTED', citations=[]))), png, images)
             progress('search_tactical_literature', 'RUNNING')
             literature = self._mode_c_literature(question, numeric) if condition == 'C' else self._literature(question)
             progress('search_tactical_literature', 'DONE', {'status': literature['status']})
-            if not result['unsupported_certainty_veto'] and focus['matched_event_count']:
+            if not result['unsupported_certainty_veto'] and (focus['matched_event_count'] or 'count_constraint' in focus):
                 stage = 'load_local_model'
+                draft = None
                 try:
                     if ensure_model is not None:
                         ensure_model()
                     require(self.model is not None, 'LOCAL_MODEL_UNAVAILABLE')
                     stage = 'draft_explanation'
-                    packet = full_match_draft_packet(focus, numeric, literature, LOCAL_LITERATURE_EXCERPT_CHARACTERS)
-                    if condition == 'C':
-                        packet['synthesis'] = synthesis_packet(panels, numeric, literature, question=question,
-                                                              intent='result', visual=bool(png), full_match=True,
-                                                              event_actors=focus['actor_query'])
+                    packet = full_match_draft_packet(focus, numeric, literature, LOCAL_LITERATURE_EXCERPT_CHARACTERS,
+                                                     panels=panels)
                     progress(stage, 'RUNNING')
                     result['model_calls'] += 1
                     if png:
@@ -555,18 +561,16 @@ class FootballWorkflow:
                             draft = self.model.request('draft', question.strip(), packet, str(path))
                     else:
                         draft = self.model.request('draft', question.strip(), packet)
-                    if condition == 'C':
-                        draft = render_synthesis(draft, packet['synthesis'], literature, focus)
-                    require(type(draft) is dict and type(draft.get('draft')) is str
-                            and draft['draft'].strip(), 'EMPTY_MODEL_DRAFT')
-                    result['draft'] = draft
+                    result['draft'] = verify_match_prose(draft, packet['prose'], visual=bool(png))
                     progress(stage, 'DONE')
                 except Exception as exc:
                     # Worker startup, timeout and failed drafts all leave the same verified facts.
                     error = str(exc) if isinstance(exc, ValueError) else ''
+                    if isinstance(draft, dict) and 'token_accounting' in draft:
+                        result['draft_token_accounting'] = draft['token_accounting']
                     result.update(status='EVIDENCE_READY_AI_UNAVAILABLE', error_stage=stage,
                                   error=error if error in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE',
-                                                           'MODE_C_READING_VALIDATION_FAILED')
+                                                           'FULL_MATCH_PROSE_VALIDATION_FAILED')
                                   else 'AI_STAGE_UNAVAILABLE')
                     progress(stage, 'UNAVAILABLE')
         result.update(literature={k: v for k, v in literature.items() if k != 'passages'},

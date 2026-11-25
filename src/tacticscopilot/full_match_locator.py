@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+import operator
 import re
 import unicodedata
 
@@ -21,7 +22,7 @@ QUERY_CATEGORIES = {
     'assist': r'(?:goal )?assists?|assisted',
     'penalty_save': r'penalt(?:y|ies) sav(?:e[ds]?|ing)|saved (?:a |the )?penalt(?:y|ies)',
     'save': r'shots? saved|saved shots?|saves?|saved',
-    'goal': r'goals?|scor(?:e|ed|ers?)',
+    'goal': r'goals?|scor(?:e|ed|ing|ers?)|hat[ -]?tricks?|braces?',
     'shot': r'shots?|shooting|chances?',
     'penalty_awarded': r'penalt(?:y|ies) (?:(?:was|were) )?(?:awarded|won)|won (?:a |the )?penalt(?:y|ies)',
     'penalty': r'penalt(?:y|ies)',
@@ -80,6 +81,49 @@ NAME_STOPWORDS = set('a al an and at by can da de del den di do dos du for from 
 PASS_OFFSIDE = {key: name for key, name in PASS_OUTCOMES.items() if name == 'Pass Offside'}
 PENALTY_SAVES = {'Penalty Saved', 'Penalty Saved To Post'}
 GOALKEEPER_SAVES = PENALTY_SAVES | {'Shot Saved', 'Shot Saved Off Target', 'Shot Saved To Post'}
+NUMBER_WORDS = dict(zip(('zero', 'one', 'two', 'three', 'four', 'five', 'six'), range(7)))
+COUNT_NUMBER = r'(?:[0-9]+(?![\d:+])|' + '|'.join(NUMBER_WORDS) + r')\b'
+COUNT_OPERATORS = {
+    'gte': r'>=|≥|\bat least\s+',
+    'lte': r'<=|≤|\bat most\s+',
+    'gt': r'>|\b(?:more than|over|greater than|above)\s+',
+    'lt': r'<|\b(?:fewer than|less than|under)\s+',
+    'eq': r'\bexactly\s+',
+}
+COUNT_TESTS = dict(gt=operator.gt, gte=operator.ge, lt=operator.lt,
+                   lte=operator.le, eq=operator.eq, max=operator.eq)
+SHOOTOUT = r'(?:penalty[ -]?)?shoot[ -]?out'
+
+
+def _count_constraint(text, categories):
+    """Bind a comparison to the event noun it modifies, preserving symbols."""
+    tail = r'(?:\s+(?:match|open[ -]play|penalty|successful|recorded|total|committed|taken)){0,3}\s+'
+    for category in categories:
+        noun = rf'\b(?:{QUERY_CATEGORIES[category]})\b'
+        for op, prefix in COUNT_OPERATORS.items():
+            match = re.search(rf'(?:{prefix})\s*({COUNT_NUMBER}){tail}{noun}', text)
+            if match:
+                value = match[1]
+                return dict(category=category, operator=op,
+                            threshold=int(value) if value.isdigit() else NUMBER_WORDS[value])
+        match = re.search(rf'({COUNT_NUMBER})(?:\s+or more{tail}{noun}|{tail}{noun}\s+or more\b)', text)
+        if match:
+            value = match[1]
+            return dict(category=category, operator='gte', threshold=int(value) if value.isdigit() else NUMBER_WORDS[value])
+        if re.search(rf'\b(?:most|highest(?: number of)?)\s+(?:recorded\s+)?{noun}|{noun}\s+(?:leader|leaders)\b', text):
+            return dict(category=category, operator='max', threshold=None)
+    if 'goal' in categories:
+        if re.search(r'\b(?:top scorers?|(?:scoring|goal) leaders?|leaders? (?:in|for) goals?|scored (?:the )?most)\b', text):
+            return dict(category='goal', operator='max', threshold=None)
+        if re.search(r'\bhat[ -]?tricks?\b', text):
+            return dict(category='goal', operator='gte', threshold=3)
+        if re.search(r'\bbraces?\b', text):
+            return dict(category='goal', operator='gte', threshold=2)
+    for category in categories:
+        noun = rf'\b(?:{QUERY_CATEGORIES[category]})\b'
+        if re.search(rf'\b(?:highest|most)\s+count\s+(?:of|for)\s+{noun}|\bleaders?\s+(?:in|for)\s+{noun}', text):
+            return dict(category=category, operator='max', threshold=None)
+    return None
 
 
 def fold(value):
@@ -161,6 +205,10 @@ def parse_clock(question):
     text = question.lower()
     phase = ()
     phase_label = ''
+    shootout_scope = re.search(
+        rf'\b(not including|exclud(?:e|es|ing)|without|includ(?:e|es|ing)|with)\s+(?:the\s+)?{SHOOTOUT}\b', text)
+    if shootout_scope:
+        text = text[:shootout_scope.start()] + ' ' + text[shootout_scope.end():]
     for pattern, periods, label in PHASE_PATTERNS:
         match = re.search(pattern, text)
         if match:
@@ -208,6 +256,8 @@ def parse_clock(question):
                           regulation_stoppage_only=True), text
     if phase:
         return ClockScope('phase', phase, phase_label), text
+    if shootout_scope and (shootout_scope[1].startswith('includ') or shootout_scope[1] == 'with'):
+        return ClockScope('match_summary', (1, 2, 3, 4, 5), 'Full match and penalty shootout'), text
     return ClockScope('match_summary', (1, 2, 3, 4), 'Full match'), text
 
 
@@ -311,6 +361,14 @@ def _event_tags(event):
     return tags, action
 
 
+def _category_actor(event, action, category):
+    if category == 'offside' and event['type']['name'] == 'Pass':
+        return action.get('recipient')
+    if category == 'penalty_awarded' and event['type']['name'] != 'Foul Won':
+        return None
+    return event.get('player')
+
+
 def _role_ids(event, action, categories):
     if categories == ['penalty_awarded'] and event['type']['name'] == 'Foul Committed':
         return set()
@@ -356,11 +414,7 @@ def _player_rollups(rows, keys, teams, awards, selected_by_category):
             if team not in teams:
                 continue
             kind = event['type']['name']
-            actor = event.get('player')
-            if key == 'offside' and kind == 'Pass':
-                actor = action.get('recipient')
-            if key == 'penalty_awarded' and kind != 'Foul Won':
-                actor = None
+            actor = _category_actor(event, action, key)
             outcome = _name(action.get('outcome'))
             if key in ('card', 'yellow_card', 'red_card'):
                 outcome = _name(action.get('card'))
@@ -381,6 +435,47 @@ def _player_rollups(rows, keys, teams, awards, selected_by_category):
             ]) for team in teams if (key, team) in groups
         ]) for key in keys
     ]
+
+
+def _compare_counts(rows, constraint, by_team, awards):
+    key = constraint['category']
+    pools = defaultdict(list)
+    for event, tags, action in rows:
+        if key not in tags:
+            continue
+        player = _category_actor(event, action, key)
+        team = awards.get(event['id']) if key == 'penalty_awarded' else _name(event.get('team'))
+        if team and (by_team or _name(player)):
+            pools[team, None if by_team else player['id'], None if by_team else player['name']].append(event)
+    counts = [len(events) for events in pools.values()]
+    op = constraint['operator']
+    target = max(counts, default=0) if op == 'max' else constraint['threshold']
+    matched, excluded, selected_ids = [], [], set()
+    for (team, _, player), events in sorted(pools.items(), key=lambda row: (-len(row[1]), fold(row[0][2] or row[0][0]))):
+        count = len(events)
+        qualifies = COUNT_TESTS[op](count, target)
+        moments = events if key == 'goal' and qualifies else _sample(events, 3)
+        summary = []
+        for event in moments:
+            shot = event.get('shot', {})
+            goal_type = None
+            if key == 'goal':
+                goal_type = ('shootout kick' if event['period'] == 5 else
+                             'penalty' if _name(shot.get('type')) == 'Penalty' else
+                             'own goal' if event['type']['name'] == 'Own Goal For' else
+                             'open play' if _name(shot.get('type')) == 'Open Play' else
+                             (_name(shot.get('type')) or '').lower() or None)
+            summary.append(dict(clock=event_clock(event)['label'], period=event['period'], kind=goal_type))
+        row = dict(player=player, team=team, count=count, moments=summary)
+        if qualifies:
+            selected_ids.update(event['id'] for event in events)
+            matched.append(row)
+        else:
+            comparison = 'below' if count < target else 'above' if count > target else 'equal'
+            excluded.append(dict(row, relation=comparison))
+    # Keep the closest non-qualifiers on either side of the threshold.
+    excluded.sort(key=lambda row: abs(row['count'] - target))
+    return matched, excluded[:4], selected_ids
 
 
 def _event_summary(match_id, row, frame_ids, exact_ids, awards):
@@ -458,6 +553,12 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
     if clock.periods == (5,) and not filters:
         filters = [('penalty', None)]
     categories = [key for key, _ in filters]
+    constraint = _count_constraint(unphased.lower(), categories)
+    by_team = bool(re.search(r'\b(?:which|what) (?:teams?|countries|sides?)\b|\bteams? (?:had|with|committed|took|won|scored)\b', text))
+    if constraint:
+        actor_query = not by_team
+        categories = [constraint['category']]
+        filters = [(categories[0], None)]
     keys = tuple(categories) or DEFAULT_COUNTS
     if clock.periods == (5,) and 'goal' not in keys:
         keys += ('goal',)
@@ -514,6 +615,14 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
     else:
         matched = rows
 
+    comparison = {}
+    if constraint:
+        qualifying, excluded, selected_ids = _compare_counts(matched, constraint, by_team, awards)
+        matched = [row for row in matched if row[0]['id'] in selected_ids]
+        comparison = dict(count_constraint=dict(constraint, subject='team' if by_team else 'player'),
+                          filtered_matches=qualifying, excluded_context=excluded, match_teams=list(team_names),
+                          shootout_scope=('shootout_only' if clock.periods == (5,) else
+                                          'included' if 5 in clock.periods else 'excluded'))
     frame_ids = frames_by_event.keys()
     if clock.kind == 'timestamp':
         near = sorted(matched, key=lambda row: (abs(clock.seconds(row[0]) - clock.start), row[0]['index']))
@@ -546,7 +655,8 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
     if kind in ('timestamp', 'minute'):
         label += f' ({PERIODS[clock.periods[0]]})'
     if kind in ('match_summary', 'player_query', 'event_query', 'team_query'):
-        label = 'Full match through extra time' if any(e['period'] in (3, 4) for e in ordered) else 'Full match'
+        if 5 not in clock.periods:
+            label = 'Full match through extra time' if any(e['period'] in (3, 4) for e in ordered) else 'Full match'
     groups = {name: _totals([(event, _team_tags(event, tags, awards, (name,)), action)
                             for event, tags, action in matched], keys)
               for name in (team_filters or team_names)}
@@ -562,7 +672,7 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
             note = f'No event was recorded at the exact second. Nearby events are shown within {margin} seconds.'
     if focal and focal[0]['id'] not in frame_ids:
         note = ' '.join(filter(None, (note, NO_FRAME.replace('this event', 'the focal event'))))
-    if not matched:
+    if not matched and not constraint:
         note = ' '.join(filter(None, (note, 'No recorded events matched the question in this scope.')))
     if 'transition' in keys:
         note = ' '.join(filter(None, (note, 'Transitions count distinct possessions that StatsBomb labels From Counter.')))
@@ -576,4 +686,4 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
                 focal_event=_event_summary(match_id, focal, frame_ids, exact_ids, awards) if focal else None,
                 anchor_event_ids=[row[0]['id'] for row in anchors],
                 category_counts=_totals(matched, keys), counts_by_team=groups, counts_by_period=periods,
-                actor_query=actor_query, player_rollups=rollups)
+                actor_query=actor_query, player_rollups=rollups, **comparison)
