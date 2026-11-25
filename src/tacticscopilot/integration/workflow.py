@@ -63,9 +63,10 @@ def decode_action(raw):
     return action
 
 
-def validate_request(match_id,candidate_id,question,condition):
+def validate_request(match_id,candidate_id,question,condition, *, allow_full_match=False):
     require(type(match_id) is int and 1<=match_id<=99999999,'INVALID_MATCH')
-    require(type(candidate_id) is str and re.fullmatch(str(match_id)+r':[1-4]:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}',candidate_id), 'INVALID_CANDIDATE')
+    if candidate_id is not None or not allow_full_match:
+        require(type(candidate_id) is str and re.fullmatch(str(match_id)+r':[1-4]:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}',candidate_id), 'INVALID_CANDIDATE')
     require(type(question) is str and 0<len(question.strip())<=1000 and not any(ord(x)<32 and x not in '\n\t' for x in question),'INVALID_QUESTION')
     require(condition in ('A','B','C'),'INVALID_CONDITION')
 
@@ -308,6 +309,7 @@ class LocalResult:
     _summary: bytes
     png: bytes|None=None
     browser_passages: tuple[dict, ...]=()
+    display_images: tuple[bytes, ...]=()
 
     def safe(self): return json.loads(self._summary)
 
@@ -446,7 +448,103 @@ class FootballWorkflow:
                         warnings=['AUTHENTICATED_CORPUS_UNAVAILABLE'],
                         semantic_entailment='NOT_EVALUATED')
 
-    async def run(self,match_id,candidate_id,question,condition='A', *, max_steps=14,on_progress=None):
+    async def run_full_match(self, match_id, question, condition='A', *,
+                             on_progress=None, on_evidence=None, ensure_model=None):
+        from tacticscopilot.full_match_locator import locate_full_match
+        from .full_match_evidence import match_snapshots, verified_match_answer
+        from .prototype_model import full_match_draft_packet
+
+        validate_request(match_id, None, question, condition, allow_full_match=True)
+        started = time.monotonic()
+        trace = []
+
+        def progress(action, status, observation=None):
+            if on_progress:
+                on_progress(dict(action=action, status=status, step=len(trace) + 1))
+            if status == 'DONE':
+                trace.append(dict(step=len(trace) + 1, action=action, arguments={},
+                                  observation=observation or {}, transport='LOCAL_HOST',
+                                  selection='HOST_REQUIRED_PREREQUISITE'))
+
+        progress('locate_full_match', 'RUNNING')
+        artifacts = self.service.authenticated_match_log(match_id)
+        focus = locate_full_match(match_id, artifacts.events, artifacts.frames, artifacts.team_names, question)
+        progress('locate_full_match', 'DONE', {'matched_event_count': focus['matched_event_count']})
+        progress('prepare_readable_snapshots', 'RUNNING')
+        panels, presentation, images, numeric, png = match_snapshots(
+            match_id, artifacts, focus, storyboard=condition != 'B')
+        progress('prepare_readable_snapshots', 'DONE', {'snapshot_count': len(presentation)})
+        literature = dict(status='NOT_REQUESTED', citations=[], passages=[], warnings=[])
+        facts = {key: focus[key] for key in (
+            'matched_events', 'context_events', 'focal_event', 'category_counts', 'counts_by_team',
+            'counts_by_period', 'matched_team_names', 'exact_event_count', 'context_margin_seconds', 'periods')}
+        facts['reported_event_count'] = len(facts['matched_events'])
+        facts['event_summary_sampled'] = facts['reported_event_count'] < focus['matched_event_count']
+        result = dict(version=VERSION, analysis_scope='full_match', condition=condition,
+                      match_id=match_id, candidate_id=None, question=question, trace=trace,
+                      status='AVAILABLE_WITH_LIMITATIONS', error=None, draft=None, model_calls=0,
+                      full_match_focus={k: focus[k] for k in (
+                          'locator_kind', 'clock_window_label', 'matched_event_count', 'has_360_geometry', 'summary_note')},
+                      verified_facts=facts, verified_direct_answer=verified_match_answer(focus),
+                      panels=panels, presentation=presentation, snapshots=presentation, numeric_claims=numeric,
+                      supplemental_geometry=[], supplemental_geometry_status='NOT_REQUESTED',
+                      source_revision=artifacts.source['dataset_revision'], authentication_reference=artifacts.source,
+                      source_analysis=None, claim_evidence=[], screening=None,
+                      source_warnings=sorted({code for p in panels for code in p['source_warnings']}),
+                      limitations=LIMITATIONS + [
+                          'StatsBomb event counts follow the requested source scope. Shootout attempts are separate from match goals.',
+                          'Match clocks preserve StatsBomb period and timestamp and do not establish broadcast alignment.',
+                      ],
+                      unsupported_certainty_veto=evidence_binding.safety_veto(question),
+                      benchmark='NOT_ASSESSED', human_review='PENDING', semantic_entailment='NOT_EVALUATED',
+                      image=dict(available=png is not None, sha256=sha256(png).hexdigest() if png else None,
+                                 transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
+        if condition != 'A':
+            if on_evidence:
+                on_evidence(deepcopy(dict(result, literature=dict(status='NOT_REQUESTED', citations=[]))), png, images)
+            progress('search_tactical_literature', 'RUNNING')
+            literature = self._literature(question)
+            progress('search_tactical_literature', 'DONE', {'status': literature['status']})
+            if not result['unsupported_certainty_veto'] and focus['matched_event_count']:
+                stage = 'load_local_model'
+                try:
+                    if ensure_model is not None:
+                        ensure_model()
+                    require(self.model is not None, 'LOCAL_MODEL_UNAVAILABLE')
+                    stage = 'draft_explanation'
+                    packet = full_match_draft_packet(focus, numeric, literature, LOCAL_LITERATURE_EXCERPT_CHARACTERS)
+                    progress(stage, 'RUNNING')
+                    result['model_calls'] += 1
+                    if png:
+                        from tempfile import TemporaryDirectory
+                        self.private_root.mkdir(parents=True, exist_ok=True)
+                        with TemporaryDirectory(dir=self.private_root) as image_directory:
+                            path = Path(image_directory) / 'match-storyboard.png'
+                            path.write_bytes(png)
+                            draft = self.model.request('draft', question.strip(), packet, str(path))
+                    else:
+                        draft = self.model.request('draft', question.strip(), packet)
+                    require(type(draft) is dict and type(draft.get('draft')) is str
+                            and draft['draft'].strip(), 'EMPTY_MODEL_DRAFT')
+                    result['draft'] = draft
+                    progress(stage, 'DONE')
+                except Exception as exc:
+                    # Worker startup, timeout and failed drafts all leave the same verified facts.
+                    error = str(exc) if isinstance(exc, ValueError) else ''
+                    result.update(status='EVIDENCE_READY_AI_UNAVAILABLE', error_stage=stage,
+                                  error=error if error in ('LOCAL_MODEL_TIMEOUT', 'LOCAL_MODEL_UNAVAILABLE')
+                                  else 'AI_STAGE_UNAVAILABLE')
+                    progress(stage, 'UNAVAILABLE')
+        result.update(literature={k: v for k, v in literature.items() if k != 'passages'},
+                      seconds=time.monotonic() - started,
+                      model_quality='NOT_QUALIFIED_FOR_INTERFACE_HANDOFF' if result['model_calls'] else 'NOT_USED')
+        encoded = json.dumps(result, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+        require(len(encoded) <= 1_000_000, 'FULL_MATCH_RESULT_SIZE')
+        return LocalResult(encoded, png, tuple(literature['passages']), images)
+
+    async def run(self,match_id,candidate_id=None,question=None,condition='A', *, max_steps=14,on_progress=None):
+        if candidate_id is None:
+            return await self.run_full_match(match_id, question, condition, on_progress=on_progress)
         validate_request(match_id,candidate_id,question,condition)
         require(type(max_steps) is int and 1<=max_steps<=18,'INVALID_STEP_BUDGET')
         require(condition=='A' or self.model is not None,'LOCAL_MODEL_NOT_CONFIGURED')
@@ -636,13 +734,16 @@ class FootballWorkflow:
         if direct is not None:result['verified_direct_answer']=direct
         return LocalResult(canonical(result),image)
 
-    async def run_assisted(self,match_id,candidate_id,question,condition='C',*,on_progress=None,on_evidence=None):
+    async def run_assisted(self,match_id,candidate_id=None,question=None,condition='C',*,on_progress=None,on_evidence=None):
         """Evidence-first product path, distinct from experimental autonomous run().
 
         Required factual retrieval is host orchestration. The local model chooses
         a bounded analytical intent and drafts after genuine SDK observations.
         No failed model decision is replaced by an invented successful decision.
         """
+        if candidate_id is None:
+            return await self.run_full_match(match_id, question, condition,
+                on_progress=on_progress, on_evidence=(lambda data, _png, _images: on_evidence(data)) if on_evidence else None)
         validate_request(match_id,candidate_id,question,condition)
         if condition=='A':return await self.run(match_id,candidate_id,question,'A',on_progress=on_progress)
         require(self.model is not None,'LOCAL_MODEL_NOT_CONFIGURED')

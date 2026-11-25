@@ -180,36 +180,63 @@ class Prototype:
     def progress(self,job,row):
         with self.lock:self.jobs[job]['progress'].append(row)
 
-    def publish_evidence(self,job,evidence):
-        with self.lock:self.jobs[job]['partial_result']=evidence
+    def publish_evidence(self,job,evidence,png=None,display_images=()):
+        with self.lock:
+            self.jobs[job].update(partial_result=evidence,image=png,display_images=display_images)
 
     def start(self,req):
         from tacticscopilot.integration.workflow import validate_request
-        if type(req) is not dict or set(req)!={'match_id','candidate_id','question','condition'}:
+        required={'match_id','question','condition'}
+        aliases={'candidate_id','sequence_id','transition_id'}
+        if type(req) is not dict or not required <= req.keys() <= required | aliases:
             raise ValueError('INVALID_REQUEST')
-        validate_request(**req)
-        if req['condition']!='A' and self.factory is None:raise ValueError('RESEARCH_MODEL_NOT_ENABLED')
+        candidate_id=None
+        for key in sorted(aliases & req.keys()):
+            value=req[key]
+            if value is None or (type(value) is str and not value.strip()):
+                continue
+            if type(value) is not str or (candidate_id is not None and value!=candidate_id):
+                raise ValueError('INVALID_REQUEST')
+            candidate_id=value
+        req={key:req[key] for key in required} | {'candidate_id':candidate_id}
+        validate_request(**req,allow_full_match=True)
+        if candidate_id is not None and req['condition']!='A' and self.factory is None:
+            raise ValueError('RESEARCH_MODEL_NOT_ENABLED')
+        if candidate_id is None and not any(row['match_id']==req['match_id'] for row in self.matches()['matches']):
+            raise ValueError('INVALID_MATCH')
         with self.lock:
             job=self._reserve('analysis')
             self.executor.submit(self._run,job,req)
         return dict(job_id=job,status='RUNNING')
 
+    def _ensure_model(self,job):
+        if (self.workflow.model is not None and hasattr(self.workflow.model,'is_alive')
+                and not self.workflow.model.is_alive()):
+            self.workflow.model=None
+        if self.workflow.model is None and self.factory is not None:
+            self.progress(job,dict(action='load_local_model',status='RUNNING'))
+            self.workflow.model=self.factory()
+            self.progress(job,dict(action='load_local_model',status='DONE'))
+
     def _run(self,job,req):
         try:
-            if (req['condition']!='A' and self.workflow.model is not None
-                    and hasattr(self.workflow.model,'is_alive') and not self.workflow.model.is_alive()):
-                self.workflow.model=None  # Reload only on this new explicit user request.
-            if req['condition']!='A' and self.workflow.model is None:
-                self.progress(job,dict(action='load_local_model',status='RUNNING'))
-                self.workflow.model=self.factory()
-                self.progress(job,dict(action='load_local_model',status='DONE'))
+            full_match=req['candidate_id'] is None
+            if not full_match and req['condition']!='A':
+                self._ensure_model(job)
             async def execute():
                 if isinstance(self.workflow,FootballWorkflow):
+                    if full_match:
+                        return await self.workflow.run_full_match(req['match_id'],req['question'],req['condition'],
+                            on_progress=lambda row:self.progress(job,row),
+                            on_evidence=lambda data,png,images:self.publish_evidence(job,data,png,images),
+                            ensure_model=lambda:self._ensure_model(job))
                     return await self.workflow.run_assisted(req['match_id'],req['candidate_id'],req['question'],req['condition'],
-                        on_progress=lambda row:self.progress(job,row),on_evidence=lambda data:self.publish_evidence(job,data))
+                        on_progress=lambda row:self.progress(job,row),
+                        on_evidence=lambda data:self.publish_evidence(job,dict(data,analysis_scope='sequence')))
                 return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
             result=anyio.run(execute)
-            summary=result.safe();display_images=()
+            summary=result.safe();display_images=result.display_images
+            summary.setdefault('analysis_scope','full_match' if full_match else 'sequence')
             if result.browser_passages and summary.get('literature',{}).get('status')=='MATCH':
                 excerpts={}
                 for passage in result.browser_passages:
@@ -219,7 +246,7 @@ class Prototype:
                 for citation in summary['literature']['citations']:
                     if citation['chunk_id'] in excerpts:
                         citation['excerpt']=excerpts[citation['chunk_id']]
-            if result.png and isinstance(self.workflow,FootballWorkflow):
+            if result.png and not full_match and isinstance(self.workflow,FootballWorkflow):
                 self.progress(job,dict(action='prepare_readable_snapshots',status='RUNNING'))
                 display=self.workflow._display_panels(req['match_id'],req['candidate_id'])
                 if [p['source']['event_uuid'] for p in display.panels]!=[p['source']['event_uuid'] for p in summary['panels']]:
@@ -297,18 +324,24 @@ def make_server(port,application=None):
                 elif path=='/api/benchmark':self.reply(200,historical_inventory())
                 elif path.startswith('/api/jobs/'):
                     job=path.removeprefix('/api/jobs/')
-                    with app.lock:record=app.jobs.get(job)
+                    with app.lock:
+                        record=app.jobs.get(job)
+                        if record is not None:
+                            record={k:v for k,v in record.items() if k not in ('image','display_images','incident_image')}
+                            record['progress']=list(record['progress'])
                     if record is None:self.reply(404,{'error':'UNKNOWN_JOB'})
-                    else:self.reply(200,{k:v for k,v in record.items() if k not in ('image','display_images','incident_image')})
+                    else:self.reply(200,record)
                 elif path.startswith('/api/images/'):
                     parts=path.removeprefix('/api/images/').split('/');job=parts[0]
-                    with app.lock:record=app.jobs.get(job)
                     image=None
-                    if record is not None:
-                        if len(parts)==1:image=record['image']
-                        elif len(parts)==2 and parts[1] in ('0','1','2') and len(record.get('display_images',()))==3:
-                            image=record['display_images'][int(parts[1])]
-                        elif len(parts)==2 and parts[1]=='incident':image=record.get('incident_image')
+                    with app.lock:
+                        record=app.jobs.get(job)
+                        if record is not None:
+                            if len(parts)==1:image=record['image']
+                            elif len(parts)==2 and parts[1] in ('0','1','2'):
+                                index=int(parts[1])
+                                if index<len(record['display_images']):image=record['display_images'][index]
+                            elif len(parts)==2 and parts[1]=='incident':image=record.get('incident_image')
                     if image is None:self.reply(404,{'error':'IMAGE_UNAVAILABLE'})
                     else:self.reply(200,image,'image/png')
                 else:self.reply(404,{'error':'NOT_FOUND'})

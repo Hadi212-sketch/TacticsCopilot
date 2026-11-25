@@ -80,6 +80,15 @@ class LocalFootballArtifacts:
     context: storyboard.SequenceContext | None
 
 
+@dataclass(frozen=True)
+class LocalMatchArtifacts:
+    """Host-only match log and 360 records from the validated catalogue."""
+    events: tuple
+    frames: dict
+    team_names: tuple[str, str]
+    source: dict
+
+
 def canonical_source_sha256(value):
     """Canonical-record hash AFTER pin comparison; never authentication alone."""
     return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
@@ -195,6 +204,31 @@ class FootballTools:
                 canonical_source_sha256(original_frames),
                 tuple(deepcopy(events[uid]) for uid in event_uuids),
                 tuple(deepcopy(frames.get(uid)) for uid in event_uuids), context)
+
+    def authenticated_match_log(self, match_id):
+        """Retrieve a private pinned log without creating a sequence or MCP tool."""
+        with self._lock:
+            match = self._match(match_id)
+            matches = _pinned_raw('matches/43/106.json')
+            pinned_match = next((row for row in matches if row['match_id'] == match_id), None)
+            if match != pinned_match:
+                raise ToolFailure('SOURCE_INTEGRITY')
+            events = _pinned_raw(f'events/{match_id}.json')
+            try:
+                frames = _pinned_raw(f'three-sixty/{match_id}.json')
+            except requests.HTTPError as exc:
+                if exc.response is None or exc.response.status_code != 404:
+                    raise
+                frames = []
+            scoped_events = [dict(event, match_id=match_id) for event in events]
+            scoped_frames = [dict(frame, match_id=match_id) for frame in frames]
+            data.join_event_frames(match_id, scoped_events, scoped_frames)
+            return LocalMatchArtifacts(
+                tuple(scoped_events), {frame['event_uuid']: frame for frame in scoped_frames},
+                (match['home_team']['home_team_name'], match['away_team']['away_team_name']),
+                dict(dataset_revision=REVISION, events_canonical_sha256=canonical_source_sha256(events),
+                     frames_canonical_sha256=canonical_source_sha256(frames) if frames else None),
+            )
 
     def find_match(self, query="", match_id=None, limit=10, offset=0):
         _integer(limit, 1, 20); _integer(offset, 0, 64)

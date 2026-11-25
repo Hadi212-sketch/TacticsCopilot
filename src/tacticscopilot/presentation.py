@@ -89,7 +89,10 @@ def render_event_snapshot(view,*,match_clock=None):
         mpl.rcParams.update({'font.family':'DejaVu Sans','text.usetex':False})
         figure=_figure(view,'Recorded match moment')
         if match_clock and match_clock.get('label'):
-            figure.texts[1].set_text(match_clock['period_label']+' | '+match_clock['label']+' match clock')
+            if match_clock.get('basis') == 'PERIOD_LOCAL_TIMESTAMP':
+                figure.texts[1].set_text(match_clock['label'])
+            else:
+                figure.texts[1].set_text(match_clock['period_label']+' | '+match_clock['label']+' match clock')
         try:
             output=BytesIO();figure.canvas.print_png(output,metadata={'Software':VERSION})
             image=output.getvalue()
@@ -99,3 +102,25 @@ def render_event_snapshot(view,*,match_clock=None):
         observed_rows=len(view.observed_players),excluded_rows=len(view.excluded_rows),
         source_issue_codes=[issue.code for issue in view.issues],coordinate_transform='none',
         export='LOCAL_BROWSER_ONLY_SINGLE_AUTHENTIC_FRAME_NOT_VIDEO')
+
+
+def render_match_storyboard(panels):
+    """Render one to three independent event views, including across periods."""
+    if not 1 <= len(panels) <= 3:
+        raise ValueError('INVALID_MATCH_STORYBOARD')
+    with mpl.rc_context(rc=mpl.rcParamsDefault):
+        mpl.rcParams.update({'font.family': 'DejaVu Sans', 'text.usetex': False})
+        figure = Figure(figsize=(5 * len(panels), 4.3), dpi=100, facecolor='#f8faf5')
+        FigureCanvasAgg(figure)
+        figure.text(.04, .94, 'Recorded match moments', fontsize=17, weight='bold')
+        for i, (view, event) in enumerate(panels):
+            ax = figure.add_axes(((i + .08) / len(panels), .20, .84 / len(panels), .57))
+            storyboard._plot_panel(ax, view)
+            ax.set_title(f"{event['clock']['label']} · {event['action']}\n{event['team']}", fontsize=11)
+        figure.text(.04, .04, 'StatsBomb Open Data · Anonymous camera-visible players · Separate events, no tracking', fontsize=8)
+        try:
+            output = BytesIO()
+            figure.canvas.print_png(output, metadata={'Software': VERSION})
+            return output.getvalue()
+        finally:
+            figure.clear()
