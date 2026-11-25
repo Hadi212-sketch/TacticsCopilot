@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import secrets
 import threading
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 import uuid
 
 import anyio
@@ -15,6 +16,7 @@ from tacticscopilot.mcp_server import create_server
 from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
 from tacticscopilot.match_browser import MatchBrowser
+from tacticscopilot.media_sync import MediaError, MediaSync
 from tacticscopilot.mcp_tools import REVISION
 from tacticscopilot import mcp_tools
 from tacticscopilot.demo_tools import create_demo_football_tools
@@ -290,8 +292,24 @@ class Prototype:
         if self.workflow.model is not None:self.workflow.model.close()
 
 
-def make_server(port,application=None):
+def _byte_range(value, size):
+    match = re.fullmatch(r'bytes=([0-9]{0,20})-([0-9]{0,20})', value)
+    if not match:
+        return None
+    first, last = match.groups()
+    if first:
+        start = int(first)
+        end = min(int(last), size - 1) if last else size - 1
+    elif last:
+        start, end = max(0, size - int(last)), size - 1
+    else:
+        return None
+    return (start, end) if start <= end else None
+
+
+def make_server(port,application=None,*,media_root=None):
     app=application or Prototype()
+    media=MediaSync(media_root)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass  # Questions, source identifiers and private paths are not logged.
 
@@ -303,8 +321,63 @@ def make_server(port,application=None):
             self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Referrer-Policy','no-referrer')
-            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src https:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             self.end_headers();self.wfile.write(body)
+
+        def media_reply(self, path, kind):
+            with path.open('rb') as source:
+                source.seek(0, 2)
+                size = source.tell()
+                clip = kind == 'video/mp4'
+                requested = self.headers.get('Range') if clip else None
+                bounds = (0, size - 1) if requested is None else _byte_range(requested, size)
+                status = 416 if bounds is None else 206 if requested is not None else 200
+                self.send_response(status)
+                self.send_header('Content-Type', kind)
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                if clip:
+                    self.send_header('Accept-Ranges', 'bytes')
+                if bounds is None:
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return
+                start, end = bounds
+                remaining = end - start + 1
+                self.send_header('Content-Length', str(remaining))
+                if status == 206:
+                    self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+                self.end_headers()
+                source.seek(start)
+                try:
+                    while remaining and (chunk := source.read(min(65536, remaining))):
+                        self.wfile.write(chunk)
+                        remaining -= len(chunk)
+                except ConnectionError:
+                    pass  # Closing a preview may cancel an in-flight media request.
+
+        def serve_media(self, path, query):
+            try:
+                params = {key: values[0] for key, values in
+                          parse_qs(query, keep_blank_values=True, max_num_fields=12).items()}
+                match_id = params.get('match_id')
+                if path == '/api/media/status':
+                    self.reply(200, media.status(match_id))
+                    return
+                event = (match_id, params.get('period'), params.get('timestamp'))
+                if path == '/api/media/frame':
+                    self.media_reply(media.extract_frame(*event), 'image/jpeg')
+                else:
+                    clip = media.extract_clip(*event, duration=params.get('duration', 12),
+                                              pre_roll=params.get('pre_roll'),
+                                              end_period=params.get('end_period'),
+                                              end_timestamp=params.get('end_timestamp'))
+                    self.media_reply(clip, 'video/mp4')
+            except MediaError as exc:
+                self.reply(exc.status, {'error': exc.code, 'message': str(exc)})
+            except ValueError:
+                self.reply(422, {'error': 'INVALID_MEDIA_QUERY', 'message': 'Provide a valid media query.'})
 
         def trusted(self,post=False):
             host=f'127.0.0.1:{self.server.server_port}'
@@ -315,7 +388,8 @@ def make_server(port,application=None):
 
         def do_GET(self):
             if not self.trusted():self.reply(403,{'error':'LOCAL_ORIGIN_REQUIRED'});return
-            path=urlsplit(self.path).path
+            url=urlsplit(self.path)
+            path=url.path
             try:
                 if path in ('/','/app.js','/visualizations.js','/language.js','/d3.min.js','/style.css','/experience.css'):
                     name,kind={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/visualizations.js':('visualizations.js','text/javascript; charset=utf-8'),'/language.js':('language.js','text/javascript; charset=utf-8'),'/d3.min.js':('d3.min.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/experience.css':('experience.css','text/css; charset=utf-8')}[path]
@@ -323,6 +397,8 @@ def make_server(port,application=None):
                 elif path=='/api/status':self.reply(200,app.status())
                 elif path=='/api/matches':self.reply(200,app.matches())
                 elif path=='/api/benchmark':self.reply(200,historical_inventory())
+                elif path in ('/api/media/status', '/api/media/frame', '/api/media/clip'):
+                    self.serve_media(path, url.query)
                 elif path.startswith('/api/jobs/'):
                     job=path.removeprefix('/api/jobs/')
                     with app.lock:

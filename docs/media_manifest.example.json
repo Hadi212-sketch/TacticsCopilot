@@ -1,0 +1,17 @@
+{
+  "3869685": {
+    "label": "Argentina vs France (Final, 120 min)",
+    "video_path": "videos/argentina_vs_france.mp4",
+    "period_offsets_sec": { "1": null, "2": null, "3": null, "4": null }
+  },
+  "3869117": {
+    "label": "Netherlands vs USA (3–1)",
+    "video_path": "videos/netherlands_vs_usa.mp4",
+    "period_offsets_sec": { "1": null, "2": null }
+  },
+  "3857259": {
+    "label": "Cameroon vs Serbia (3–3)",
+    "video_path": "videos/cameroon_vs_serbia.mp4",
+    "period_offsets_sec": { "1": null, "2": null }
+  }
+}

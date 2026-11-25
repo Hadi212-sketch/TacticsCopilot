@@ -194,8 +194,15 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await once(socket,'open');
  let id=0;
  const pending=new Map();
+ const embedRequests=[];
  socket.addEventListener('message',({data})=>{
   const message=JSON.parse(data);
+  if(message.method==='Fetch.requestPaused'){
+   void command('Fetch.fulfillRequest',{requestId:message.params.requestId,responseCode:200,
+    responseHeaders:[{name:'Content-Type',value:'text/html'}],
+    body:Buffer.from('<p>Synthetic broadcast embed</p>').toString('base64')})
+    .then(()=>embedRequests.push(message.params.request.url));
+  }
   const finish=pending.get(message.id);
   if(finish){pending.delete(message.id);finish(message);}
  });
@@ -223,6 +230,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  }
 
  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await command('Fetch.enable',{patterns:[{urlPattern:'https://example.test/embed/*'}]});
  await command('Page.navigate',{url:workspaceUrl});
  await until(()=>evaluate('document.querySelector("#matches")?.options.length > 1'),'match catalogue');
  await evaluate(`
@@ -232,6 +240,9 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   window.fetch=async (url,options)=>{
    if(url==='/api/discover')await discoveryGate;
    if(url==='/api/analyze')window.sentAnalyses.push(JSON.parse(options.body));
+   if(typeof url==='string'&&url.startsWith('/api/media/status?')&&window.testBroadcastStatus){
+    return Response.json(window.testBroadcastStatus);
+   }
    return originalFetch(url,options);
   };
   window.get=id=>document.getElementById(id);
@@ -267,7 +278,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  const cards=await evaluate(`[...document.querySelectorAll('.pitch-snapshot-card')].map(card=>({
   ...card.dataset, text:card.textContent,src:card.querySelector('img').getAttribute('src'),
   loaded:card.querySelector('img').naturalWidth>0,href:card.querySelector('a').getAttribute('href'),
-  linkText:card.querySelector('a').textContent
+  linkText:card.querySelector('a').textContent,preview:card.querySelector('.broadcast-actions button').textContent
  }))`);
  assert.equal(cards.length,3);
  for(const [index,card] of cards.entries()){
@@ -281,6 +292,29 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.equal(card.loaded,true);
   assert.equal(card.href,card.src);
   assert.equal(card.linkText,'Open this view at full size');
+  assert.equal(card.preview,'Real-life screenshot');
+ }
+ assert.equal(await evaluate("get('full-match-pitch').querySelector('.moment-heading button').textContent"),
+  'Watch real-life scenario video');
+ if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
+  await evaluate("document.querySelector('.pitch-snapshot-card .broadcast-trigger').click()");
+  await until(()=>evaluate("get('broadcast-content').querySelector('img')?.naturalWidth > 0"),'broadcast JPEG');
+  assert.equal(await evaluate("get('broadcast-clock').textContent"),cards[0].matchClock);
+  assert.match(await evaluate("get('broadcast-summary').textContent"),/France/);
+  assert.equal(await evaluate("get('broadcast-play').textContent"),'Play video clip around this moment');
+  await evaluate("get('broadcast-play').click()");
+  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'broadcast MP4');
+  await evaluate("window.closedVideo=get('broadcast-content').querySelector('video')");
+  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await until(()=>evaluate("!get('broadcast-modal').open"),'Escape closing the preview');
+  assert.deepEqual(await evaluate("[closedVideo.paused,closedVideo.hasAttribute('src'),get('broadcast-content').children.length]"),
+   [true,false,0]);
+  await evaluate("get('full-match-pitch').querySelector('.moment-heading button').click()");
+  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'full-match scenario MP4');
+  const clipSpan=await evaluate("Object.fromEntries(new URL(get('broadcast-content').querySelector('video').src).searchParams)");
+  const times=cards.map(card=>card.timestamp).sort();
+  assert.deepEqual(clipSpan,{match_id:'10',period:'2',timestamp:times[0],end_period:'2',end_timestamp:times.at(-1)});
+  await evaluate("get('broadcast-close').click()");
  }
 
  await evaluate("setQuestion('When was Griezmann shown a yellow card?');get('analyze').click()");
@@ -294,6 +328,40 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await evaluate('finishDiscovery()');
  await until(()=>evaluate("!get('candidates').disabled"),'the sequence list');
  await until(()=>evaluate("document.querySelector('.incident-button')"),'Key match moments');
+ if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
+  await until(()=>evaluate("document.querySelector('.incident-broadcast[data-synced=true]')"),'synced moment indicator');
+ }
+ await evaluate(`
+  window.testBroadcastStatus={mode:'iframe',calibrated_periods:[],embed_url:'https://example.test/embed/match',
+   moment_embeds:{[document.querySelector('.incident-broadcast').dataset.eventId]:'https://example.test/embed/event'}};
+  document.querySelector('.incident-broadcast').click();
+ `);
+ await until(()=>evaluate("get('broadcast-content').querySelector('iframe')"),'the moment-specific embed');
+ assert.deepEqual(await evaluate(`(() => {
+  const iframe=get('broadcast-content').querySelector('iframe');
+  return [iframe.src,iframe.getAttribute('sandbox'),iframe.referrerPolicy,iframe.allowFullscreen,
+   get('incident-detail').hidden,document.querySelector('.incident-button').getAttribute('aria-pressed')];
+ })()`),['https://example.test/embed/event','allow-scripts allow-same-origin allow-presentation','no-referrer',true,true,'false']);
+ await until(()=>embedRequests.includes('https://example.test/embed/event'),'the synthetic HTTPS embed response');
+ await evaluate("get('broadcast-close').click()");
+ assert.equal(await evaluate("get('broadcast-content').children.length"),0);
+ await evaluate(`
+  window.testBroadcastStatus={mode:'unavailable',calibrated_periods:[],moment_embeds:{},message:'No recording configured.'};
+  document.querySelector('.incident-button').click();
+  get('incident-detail').querySelector('.broadcast-trigger').click();
+ `);
+ assert.equal(await evaluate("get('incident-detail').querySelector('.broadcast-trigger').textContent"),'Watch real-life clip');
+ await until(()=>evaluate("get('broadcast-content').querySelector('.broadcast-fallback')"),'the no-media fallback');
+ assert.match(await evaluate("get('broadcast-content').textContent"),/StatsBomb Open Data contains no broadcast video or images/);
+ await evaluate("get('broadcast-modal').click();delete window.testBroadcastStatus");
+ assert.equal(await evaluate("get('broadcast-modal').open"),false);
+ await evaluate(`
+  window.testBroadcastStatus={mode:'local_video',calibrated_periods:['1'],moment_embeds:{}};
+  get('incident-detail').querySelector('.broadcast-trigger').click();
+ `);
+ await until(()=>evaluate("get('broadcast-content').textContent.includes('Add a kickoff offset for period 2')"),
+  'the uncalibrated-period fallback');
+ await evaluate("get('broadcast-close').click();delete window.testBroadcastStatus");
  const candidate=await evaluate(`
   get('candidates').selectedIndex=1;
   get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
@@ -323,6 +391,18 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.equal(snapshot.period,'2');
   assert.deepEqual(snapshot,layer);
   assert.match(await evaluate("get('snapshot-caption').textContent"),new RegExp(['Start','Middle','End'][index]));
+  assert.deepEqual(await evaluate("[...get('image-section').querySelector('.broadcast-actions').children].map(el=>el.textContent)"),
+   ['Open this view at full size','Real-life screenshot']);
+ }
+ assert.equal(await evaluate("get('image-section').querySelector('.moment-heading button').textContent"),
+  'Watch real-life scenario video');
+ if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
+  await evaluate("get('image-section').querySelector('.moment-heading button').click()");
+  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'selected-sequence scenario MP4');
+  const span=await evaluate("Object.fromEntries(new URL(get('broadcast-content').querySelector('video').src).searchParams)");
+  assert.equal(span.timestamp,layers[0].timestamp);
+  assert.equal(span.end_timestamp,layers[2].timestamp);
+  await evaluate("get('broadcast-close').click()");
  }
  await evaluate("get('clear-sequence').click()");
  assert.deepEqual(await evaluate(`[

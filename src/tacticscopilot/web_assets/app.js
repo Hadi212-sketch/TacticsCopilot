@@ -4,6 +4,113 @@ const L=window.FootballLanguage;
 const state={token:'',busy:false,loading:false,ready:false,shotSceneEnabled:false,matches:[],sequenceMatchIds:new Set(),sequenceCatalogVerified:false,candidates:new Map(),generation:0,lastCase:null,lastResult:null,moment:0,presentation:[],imageJob:null,playTimer:null,spatialTimer:null,modalTimer:null,modalMode:null,modalJob:null,modalMoment:0,modalActiveLayer:'main',modalImageRequest:0,snapshotImageRequest:0,clocks:{},incidents:[],candidateShot3D:{},incidentId:null};
 const names={verified_facts_ready:'Verified numbers are ready · AI is still working',find_match:'Confirming match',locate_full_match:'Finding events across the match',find_transition_events:'Loading the selected sequence',get_360_frame:'Checking a camera snapshot',compute_tactical_metrics:'Computing verified measurements',validate_evidence:'Validating evidence',search_tactical_literature:'Retrieving research context',render_tactical_storyboard:'Rendering the three snapshots',route_question:'Understanding your question',draft_explanation:'Writing the local AI explanation',prepare_readable_snapshots:'Preparing the snapshot viewer',load_local_model:'Loading local AI · first use can take a few minutes'};
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(className)e.className=className;return e;}
+const broadcastDialog=$('broadcast-modal');
+let broadcastRequest=0, broadcastStatus=null;
+function broadcastButton(label,open,className='secondary broadcast-trigger'){
+ const button=element('button',label,className);
+ button.type='button';
+ button.setAttribute('aria-haspopup','dialog');
+ button.addEventListener('click',open);
+ return button;
+}
+function broadcastRef(source,timing){
+ return {...timing,eventId:source.event_uuid};
+}
+function scenarioBroadcast(snapshots){
+ const refs=snapshots.filter(ref=>ref.matchId&&ref.period&&ref.timestamp)
+  .sort((a,b)=>Number(a.period)-Number(b.period)||a.timestamp.localeCompare(b.timestamp));
+ if(!refs.length)return null;
+ const start=refs[0],end=refs.at(-1);
+ const summary=start===end?start.summary:[start.summary,end.summary].filter(Boolean).join(' → ');
+ return broadcastButton('Watch real-life scenario video',()=>openBroadcast(start,'clip',summary,end));
+}
+function broadcastStatusFor(matchId){
+ return request('/api/media/status?'+new URLSearchParams({match_id:matchId}));
+}
+function clearBroadcastMedia(){
+ const content=$('broadcast-content'),video=content.querySelector('video');
+ if(video){video.pause();video.removeAttribute('src');video.load();}
+ content.replaceChildren();
+ $('broadcast-play').hidden=true;
+ $('broadcast-play').onclick=null;
+}
+function closeBroadcast(){
+ broadcastRequest++;
+ clearBroadcastMedia();
+ broadcastDialog.close();
+}
+broadcastDialog.addEventListener('cancel',event=>{event.preventDefault();closeBroadcast();});
+broadcastDialog.addEventListener('click',event=>{if(event.target===broadcastDialog)closeBroadcast();});
+$('broadcast-close').addEventListener('click',closeBroadcast);
+
+async function openBroadcast(start,kind,summary,end){
+ const version=++broadcastRequest;
+ const loading=$('broadcast-loading'),play=$('broadcast-play'),content=$('broadcast-content');
+ const active=()=>version===broadcastRequest&&broadcastDialog.open;
+ clearBroadcastMedia();
+ $('broadcast-clock').textContent=L.broadcastClock(start,end,kind==='clip');
+ $('broadcast-summary').textContent=summary;
+ loading.hidden=false;
+ if(!broadcastDialog.open)broadcastDialog.showModal();
+ function fallback(message){
+  if(!active())return;
+  clearBroadcastMedia();
+  $('broadcast-clock').textContent=L.broadcastClock(start,end,false);
+  loading.hidden=true;
+  const card=element('div',undefined,'broadcast-fallback');
+  card.append(element('strong',message),element('p','StatsBomb Open Data contains no broadcast video or images. Add a local recording and its period kickoff offsets, or configure an HTTPS embed_url in .local_media/media_manifest.json.'));
+  content.append(card);
+ }
+ try{
+  const status=await broadcastStatusFor(start.matchId);
+  if(!active())return;
+  const embed=(!end&&status.moment_embeds?.[start.eventId])||status.embed_url;
+  function showEmbed(){
+   clearBroadcastMedia();
+   $('broadcast-clock').textContent=L.broadcastClock(start,end,false);
+   const frame=element('iframe');
+   frame.title='Broadcast video · '+summary;
+   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
+   frame.setAttribute('allowfullscreen','');
+   frame.referrerPolicy='no-referrer';
+   frame.src=embed;
+   content.append(frame);
+   loading.hidden=true;
+  }
+  const missing=[start,end].filter(Boolean).find(ref=>!status.calibrated_periods.includes(String(ref.period)));
+  if(status.mode!=='local_video'||missing){
+   if(embed)showEmbed();
+   else fallback(status.mode==='local_video'&&missing?'Add a kickoff offset for period '+missing.period+'.':status.message);
+   return;
+  }
+  const params=new URLSearchParams({match_id:start.matchId,period:start.period,timestamp:start.timestamp});
+  if(end){params.set('end_period',end.period);params.set('end_timestamp',end.timestamp);}
+  const media=element(kind==='clip'?'video':'img');
+  if(kind==='clip'){
+   media.controls=true;
+   media.autoplay=true;
+   media.playsInline=true;
+   media.setAttribute('aria-label','Broadcast video · '+summary);
+  }else media.alt='Broadcast screenshot · '+summary;
+  media.addEventListener(kind==='clip'?'loadeddata':'load',()=>{
+   if(!active())return;
+   loading.hidden=true;
+   if(kind==='frame'){
+    play.hidden=false;
+    play.onclick=()=>openBroadcast(start,'clip',summary);
+   }
+  },{once:true});
+  media.addEventListener('error',()=>{
+   if(!active())return;
+   if(embed)showEmbed();
+   else fallback('This broadcast preview could not be loaded. Check the recording and kickoff offsets.');
+  },{once:true});
+  media.src='/api/media/'+kind+'?'+params;
+  content.append(media);
+ }catch{
+  fallback('The local media status could not be loaded.');
+ }
+}
 const themePreference=window.matchMedia('(prefers-color-scheme: dark)');
 let chosenTheme;
 try{chosenTheme=localStorage.getItem('tacticscopilot.theme');}catch{}
@@ -341,6 +448,7 @@ function renderFullMatch(data,job){
  $('sequence-moments').hidden=Boolean(data);
  scope.replaceChildren();
  cards.replaceChildren();
+ pitch.querySelector('.moment-heading .broadcast-trigger')?.remove();
  note.hidden=true;
  if(!data)return;
 
@@ -362,6 +470,7 @@ function renderFullMatch(data,job){
   ...(facts?.context_events||[]),...(facts?.matched_events||[]),
   ...(facts?.focal_event?[facts.focal_event]:[])
  ].map(event=>[event.event_uuid,event]));
+ const broadcastRefs=[];
  for(const snapshot of snapshots){
   const {source,image_index}=snapshot;
   const focal=facts?.focal_event;
@@ -371,6 +480,8 @@ function renderFullMatch(data,job){
   const summary=[event?.team,event?.detail||L.action(snapshot.action)].filter(Boolean).join(' · ');
   const card=element('article',undefined,'pitch-snapshot-card');
   setSnapshotMetadata(card,source);
+  const ref=broadcastRef(source,card.dataset);
+  broadcastRefs.push({...ref,summary:summary||title});
   const image=element('img');
   const src='/api/images/'+job+'/'+image_index;
   image.alt=title+' · '+clock;
@@ -380,9 +491,13 @@ function renderFullMatch(data,job){
   link.href=src;
   link.target='_blank';
   link.rel='noopener noreferrer';
-  card.append(element('h4',title),element('p',clock,'micro'),element('p',summary),image,link);
+  const controls=element('div',undefined,'broadcast-actions');
+  controls.append(link,broadcastButton('Real-life screenshot',()=>openBroadcast(ref,'frame',summary||title)));
+  card.append(element('h4',title),element('p',clock,'micro'),element('p',summary),image,controls);
   cards.append(card);
  }
+ const scenario=scenarioBroadcast(broadcastRefs);
+ if(scenario)pitch.querySelector('.moment-heading').append(scenario);
 }
 function showResult(data,job,pending=false){
  state.lastResult=data;state.lastCase=data.candidate_id;$('empty-state').hidden=true;$('result').hidden=false;caseHeading();
@@ -434,7 +549,27 @@ function renderSequenceChart(){
  }
  if(window.TacticsVisualizations)window.TacticsVisualizations.render(state.lastResult,state.presentation,state.moment);
 }
-function configureSnapshots(panels,job){stopSlideshow();state.presentation=panels;state.imageJob=job;state.displayCase=panels.length?$('candidates').value:null;$('image-section').hidden=panels.length!==3;}
+const sequencePitch=$('image-section');
+const sequenceFrame=broadcastButton('Real-life screenshot',()=>{
+ const panel=state.presentation[state.moment];
+ if(panel)openBroadcast(broadcastRef(panel.source,sequencePitch.dataset),'frame',$('active-pitch-caption').textContent);
+});
+const sequenceActions=element('div',undefined,'broadcast-actions');
+const fullStoryboard=$('full-storyboard');
+fullStoryboard.before(sequenceActions);
+sequenceActions.append(fullStoryboard,sequenceFrame);
+function configureSnapshots(panels,job){
+ stopSlideshow();state.presentation=panels;state.imageJob=job;state.displayCase=panels.length?$('candidates').value:null;
+ sequencePitch.hidden=panels.length!==3;
+ const heading=sequencePitch.querySelector('.moment-heading');
+ heading.querySelector('.broadcast-trigger')?.remove();
+ if(sequencePitch.hidden)return;
+ const scenario=scenarioBroadcast(panels.map(({source,action})=>broadcastRef(source,{
+  matchId:source.match_id??$('matches').value,period:source.period,timestamp:source.timestamp,
+  matchClock:L.matchClock(timed(source)),summary:L.action(action)
+ })));
+ if(scenario)heading.append(scenario);
+}
 function showMoment(index,playing=false){
  if(!playing){stopSlideshow();stopSpatialPlayback();}state.moment=Math.max(0,Math.min(2,index));
  document.querySelectorAll('[data-moment]').forEach(button=>{const chosen=Number(button.dataset.moment)===state.moment;button.classList.toggle('selected',chosen);button.setAttribute('aria-pressed',String(chosen));});
@@ -789,6 +924,11 @@ $('spatial-zoom-out').addEventListener('click',()=>window.TacticsVisualizations?
 $('metric-picker').addEventListener('change',()=>window.TacticsVisualizations?.selectMetric($('metric-picker').value));
 
 async function loadIncidents(match,generation){
+ broadcastStatusFor(match).then(status=>{
+  if(generation!==state.generation)return;
+  broadcastStatus=status;
+  document.querySelectorAll('.incident-broadcast').forEach(updateIncidentBroadcast);
+ }).catch(()=>{});
  const rows=[];let offset=0;let overview;
  try{for(let page=0;page<100;page++){overview=await request('/api/moments',{match_id:match,offset});if(generation!==state.generation)return;rows.push(...overview.moments);offset=overview.next_offset;if(offset===null)break;}
  if(generation!==state.generation)return;state.clocks=overview.candidate_clocks;state.candidateShot3D=overview.candidate_shot_3d||{};state.incidents=rows;renderIncidents();
@@ -835,6 +975,19 @@ function eventGlyph(symbol){
  icon.setAttribute('aria-hidden','true');
  return icon;
 }
+function incidentBroadcast(m){
+ const ref={matchId:$('matches').value,period:m.period,timestamp:m.timestamp,
+  matchClock:L.matchClock(m),eventId:m.event_uuid};
+ return ()=>openBroadcast(ref,'clip',[m.title,m.player?.name,m.team.name,m.detail].filter(Boolean).join(' · '));
+}
+function updateIncidentBroadcast(button){
+ const {matchId,eventId,period}=button.dataset;
+ const status=broadcastStatus?.match_id===matchId?broadcastStatus:null;
+ const synced=Boolean((status?.mode==='local_video'&&status.calibrated_periods.includes(period))||
+  status?.embed_url||status?.moment_embeds?.[eventId]);
+ button.dataset.synced=String(synced);
+ button.title=synced?'Broadcast preview available':'Broadcast preview';
+}
 function showIncident(m,button){
  state.incidentId=m.event_uuid;
  document.querySelectorAll('.incident-button').forEach(row=>row.setAttribute('aria-pressed',String(row===button)));
@@ -863,6 +1016,7 @@ function showIncident(m,button){
  controls.append(element('span',m.frame_available?'360 snapshot available':'Event record only','event-availability'));
  if(m.frame_available){const view=element('button','Open this event snapshot','secondary');view.type='button';view.addEventListener('click',()=>openIncidentSnapshot(m));controls.append(view);}
  if(state.shotSceneEnabled&&m.three_d_available){const view=element('button','Open this shot in 3D','secondary shot3d-open');view.type='button';view.addEventListener('click',()=>openShot3D(Number($('matches').value),m.event_uuid));controls.append(view);}
+ controls.append(broadcastButton('Watch real-life clip',incidentBroadcast(m)));
  const source=element('details',undefined,'event-source');
  source.append(element('summary','Source and image credits'),element('p',m.event_uuid+' · event '+m.index,'source-ref'));
  if(photo?.jpeg){
@@ -903,7 +1057,13 @@ function renderIncidents(){
   button.append(time,playerMark(m.player,portraitFor(m.player,m.team,match?.season)),identity);
   if(m.frame_available)button.append(element('span','360','incident-evidence'));
   button.addEventListener('click',()=>showIncident(m,button));
-  return button;
+  const preview=broadcastButton('▶',incidentBroadcast(m),'secondary incident-broadcast');
+  Object.assign(preview.dataset,{matchId:$('matches').value,eventId:m.event_uuid,period:m.period});
+  preview.setAttribute('aria-label','Watch real-life clip · '+m.title+' · '+L.incidentLabel(m));
+  updateIncidentBroadcast(preview);
+  const row=element('div',undefined,'incident-row');
+  row.append(button,preview);
+  return row;
  });
  $('moments-list').replaceChildren(...buttons);
  $('moments-list').scrollTop=0;

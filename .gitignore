@@ -67,3 +67,4 @@ id_ed25519
 
 # Local literature originals, normalized text, chunks and provenance caches
 /.local_corpus/
+.local_media/

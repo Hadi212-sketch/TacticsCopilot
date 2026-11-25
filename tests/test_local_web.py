@@ -113,6 +113,7 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
 
     from tacticscopilot.integration.workflow import FootballWorkflow
     from test_full_match_qa import Model, long_literature
+    from test_media_sync import generate_video, write_manifest
     from test_mcp_tools import fixture_source, install_source
     from test_selection import event
 
@@ -150,14 +151,20 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
 
     monkeypatch.setattr(workflow, '_literature', synthetic_literature)
     app = Prototype(workflow, Model)
-    server = make_server(0, app)
+    media_root = tmp_path / 'media'
+    ffmpeg = shutil.which('ffmpeg')
+    if ffmpeg:
+        generate_video(media_root / 'fixture.mp4', 96, audio=False)
+        write_manifest(media_root, {'video_path': 'fixture.mp4', 'period_offsets_sec': {'2': 0}}, match_id='10')
+    server = make_server(0, app, media_root=media_root)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
         result = subprocess.run(
             [node, '--test', '--test-name-pattern=Chromium workspace', str(Path(__file__).with_name('frontend_language.test.cjs'))],
             env={**os.environ, 'TACTICSCOPILOT_TEST_URL': f'http://127.0.0.1:{server.server_port}',
-                 'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path/'chromium')},
+                 'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path/'chromium'),
+                 'TACTICSCOPILOT_BROWSER_LOCAL_MEDIA': '1' if ffmpeg else '0'},
             capture_output=True, text=True, encoding='utf-8', timeout=100)
         assert result.returncode == 0, result.stdout + result.stderr
         assert 'pass 1' in result.stdout and 'skipped 0' in result.stdout, result.stdout

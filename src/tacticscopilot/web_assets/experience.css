@@ -659,3 +659,33 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
 }
 .pitch-snapshot-card img { width: 100%; height: auto; border-radius: 4px; }
 .pitch-snapshot-card a { justify-self: start; }
+
+.broadcast-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.broadcast-trigger, .incident-broadcast, #broadcast-play { width: auto; margin: 0; }
+.incident-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+.incident-broadcast { min-width: 32px; min-height: 34px; padding: 4px 6px; color: var(--muted); }
+.incident-broadcast[data-synced="true"] { color: var(--active-text); background: var(--active); }
+#broadcast-modal {
+  width: min(780px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: clamp(12px, 3vw, 24px); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--text);
+}
+#broadcast-modal::backdrop { background: rgb(0 0 0 / .72); }
+#broadcast-modal .modal-head { position: static; }
+#broadcast-title, #broadcast-summary { margin: 0 0 10px; }
+.broadcast-clock { display: inline-block; margin: 0; padding: 3px 8px; border-radius: 5px; background: var(--raised); }
+#broadcast-content img, #broadcast-content video, #broadcast-content iframe {
+  display: block; width: 100%; max-height: min(58dvh, 520px); object-fit: contain;
+  border: 0; border-radius: 7px; background: #101915;
+}
+#broadcast-content iframe { aspect-ratio: 16 / 9; }
+#broadcast-play { margin-top: 12px; }
+.broadcast-fallback { padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--raised); }
+.broadcast-fallback p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.broadcast-spinner {
+  display: inline-block; width: .9em; height: .9em; margin-inline-end: 5px; vertical-align: middle;
+  border: 2px solid var(--line); border-top-color: var(--info); border-radius: 50%;
+  animation: broadcast-spin .8s linear infinite;
+}
+@keyframes broadcast-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .broadcast-spinner { animation: none; } }

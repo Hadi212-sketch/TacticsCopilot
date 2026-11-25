@@ -61,6 +61,11 @@ function metricUnit(key,unit){
 }
 function reportedMinute(ref){const c=ref?.clock;if(!c?.label||ref.period===5)return null;const end={1:45,2:90,3:105,4:120}[ref.period],n=c.minute+1;return end&&n>end?end+'+'+(n-end)+'′':n+'′';}
 function incidentLabel(m){const min=reportedMinute(m);return min?`${min} · ${period(m.period)}`:`${eventClock(m)} · ${period(m.period)}`;}
+function broadcastClock(start,end,clip){
+ const label=ref=>ref.matchClock||clock(ref.timestamp)+' · '+period(ref.period);
+ if(end)return label(start)+' – '+label(end);
+ return label(start)+(clip?' · 5 s before to 7 s after':'');
+}
 function sequence(candidate,index){const p=candidate.panels;return `Sequence ${index+1} · ${period(p.T0.period)}, ${eventClock(p.T0)}–${eventClock(p.T2)}`;}
 function pressure(code){return ({RECORDED_TRUE:'Marked as under pressure in the data',RECORDED_FALSE:'Not marked as under pressure. This does not prove there was no pressure.',NOT_RECORDED:'Pressure was not recorded. We do not know from this field.'})[code]||'Pressure information is unavailable.';}
 function action(value){return ({Pass:'Pass',Carry:'Moving with the ball','Ball Receipt*':'Receiving the ball','Ball Recovery':'Recovering the ball',Interception:'Interception',Shot:'Shot',Duel:'Duel','50/50':'Contested ball'})[value]||value||'Action unavailable';}
@@ -96,6 +101,6 @@ const analysisCopy=Object.freeze({
  fullMatch:Object.freeze({cta:'Analyze full match',placeholder:'Ask about 90 or 120 minutes, including stoppage time (46:20 or 45+2)…'}),
  sequence:Object.freeze({cta:'Analyze selected sequence',placeholder:'Ask about the Start, Middle or End of this sequence…'})
 });
-const api=Object.freeze({fullMatchStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
+const api=Object.freeze({fullMatchStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);
