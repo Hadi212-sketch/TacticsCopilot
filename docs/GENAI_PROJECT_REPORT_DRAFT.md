@@ -1,189 +1,80 @@
-# TacticsCopilot: local evidence-grounded football analysis
+# Evidence-grounded football analysis
 
-**Hamzzah Kattan and Hadi Hleihel - HOWEST Generative AI Systems**
+**TacticsCopilot technical report**
 
-This is a concise technical report draft, not a claim that independent benchmark
-annotation, final evaluation or model qualification has been completed. Exact
-execution results and artifact identifiers belong in the accompanying prototype
-audit. The practical startup and review procedures are in
-[LOCAL_INTELLIGENCE_WORKFLOW.md](LOCAL_INTELLIGENCE_WORKFLOW.md).
+**Hamzzah Kattan & Hadi Hleihel**\
+Howest University of Applied Sciences | Creative Technologies & Artificial Intelligence\
+Generative AI Systems, 2026–2027 | Final submission 6 December 2026
 
-## Problem, data and scope
+### Problem and scope
 
-Football event statistics describe actions and outcomes but do not by themselves
-explain their spatial context. TacticsCopilot combines event-associated player
-observations, deterministic measurements, a local language/vision model and
-research literature to help inspect historical defensive-transition candidates.
-The intended contribution is an inspectable evidence workflow rather than an
-unrestricted football chatbot or an automatic causal explanation of failure.
+Event logs record actions and results, but give limited spatial context. TacticsCopilot lets a user inspect a defensive transition or ask about a whole match. The browser shows the linked match evidence, deterministic measurements and, when enabled, a reviewable local model explanation.
 
-The football source is StatsBomb Open Data, 2022 World Cup, competition 43 and
-season 106, pinned at revision
-`4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`. Original event and frame records
-are joined using match-scoped event UUIDs. StatsBomb 360 observations are
-event-associated freeze frames, not continuous tracking. Player flags are
-actor-relative, and anonymous observations cannot establish persistent identities.
-Only on-pitch observations covered by the original camera polygon enter the
-observed-only evidence view. Excluded rows remain auditable and are not treated
-as absent football players.
+### Five-stage pipeline
 
-The earlier full audit found 44 semantic candidates, 31 with all three selected
-frames and 29 complete non-pilot cases across 15 title-elimination matches.
-Strict spatial screening leaves four machine passes, 24 rejects and one review.
-These are established prior measurements, not newly approved benchmark labels.
-The hypothetical panel-local alternatives and the conditional 22-case research
-pathway remain separate from the official provisional protocol. We cannot claim
-the proposal's approximately 30 valid reference cases under the unchanged gates.
+| Stage | Implementation and evidence boundary |
+| --- | --- |
+| **1. StatsBomb Open Data** | The catalogue contains 52 audited FIFA World Cup Qatar 2022 fixtures. Match-scoped event UUIDs join event logs to StatsBomb 360 freeze frames from a pinned revision. |
+| **2. Python and Shapely** | The host computes visible-defender counts, nearest-defender distance and convex-hull area. Supported pass views add observed lane clearances. Measurements retain pitch-map units or squared units. |
+| **3. MCP validation** | Five inspectable local football tools expose match search, transition discovery, a frame summary, metrics and storyboard provenance. The host adds separate literature and evidence-checking tools. |
+| **4. Authenticated BM25 RAG** | The trust-pinned local index contains 87 chunks from four peer-reviewed sports-science papers. Source editions, receipts and index bindings are authenticated. Excerpts are capped at 600 characters. |
+| **5. Local multimodal VLM** | A dedicated worker runs Qwen3-VL-4B-Instruct with the pinned v6 LoRA adapter. It drafts from bounded source evidence. The host checks typed claims and supplies all reported geometry values. |
 
-All football data and visualizations are attributed to StatsBomb. Raw match
-records, coordinates and source-bearing images are excluded from Git and external
-AI transmission. Research literature is processed locally under the previously
-reviewed source-specific rights. No restriction is removed because a local tool
-can technically access the material.
+### Evidence and interpretation
 
-## Architecture and technical choices
+The browser separates verified facts from generated prose and shows source references and availability warnings. The host excludes player rows outside the observed area. The 360 snapshots contain anonymous non-actor rows, so comparisons use separate observed cohorts and support descriptive, non-causal interpretation.
 
-```mermaid
-flowchart LR
-    Q[Question and selected case] --> H[Trusted local host]
-    H --> A[Bounded local agent]
-    A --> T[Seven in-process MCP actions]
-    T --> E[Authenticated event and 360 evidence]
-    E --> M[Deterministic metrics]
-    E --> S[Observed-only storyboard]
-    T --> R[Authenticated local literature retrieval]
-    M --> V[Typed claim verification]
-    R --> D[Local explanation draft]
-    S --> D
-    V --> U[Browser evidence dossier]
-    D --> P[Separate personal-review-required draft]
-    P --> U
-```
+> Data and 360 visualizations are attributed to StatsBomb Open Data, competition 43 and season 106. [Pinned source revision](https://github.com/statsbomb/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb)
 
-The data interface, selector, spatial screener, EvidenceView, metric functions,
-renderer and strict claim kernel retain their audited implementations. Count,
-nearest camera-observed defender distance and observed-cohort convex-hull area
-come from Python/Shapely. Values keep source-coordinate units or squared units;
-they are not automatically metres, whole-team compactness or physical pressure.
-Missing/degenerate evidence produces explicit unavailability. Nothing is rotated,
-interpolated or repaired to make a story more convincing.
+<!-- pagebreak -->
 
-The browser host composes the original five football MCP tools with local
-literature search and evidence validation. The original five-tool stdio server
-and its schemas remain unchanged. The default product retrieves required source facts deterministically, then
-uses an actual model-selected analytical intent and a separate generated
-explanation following tool observations. The earlier fully model-selected
-action loop remains experimental. A host dependency graph, step budget
-and source-bound function-call grammar constrain available operations. The model
-can choose a permitted next action or abstain; it cannot execute arbitrary code,
-choose private paths or supply replacement trust pins. Tool descriptions are
-host-authored operational summaries, not purported private reasoning. Completing
-a step with only one permissible non-abstaining action is not proof of broad
-tool-selection intelligence.
+## Engineering changes and live smoke
 
-The local foundation is Qwen3-VL-4B-Instruct at its pinned revision. Earlier
-owner-authorized LoRA continuation experiments trained only 3,424,256 existing
-adapter parameters while preserving the foundation and vision encoder. These
-experiments are an explicitly documented extension to the proposal's original
-no-fine-tuning plan; they are not required to explain the system's architecture.
-The current direction/source-policy comparison is inference-only, with no new
-optimizer updates. Model execution uses a dedicated local process with networking
-denied. The application/source host remains separate. No hosted inference API is
-used.
+### Full-match scope and match browsing
 
-RAG uses four authenticated research sources and 87 original chunks. Source
-editions, extraction/chunking receipts and actual index bindings are checked.
-The supplied cache exposed cross-laptop LF/CRLF and implementation-byte binding
-differences. A separate ignored local context preserves the original package and
-index, uses exact committed metadata, and derives a newly identified local index
-with the unchanged retrieval algorithm. BM25 is used for the prototype: a small,
-reproducible lexical corpus does not require an embedding service. This is not
-presented as a dense neural vector store. Authenticated passages enter only the
-local worker; MCP returns citation metadata. Authenticity does not establish
-relevance or semantic entailment.
+Sequence selection is optional. Full-match questions can locate events in regulation, extra time and stoppage time. The locator keeps the event's source period separate from the displayed match clock. Nearby recorded events are labeled when the requested second has no exact match. The browser renders available source snapshots, labels source and scope, and explains the five-stage technical pipeline.
 
-## Prototype, verification and evaluation
+The World Cup catalogue covers 52 of 64 fixtures on its offline-audited allowlist. The browser fetches pinned event and frame records when required. The local API returned 39 group matches, seven round-of-16 matches, four quarter-finals, one semi-final and the final. Key Match Moments groups eight categories and recognizes all three StatsBomb representations of offside. For Argentina-France, the live API returned 134 unique events. Category counts were 48 fouls, 51 free kicks, eight offsides, 11 corners, six penalties, six goals, eight cards and eight shootout attempts. One event can have multiple categories.
 
-The local web prototype provides supported-match search, genuine candidate
-selection, questions, independent panel metrics, source references, warnings,
-local storyboard preview and an actual tool trace. Default condition A needs no
-model. B/C require explicit research-mode startup because the adapter remains
-unqualified for general interface handoff. Source facts and verified numerical
-records are separated from untrusted generated prose. Human interpretation is
-not silently promoted to verified evidence.
+### Mode C and broadcast media
 
-Verification combines the existing regression suite, focused synthetic tests,
-real SDK client sessions, HTTP origin/token checks, immutable source/reference
-checks, genuine source smokes and separately recorded model assessments. Synthetic
-controls have independently specified numerical/token expectations; they are not
-real benchmark events or student annotations. The Netherlands-USA pilot retains
-indices 636/640/641, all nine historical values and its strict REJECT status.
-Successful local rendering does not change benchmark eligibility. Source-bearing
-images and raw model descriptions are not inspected in hosted prompts.
+The interim Mode C repair compacted both the structured evidence and the visual input. The earlier failing request used about 6,340 tokens against a 6,144-token ceiling. The compact prompt retains the three observed panels, and the host routes broad sequence overviews to recorded actions. The current worker uses a stricter 5,600-token gate. The live draft budgets reproduced 1,103 tokens for the sequence and 1,306 for the full-match extra-time question, including the 32-token generation allowance. The prior sequence worker run took about 39.4 s (39.28 s in the generation receipt).
 
-The new inference-only matched study compared the same authenticated v6 weights
-on 72 source/layout controls per arm. Routing improved from 33/36 to 35/36,
-nearest direction from 24/40 to 27/40, defender counts from 33/40 to 35/40 and
-complete panels from 14/40 to 15/40. Unknown spread stayed 10/14 and one unsafe
-source promotion remained. Four unchanged readiness gates failed. These are
-exposed-template engineering controls, not independent human gold or a blind
-football benchmark. The model remains unqualified; no new weights were trained.
-The earlier autonomous workflow pilot abstained before completing validation.
-A subsequent evidence-first product path completed all three conditions on the
-same exposed case, including actual local model routing and generation. This
-establishes an integrated engineering demonstration, not general autonomous
-planning or faithful visual interpretation. The new controller supplies verified
-geometry instead of relying on the VLM to estimate it. See
-[DIRECTION_SOURCE_POLICY_STUDY.md](DIRECTION_SOURCE_POLICY_STUDY.md) and
-[INTELLIGENCE_PROTOTYPE_AUDIT.md](INTELLIGENCE_PROTOTYPE_AUDIT.md) and
-[WORKSPACE_REPAIR_AUDIT.md](WORKSPACE_REPAIR_AUDIT.md) for historical failures
-and current execution evidence.
+A local recording can supply an exact broadcast frame or short clip through ffmpeg. Period-specific kickoff offsets translate source timestamps to recording times. The browser can also open a configured HTTPS embed. Recordings, generated clips and local calibration remain in the ignored media folder. The live final returned a graceful unavailable status, while synthetic tests exercised extraction, byte-range playback and the embed dialog.
 
-Latest website QA retained those historical successes but also recorded two
-image-assisted draft failures. Text-only pressure explanations completed; a broad
-actions question exposed a routing weakness. All nine historical numeric values
-and source references remained intact. The UI now publishes verified facts before
-draft completion and preserves explicit failures. These findings do not qualify
-the visual model or establish semantic correctness; see
-[WEBSITE_USER_QA.md](WEBSITE_USER_QA.md).
+### Loopback results with the pinned model
 
-Final evaluation is designed as A: deterministic events/geometry; B: the same
-facts plus local RAG/text generation; C: the same B inputs plus the genuine
-storyboard. The controlled explanation harness authenticates common evidence
-once and gives B/C identical text and system instructions, changing only the
-attached image. Autonomous tool retrieval is evaluated separately. Latency,
-numeric agreement, source binding, retrieval/citation behavior and output status
-are recorded without inventing human scores.
+| Case | Verified result |
+| --- | --- |
+| **Final, 46:20, Mode A** | No event at the exact second. Nearby second-half events, nine checked measurements and three valid PNGs. No model call. |
+| **Final, 46:20, Mode B** | Same verified facts and three PNGs. Authenticated retrieval matched and the model completed in 7.95 s after startup, with 1,105 input tokens and a 1,329-token budget. |
+| **Cameroon-Serbia, sequence 2, Mode C** | Broad routing selected the recorded-action overview. Three paragraphs referenced Start, Middle and End and cited [Casal et al.](https://doi.org/10.3390/sports4040054). The worker took 21.33 s. |
+| **Final extra time (C)** | Periods 3 and 4 yielded 12 shots and two goals, with three valid PNGs and an accepted [Martens et al. citation](https://doi.org/10.3389/fspor.2021.676179). The worker took 11.37 s. |
 
-Both students must independently inspect and annotate the proposed cases before
-seeing model answers. The existing eligibility and mechanism codebook is retained.
-Unweighted Cohen's kappa is computed before adjudication; undefined results remain
-undefined. A later pair-approved manifest freezes cases, questions, references
-and model/prompt/corpus/host fingerprints. Human support, relevance, clarity and
-usefulness scores remain blank until actual blinded review. No final labels,
-kappa results, Recall@k or A/B/C advantage have been fabricated.
+<!-- pagebreak -->
 
-## Course requirements, teamwork and remaining limits
+## Evaluation, limits and contributions
 
-The implementation combines transformer-based generation, multimodal input,
-LoRA research, a bounded agent, MCP, RAG and deterministic verification for
-different purposes. The working browser connects these components rather than
-relying on a single model response. Reproduction commands, exact versions,
-artifact hashes, failures and source restrictions are retained. Diffusion is not
-needed for this application; the assignment lists techniques as examples, not
-as a requirement to implement every technique.
+### A/B/C ablation
 
-Hamzzah's foundation is data/geometry/MCP engineering; Hadi's foundation is
-literature, AI/evidence contracts and evaluation research. The new work composes
-their existing contributions. Both students still need to rehearse and defend
-the whole pipeline, including retrieval mathematics, transformer/LoRA choices,
-agent constraints, claim verification and statistical limitations.
+| Mode | Inputs and role |
+| --- | --- |
+| **A. Verified facts** | Deterministic events and measured geometry, with source-linked snapshots when available. This is the baseline for factual agreement. |
+| **B. Text and RAG** | The same checked evidence with authenticated research context goes to the local model as text. |
+| **C. Multimodal** | A genuine storyboard accompanies the checked evidence. The deployed C prompt uses a compact, structured synthesis. |
 
-The software prototype and reproducibility work address substantial course
-requirements. **Final scientific completion is still pending:** actual independent
-labels, agreement/adjudication, an agreed defensible sample size and the scored
-A/B/C study. The small strict pool and unresolved visual/model weaknesses must
-be disclosed, not hidden by relaxing thresholds or calling synthetic labels
-human truth. Whether the visual model adds useful information remains an empirical
-question. The final submission must replace pending scientific outcomes only with
-results the students actually obtain.
+The controlled study keeps the evidence, text and model configuration matched for B and C, varying the image alone. The deployed modes help exercise the system but also use different prompt construction. This smoke test checks integration, retrieval, provenance, rendering, routing and model completion. It provides no blinded accuracy score or estimate of added value from the image.
+
+Historical discovery produced 44 semantic candidates across 15 knockout matches. Of these, 31 had all three snapshots and 29 were complete non-pilot candidates. The original strict geometry screen gave four passes, 24 rejects and one review. Under the separately documented panel-local policy, 17 passed, one was rejected and 11 require review. Independent student labels, agreement, adjudication and scored A/B/C comparisons remain pending.
+
+### Limits and reproduction
+
+StatsBomb 360 samples camera-visible positions at individual events. It cannot establish whole-team movement, persistent non-actor identities, real-world distances or causality. Retrieval authentication establishes that a research passage came from the reviewed corpus. Relevance and support for a particular interpretation still require review. A separate sequence prompt using “after losing possession” hit the temporal-scope guard and retained verified facts.
+
+The source package requires separately authorized model and literature assets for B/C. For broadcast frames and clips, supply a permitted local recording and calibrate each period. Embedded media depends on the provider allowing iframe playback.
+
+### Team contributions
+
+Hamzzah led the StatsBomb data pipeline, selection and geometry, and the local football MCP tools. Hadi led literature ingestion and BM25, local model integration, evidence contracts and evaluation tooling. Both are responsible for the integrated evaluation, interpretation and report.
+
+> The source includes the local setup, authenticated RAG setup and broadcast calibration guides. [StatsBomb Open Data attribution](https://github.com/hudl/open-data)

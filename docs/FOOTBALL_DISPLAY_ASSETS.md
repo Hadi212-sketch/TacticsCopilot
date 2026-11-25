@@ -1,5 +1,11 @@
 # Football branding and catalogue verification
 
+**Final submission scope.** The audit below describes the earlier private
+preview. Task 8 removed the 29 API-SPORTS and FotMob player portraits with
+unconfirmed reuse rights from the embedded display manifest. Those players use
+the initials fallback. The remaining credited portraits, competition and team
+artwork, and generated coach illustration are still embedded in the interface.
+
 This local presentation pass builds on Hamza's checkout at
 `edd768e0a4e7c45ed78f3e97cc2546dbd57dd807`. The branded fixture picker,
 scoreboards and incident cards use the existing catalogue and events.
