@@ -49,6 +49,18 @@ CATEGORY_LABELS = {
     'pressure': 'pressure events', 'card': 'cards', 'yellow_card': 'yellow cards',
     'red_card': 'red cards', 'save': 'saves', 'penalty_save': 'penalty saves', 'goalkeeper': 'goalkeeper actions',
 }
+ACTOR_CATEGORIES = {
+    'assist', 'shot_assist', 'goal', 'shot', 'penalty', 'penalty_awarded',
+    'yellow_card', 'red_card', 'card', 'offside', 'foul', 'foul_won', 'free_kick', 'corner',
+}
+ACTOR_WORDS = re.compile(r'\b(?:who|which players?|players? involved)\b')
+EVENT_WORDS = re.compile(r'\b(?:foul\w*|cards?|booked|bookings?|offsides?|free kicks?|corners?|'
+                         r'shots?|goals?|scor(?:e|ed|ers?)|assist\w*|set pieces?|penalt(?:y|ies))\b')
+TACTICAL_WORDS = re.compile(
+    r'\b(?:tactic\w*|spatial|spac(?:e|es|ing)|compact\w*|shape|footprint|hull|'
+    r'nearest|distance\w*|pressure|pressing|width|passing lanes?|transitions?|'
+    r'counter[ -]?attacks?|(?:creat\w*|prevent\w*|defend\w*) (?:attacking )?(?:chances?|shots?))\b'
+)
 PHASE_PATTERNS = (
     (r'\b(?:penalty[ -]?)?shoot[ -]?out\b', (5,), 'Penalty shootout'),
     (r'\bfirst[ -]half (?:of )?extra[ -]time\b|\bextra[ -]time[, ]+first[ -]half\b', (3,), PERIODS[3]),
@@ -83,6 +95,7 @@ class ClockScope:
     label: str
     start: int | None = None
     end: int | None = None
+    regulation_stoppage_only: bool = False
 
     def seconds(self, event):
         minute = event['minute'] - 120 if self.periods == (5,) else event['minute']
@@ -92,6 +105,8 @@ class ClockScope:
         period = event['period']
         if period not in self.periods:
             return False
+        if self.regulation_stoppage_only and period in (1, 2):
+            return event['minute'] >= PERIOD_END[period]
         if self.start is None:
             return True
         seconds = self.seconds(event)
@@ -188,6 +203,9 @@ def parse_clock(question):
             )
             return ClockScope('timestamp' if exact else 'minute', (period,), label,
                               start, start if exact else start + 59), text
+    if phase == (3, 4) and re.search(r'\bstoppage[ -]time\b', text):
+        return ClockScope('phase', (1, 2, 3, 4), 'Stoppage time or extra time',
+                          regulation_stoppage_only=True), text
     if phase:
         return ClockScope('phase', phase, phase_label), text
     return ClockScope('match_summary', (1, 2, 3, 4), 'Full match'), text
@@ -327,6 +345,44 @@ def _sample(rows, limit):
     return [rows[i * (len(rows) - 1) // (limit - 1)] for i in range(limit)]
 
 
+def _player_rollups(rows, keys, teams, awards, selected_by_category):
+    """Count source records by category, team and player before sampling events."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for event, tags, action in rows:
+        for key in keys:
+            if key not in tags or (key in selected_by_category and event['id'] not in selected_by_category[key]):
+                continue
+            team = awards.get(event['id']) if key == 'penalty_awarded' else _name(event.get('team'))
+            if team not in teams:
+                continue
+            kind = event['type']['name']
+            actor = event.get('player')
+            if key == 'offside' and kind == 'Pass':
+                actor = action.get('recipient')
+            if key == 'penalty_awarded' and kind != 'Foul Won':
+                actor = None
+            outcome = _name(action.get('outcome'))
+            if key in ('card', 'yellow_card', 'red_card'):
+                outcome = _name(action.get('card'))
+            elif key in ('free_kick', 'corner') and kind == 'Pass' and 'outcome' not in action:
+                outcome = 'Complete'
+            elif key == 'goal' and kind == 'Own Goal For':
+                outcome = 'Own goal'
+            clock = event_clock(event)['label']
+            player = (actor['id'], actor['name']) if _name(actor) else (None, None)
+            groups[key, team][player].append(dict(clock=clock, outcome=outcome))
+    return [
+        dict(category=key, teams=[
+            dict(team=team, players=[
+                dict(player=name, count=len(moments), moments=moments if key == 'offside' else _sample(moments, 3))
+                for (_, name), moments in sorted(groups[key, team].items(),
+                                                  key=lambda item: (item[0][1] is None, -len(item[1]),
+                                                                    fold(item[0][1] or ''), item[0][0] or 0))
+            ]) for team in teams if (key, team) in groups
+        ]) for key in keys
+    ]
+
+
 def _event_summary(match_id, row, frame_ids, exact_ids, awards):
     event, tags, action = row
     expected_goals = action.get('statsbomb_xg')
@@ -387,6 +443,18 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
     team_filters = [name for name in team_names if f' {fold(name)} ' in f' {text} ']
     player_filters = _people(events, text, team_names)
     filters = _categories(text)
+    tactical = bool(TACTICAL_WORDS.search(text))
+    actor_query = not tactical and bool(
+        ACTOR_WORDS.search(text) or (EVENT_WORDS.search(text) and ACTOR_CATEGORIES.intersection(
+            key for key, _ in filters)) or (player_filters and filters)
+    )
+    if not tactical and re.search(r'\bset pieces?\b', text):
+        rollup_restarts = {'free_kick', 'corner'} - {key for key, _ in filters}
+        filters.extend((key, None) for key in ('free_kick', 'corner') if key in rollup_restarts)
+        actor_query = True
+    if actor_query and re.search(r'\binvolved\b', text) and ('foul', None) in filters:
+        if not any(key == 'foul_won' for key, _ in filters):
+            filters.insert(filters.index(('foul', None)) + 1, ('foul_won', None))
     if clock.periods == (5,) and not filters:
         filters = [('penalty', None)]
     categories = [key for key, _ in filters]
@@ -432,6 +500,7 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
         if event['type']['name'] not in ADMIN_EVENTS or event['id'] in exact_ids:
             rows.append((event, tags, action))
 
+    selected_by_category = {}
     if filters:
         selected_ids = set()
         for key, ordinal in filters:
@@ -439,6 +508,7 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
             if ordinal is not None:
                 index = ordinal - 1 if ordinal > 0 else ordinal
                 matching = matching[index:index + 1] if index >= 0 else matching[-1:]
+                selected_by_category[key] = set(matching)
             selected_ids.update(matching)
         matched = [row for row in rows if row[0]['id'] in selected_ids]
     else:
@@ -482,6 +552,8 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
               for name in (team_filters or team_names)}
     periods = {PERIODS[period]: _totals([row for row in matched if row[0]['period'] == period], keys)
                for period in clock.periods if any(e['period'] == period for e in ordered)}
+    rollups = (_player_rollups(matched, keys, team_filters or team_names, awards, selected_by_category)
+               if actor_query else [])
     note = None
     if clock.kind == 'timestamp':
         if exact_ids:
@@ -503,4 +575,5 @@ def locate_full_match(match_id, events, frames_by_event, team_names, question):
                 context_events=[_event_summary(match_id, row, frame_ids, exact_ids, awards) for row in context],
                 focal_event=_event_summary(match_id, focal, frame_ids, exact_ids, awards) if focal else None,
                 anchor_event_ids=[row[0]['id'] for row in anchors],
-                category_counts=_totals(matched, keys), counts_by_team=groups, counts_by_period=periods)
+                category_counts=_totals(matched, keys), counts_by_team=groups, counts_by_period=periods,
+                actor_query=actor_query, player_rollups=rollups)

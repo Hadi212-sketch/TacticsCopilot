@@ -14,6 +14,10 @@ from tacticscopilot.integration.workflow import LocalResult
 from tacticscopilot.ai.evidence_contracts import canonical
 
 CID='10:1:00000000-0000-4000-8000-000000000002'
+CHRONOLOGICAL_STAGES = [
+    (10, 'Group Stage'), (33, 'Round of 16'), (11, 'Quarter-finals'),
+    (15, 'Semi-finals'), (26, 'Final'),
+]
 
 
 class FixtureWorkflow:
@@ -42,6 +46,31 @@ def workspace_markup():
     with (ASSETS/'index.html').open(encoding='utf8') as page:
         workspace=dropwhile(lambda line:'<section id="analysis-workspace"' not in line,page)
         return ''.join(takewhile(lambda line:'<footer>' not in line,workspace))
+
+
+def _stage_fixture(matches):
+    # Keep the first match in its current final so its sequences still load.
+    stages = [CHRONOLOGICAL_STAGES[i] for i in (3, 2, 1, 0)]
+    for row, (stage_id, name) in zip(matches[1:], stages):
+        row['competition_stage'] = dict(id=stage_id, name=name)
+
+
+def test_world_cup_match_api_has_chronological_stages(http_server, monkeypatch):
+    from tacticscopilot.integration.workflow import FootballWorkflow
+    from test_mcp_tools import fixture_source, install_source
+
+    server, app = http_server
+    records = fixture_source()
+    _stage_fixture(records[0])
+    install_source(monkeypatch, records)
+    app.workflow = FootballWorkflow()
+    status, _, body = request(server, 'GET', '/api/matches')
+    assert status == 200
+    catalogue = json.loads(body)
+    assert [(row['id'], row['name']) for row in catalogue['stages']] == CHRONOLOGICAL_STAGES
+    assert list(dict.fromkeys(row['stage']['id'] for row in catalogue['matches'])) == [
+        stage_id for stage_id, _ in CHRONOLOGICAL_STAGES
+    ]
 
 
 def test_web_assets_are_local_and_model_not_implicitly_enabled(http_server):
@@ -101,7 +130,7 @@ def test_optional_sequence_and_scope_markup():
         'Choose a sequence (optional)', '90-minute match', '120 minutes with extra time',
         'stoppage time', 'Full match (no sequence)', 'Analyze full match',
         'id="full-match-starters"', 'id="sequence-starters"', 'id="full-match-focus"',
-        'The view on the pitch', 'How many defending players are visible?', 'Switch to full match',
+        'The view on the pitch', 'id="starters-toggle"', 'Switch to full match',
     ):
         assert value in markup
 
@@ -127,6 +156,7 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
         pytest.skip('Chromium and Node.js with WebSocket support are required for the browser test')
 
     matches, events, frames = fixture_source()
+    _stage_fixture(matches)
     matches[0]['home_team']['home_team_name'] = 'Argentina'
     matches[0]['away_team']['away_team_name'] = 'France'
     for row, name, second in zip(events, ('Pass', 'Ball Recovery', 'Carry', 'Carry'), (19, 20, 22, 25)):
@@ -136,7 +166,8 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     card = event(5, 600000, 24, period=2)
     card.update(id='00000000-0000-4000-8000-000000000005', minute=55, second=0,
                 type={'id': 24, 'name': 'Bad Behaviour'}, team={'id': 8, 'name': 'France'},
-                player={'id': 4, 'name': 'Griezmann'}, bad_behaviour={'card': {'id': 7, 'name': 'Yellow Card'}})
+                player={'id': 4, 'name': 'Dayotchanculle Upamecano'},
+                bad_behaviour={'card': {'id': 7, 'name': 'Yellow Card'}})
     events.append(card)
     install_source(monkeypatch, (matches, events, frames))
     workflow = FootballWorkflow(private_root=tmp_path)

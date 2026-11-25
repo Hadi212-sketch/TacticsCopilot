@@ -87,20 +87,30 @@ function plainDraft(text){if(typeof text!=='string')return '';return text
 .replace(/defending[- ]cohort/g,'visible defending group').replace(/convex[- ]hull area/g,'area inside the outermost visible players')
 .replace(/\bcohort\b/gi,'visible group').replace(/freeze[- ]frames?/gi,'saved snapshots').replace(/cross[- ]panel/gi,'between snapshots')
 .replace(/(^|[.!?]\s+)(the (?:start|middle|end) snapshot)/g,(_,prefix,label)=>prefix+label[0].toUpperCase()+label.slice(1));}
-function fullMatchStarters(match){
- const home=match?.home_team?.name,away=match?.away_team?.name;
- const teams=home&&away?home+' and '+away:'both teams';
- return [
-  'What happened at 46:20?',
-  'Summarize the goals, cards, offsides and set pieces.',
-  `How did ${teams} create chances in the second half?`,
-  'Which players were involved in fouls, free kicks or corners?'
- ];
-}
+const questionStarters={
+ fullMatch:[
+  ['⏱️','What happened around minute 46:20?'],
+  ['👥','Which players were involved in fouls, free kicks, or corners?'],
+  ['📋','Summarize the goals, cards, offsides, and set pieces in this match.'],
+  ['⚡','How did both teams create attacking chances in the second half?'],
+  ['🚩','Which players were caught offside, and when did those moments happen?'],
+  ['🎯','Who produced the key shots, free kicks, and set-piece deliveries?'],
+  ['🛡️','How did defensive shape and transitions shift before major chances?'],
+  ['⏳','What were the decisive moments in stoppage time or extra time?']
+ ],
+ sequence:[
+  ['🧭','Walk through how this attacking transition unfolded from Start to End.'],
+  ['🛡️','How did defensive compactness and spacing change across the sequence?'],
+  ['🏃','How much space and nearby pressure did the ball carrier face?'],
+  ['🎯','Which passing lanes opened up during the key progression moment?'],
+  ['📊','What do the spatial measurements and football research suggest here?'],
+  ['🔄','Compare the visible team shape at the start versus the end snapshot.']
+ ]
+};
 const analysisCopy=Object.freeze({
  fullMatch:Object.freeze({cta:'Analyze full match',placeholder:'Ask about 90 or 120 minutes, including stoppage time (46:20 or 45+2)…'}),
  sequence:Object.freeze({cta:'Analyze selected sequence',placeholder:'Ask about the Start, Middle or End of this sequence…'})
 });
-const api=Object.freeze({fullMatchStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
+const api=Object.freeze({questionStarters,analysisCopy,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);

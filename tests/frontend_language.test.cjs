@@ -153,13 +153,16 @@ test('analysis controls and starters use the correct scope',()=>{
  assert.equal(L.analysisCopy.sequence.cta,'Analyze selected sequence');
  assert.match(L.analysisCopy.fullMatch.placeholder,/90 or 120.*stoppage.*46:20.*45\+2/);
  assert.match(L.analysisCopy.sequence.placeholder,/Start, Middle or End/);
- const starters=L.fullMatchStarters({home_team:{name:'Argentina'},away_team:{name:'France'}});
- assert.equal(starters.length,4);
- assert.match(starters[0],/46:20/);
- assert.match(starters[1],/goals, cards, offsides and set pieces/);
- assert.match(starters[2],/Argentina and France.*second half/);
- assert.match(starters[3],/players.*fouls, free kicks or corners/);
- assert.match(L.fullMatchStarters()[2],/both teams/);
+ const {fullMatch,sequence}=L.questionStarters;
+ assert.deepEqual(fullMatch.map(([icon])=>icon),['⏱️','👥','📋','⚡','🚩','🎯','🛡️','⏳']);
+ assert.deepEqual(sequence.map(([icon])=>icon),['🧭','🛡️','🏃','🎯','📊','🔄']);
+ assert.match(fullMatch[0][1],/46:20/);
+ assert.match(fullMatch[1][1],/players.*fouls, free kicks, or corners/);
+ assert.match(fullMatch[3][1],/both teams/);
+ for(const [,question] of [...fullMatch,...sequence]){
+  assert.doesNotMatch(question,/Argentina|France/i);
+  assert.match(question,/[?.]$/);
+ }
 });
 
 const workspaceUrl=process.env.TACTICSCOPILOT_TEST_URL;
@@ -229,6 +232,33 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   `),description);
  }
 
+ async function checkStarters(scope, expected){
+  const group=scope+'-starters';
+  const toggle="get('starters-toggle')";
+  const selector=`[...get('${group}').querySelectorAll('[data-question]')]`;
+  const visible=`${selector}.filter(row=>row.getClientRects().length)`;
+  assert.equal(await evaluate(`${visible}.length`),4);
+  assert.equal(await evaluate(`${toggle}.textContent`),`Show more starters (+${expected.length-4})`);
+  await evaluate(`${toggle}.click()`);
+  assert.equal(await evaluate(`${toggle}.getAttribute('aria-expanded')`),'true');
+  assert.deepEqual(await evaluate(`${visible}.map(row=>[row.firstElementChild.textContent,row.lastElementChild.textContent])`),
+   expected);
+  assert.equal(await evaluate(`${visible}.every(row=>row.firstElementChild.getAttribute('aria-hidden')==='true')`),true);
+  for(const [index,[,question]] of expected.entries()){
+   assert.deepEqual(await evaluate(`
+    (() => {
+     const row=${visible}[${index}];
+     row.firstElementChild.click();
+     return [get('question').value,document.activeElement.id,row.getAttribute('aria-pressed'),get('analyze').disabled];
+    })()
+   `),[question,'question','true',false]);
+  }
+  assert.equal(await evaluate(`${toggle}.textContent`),'Show fewer');
+  await evaluate(`${toggle}.click()`);
+  assert.equal(await evaluate(`${toggle}.getAttribute('aria-expanded')`),'false');
+  assert.equal(await evaluate(`${visible}.length`),4);
+ }
+
  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await command('Fetch.enable',{patterns:[{urlPattern:'https://example.test/embed/*'}]});
  await command('Page.navigate',{url:workspaceUrl});
@@ -257,9 +287,13 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('question').disabled,get('condition').disabled,get('candidates').disabled,
   get('analyze').disabled,get('analyze-label').textContent,get('sequence-starters').hidden
  ]`),[false,false,true,true,'Analyze full match',true]);
- assert.match(await evaluate("get('full-match-starters').textContent"),/Argentina and France.*second half/);
+ assert.deepEqual(await evaluate("[...get('stage-filter').options].map(option=>[option.value,option.textContent])"),[
+  ['','All stages'],['10','Group Stage'],['33','Round of 16'],['11','Quarter-finals'],
+  ['15','Semi-finals'],['26','Final']
+ ]);
+ await checkStarters('full-match',L.questionStarters.fullMatch);
  await evaluate("get('full-match-starters').querySelector('button').click()");
- assert.equal(await evaluate("get('question').value"),'What happened at 46:20?');
+ assert.equal(await evaluate("get('question').value"),'What happened around minute 46:20?');
  assert.equal(await evaluate("get('analyze').disabled"),false);
  await evaluate("get('analyze').click()");
  assert.equal(await evaluate("get('analyze').disabled"),true);
@@ -268,7 +302,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   [...document.querySelectorAll('.pitch-snapshot-card img')].filter(image=>image.complete&&image.naturalWidth>0).length===3
  `),'the three decoded PNGs');
  assert.deepEqual(await evaluate('sentAnalyses[0]'),{
-  match_id:10,question:'What happened at 46:20?',condition:'B'
+  match_id:10,question:'What happened around minute 46:20?',condition:'B'
  });
  assert.match(await evaluate("get('full-match-focus').textContent"),/46:20.*Second half.*matching events.*source events/);
  assert.match(await evaluate("get('verified-answer-text').textContent"),/France.*recovery/i);
@@ -317,7 +351,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   await evaluate("get('broadcast-close').click()");
  }
 
- await evaluate("setQuestion('When was Griezmann shown a yellow card?');get('analyze').click()");
+ await evaluate("setQuestion('When was Upamecano shown a yellow card?');get('analyze').click()");
  await waitForAnalysis('the event-only answer');
  assert.match(await evaluate("get('full-match-pitch-note').textContent"),/No StatsBomb 360 freeze frame was recorded/);
  assert.match(await evaluate("get('verified-answer-text').textContent"),/yellow card/i);
@@ -328,6 +362,18 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await evaluate('finishDiscovery()');
  await until(()=>evaluate("!get('candidates').disabled"),'the sequence list');
  await until(()=>evaluate("document.querySelector('.incident-button')"),'Key match moments');
+ assert.deepEqual(await evaluate(`
+  (() => {
+   const sidebar=document.querySelector('.match-moments');
+   sidebar.style.width='210px';
+   const player=sidebar.querySelector('.incident-player');
+   const team=sidebar.querySelector('.incident-team span:last-child');
+   const result=[getComputedStyle(player).overflowWrap,getComputedStyle(player).wordBreak,
+    getComputedStyle(team).overflowWrap,team.textContent,team.scrollWidth===team.clientWidth];
+   sidebar.style.removeProperty('width');
+   return result;
+  })()
+ `),['normal','normal','normal','France',true]);
  if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
   await until(()=>evaluate("document.querySelector('.incident-broadcast[data-synced=true]')"),'synced moment indicator');
  }
@@ -369,13 +415,13 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  `);
  assert.equal(await evaluate("get('analyze-label').textContent"),'Analyze selected sequence');
  assert.deepEqual(await evaluate("[get('full-match-starters').hidden,get('sequence-starters').hidden]"),[true,false]);
- assert.equal(await evaluate("get('sequence-starters').querySelectorAll('button').length"),11);
+ await checkStarters('sequence',L.questionStarters.sequence);
  await evaluate("get('sequence-starters').querySelector('button').click()");
  for(const mode of ['A','B','C']){
   await evaluate(`get('condition').value='${mode}';get('analyze').click()`);
   await waitForAnalysis('sequence Mode '+mode);
   assert.deepEqual(await evaluate('sentAnalyses.at(-1)'),{
-   match_id:10,candidate_id:candidate,question:'How many defending players are visible?',condition:mode
+   match_id:10,candidate_id:candidate,question:L.questionStarters.sequence[0][1],condition:mode
   });
  }
  assert.equal(await evaluate("get('sequence-chart').hidden"),false);

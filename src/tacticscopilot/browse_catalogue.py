@@ -7,6 +7,16 @@ T0/T1/T2 360 frames and at least one goal/card/penalty moment.
 
 REVISION = "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
 
+WORLD_CUP_STAGES = {
+    10: "Group Stage",
+    33: "Round of 16",
+    11: "Quarter-finals",
+    15: "Semi-finals",
+    25: "Third Place",
+    26: "Final",
+}
+WORLD_CUP_STAGE_RANK = {stage_id: rank for rank, stage_id in enumerate(WORLD_CUP_STAGES)}
+
 WORLD_CUP_KNOCKOUT_IDS = (
     3869117, 3869118, 3869151, 3869219, 3869220, 3869253, 3869254,
     3869321, 3869354, 3869420, 3869486, 3869552, 3869685,

@@ -12,6 +12,10 @@ TITLES = {
     2: ('Earlier event', 'Later event'),
     3: ('Earlier event', 'Middle event', 'Later event'),
 }
+ACTOR_VISIBILITY_LIMIT = (
+    'Named event actors come from StatsBomb event records. Surrounding players in StatsBomb 360 freeze frames '
+    'are anonymous and limited to the broadcast camera view.'
+)
 
 
 def match_snapshots(match_id, artifacts, focus, *, storyboard):
@@ -72,6 +76,55 @@ def count_phrase(counts):
                      for key, value in counts.items())
 
 
+def _moment_text(moment):
+    clock, outcome = moment['clock'], moment['outcome']
+    return f"{clock}, {outcome}" if outcome else clock
+
+
+def player_breakdown(rollups):
+    """Present exact player counts with selected moments, grouped by category and team."""
+    sections = []
+    for group in rollups:
+        category = group['category']
+        label = CATEGORY_LABELS.get(category, category + 's').capitalize()
+        teams = []
+        for team in group['teams']:
+            players = []
+            for row in team['players']:
+                moments = ' / '.join(_moment_text(moment) for moment in row['moments'])
+                name = row['player'] or 'Actor name unavailable'
+                players.append(f"• {name} ({row['count']} · {moments})")
+            teams.append('\n'.join([team['team'], *players]))
+        sections.append(label + '\n' + ('\n\n'.join(teams) if teams else 'No recorded events.'))
+    return '\n\n'.join(sections)
+
+
+def compact_player_breakdown(rollups, byte_limit):
+    """Fit complete player rows, taking the highest count in each group first."""
+    columns = [
+        (group['category'], team['team'], team['players'])
+        for group in rollups for team in group['teams']
+    ]
+    if not columns:
+        return ''
+    lines = ['Selected event actors (exact counts, one example each)']
+    remaining = byte_limit - len(lines[0].encode('utf-8'))
+    for rank in range(max(len(players) for _, _, players in columns)):
+        for category, team, players in columns:
+            if rank >= len(players):
+                continue
+            row = players[rank]
+            name = row['player'] or 'Actor name unavailable'
+            entry = f"{category} · {team} · {name}={row['count']} ({_moment_text(row['moments'][0])})"
+            size = len(entry.encode('utf-8')) + len(' | ')
+            if size <= remaining:
+                lines.append(entry)
+                remaining -= size
+        if remaining < 40:
+            break
+    return ' | '.join(lines) if len(lines) > 1 else ''
+
+
 def verified_match_answer(focus):
     """Give useful event and count facts even when local drafting is unavailable."""
     events = focus['matched_events']
@@ -95,8 +148,12 @@ def verified_match_answer(focus):
             key=lambda e: e['index'])
     else:
         display = [events[0], events[-1]]
-    parts.extend(f"{event['clock']['label']} · {event['team']} · {event['detail']}." for event in display)
+    if not focus['actor_query']:
+        parts.extend(f"{event['clock']['label']} · {event['team']} · {event['detail']}." for event in display)
     if focus['matched_event_count'] > len(display) and focus['locator_kind'] != 'timestamp':
         parts.append(f"{focus['matched_event_count']} event records matched in total.")
     parts.append(focus['summary_note'])
-    return dict(status='AVAILABLE', text=' '.join(parts), source_references=display, source_warnings=[])
+    text = ' '.join(parts)
+    if focus['actor_query']:
+        text += '\n\n' + player_breakdown(focus['player_rollups']) + '\n\n' + ACTOR_VISIBILITY_LIMIT
+    return dict(status='AVAILABLE', text=text, source_references=display, source_warnings=[])

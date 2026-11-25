@@ -503,7 +503,8 @@ class FootballWorkflow:
         literature = dict(status='NOT_REQUESTED', citations=[], passages=[], warnings=[])
         facts = {key: focus[key] for key in (
             'matched_events', 'context_events', 'focal_event', 'category_counts', 'counts_by_team',
-            'counts_by_period', 'matched_team_names', 'exact_event_count', 'context_margin_seconds', 'periods')}
+            'counts_by_period', 'matched_team_names', 'exact_event_count', 'context_margin_seconds', 'periods',
+            'player_rollups')}
         facts['reported_event_count'] = len(facts['matched_events'])
         facts['event_summary_sampled'] = facts['reported_event_count'] < focus['matched_event_count']
         result = dict(version=VERSION, analysis_scope='full_match', condition=condition,
@@ -541,7 +542,8 @@ class FootballWorkflow:
                     packet = full_match_draft_packet(focus, numeric, literature, LOCAL_LITERATURE_EXCERPT_CHARACTERS)
                     if condition == 'C':
                         packet['synthesis'] = synthesis_packet(panels, numeric, literature, question=question,
-                                                              intent='result', visual=bool(png), full_match=True)
+                                                              intent='result', visual=bool(png), full_match=True,
+                                                              event_actors=focus['actor_query'])
                     progress(stage, 'RUNNING')
                     result['model_calls'] += 1
                     if png:

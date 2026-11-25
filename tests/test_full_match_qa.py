@@ -35,6 +35,9 @@ MBAPPE = {'id': 2, 'name': 'Kylian Mbappé Lottin'}
 DI_MARIA = {'id': 3, 'name': 'Ángel Fabián Di María Hernández'}
 GRIEZMANN = {'id': 4, 'name': 'Antoine Griezmann'}
 TEAMS = ('Argentina', 'France')
+PLAYER_QUESTION = 'Which players were involved in fouls, free kicks, or corners in this match please?'
+ACTOR_CAVEAT = ('Named event actors come from StatsBomb event records. Surrounding players in StatsBomb 360 '
+                'freeze frames are anonymous and limited to the broadcast camera view.')
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 TYPE_IDS = {'Shot': 16, 'Pass': 30, 'Offside': 8, 'Foul Committed': 22, 'Foul Won': 21,
             'Bad Behaviour': 24, 'Substitution': 19, 'Carry': 43, 'Goal Keeper': 23,
@@ -161,6 +164,12 @@ def test_ranges_phases_and_shootout_are_separate(match_records):
     assert found['matched_events'][0]['clock']['label'] == 'Shootout 00:30'
     assert found['matched_events'][0]['timestamp'] == '00:00:30.125'
     assert all(event['period'] != 5 for event in focus(match_records, 'goals')['matched_events'])
+    question = 'What were the decisive moments in stoppage time or extra time?'
+    for available in ({1, 2}, {1, 2, 3, 4, 5}):
+        events, frames = match_records
+        found = focus(([e for e in events if e['period'] in available], frames), question)
+        assert {e['period'] for e in found['matched_events']} == available - {5}
+        assert all(e['clock']['minute'] >= {1: 45, 2: 90}.get(e['period'], 90) for e in found['matched_events'])
 
 
 @pytest.mark.parametrize(('question', 'counts'), [
@@ -201,6 +210,22 @@ def test_ordinals_comparison_and_broad_match_question(match_records):
     assert broad['matched_event_count'] == 26
     assert broad['category_counts']['counts']['goal'] == 3
     assert len(broad['matched_events']) <= MAX_EVENT_SUMMARIES
+
+
+def test_player_rollup_offside_recipients_cards_and_assists(match_records):
+    question = 'Who was caught offside, received cards, or gave assists?'
+    found = focus(match_records, question)
+    players = {group['category']: [p for team in group['teams'] for p in team['players']]
+               for group in found['player_rollups']}
+    assert {(row['player'], row['moments'][0]['clock']) for row in players['offside']} == {
+        (MESSI['name'], '02:15'), (MBAPPE['name'], '78:11'), (DI_MARIA['name'], '78:12')
+    }
+    assert players['card'] == [
+        dict(player=GRIEZMANN['name'], count=1, moments=[dict(clock='52:14', outcome='Yellow Card')])
+    ]
+    assert players['assist'] == [
+        dict(player=GRIEZMANN['name'], count=1, moments=[dict(clock='79:05', outcome=None)])
+    ]
 
 
 def test_penalty_awards_count_related_fouls_once_and_credit_the_benefitting_team(match_records):
@@ -397,6 +422,37 @@ def test_timeout_keeps_partial_facts_and_assets(serve, match_workflow):
     assert final['draft'] is None and final['numeric_claims'] == running['partial_result']['numeric_claims']
 
 
+def test_player_question_rolls_up_unsampled_events_and_mode_c_uses_event_actors(
+        serve, match_workflow, match_records):
+    events, _ = match_records
+    foul = next(e for e in events if e['type']['name'] == 'Foul Committed' and e['team'] == FRANCE)
+    events.extend(dict(foul, id=f'12345678-0000-4000-8000-{i:012d}', index=i,
+                       minute=88, second=5, timestamp='00:43:05.000') for i in range(100, 125))
+    model = Model()
+    server, app = serve(match_workflow, lambda: model)
+    record = poll(server, start_analysis(server, app, 'C', PLAYER_QUESTION))
+    result = record['result']
+    assert record['status'] == 'DONE' and result['status'] == 'AVAILABLE_WITH_LIMITATIONS'
+    assert result['verified_facts']['event_summary_sampled']
+    expected = (
+        f"France\n• {GRIEZMANN['name']} (26 · 78:30",
+        f"France\n• {GRIEZMANN['name']} (1 · 80:31, Complete)",
+        f"Argentina\n• {MESSI['name']} (2 · 44:42, Complete / 76:00, Complete)",
+        ACTOR_CAVEAT,
+    )
+    verified, draft = result['verified_direct_answer']['text'], result['draft']['draft']
+    for snippet in expected:
+        assert snippet in verified and snippet in draft
+    assert 'France recorded 26 fouls committed' in verified
+    assert draft.startswith('Fouls committed\nFrance\n• Antoine Griezmann')
+    assert 'pitch snapshots illustrate selected records' in draft
+    assert not any(phrase in draft for phrase in ('pitch-map units', 'nearest visible opponent', 'footprint'))
+    packet = model.calls[-1][1]
+    assert packet['synthesis']['choices'] == ['events'] and 'panels' not in packet['synthesis']
+    assert f"foul · France · {GRIEZMANN['name']}=26 (78:30)" in packet['evidence']
+    assert 'hull area' not in packet['evidence']
+
+
 def test_offline_startup_keeps_verified_facts_and_literature(serve, match_workflow):
     def offline():
         raise ValueError('LOCAL_MODEL_UNAVAILABLE')
@@ -497,10 +553,16 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
     app.workflow.private_root = tmp_path
     app.workflow.model = model = Model()
     try:
-        source = app.workflow.service.authenticated_match_log(3869685)
-        monkeypatch.setattr(app.workflow.service, 'authenticated_match_log', lambda _match_id: source)
+        sources = {mid: app.workflow.service.authenticated_match_log(mid) for mid in (3869685, 3869354)}
+        source = sources[3869685]
+        monkeypatch.setattr(app.workflow.service, 'authenticated_match_log', sources.__getitem__)
         assert len(source.events) == 4407
         assert app.workflow.corpus_root == literature_context_root()
+        menu = app.matches()
+        assert menu['match_count'] == 52
+        assert [stage['name'] for stage in menu['stages']] == [
+            'Group Stage', 'Round of 16', 'Quarter-finals', 'Semi-finals', 'Final'
+        ]
         question = 'Compare shooting chances in extra time for Argentina and France.'
         result = anyio.run(app.workflow.run_full_match, 3869685, question, 'C')
         facts = result.safe()['verified_facts']
@@ -518,6 +580,7 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
             ('sequence', 3857259, candidate, 'Explain how the defense broke down during this transition'),
             ('full-match', 3869685, None,
              'Compare shooting chances in extra time for Argentina and France. What does the visible space show?'),
+            ('player-rollups', 3869354, None, PLAYER_QUESTION),
         ]
         for label, match, candidate, question in cases:
             for mode in ('B', 'C'):
@@ -525,14 +588,31 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
                 assert result.safe()['status'] == 'AVAILABLE_WITH_LIMITATIONS'
                 packet, image = model.calls[-1][1:]
                 paths = []
+                if label == 'player-rollups':
+                    safe = result.safe()
+                    verified = safe['verified_direct_answer']['text']
+                    assert safe['full_match_focus']['matched_event_count'] == 82
+                    for name, count, clock in (('Bukayo Saka', 3, '48:14'), ('Adrien Rabiot', 3, '18:43'),
+                                               ('Antoine Griezmann', 3, '38:40'), ('Philip Foden', 4, '29:19')):
+                        assert f'{name} ({count} · {clock}' in verified
+                        assert f'{name}={count} ({clock}' in packet['evidence']
+                        if mode == 'C':
+                            assert f'{name} ({count} · {clock}' in safe['draft']['draft']
+                    if mode == 'C':
+                        assert ACTOR_CAVEAT in safe['draft']['draft']
+                        assert 'pitch-map units' not in safe['draft']['draft']
                 if mode == 'C':
                     assert result.safe()['draft']['visual_inspection']
-                    assert '[L1]' in result.safe()['draft']['draft']
+                    if label != 'player-rollups':
+                        assert '[L1]' in result.safe()['draft']['draft']
                     raw = tmp_path / f'{label}.png'
                     raw.write_bytes(image)
                     paths = [_bounded_storyboard_file(raw, tmp_path, label)]
                 messages = workflow_messages(
                     dict(question=question, packet=dict(packet, workflow_operation='draft')), paths)
+                if label == 'player-rollups':
+                    messages = check_prompt(packet, question, paths[0] if paths else None)
+                    assert 'Philip Foden=4' in messages[1]['content'][-1]['text']
                 inputs.append((f'{label}-{mode}', messages, generation_cap('draft', packet)))
         code = """
 import json, sys

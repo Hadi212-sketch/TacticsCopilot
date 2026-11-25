@@ -62,8 +62,12 @@ def screen_literature(question, literature, *, observed_space):
 
 
 def synthesis_packet(panels, numeric, literature, *, question, intent, selected=None, visual, full_match=False,
-                     supplemental=()):
+                     supplemental=(), event_actors=False):
     """Keep only scoped facts and source-verified numbers in the synthesis prompt."""
+    if event_actors:
+        return dict(intent='event_actors', visual=visual, choices=['events'],
+                    example_clocks=[p['source']['clock']['label'] for p in panels],
+                    research={'status': literature['status'], 'passages': []})
     readings = []
     for panel in panels:
         label = panel['panel']
@@ -152,6 +156,15 @@ def render_synthesis(draft, packet, literature, focus=None):
     if raw not in reading_choices(packet):
         raise ValueError('MODE_C_READING_VALIDATION_FAILED')
     primary = json.loads(raw)['reading']
+    if packet['intent'] == 'event_actors':
+        from .full_match_evidence import ACTOR_VISIBILITY_LIMIT, player_breakdown
+
+        examples = packet['example_clocks']
+        visual_note = ('The pitch snapshots illustrate selected records at ' + _join(examples) + '.' if examples
+                       else 'No storyboard was available for the matched events.')
+        text = f"{player_breakdown(focus['player_rollups'])}\n\n{visual_note} {ACTOR_VISIBILITY_LIMIT}"
+        return dict(draft, draft=text, structured_draft={'reading': primary},
+                    synthesis='EVIDENCE_BOUND_MODE_C', visual_inspection=packet['visual'])
     panels, visual = packet['panels'], packet['visual']
     if focus is not None:
         from .full_match_evidence import count_phrase

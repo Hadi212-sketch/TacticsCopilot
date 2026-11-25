@@ -236,6 +236,7 @@ def test_match_menu_includes_all_tournament_stages_but_excludes_other_competitio
     app=Prototype(Workflow())
     try:
         assert [m['match_id'] for m in app.matches()['matches']]==[10,12]
+        assert app.matches()['stages']==[{'id':33,'name':'Round of 16'}, {'id':25,'name':'Third Place'}]
         assert app.matches()['scope']=='ALL_2022_WORLD_CUP_MATCHES'
         assert app.matches()['sequence_match_ids']==[]
         assert app.matches()['moment_match_ids']==[10,12]

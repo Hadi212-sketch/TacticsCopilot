@@ -24,6 +24,8 @@ from tacticscopilot.browse_catalogue import (
     MATCHES_WITH_COMPLETE_SEQUENCES as _AUDITED_BROWSE_MATCH_IDS,
     REVISION as BROWSE_AUDIT_REVISION,
     WORLD_CUP_KNOCKOUT_IDS,
+    WORLD_CUP_STAGE_RANK,
+    WORLD_CUP_STAGES,
 )
 
 ASSETS=Path(__file__).with_name('web_assets')
@@ -82,7 +84,12 @@ class Prototype:
                     self.match_cache=[m for m in rows
                         if m.get('competition',{}).get('competition_id')==43
                         and m.get('season',{}).get('season_id')==106]
+                self.match_cache.sort(key=lambda match: WORLD_CUP_STAGE_RANK.get(
+                    match.get('stage', {}).get('id'), len(WORLD_CUP_STAGE_RANK)))
             listed_ids={m['match_id'] for m in self.match_cache}
+            stage_ids={m.get('stage', {}).get('id') for m in self.match_cache}
+            stages=[dict(id=stage_id, name=name) for stage_id, name in WORLD_CUP_STAGES.items()
+                    if stage_id in stage_ids]
             sequence_ids=([mid for mid in MATCHES_WITH_COMPLETE_SEQUENCES if mid in listed_ids]
                           if REVISION==BROWSE_AUDIT_REVISION else [])
             moment_ids=(list(sequence_ids) if hasattr(self.workflow.service,'local_match_catalogue') else
@@ -91,7 +98,7 @@ class Prototype:
                         if REVISION==BROWSE_AUDIT_REVISION else [])
             scope=('VERIFIED_WORLD_CUP_SEQUENCE_AND_MOMENT_CATALOGUE' if hasattr(self.workflow.service,'local_match_catalogue') else
                    'ALL_2022_WORLD_CUP_MATCHES')
-            return dict(matches=self.match_cache,scope=scope,source_ids_unchanged=True,
+            return dict(matches=self.match_cache,stages=stages,scope=scope,source_ids_unchanged=True,
                         match_count=len(self.match_cache),sequence_match_ids=sequence_ids,
                         moment_match_ids=moment_ids,
                         sequence_audit_revision=BROWSE_AUDIT_REVISION if sequence_ids else None,
