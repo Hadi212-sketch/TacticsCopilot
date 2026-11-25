@@ -4,18 +4,7 @@
 const d3=root.d3,L=root.FootballLanguage;
 const labels=['Start','Middle','End'];
 const colours=['var(--chart-a)','var(--chart-b)','var(--chart-c)'];
-const friendlyUnits={observed_rows:'players',StatsBomb_coordinate_units:'pitch-map units',
- StatsBomb_coordinate_units_squared:'squared pitch-map units',percent:'%'};
-const supplementalLabels={
- observed_defending_y_span:'Visible group span · source y',
- observed_defending_x_span:'Visible group span · source x',
- camera_pitch_coverage_percent:'Camera coverage of pitch',
- local_window_camera_coverage_percent:'Camera coverage near action',
- recorded_pass_segment_length:'Recorded pass length',
- observed_defenders_near_recorded_pass_segment:'Visible defenders near pass path',
- nearest_observed_defender_to_recorded_pass_segment:'Nearest visible defender to pass path'
-};
-let config={onSelect:()=>{}};
+let config={onSelect:()=>{},clockForSource:source=>L.eventClock(source)};
 let model=[];
 let chartMetrics=[];
 let chartResizeObserver=null;
@@ -71,10 +60,9 @@ function metricData(result,presentation,panels){
   });
   const exemplar=entries.find(Boolean),values=entries.map(m=>m?.status==='AVAILABLE'&&typeof m.value==='number'&&Number.isFinite(m.value)?m.value:null);
   if(!exemplar)continue;
-  const radius=key.match(/^observed_defenders_within_(.+)_units$/)?.[1];
-  const label=radius?`Visible defenders within ${radius} pitch-map units of action`:supplementalLabels[key]||key.replaceAll('_',' ');
-  const kind=key.includes('coverage_percent')?'gauge':/^observed_defenders_within_/.test(key)||key.includes('near_recorded_pass_segment')?'bar':'dot';
-  addMetric(key,label,friendlyUnits[exemplar.unit]||exemplar.unit,values,exemplar.definition||'Experimental single-view geometry.',exemplar.limitation||'Interpret as a panel-local observation only.',kind);
+  const unit=L.metricUnit(key,exemplar.unit);
+  const kind=unit==='%'?'gauge':unit==='defenders'||unit==='players'?'bar':'dot';
+  addMetric(key,L.metricLabel(key),unit,values,exemplar.definition||'Experimental single-view geometry.',exemplar.limitation||'Interpret as a panel-local observation only.',kind);
  }
  const spanRows=panels.map(panel=>supplemental.find(x=>x.source?.event_uuid===panel.source?.event_uuid));
  const spanValue=(row,key)=>{const m=(row?.measurements||[]).find(x=>x.key===key);return m?.status==='AVAILABLE'&&typeof m.value==='number'&&Number.isFinite(m.value)?m.value:null;};
@@ -84,7 +72,7 @@ function metricData(result,presentation,panels){
  const radii=[...extraKeys].map(key=>{const match=key.match(/^observed_defenders_within_(.+)_units$/);return match?{key,radius:Number(match[1].replace('_','.'))}:null;}).filter(x=>x&&Number.isFinite(x.radius)).sort((a,b)=>a.radius-b.radius);
  if(radii.length){
   const values=panels.map(panel=>{const row=supplemental.find(x=>x.source?.event_uuid===panel.source?.event_uuid);return radii.map(r=>{const m=(row?.measurements||[]).find(x=>x.key===r.key);return m?.status==='AVAILABLE'&&typeof m.value==='number'&&Number.isFinite(m.value)?m.value:null;});});
-  if(values.some(panel=>panel.some(v=>typeof v==='number'))){addMetric('local_defenders_by_radius','Visible defenders by distance','players',values,'Heatmap of camera-observed opposing outfield rows within each listed pitch-map radius of the event actor.','Distance bands describe location only; they do not establish pressure. Each row is one snapshot.','heatmap');chartMetrics.at(-1).radiusLabels=radii.map(r=>String(r.radius));}
+  if(values.some(panel=>panel.some(v=>typeof v==='number'))){addMetric('local_defenders_by_radius','Visible defenders by distance','defenders',values,'Heatmap of camera-observed opposing outfield rows within each listed pitch-map radius of the event actor.','Distance bands describe location only; they do not establish pressure. Each row is one snapshot.','heatmap');chartMetrics.at(-1).radiusLabels=radii.map(r=>String(r.radius));}
  }
  return views;
 }
@@ -137,10 +125,11 @@ function renderStack(){
   const layer=d3.select(this),view=d.view,polygon=view.visibility.camera_polygon;
   const floor=[[0,0],[120,0],[120,80],[0,80]],mid=[[60,0],[60,80]],circle=[];
   for(let j=0;j<=48;j++){const a=2*Math.PI*j/48;circle.push([60+10*Math.cos(a),40+10*Math.sin(a)]);}
-  const labelPoint=project(0,0,d.index),moment=L?.panel?.(d.panel.panel)||labels[d.index],clock=L?.eventClock?.(d.panel.source)||'time unavailable';
+  const labelPoint=project(0,0,d.index),moment=L.panel(d.panel.panel),clock=config.clockForSource(d.panel.source);
   const pressure=pressureLabel(d.panel.pressure);
   const issues=(view.source_issues||[]).map(x=>x.code);
   layer.classed('is-focused',d.index===activeIndex).classed('has-source-issues',issues.length>0)
+    .attr('data-period',d.panel.source.period).attr('data-timestamp',d.panel.source.timestamp)
     .attr('aria-label',`${moment}, ${d.panel.action}, ${clock}. ${view.observed_players.length} observed rows. ${issues.length?'Source review warning present.':'No source issue code.'}`);
   const [focusX,focusY]=project(60,40,d.index),scale=d.index===activeIndex?1.045:.985;
   transition(layer).attr('transform',`translate(${focusX*(1-scale)},${focusY*(1-scale)}) scale(${scale})`)

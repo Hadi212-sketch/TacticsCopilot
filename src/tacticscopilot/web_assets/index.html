@@ -56,11 +56,10 @@
   <main>
     <section class="intro experience-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="editorial-label">TacticsCopilot / Match analysis</p>
-        <h1 id="hero-title">Read the game.<br>See the evidence.</h1>
-        <p class="hero-description">Explore recorded football moments, step through three saved pitch views and ask questions grounded in the match.</p>
+        <h1 id="hero-title">Tactical match analysis with StatsBomb 360 data</h1>
+        <p class="hero-description">Inspect World Cup 2022 events and compare player positions across three recorded snapshots of a sequence.</p>
         <div class="hero-actions">
-          <a class="hero-cta" href="#analysis-workspace">Open Match Desk <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta" href="#analysis-workspace">Browse matches <span aria-hidden="true">↓</span></a>
           <span class="hero-note"><strong id="hero-match-count">—</strong> matches in the catalogue</span>
         </div>
       </div>
@@ -81,24 +80,34 @@
     </section>
 
     <section id="pipeline" class="pipeline" aria-labelledby="pipeline-title">
-      <div class="pipeline-heading">
-        <p class="eyebrow">THE ANALYSIS FLOW</p>
-        <p id="pipeline-title">A source in. An answer you can inspect.</p>
-      </div>
-      <div class="pipeline-track">
-        <div class="pipeline-beam" aria-hidden="true"><span></span></div>
-        <div class="pipeline-node"><span class="pipeline-icon icon-data">◫</span><span><b>StatsBomb</b><small>Events + saved frames</small></span></div>
-        <div class="pipeline-node"><span class="pipeline-icon icon-tools">⌘</span><span><b>MCP tools</b><small>Read-only local tools</small></span></div>
-        <div class="pipeline-node"><span class="pipeline-icon icon-proof">✓</span><span><b>Verified facts</b><small>Numbers from source data</small></span></div>
-        <div class="pipeline-node"><span class="pipeline-icon icon-ai">✦</span><span><b>Local AI draft</b><small>Optional explanation</small></span></div>
-      </div>
-      <p class="pipeline-footnote">The AI can explain the evidence; it cannot replace the measured facts.</p>
+      <h2 id="pipeline-title">How the analysis uses match data and research</h2>
+      <ol class="pipeline-track">
+        <li class="pipeline-node">
+          <svg class="pipeline-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+          <span><b>StatsBomb Open Data</b><small>World Cup 2022 event logs and 360 freeze frames</small></span>
+        </li>
+        <li class="pipeline-node">
+          <svg class="pipeline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 4-13 12 5-3 11Z"/><circle cx="4" cy="17" r="1.5"/><circle cx="8" cy="4" r="1.5"/><circle cx="20" cy="9" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+          <span><b>Python &amp; Shapely Geometry</b><small>Deterministic counts, distances and hull area</small></span>
+        </li>
+        <li class="pipeline-node">
+          <svg class="pipeline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7-3 2 2 4-5"/></svg>
+          <span><b>MCP Tool Validation</b><small>5 local MCP tools that verify football records</small></span>
+        </li>
+        <li class="pipeline-node">
+          <svg class="pipeline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H4V3h11l4 4v4M14 3v5h5M7 9h4m-4 4h3m-3 4h3m8 1 4 4"/><circle cx="15.5" cy="15.5" r="4"/></svg>
+          <span><b>BM25 Literature RAG</b><small>4 peer-reviewed papers, 87 indexed chunks and citations</small></span>
+        </li>
+        <li class="pipeline-node">
+          <svg class="pipeline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m2-4s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4Z"/><circle cx="12" cy="12" r="2"/></svg>
+          <span><b>Local VLM (Qwen3-VL-4B + v6 LoRA)</b><small>Grounded explanation and storyboard reading</small></span>
+        </li>
+      </ol>
     </section>
 
     <section id="analysis-workspace" class="workspace-section" aria-labelledby="workspace-title">
       <div class="workspace-heading">
-        <div><p class="eyebrow">YOUR MATCH DESK</p><h2 id="workspace-title">Choose a match. Explore what the data captured.</h2></div>
-        <span class="workspace-tag"><i></i> READY FOR LOCAL ANALYSIS</span>
+        <h2 id="workspace-title">Select a World Cup 2022 match to inspect events and spatial snapshots</h2>
       </div>
 
       <section id="fixture" class="fixture" aria-label="Selected match" hidden>
@@ -157,7 +166,7 @@
             <div class="section-title section-title-compact"><span class="step-number">02</span><h2>Choose a sequence</h2></div>
             <label for="candidates">Complete transition sequences</label>
             <select id="candidates" disabled><option value="">Choose a match first</option></select>
-            <p class="micro">Each option has three real saved snapshots: Start, Middle and End. Incomplete sequences are hidden; no image is substituted.</p>
+              <p class="micro">Each listed sequence has a recorded Start, Middle and End snapshot.</p>
             <p id="selection-meta" class="selection-meta">Select a match to see the available sequences.</p>
           </div>
 
@@ -208,7 +217,7 @@
           </section>
 
           <section class="card evidence-card">
-            <div class="section-title evidence-title"><span class="step-number">04</span><h2>Match evidence</h2><span id="result-badge" class="muted-pill">READY WHEN YOU ARE</span></div>
+            <div class="section-title evidence-title"><span class="step-number">04</span><h2>Match evidence</h2><span id="result-badge" class="muted-pill">NO ANALYSIS YET</span></div>
             <div id="empty-state" class="empty-state">
               <svg class="empty-pitch" viewBox="0 0 420 240" aria-hidden="true">
                 <defs>
@@ -232,7 +241,7 @@
                 </g>
                 <g fill="#e4f2db"><circle cx="217" cy="98" r="2"/><circle cx="215" cy="151" r="1.7"/><circle cx="219" cy="56" r="1.5"/></g>
               </svg>
-              <h3>Explore a recorded moment</h3>
+              <h3>No sequence selected</h3>
               <p>Choose a match and sequence to open the pitch views. Select a key event for its own available evidence.</p>
               <div class="empty-tags"><span>Real match records</span><span>Camera-visible players</span><span>Local AI, when enabled</span></div>
             </div>
@@ -254,12 +263,12 @@
               <section id="draft-section" hidden>
                 <div class="answer-heading"><h3>AI explanation</h3><span id="draft-mode-badge" class="muted-pill">DRAFT · CHECK AGAINST EVIDENCE</span></div>
                 <p id="route-note" class="micro"></p><p id="draft"></p><div id="draft-source-links" class="answer-source-links" aria-label="Open the source snapshots referenced by this explanation"></div>
-                <p class="micro">This is a written explanation, not a verified conclusion. The original wording is in Source details.</p>
+                <p class="micro">Check this explanation against the match evidence. The original wording is under Sources and limits.</p>
               </section>
               <p id="answer-note" class="answer-note" hidden></p>
 
               <section class="moments-section">
-                <div class="moment-heading"><div><p class="eyebrow">Recorded snapshots</p><h3>A closer look</h3></div><span id="moment-time" class="micro moment-clock"></span></div>
+                <div class="moment-heading"><h3>Sequence snapshots</h3><span id="moment-time" class="micro moment-clock"></span></div>
                 <div class="moment-tabs" role="group" aria-label="Choose a saved match snapshot">
                   <button type="button" data-moment="0" class="selected" aria-pressed="true"><small>01</small> Start</button>
                   <button type="button" data-moment="1" aria-pressed="false"><small>02</small> Middle</button>
@@ -281,7 +290,7 @@
                   <p id="active-pitch-caption" class="active-pitch-caption" aria-live="polite"></p>
                   <div class="spatial-legend"><span><i class="legend-actor"></i> Action player</span><span><i class="legend-teammate"></i> Action-team marker</span><span><i class="legend-opponent"></i> Opposing marker</span><span><i class="legend-keeper"></i> Goalkeeper marker</span><span><i class="legend-camera"></i> Camera-visible boundary</span></div>
                   <p id="spatial-caption" class="spatial-caption">Drag to rotate · use the wheel or −/+ to zoom. The spotlight helps you compare saved views; dots stay at their source coordinates.</p><p id="lasso-status" class="micro" role="status" aria-live="polite">Lasso off · drag the diagram to rotate it.</p>
-                  <div id="metric-explorer" class="chart-metric-explorer"><div class="metric-explorer-heading"><div><p class="eyebrow">Measurements from these views</p><h4>Explore the numbers</h4></div><label for="metric-picker">Measurement<select id="metric-picker"></select></label></div><svg id="metric-chart" viewBox="0 0 860 330" role="group" aria-label="Interactive chart matched to the selected measurement"></svg><dl id="metric-readout" class="metric-readout" hidden></dl><p id="metric-definition" class="micro"></p><p class="chart-note">Missing values remain unavailable. Each point describes its own saved view.</p></div>
+                  <div id="metric-explorer" class="chart-metric-explorer"><div class="metric-explorer-heading"><h4>Snapshot measurements</h4><label for="metric-picker">Measurement<select id="metric-picker"></select></label></div><svg id="metric-chart" viewBox="0 0 860 330" role="group" aria-label="Interactive chart matched to the selected measurement"></svg><dl id="metric-readout" class="metric-readout" hidden></dl><p id="metric-definition" class="micro"></p><p class="chart-note">Each value describes one recorded snapshot.</p></div>
                 </section>
 
                 <details class="unit-help"><summary>What do the measurements mean?</summary><p>StatsBomb maps the pitch on a <strong>120 by 80 grid</strong>. A distance of 2 means two map units, <strong>not two metres</strong>. Area uses squared map units and describes only the visible group, not the whole team.</p></details>
@@ -289,7 +298,7 @@
               </section>
 
               <section id="image-section" class="snapshot-section" hidden>
-                <div class="moment-heading"><div><p class="eyebrow">RECORDED CAMERA COVERAGE</p><h3>The view on the pitch</h3></div><span class="snapshot-badge">SOURCE FRAME</span></div>
+                <div class="moment-heading"><h3>Recorded pitch view</h3><span class="snapshot-badge">SOURCE FRAME</span></div>
                 <div class="snapshot-stage"><div id="snapshot-loader" class="evidence-loader" role="status" aria-live="polite" hidden><span class="loader-pitch" aria-hidden="true"><i></i><b></b><em></em></span><span data-loader-message>Loading this saved snapshot…</span></div><img id="snapshot-image" alt="Selected real football snapshot, showing only players covered by the camera" decoding="async"><p id="snapshot-caption" class="snapshot-caption"></p></div>
                 <div class="pitch-legend" aria-label="How to read the pitch"><span><i class="legend-team"></i> Team making the action</span><span><i class="legend-opponent"></i> Opponents</span><span><i class="legend-keeper"></i> Goalkeeper</span><span><i class="legend-actor"></i> Player making the action</span><span><i class="legend-camera"></i> Camera-visible area</span></div>
                 <div class="snapshot-controls"><button id="previous-snapshot" type="button" aria-label="Previous snapshot">← Previous</button><button id="play-snapshots" type="button" aria-pressed="false">Play</button><button id="next-snapshot" type="button" aria-label="Next snapshot">Next →</button></div>

@@ -6,7 +6,7 @@ import time
 import anyio
 import pytest
 from test_intelligence_workflow import engine, CID
-from test_local_web import http_server, request
+from test_local_web import http_server, request, workspace_markup
 from tacticscopilot.web import Prototype
 from tacticscopilot.integration.workflow import verified_visible_defender_count_answer, verified_plain_language_answer
 
@@ -308,10 +308,8 @@ def test_preview_uses_same_bounded_queue_and_exposes_progress_not_image_bytes(ht
 
 
 def test_workspace_research_context_loaders_and_inputs_have_real_feedback():
-    from itertools import islice
     from tacticscopilot.web import ASSETS
-    with (ASSETS/'index.html').open(encoding='utf8') as page:
-        html=''.join(islice(page, 130, 333))
+    html=workspace_markup()
     js=(ASSETS/'app.js').read_text(encoding='utf8')
     assert 'Research context' in html and 'A candidate pool is not a benchmark.' not in html
     assert 'id="snapshot-loader"' in html and 'id="modal-loader"' in html and 'id="shot3d-loader"' in html

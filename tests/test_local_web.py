@@ -2,13 +2,14 @@
 from collections import Counter
 from hashlib import sha256
 from http.client import HTTPConnection
+from itertools import dropwhile, takewhile
 import json
 import os
 import threading
 import time
 
 import pytest
-from tacticscopilot.web import Prototype, make_server
+from tacticscopilot.web import ASSETS, Prototype, make_server
 from tacticscopilot.integration.workflow import LocalResult
 from tacticscopilot.ai.evidence_contracts import canonical
 
@@ -37,10 +38,34 @@ def request(server,method,path,body=None,headers=None):
     finally:conn.close()
 
 
+def workspace_markup():
+    with (ASSETS/'index.html').open(encoding='utf8') as page:
+        workspace=dropwhile(lambda line:'<section id="analysis-workspace"' not in line,page)
+        return ''.join(takewhile(lambda line:'<footer>' not in line,workspace))
+
+
 def test_web_assets_are_local_and_model_not_implicitly_enabled(http_server):
     server,app=http_server
     status,headers,body=request(server,'GET','/')
-    assert status==200 and b'Match evidence' in body and b'ANALYSIS FLOW' in body
+    assert status==200 and b'Match evidence' in body
+    for copy in (
+        b'Tactical match analysis with StatsBomb 360 data',
+        b'How the analysis uses match data and research',
+        b'Select a World Cup 2022 match to inspect events and spatial snapshots',
+    ):
+        assert copy in body
+    for slogan in (b'Read the game.', b'A source in.', b'Choose a match. Explore what the data captured.'):
+        assert slogan not in body
+    pipeline=body.split(b'<section id="pipeline"',1)[1].split(b'</section>',1)[0]
+    stages=(
+        b'StatsBomb Open Data', b'Python &amp; Shapely Geometry', b'MCP Tool Validation',
+        b'BM25 Literature RAG', b'Local VLM (Qwen3-VL-4B + v6 LoRA)',
+    )
+    positions=[pipeline.index(stage) for stage in stages]
+    assert positions==sorted(positions)
+    assert pipeline.count(b'class="pipeline-node"')==pipeline.count(b'<svg class="pipeline-icon"')==5
+    for old_icon in (b'icon-ai', b'sparkle', '✦'.encode()):
+        assert old_icon not in pipeline
     assert 'frame-ancestors \'none\'' in headers['Content-Security-Policy']
     assert 'no-store'==headers['Cache-Control']
     # Inspect actual resource attributes. The inert manifest includes attribution
@@ -104,6 +129,37 @@ def test_model_cannot_be_enabled_by_request(http_server):
     server,app=http_server
     req=dict(match_id=10,candidate_id=CID,question='Test',condition='C')
     with pytest.raises(ValueError,match='RESEARCH_MODEL_NOT_ENABLED'):app.start(req)
+
+
+def test_job_research_excerpts_are_short_and_joined_by_chunk_id(http_server,monkeypatch):
+    server,app=http_server
+    citations=[dict(title='Same paper',chunk_id=chunk) for chunk in ('a','b')]
+    result=LocalResult(canonical(dict(literature=dict(status='MATCH',citations=citations))),
+        browser_passages=(
+            dict(chunk_id='b',text='Second passage has different evidence.',truncated=False),
+            dict(chunk_id='a',text='First passage\n describes the sample. '*12,truncated=True),
+            dict(chunk_id='unmatched',text='This excerpt has no citation.',truncated=False),
+        ))
+    async def run(*args):return result
+    monkeypatch.setattr(app.workflow,'run',run)
+    headers={'Content-Type':'application/json','X-TacticsCopilot-Token':app.token}
+    req=dict(match_id=10,candidate_id=CID,question='Test research context',condition='A')
+    status,_,body=request(server,'POST','/api/analyze',json.dumps(req),headers)
+    assert status==202
+    job=json.loads(body)['job_id']
+    for _ in range(30):
+        state=json.loads(request(server,'GET','/api/jobs/'+job)[2])
+        if state['status']=='DONE':break
+        time.sleep(.01)
+    assert state['status']=='DONE'
+    literature=state['result']['literature']
+    first,second=literature['citations']
+    assert (first['chunk_id'],second['chunk_id'])==('a','b')
+    assert first['excerpt'].startswith('First passage describes the sample.')
+    assert first['excerpt'].endswith('…') and len(first['excerpt'])<=241
+    assert second['excerpt']=='Second passage has different evidence.'
+    assert 'passages' not in literature and 'unmatched' not in str(literature)
+    assert result.safe()['literature']['citations']==citations
 
 
 def test_arbitrary_paths_and_unknown_jobs_not_read(http_server):

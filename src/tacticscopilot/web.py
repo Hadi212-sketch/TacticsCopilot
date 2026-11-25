@@ -210,6 +210,15 @@ class Prototype:
                 return await self.workflow.run(req['match_id'],req['candidate_id'],req['question'],req['condition'])
             result=anyio.run(execute)
             summary=result.safe();display_images=()
+            if result.browser_passages and summary.get('literature',{}).get('status')=='MATCH':
+                excerpts={}
+                for passage in result.browser_passages:
+                    text=' '.join(passage['text'].split())
+                    short=text[:240].rsplit(' ',1)[0] if len(text)>240 else text
+                    excerpts[passage['chunk_id']]=short+('…' if len(short)<len(text) or passage['truncated'] else '')
+                for citation in summary['literature']['citations']:
+                    if citation['chunk_id'] in excerpts:
+                        citation['excerpt']=excerpts[citation['chunk_id']]
             if result.png and isinstance(self.workflow,FootballWorkflow):
                 self.progress(job,dict(action='prepare_readable_snapshots',status='RUNNING'))
                 display=self.workflow._display_panels(req['match_id'],req['candidate_id'])

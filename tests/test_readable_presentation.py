@@ -11,7 +11,7 @@ import pytest
 from test_storyboard import inputs
 from test_intelligence_workflow import engine, CID
 from test_assisted_workspace import Router
-from test_local_web import http_server, request
+from test_local_web import http_server, request, workspace_markup
 from tacticscopilot import presentation,storyboard
 from tacticscopilot.integration.workflow import readable_scope
 
@@ -107,10 +107,8 @@ def test_browser_image_routes_never_include_binary_arrays_in_job_json(http_serve
 
 
 def test_viewer_labels_and_motion_are_explicitly_a_slideshow():
-    from itertools import islice
     from tacticscopilot.web import ASSETS
-    with (ASSETS/'index.html').open(encoding='utf8') as page:
-        html=''.join(islice(page, 130, 333))
+    html=workspace_markup()
     css=(ASSETS/'style.css').read_text(encoding='utf8')+(ASSETS/'experience.css').read_text(encoding='utf8')
     assert 'StatsBomb event records for this match' in html and 'Time between snapshots' in html
     assert 'No player positions are drawn between captures' in html

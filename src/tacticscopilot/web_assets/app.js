@@ -216,11 +216,10 @@ function browseFixtures(event){
  }
 }
 
-function resetResult(){stopSlideshow();stopSpatialPlayback();closeSnapshotModal();setEvidenceLoader('snapshot-loader',false);setEvidenceLoader('shot3d-loader',false);state.moment=0;state.presentation=[];state.imageJob=null;window.TacticsVisualizations?.clearSelection();window.TacticsVisualizations?.setLasso(false);window.TacticsVisualizations?.resetAngle();$('snapshot-image').removeAttribute('src');$('moment-facts').replaceChildren();state.lastCase=null;state.lastResult=null;$('empty-state').hidden=false;$('result').hidden=true;$('image-section').hidden=true;$('sequence-chart').hidden=true;$('storyboard').removeAttribute('src');$('draft-section').hidden=true;$('draft-source-links').replaceChildren();$('verified-answer').hidden=true;$('verified-answer-text').textContent='';$('verified-answer-links').replaceChildren();$('metrics').replaceChildren();$('metric-note').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='READY WHEN YOU ARE';for(const id of ['trace','literature','limits'])$(id).replaceChildren(element('p',id==='trace'?'Actual operations will appear as the analysis runs.':'No sequence analyzed yet.','placeholder'));}
+function resetResult(){stopSlideshow();stopSpatialPlayback();closeSnapshotModal();setEvidenceLoader('snapshot-loader',false);setEvidenceLoader('shot3d-loader',false);state.moment=0;state.presentation=[];state.imageJob=null;window.TacticsVisualizations?.clearSelection();window.TacticsVisualizations?.setLasso(false);window.TacticsVisualizations?.resetAngle();$('snapshot-image').removeAttribute('src');$('moment-facts').replaceChildren();state.lastCase=null;state.lastResult=null;$('empty-state').hidden=false;$('result').hidden=true;$('image-section').hidden=true;$('sequence-chart').hidden=true;$('storyboard').removeAttribute('src');$('draft-section').hidden=true;$('draft-source-links').replaceChildren();$('verified-answer').hidden=true;$('verified-answer-text').textContent='';$('verified-answer-links').replaceChildren();$('metrics').replaceChildren();$('metric-note').hidden=true;$('answer-note').hidden=true;$('result-badge').textContent='NO ANALYSIS YET';for(const id of ['trace','literature','limits'])$(id).replaceChildren(element('p',id==='trace'?'Actual operations will appear as the analysis runs.':'No sequence analyzed yet.','placeholder'));}
 function resetSelection(){state.generation++;state.loading=false;state.candidates.clear();state.clocks={};state.incidents=[];state.incidentId=null;state.candidateShot3D={};$('activity').hidden=true;closeShot3D();renderFixture();renderIncidents();$('incident-detail').replaceChildren();$('incident-detail').hidden=true;$('candidates').replaceChildren(element('option','Choose a match first'));$('candidates').firstChild.value='';$('selection-meta').textContent='Three saved moments: Start, Middle and End.';resetResult();ready();}
 function timed(ref){return {...ref,clock:state.clocks[ref.event_uuid]||ref.clock};}
 function panelTime(ref){return L.timeLabel(timed(ref));}
-function clockTime(timestamp){return timestamp?.replace(/^00:/,'').replace(/\.\d+$/,'')||'time unavailable';}
 async function loadCandidates(){
  resetSelection();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
  const incidents=loadIncidents(Number(match),generation);
@@ -237,7 +236,7 @@ async function loadCandidates(){
  }catch(e){if(generation===state.generation){$('selection-meta').textContent='Could not load sequences. Choose the match again to retry.';notify(e.message,true);}}
  finally{if(generation===state.generation){state.loading=false;ready();}}
 }
-function selectCandidate(){resetResult();const c=state.candidates.get($('candidates').value);const duration=c?L.duration(c):null;$('selection-meta').textContent=c?(c.all_selected_frames_available?`Three real snapshots${duration===null?'':` spanning about ${Math.round(duration)} seconds`}. Preview to see the Start, Middle and End.`:'An image was not captured for one of these moments. Choose another sequence.'):'Choose a sequence to continue.';ready();}
+function selectCandidate(){resetResult();const c=state.candidates.get($('candidates').value);const duration=c?L.duration(c):null;$('selection-meta').textContent=c?(c.all_selected_frames_available?`Three recorded snapshots${duration===null?'':` spanning about ${Math.round(duration)} seconds`}. Preview to see the Start, Middle and End.`:'An image was not captured for one of these moments. Choose another sequence.'):'Choose a sequence to continue.';ready();}
 function caseHeading(){const m=state.matches.find(m=>String(m.match_id)===$('matches').value);const c=state.candidates.get($('candidates').value);$('case-heading').replaceChildren(element('h3',m?`${m.home_team.name} – ${m.away_team.name}`:'Selected sequence','case-title'),element('p',c?`${m.stage.name} · ${panelTime(c.panels.T0)} to ${panelTime(c.panels.T2)}`:'','case-subtitle'));}
 function formatValue(c){return c?.availability==='AVAILABLE'?new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(c.value):'Unavailable';}
 function showSupplemental(data,panel){
@@ -245,21 +244,19 @@ function showSupplemental(data,panel){
  const rows=data.supplemental_geometry||[];box.hidden=!data.supplemental_geometry_status||data.supplemental_geometry_status==='NOT_COMPUTED';
  if(box.hidden)return;
  if(data.supplemental_geometry_status!=='AVAILABLE'){
-  content.append(element('p','These extra measurements could not be verified from the selected source records. The three standard measurements above are unchanged.','micro'));return;
+  content.append(element('p','The selected source records could not verify the extra measurements.','micro'));return;
  }
  const row=rows.find(x=>x.source?.event_uuid===panel?.source?.event_uuid);
  if(!row){content.append(element('p','No extra measurement is available for this moment.'));return;}
  if(row.source_issue_codes?.length)content.append(element('p','This snapshot has a source-quality review flag. Read the measurements with caution.','micro'));
  if(row.status!=='AVAILABLE')content.append(element('p','Not enough reliable visible evidence for these extra measurements.'));
- const labels={observed_defending_y_span:'Side-to-side spread of defenders shown',observed_defending_x_span:'Lengthwise spread along the raw x-axis'};
- for(const m of row.measurements||[]){const value=m.status==='AVAILABLE'?`${formatNumber(m.value)} pitch-map units`:'Unavailable';content.append(element('p',`${labels[m.key]||m.key}: ${value}.`));}
- const pass=row.recorded_pass_segment||{};
- if(pass.status==='AVAILABLE'){
-  const n=pass.interior_observed_defenders_within_2_units;
-  content.append(element('p',`For this recorded pass only: ${n} visible defenders were within 2 pitch-map units of its path.`));
-  if(pass.nearest_interior_observed_defender_distance!==null&&pass.nearest_interior_observed_defender_distance!==undefined)
-   content.append(element('p',`Nearest visible defender to the inside of that pass path: ${formatNumber(pass.nearest_interior_observed_defender_distance)} pitch-map units.`));
- }else content.append(element('p','Pass-path measurement unavailable for this moment.'));
+ for(const m of row.measurements||[]){
+  const unit=L.metricUnit(m.key,m.unit);
+  const value=m.status==='AVAILABLE'&&Number.isFinite(m.value)
+   ?formatNumber(m.value)+(unit==='%'?'%':unit?' '+unit:''):'Unavailable';
+  content.append(element('p',`${L.metricLabel(m.key)}: ${value}`));
+ }
+ if(row.recorded_pass_segment?.status!=='AVAILABLE')content.append(element('p','Pass-path measurements are unavailable for this snapshot.'));
 }
 function formatNumber(value){return typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(value):'Unavailable';}
 function renderAnswerLinks(containerId,references){
@@ -285,7 +282,7 @@ function showResult(data,job,pending=false){
  if(data.presentation?.length)configureSnapshots(data.presentation,job);else if(state.displayCase!==data.candidate_id||!state.presentation.length)configureSnapshots([],job);showMoment(0);
  renderAnswerLinks('verified-answer-links',direct?.source_references||[]);renderAnswerLinks('draft-source-links',(data.draft&&data.panels||[]).map(p=>p.source));
  $('answer-note').hidden=Boolean(data.draft_fallback);if(!data.draft_fallback){$('answer-note').hidden=false;$('answer-note').textContent=pending?'Verified numbers are ready. The local AI is still working; its explanation will appear here when complete.':data.unsupported_certainty_veto?'The data cannot support that level of certainty. You can still explore the recorded facts below.':data.error?(direct&&direct.status!=='UNAVAILABLE'?'The local AI explanation did not finish. The verified answer above is still available.':aiFailure(data.error_stage)):data.condition==='A'?'This mode shows recorded facts without AI. Select an AI mode for a written explanation.':'These views show part of the pitch. Players outside the camera view may still be present.';}
- showTrace(data.trace||[]);showSources(data);if(!pending)notify(data.error?'Your facts are ready, but the AI explanation did not complete.':'Ready. Explore the moments, read the answer and check the supporting facts.',Boolean(data.error));
+ showTrace(data.trace||[]);showSources(data);if(!pending)notify(data.error?'Your facts are ready, but the AI explanation did not complete.':'Analysis complete.',Boolean(data.error));
 }
 const metricKeys=['observed_defending_outfield_count','nearest_observed_defender_distance','observed_defending_cohort_hull_area'];
 function animateCount(node,value){
@@ -358,7 +355,7 @@ function showModalMoment(index,animate=true){
  state.modalMoment=Math.max(0,Math.min(2,index));showMoment(state.modalMoment);updateModalTabs(state.modalMoment);
  const meta=state.presentation[state.modalMoment],src=modalSource(state.modalMoment),img=$('modal-image'),next=$('modal-image-next');
  $('modal-title').textContent=`${L.panel(meta.label)} · ${L.action(meta.action)}`;
- $('modal-subtitle').textContent=L.timeLabel(meta.source);
+ $('modal-subtitle').textContent=panelTime(meta.source);
  $('modal-caption').textContent=`Only players recorded inside this camera view are shown. ${meta.excluded_rows?'Some source rows were excluded from the drawing.':'This frame has no recorded exclusions.'}`;
  img.alt=`${L.panel(meta.label)} authentic camera-observed snapshot`;
  const requestId=++state.modalImageRequest,active=state.modalActiveLayer==='main'?img:next,incoming=active===img?next:img;
@@ -459,7 +456,72 @@ function showTrace(rows){
   trace.append(row);
  }
 }
-function showSources(data){$('literature').replaceChildren(element('p',data.literature?.status==='MATCH'?'Retrieved local research context. Citation authenticity does not prove relevance.':data.literature?.status==='NOT_REQUESTED'?'Research retrieval is used in AI modes. Verified-facts mode does not request it.':'No authenticated matching context is available.','placeholder'));for(const c of data.literature?.citations||[]){const row=element('div',undefined,'citation');let title=element('strong',c.title);try{const url=new URL(c.canonical_url);if(url.protocol==='https:'){title=element('a',c.title);title.href=url.href;title.target='_blank';title.rel='noopener noreferrer';}}catch{}row.append(title,element('small',c.doi||''));$('literature').append(row);}const list=element('ul');for(const warning of [...(data.limitations||[]),...(data.source_warnings||[]),...(data.literature?.warnings||[])])list.append(element('li',warning));$('limits').replaceChildren(element('p',`Source revision: ${data.source_revision}`,'source-ref'),element('p',`Strict research screen: ${data.screening?.strict_status||'unavailable'}. Benchmark: not assessed. This does not change whether an available arithmetic value is verified.`,'micro'));for(const p of data.panels||[]){const d=element('details');d.append(element('summary',`${L.panel(p.panel)} · ${L.action(p.action)} · technical reference`),element('p',`${p.source.event_uuid} · ${p.source.timestamp}`,'source-ref'));d.append(element('p',L.pressure(p.pressure)));const exact=(data.numeric_claims||[]).filter(c=>c.source.event_uuid===p.source.event_uuid);d.append(element('pre',exact.map(c=>`${c.metric_key}: ${c.value} ${c.unit} (${c.availability})`).join('\n')));$('limits').append(d);}$('limits').append(list);if(data.draft){const raw=element('details');raw.append(element('summary','Original AI wording · technical audit'),element('pre',data.draft.draft));$('limits').append(raw);}if(data.image?.available&&state.imageJob){const link=element('a','Original three-panel audit image · technical');link.href='/api/images/'+state.imageJob;link.target='_blank';link.rel='noopener noreferrer';$('limits').append(link);}}
+function showSources(data){
+ const literature=$('literature'),research=data.literature;
+ const guidance=research?.status==='MATCH'?'These passages give background for the question. Check their relevance to the selected sequence.':
+  research?.status==='NOT_REQUESTED'?'Research retrieval is available in the AI modes.':'No matching passages from the local research library are available.';
+ literature.replaceChildren(element('p',guidance,'placeholder'));
+ for(const citation of research?.citations||[]){
+  const card=element('article',undefined,'citation');
+  let title=element('strong',citation.title);
+  try{
+   const url=new URL(citation.canonical_url);
+   if(url.protocol==='https:'){
+    title=element('a',citation.title);
+    title.href=url.href;title.target='_blank';title.rel='noopener noreferrer';
+   }
+  }catch{}
+  card.append(title);
+  if(citation.doi)card.append(element('small',citation.doi));
+  if(citation.chunk_id)card.append(element('small',`Passage ${citation.chunk_id}`,'passage-id'));
+  if(citation.excerpt)card.append(element('blockquote',citation.excerpt));
+  literature.append(card);
+ }
+
+ const caveats=element('ul');
+ for(const caveat of [
+  'StatsBomb 360 measurements cover only players within the recorded camera-visible area.',
+  'The player IDs in these snapshots are anonymous and apply to each snapshot separately. The views cannot track individuals between events.',
+  'The measurements describe positions and recorded actions. They cannot establish why a play happened.',
+  'Distances and areas use StatsBomb pitch-map units.',
+  'The match records and measurements are the basis for checking AI explanations and research context.'
+ ])caveats.append(element('li',caveat));
+ const audit=element('details');
+ audit.append(element('summary','Technical audit flags'),
+  element('p',`Source revision: ${data.source_revision||'unavailable'}`,'source-ref'),
+  element('p',`Strict research screen: ${data.screening?.strict_status||'unavailable'}. Benchmark: not assessed.`,'micro'));
+ const warnings=new Set([
+  ...(data.source_warnings||[]),...(research?.warnings||[]),
+  ...(research?.citations||[]).flatMap(citation=>citation.source_warnings||[]),
+  ...(data.panels||[]).flatMap(panel=>panel.source_issue_codes||[]),
+  ...state.presentation.flatMap(panel=>panel.source_issue_codes||[])
+ ].map(warning=>typeof warning==='string'?warning:JSON.stringify(warning)));
+ if(warnings.size){
+  const list=element('ul');
+  for(const warning of warnings)list.append(element('li',warning));
+  audit.append(list);
+ }
+ for(const panel of data.panels||[]){
+  const details=element('details');
+  const exact=(data.numeric_claims||[]).filter(claim=>claim.source.event_uuid===panel.source.event_uuid);
+  details.append(element('summary',`${L.panel(panel.panel)} · ${L.action(panel.action)} · source record`),
+   element('p',`${panel.source.event_uuid} · ${panel.source.timestamp}`,'source-ref'),
+   element('p',L.pressure(panel.pressure)),
+   element('pre',exact.map(claim=>`${claim.metric_key}: ${claim.value} ${claim.unit} (${claim.availability})`).join('\n')));
+  audit.append(details);
+ }
+ if(data.draft){
+  const raw=element('details');
+  raw.append(element('summary','Original AI wording'),element('pre',data.draft.draft));
+  audit.append(raw);
+ }
+ if(data.image?.available&&state.imageJob){
+  const link=element('a','Original three-panel audit image');
+  link.href='/api/images/'+state.imageJob;link.target='_blank';link.rel='noopener noreferrer';
+  audit.append(link);
+ }
+ $('limits').replaceChildren(caveats,audit);
+}
 function updateProgress(rows){
  const latest=new Map();
  for(const row of rows)latest.set((row.step||0)+':'+row.action,row);
@@ -508,7 +570,7 @@ document.querySelectorAll('[data-tab]').forEach((tab,index)=>tab.addEventListene
 document.querySelectorAll('[data-moment]').forEach(button=>button.addEventListener('click',()=>showMoment(Number(button.dataset.moment))));
 $('previous-snapshot').addEventListener('click',()=>showMoment(state.moment-1));$('next-snapshot').addEventListener('click',()=>showMoment(state.moment+1));$('play-snapshots').addEventListener('click',toggleSlideshow);$('modal-close').addEventListener('click',closeSnapshotModal);$('modal-previous').addEventListener('click',()=>showModalMoment(state.modalMoment-1));$('modal-next').addEventListener('click',()=>showModalMoment(state.modalMoment+1));$('modal-play').addEventListener('click',toggleModalPlayback);document.querySelectorAll('[data-modal-moment]').forEach(b=>b.addEventListener('click',()=>showModalMoment(Number(b.dataset.modalMoment))));$('snapshot-modal').addEventListener('close',()=>{stopModalPlayback();state.modalImageRequest++;state.modalMode=null;});$('snapshot-modal').addEventListener('click',event=>{if(event.target===$('snapshot-modal'))closeSnapshotModal();});document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSlideshow();stopModalPlayback();}});
 
-window.TacticsVisualizations?.bind({onSelect:index=>showMoment(index)});
+window.TacticsVisualizations?.bind({onSelect:index=>showMoment(index),clockForSource:source=>L.eventClock(timed(source))});
 document.querySelectorAll('[data-spatial-panel]').forEach(button=>button.addEventListener('click',()=>showMoment(Number(button.dataset.spatialPanel))));
 $('spatial-play').addEventListener('click',toggleSpatialPlayback);
 $('spatial-select-mode').addEventListener('click',()=>window.TacticsVisualizations?.setLasso($('spatial-select-mode').getAttribute('aria-pressed')!=='true'));

@@ -304,9 +304,10 @@ def draft_packet(data,numeric,analysis,literature,condition,supplemental_geometr
 
 @dataclass(frozen=True)
 class LocalResult:
-    """PNG is host-only; safe() explicitly omits it and all local paths."""
+    """Keep browser-only assets outside the workflow's safe summary."""
     _summary: bytes
     png: bytes|None=None
+    browser_passages: tuple[dict, ...]=()
 
     def safe(self): return json.loads(self._summary)
 
@@ -426,7 +427,8 @@ class FootballWorkflow:
             results=corpus.search(query,'BM25',3)
             chunks,_=verify_corpus(self.corpus_root)
             by_id={c['chunk_id']:c for c in chunks}
-            # Private host-to-local-worker passages only; never MCP responses.
+            # Keep passages on the host for local drafting and bounded browser excerpts.
+            # MCP responses carry citation metadata only.
             passages=[]; citations=[]
             for hit in results['results']:
                 chunk=by_id[hit['chunk_id']]
@@ -779,4 +781,4 @@ class FootballWorkflow:
             encoded=json.dumps(payload,sort_keys=True,ensure_ascii=False,
                 separators=(',',':'),allow_nan=False).encode('utf-8')
             require(len(encoded)<=1_000_000,'DIRECT_ANSWER_SIZE')
-        return LocalResult(encoded,image)
+        return LocalResult(encoded,image,tuple(literature['passages']))

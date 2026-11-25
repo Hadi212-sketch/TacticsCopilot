@@ -3,13 +3,62 @@
 'use strict';
 const phaseNames={T0:'Start',T1:'Middle',T2:'End'};
 const periods={1:'First half',2:'Second half',3:'Extra time, first half',4:'Extra time, second half',5:'Penalty shootout'};
+const matchPeriods={1:[0,45],2:[45,90],3:[90,105],4:[105,120]};
+const metricLabels={
+ observed_defending_y_span:'Side-to-side spread of visible defenders',
+ observed_defending_x_span:'Lengthwise spread of visible defenders',
+ camera_pitch_coverage_percent:'Camera coverage of the pitch',
+ local_window_camera_coverage_percent:'Camera coverage around the action',
+ recorded_pass_segment_length:'Recorded pass length',
+ observed_defenders_near_recorded_pass_segment:'Visible defenders near the pass path',
+ nearest_observed_defender_to_recorded_pass_segment:'Distance from the pass path to the nearest visible defender'
+};
+const metricUnits={observed_rows:'players',StatsBomb_coordinate_units:'pitch-map units',
+ StatsBomb_coordinate_units_squared:'squared pitch-map units',percent:'%'};
 function panel(code){return phaseNames[code]||'Snapshot';}
 function period(value){return periods[value]||'Period '+value;}
 function clock(timestamp){return typeof timestamp==='string'&&/^\d{2}:\d{2}:\d{2}\.\d{3}$/.test(timestamp)?String(Number(timestamp.slice(0,2))*60+Number(timestamp.slice(3,5))).padStart(2,'0')+timestamp.slice(5,8):'Time unavailable';}
 function seconds(timestamp){if(typeof timestamp!=='string'||!/^\d{2}:\d{2}:\d{2}\.\d{3}$/.test(timestamp))return null;const [h,m,s]=timestamp.split(':').map(Number);return h*3600+m*60+s;}
 function duration(candidate){const a=seconds(candidate.panels.T0.timestamp),b=seconds(candidate.panels.T2.timestamp);return a===null||b===null||b<a||candidate.panels.T0.period!==candidate.panels.T2.period?null:b-a;}
-function eventClock(ref){return ref?.clock?.label||clock(ref?.timestamp);}
-function timeLabel(ref){return period(ref.period)+' · '+eventClock(ref)+(ref?.clock?.label?' match clock':' into this period');}
+function matchClock(ref){
+ const bounds=matchPeriods[ref?.period];
+ if(!bounds)return null;
+ const [start,end]=bounds;
+ const source=ref.clock;
+ if(typeof source?.label==='string'&&/^\d+\+\d+:\d{2}$/.test(source.label))return source.label;
+ const recorded=typeof source?.label==='string'?source.label.match(/^(\d+):([0-5]\d)$/):null;
+ const elapsed=seconds(ref.timestamp);
+ let time=null;
+ if(Number.isInteger(source?.minute)&&source.minute>=start&&Number.isInteger(source.second)&&source.second>=0&&source.second<60){
+  time=source.minute*60+source.second;
+ }else if(recorded&&Number(recorded[1])>=start){
+  time=Number(recorded[1])*60+Number(recorded[2]);
+ }else if(elapsed!==null){
+  time=start*60+Math.floor(elapsed);
+ }
+ if(time===null)return null;
+ const minute=Math.floor(time/60),second=time%60;
+ const label=time>end*60?`${end}+${minute-end}`:String(minute).padStart(2,'0');
+ return label+':'+String(second).padStart(2,'0');
+}
+function eventClock(ref){return matchClock(ref)??clock(ref?.timestamp);}
+function timeLabel(ref){
+ const match=matchClock(ref),elapsed=clock(ref?.timestamp);
+ return period(ref.period)+' · '+(match?match+' match clock':elapsed+(elapsed==='Time unavailable'?'':' into this period'));
+}
+function words(key){
+ const label=String(key??'').replaceAll('_',' ').trim().replace(/\s+/g,' ');
+ return label?label[0].toUpperCase()+label.slice(1):'Measurement';
+}
+function metricLabel(key){
+ const radius=/^observed_defenders_within_(\d+(?:[._]\d+)?)_units$/.exec(key)?.[1];
+ if(radius)return `Visible defenders within ${radius.replace('_','.')} pitch-map units of the action`;
+ return Object.hasOwn(metricLabels,key)?metricLabels[key]:words(key);
+}
+function metricUnit(key,unit){
+ if(/^observed_defenders_within_/.test(key)||key==='observed_defenders_near_recorded_pass_segment')return 'defenders';
+ return Object.hasOwn(metricUnits,unit)?metricUnits[unit]:unit||'';
+}
 function reportedMinute(ref){const c=ref?.clock;if(!c?.label||ref.period===5)return null;const end={1:45,2:90,3:105,4:120}[ref.period],n=c.minute+1;return end&&n>end?end+'+'+(n-end)+'′':n+'′';}
 function incidentLabel(m){const min=reportedMinute(m);return min?`${min} · ${period(m.period)}`:`${eventClock(m)} · ${period(m.period)}`;}
 function sequence(candidate,index){const p=candidate.panels;return `Sequence ${index+1} · ${period(p.T0.period)}, ${eventClock(p.T0)}–${eventClock(p.T2)}`;}
@@ -33,6 +82,6 @@ function plainDraft(text){if(typeof text!=='string')return '';return text
 .replace(/defending[- ]cohort/g,'visible defending group').replace(/convex[- ]hull area/g,'area inside the outermost visible players')
 .replace(/\bcohort\b/gi,'visible group').replace(/freeze[- ]frames?/gi,'saved snapshots').replace(/cross[- ]panel/gi,'between snapshots')
 .replace(/(^|[.!?]\s+)(the (?:start|middle|end) snapshot)/g,(_,prefix,label)=>prefix+label[0].toUpperCase()+label.slice(1));}
-const api=Object.freeze({panel,period,clock,eventClock,timeLabel,reportedMinute,incidentLabel,duration,sequence,pressure,action,intent,plainDraft});
+const api=Object.freeze({panel,period,clock,eventClock,timeLabel,reportedMinute,incidentLabel,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);
