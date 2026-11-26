@@ -18,6 +18,17 @@ DEFAULT_ROOT = Path(__file__).resolve().parents[2] / '.local_media'
 PERIODS = ('1', '2', '3', '4', '5')
 MATCH_ID = re.compile(r'[0-9]{1,12}')
 CLOCK = re.compile(r'([0-9]{2,}):([0-5][0-9]):([0-5][0-9](?:\.[0-9]+)?)')
+CACHE_VERSION = 'v2_preroll'
+DEFAULT_PRE_SEC = 6.0
+DEFAULT_POST_SEC = 6.0
+SCENARIO_PRE_SEC = 5.0
+SCENARIO_POST_SEC = 4.0
+FRAME_LEAD_SEC = {
+    **dict.fromkeys(('goal', 'own goal against', 'own goal for', 'shot', 'penalty', 'shootout',
+                     'free kick', 'corner'), 1.5),
+    **dict.fromkeys(('foul', 'foul committed', 'foul won', 'card', 'yellow card', 'red card',
+                     'second yellow', 'second yellow card', 'bad behaviour', 'offside'), 2.5),
+}
 
 
 def featured_media_match_id():
@@ -122,7 +133,7 @@ class MediaSync:
     def _calibration(self, match_id):
         if not isinstance(match_id, str) or not MATCH_ID.fullmatch(match_id):
             raise MediaError(422, 'INVALID_MATCH_ID', 'Provide a numeric StatsBomb match ID.')
-        base = _mapping(self._read('media_manifest.json').get(match_id)) if match_id == featured_media_match_id() else {}
+        base = _mapping(self._read('media_manifest.json').get(match_id))
         overrides = self._read(f'calibrations/{match_id}.json') if base else {}
         offsets = {}
         for period, value in {**_mapping(base.get('period_offsets_sec')),
@@ -206,12 +217,18 @@ class MediaSync:
         params.update(start=int(max(0, start + adjustment - padding)), autoplay=1, rel=0)
         return urlunsplit(parsed._replace(query=urlencode(params)))
 
-    def extract_frame(self, match_id, period, timestamp, *, nudge_sec=0):
+    def extract_frame(self, match_id, period, timestamp, *, nudge_sec=0, category=None,
+                      event_type=None, action_lead=None):
         config, ffmpeg = self._source(match_id)
-        start_ms = round(1000 * max(0, config.video_time(period, timestamp) + _nudge(nudge_sec)))
+        adjustment = _nudge(nudge_sec)
+        if action_lead is True or (action_lead is None and adjustment == 0):
+            kinds = (' '.join(value.lower().replace('_', ' ').replace('-', ' ').split())
+                     for value in (category, event_type) if value)
+            adjustment -= next((FRAME_LEAD_SEC[kind] for kind in kinds if kind in FRAME_LEAD_SEC), 1.0)
+        start_ms = round(1000 * max(0, config.video_time(period, timestamp) + adjustment))
         return self._extract(ffmpeg, config.video, match_id, start_ms)
 
-    def extract_clip(self, match_id, period, timestamp, duration=12, pre_roll=None,
+    def extract_clip(self, match_id, period, timestamp, duration=DEFAULT_PRE_SEC + DEFAULT_POST_SEC, pre_roll=None,
                      end_period=None, end_timestamp=None, *, nudge_sec=0):
         config, ffmpeg = self._source(match_id)
         event = config.video_time(period, timestamp)
@@ -224,7 +241,8 @@ class MediaSync:
         scenario = end_period is not None or end_timestamp is not None
         try:
             length = max(3.0, min(60.0, _number(duration)))
-            default_padding = 4 if scenario else min(5, length * 5 / 12)
+            default_padding = SCENARIO_PRE_SEC if scenario else DEFAULT_PRE_SEC * length / (
+                DEFAULT_PRE_SEC + DEFAULT_POST_SEC)
             padding = _number(pre_roll) if pre_roll is not None else default_padding
             padding = max(0.0, min(padding, (60 if scenario else length) - .001))
             start = max(0.0, event + adjustment - padding)
@@ -232,7 +250,7 @@ class MediaSync:
                 end = config.video_time(end_period, end_timestamp)
                 if end < event:
                     raise ValueError()
-                length = max(5.0, min(60.0, end + adjustment - start + 4))
+                length = max(.001, end + adjustment - start + SCENARIO_POST_SEC)
         except (TypeError, ValueError, OverflowError):
             raise MediaError(422, 'INVALID_CLIP_WINDOW', 'Provide a valid clip duration and time window.') from None
         return length, start
@@ -243,7 +261,7 @@ class MediaSync:
         try:
             stat = video.stat()
             identity = sha256(os.fsencode(video)).hexdigest()[:24]
-            name = f'{match_id}-{identity}-{stat.st_mtime_ns}-{stat.st_size}-{start_ms}'
+            name = f'{CACHE_VERSION}-{match_id}-{identity}-{stat.st_mtime_ns}-{stat.st_size}-{start_ms}'
             if clip:
                 name += f'-{duration_ms}'
             relative = Path('.cache') / folder / (name + suffix)
@@ -253,11 +271,13 @@ class MediaSync:
                 if target.is_file() and target.stat().st_size:
                     return target
                 target.parent.mkdir(parents=True, exist_ok=True)
+                coarse_ms = max(0, start_ms - 3000) if clip else start_ms
                 args = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-nostdin', '-y',
-                        '-abort_on', 'empty_output_stream', '-ss', f'{start_ms / 1000:.3f}',
+                        '-abort_on', 'empty_output_stream', '-ss', f'{coarse_ms / 1000:.3f}',
                         '-protocol_whitelist', 'file', '-f', 'mov', '-i', str(video)]
                 if clip:
-                    args += ['-t', f'{duration_ms / 1000:.3f}', '-map', '0:v:0', '-map', '0:a:0?',
+                    args += ['-ss', f'{(start_ms - coarse_ms) / 1000:.3f}', '-t', f'{duration_ms / 1000:.3f}',
+                             '-map', '0:v:0', '-map', '0:a:0?',
                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
                              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']
                 else:

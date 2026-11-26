@@ -13,12 +13,13 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import pytest
 
 from tacticscopilot.browse_catalogue import MATCHES_WITH_COMPLETE_SEQUENCES
-from tacticscopilot.media_sync import MediaError, MediaSync
+from tacticscopilot.media_sync import CACHE_VERSION, MediaError, MediaSync
 from tacticscopilot.web import make_server
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MATCH_ID = '3869685'
+SEMI_FINAL = '3869552'
 EMBED = 'https://example.test/embed/final'
 
 
@@ -105,14 +106,67 @@ def test_calibration_override_and_missing_period(tmp_path, monkeypatch):
     assert exc.value.code == 'PERIOD_NOT_CALIBRATED'
 
 
-@pytest.mark.parametrize('end_seconds,expected', [(0, 5), (6, 10), (16, 20), (26, 30), (56, 60), (80, 60)])
-def test_scenario_clip_spans_and_cap(tmp_path, end_seconds, expected):
+@pytest.mark.parametrize('end_seconds,expected', [(0, 4), (6, 10), (16, 20), (26, 30), (56, 60), (80, 84)])
+def test_scenario_clip_spans_through_post_roll(tmp_path, end_seconds, expected):
     write_manifest(tmp_path, {'period_offsets_sec': {'1': 0}})
     calibration = MediaSync(tmp_path)._calibration(MATCH_ID)
     minutes, seconds = divmod(end_seconds, 60)
     timestamp = f'00:{minutes:02d}:{seconds:02d}.000'
     duration, start = MediaSync._clip_window(calibration, 0, 12, None, 1, timestamp)
     assert (duration, start) == (expected, 0)
+
+
+def test_clip_uses_versioned_cache_and_frame_accurate_seek(tmp_path, monkeypatch):
+    (tmp_path / 'source.mp4').write_bytes(b'fixture')
+    write_manifest(tmp_path, {'video_path': 'source.mp4', 'period_offsets_sec': {'1': 0}})
+    monkeypatch.setattr('tacticscopilot.media_sync.shutil.which', lambda _: 'ffmpeg')
+    calls = []
+
+    def run(args, **kwargs):
+        calls.append(args)
+        Path(args[-1]).write_bytes(b'\0\0\0\x0cftypmp42')
+
+    monkeypatch.setattr('tacticscopilot.media_sync.subprocess.run', run)
+    sync = MediaSync(tmp_path)
+    clip = sync.extract_clip(MATCH_ID, 1, '00:00:15.125')
+    assert clip.name.startswith(f'{CACHE_VERSION}-{MATCH_ID}-')
+    assert CACHE_VERSION == 'v2_preroll' and clip.name.endswith('-9125-12000.mp4')
+    args, = calls
+    input_index = args.index('-i')
+    assert args[args.index('-ss') + 1] == '6.125'
+    assert args[input_index + 2:input_index + 6] == ['-ss', '3.000', '-t', '12.000']
+    for option, value in [('-c:v', 'libx264'), ('-preset', 'veryfast'), ('-crf', '23'),
+                          ('-c:a', 'aac'), ('-movflags', '+faststart')]:
+        assert args[args.index(option) + 1] == value
+    assert 'copy' not in args
+    assert sync.extract_clip(MATCH_ID, 1, '00:00:15.125') == clip
+    assert len(calls) == 1
+    assert sync.extract_clip(MATCH_ID, 1, '00:00:02.125').name.endswith('-0-12000.mp4')
+    assert sync.extract_clip(MATCH_ID, 1, '00:00:15.125', end_period=1,
+                             end_timestamp='00:00:20.125').name.endswith('-10125-14000.mp4')
+
+
+@pytest.mark.parametrize('kind,expected', [
+    ({'category': 'goal'}, 8500), ({'event_type': 'Shot'}, 8500), ({'category': 'penalty'}, 8500),
+    ({'category': 'free_kick'}, 8500), ({'category': 'corner'}, 8500), ({'category': 'foul'}, 7500),
+    ({'event_type': 'Yellow Card'}, 7500), ({'event_type': 'Red Card'}, 7500),
+    ({'category': 'offside'}, 7500), ({}, 9000),
+])
+def test_frame_action_lead_and_nudge(tmp_path, monkeypatch, kind, expected):
+    video = tmp_path / 'source.mp4'
+    video.write_bytes(b'fixture')
+    write_manifest(tmp_path, {'video_path': video.name, 'period_offsets_sec': {'1': 0}})
+    monkeypatch.setattr('tacticscopilot.media_sync.shutil.which', lambda _: 'ffmpeg')
+    sync = MediaSync(tmp_path)
+    monkeypatch.setattr(sync, '_extract', lambda ffmpeg, video, match_id, start_ms: start_ms)
+    event = (MATCH_ID, 1, '00:00:10.000')
+    assert sync.extract_frame(*event, **kind) == expected
+    assert sync.extract_frame(*event, **kind, nudge_sec=-1) == 9000
+    assert sync.extract_frame(*event, **kind, nudge_sec=1) == 11000
+    assert sync.extract_frame(*event, **kind, action_lead=False) == 10000
+    assert sync.extract_frame(*event, **kind, action_lead=True, nudge_sec=-1) == expected - 1000
+    assert sync.extract_frame(*event, **kind, action_lead=True, nudge_sec=1) == expected + 1000
+    assert sync.extract_frame(MATCH_ID, 1, '00:00:00.080', **kind) == 0
 
 
 @pytest.mark.skipif(not shutil.which('ffmpeg'), reason='ffmpeg is required for synthetic local media')
@@ -132,8 +186,13 @@ def test_http_frame_clip_cache_and_ranges(tmp_path, media_http):
     before = frame.stat().st_mtime_ns
     assert media_http('frame', **event)[2] == jpeg
     assert frame.stat().st_mtime_ns == before
-    assert media_http('frame', **event, nudge_sec=-1)[2] != jpeg
+    assert media_http('frame', **event, nudge_sec=-1)[2] == jpeg
     assert list((tmp_path / '.cache/frames').glob('*-5000.jpg'))
+    for params, start_ms in [({'category': 'goal'}, 4500), ({'event_type': 'Foul Won'}, 3500),
+                             ({'category': 'goal', 'action_lead': 1, 'nudge_sec': 1}, 5500),
+                             ({'category': 'goal', 'action_lead': 0}, 6000)]:
+        assert media_http('frame', **event, **params)[0] == 200
+        assert list((tmp_path / '.cache/frames').glob(f'*-{start_ms}.jpg'))
     assert media_http('frame', **event, nudge_sec=-999)[2] == media_http('frame', **event, nudge_sec=-15)[2]
     assert list((tmp_path / '.cache/frames').glob('*-0.jpg'))
     assert media_http('frame', **event, nudge_sec='NaN')[0] == 422
@@ -152,7 +211,7 @@ def test_http_frame_clip_cache_and_ranges(tmp_path, media_http):
     assert headers['Accept-Ranges'] == 'bytes' and int(headers['Content-Length']) == len(clip)
     assert all(result[2] == clip for result in results)
     cached, = (tmp_path / '.cache/clips').glob('*.mp4')
-    assert cached.name.endswith('-2000-11000.mp4')
+    assert cached.name.endswith('-1000-12000.mp4')
     for range_value, data, bounds in [
         ('bytes=0-1023', clip[:1024], f'0-1023/{len(clip)}'),
         ('bytes=-1024', clip[-1024:], f'{len(clip)-1024}-{len(clip)-1}/{len(clip)}'),
@@ -215,13 +274,12 @@ def test_unavailable_media_traversal_and_missing_ffmpeg(tmp_path, media_http, mo
     assert media_http('frame', period=1, timestamp='00:00:02.000')[0] == 503
 
 
-def test_only_configured_final_can_expose_broadcast(tmp_path, media_http):
+def test_only_manifest_configured_matches_can_expose_broadcast(tmp_path, media_http):
     assert json.loads(media_http('status')[2])['available'] is False
     (tmp_path / 'calibrations').mkdir()
     (tmp_path / 'calibrations' / f'{MATCH_ID}.json').write_text(json.dumps({'embed_url': EMBED}), encoding='utf8')
     assert json.loads(media_http('status')[2])['available'] is False
-    manifest = {mid: {'embed_url': EMBED, 'period_offsets_sec': {'1': 10}}
-                for mid in (MATCH_ID, '3869118', '3869117')}
+    manifest = {mid: {'embed_url': EMBED, 'period_offsets_sec': {'1': 10}} for mid in (MATCH_ID, SEMI_FINAL)}
     (tmp_path / 'media_manifest.json').write_text(json.dumps(manifest), encoding='utf8')
     for match_id in ('3869118', '3869117'):
         status = json.loads(media_http('status', match_id=match_id)[2])
@@ -229,6 +287,12 @@ def test_only_configured_final_can_expose_broadcast(tmp_path, media_http):
         for resource in ('embed', 'clip', 'frame', 'event'):
             assert media_http(resource, match_id=match_id, period=1, timestamp='00:00:06.000')[0] == 404
     assert json.loads(media_http('status')[2])['available'] is True
+    assert json.loads(media_http('status', match_id=SEMI_FINAL)[2])['available'] is True
+    sync = MediaSync(tmp_path)
+    unconfigured = {str(mid) for mid in MATCHES_WITH_COMPLETE_SEQUENCES} - manifest.keys()
+    assert len(unconfigured) == 50
+    assert all(not sync.status(mid)['available'] and not any(sync.status(mid)['capabilities'].values())
+               for mid in unconfigured)
 
 
 def test_embed_applies_source_clock_and_bounded_nudge(tmp_path, media_http):
@@ -290,3 +354,32 @@ def test_calibration_helper_parses_normalizes_and_writes_both_modes(tmp_path, mo
     assert set(manifest) == {MATCH_ID} and 'embed_url' not in manifest[MATCH_ID]
     assert manifest[MATCH_ID]['period_offsets_sec']['5'] == 8400
     assert (root / manifest[MATCH_ID]['video_path']).read_bytes() == source.read_bytes()
+    final_entry = manifest[MATCH_ID]
+    frames, clips = [], []
+
+    def frame(self, match_id, period, timestamp, *, action_lead):
+        assert match_id == SEMI_FINAL and action_lead is False
+        frames.append((period, timestamp))
+        return source
+
+    monkeypatch.setattr(calibrate.MediaSync, 'extract_frame', frame)
+    monkeypatch.setattr(calibrate.MediaSync, 'extract_clip', lambda self, *event: clips.append(event))
+    calibrate.main(['--match-id', SEMI_FINAL, '--video', str(source), '--verify',
+                    '--p1', '00:00:09', '--p2', '00:55:00.250'])
+    merged = json.loads(path.read_text(encoding='utf8'))
+    assert merged[MATCH_ID] == final_entry
+    assert merged[SEMI_FINAL]['period_offsets_sec'] == {'1': 9, '2': 3300.25}
+    assert frames == [(1, '00:04:40.089'), (2, '00:33:49.922')]
+    assert len(clips) == 6 and all(match_id == SEMI_FINAL for match_id, *_ in clips)
+    assert (SEMI_FINAL, 1, '00:26:14.283') in clips
+    assert len(list((root / 'calibration_check' / SEMI_FINAL).glob('*.jpg'))) == 2
+    sync = MediaSync(root)
+    assert sync.status(MATCH_ID)['available'] and sync.status(SEMI_FINAL)['available']
+    original = path.read_bytes()
+    clips.clear()
+    calibrate.main(['--rewarm-only'])
+    assert len(frames) == 2 and len(clips) == 7 and all(match_id == MATCH_ID for match_id, *_ in clips)
+    assert path.read_bytes() == original
+    calibrate.main(['--match-id', '3869117', '--embed-url', embed,
+                    '--p1', '00:00:01', '--p2', '00:55:00'])
+    assert sync.status('3869117')['available']

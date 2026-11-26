@@ -20,6 +20,7 @@ function broadcastRef(source,timing,pitchImage,event){
  const moment=state.incidents.find(row=>row.event_uuid===source.event_uuid);
  const match=selectedMatch();
  return {...timing,eventId:source.event_uuid,clock:moment?.clock??event?.clock??timed(source).clock,
+  category:moment?.categories?.[0],eventType:event?.type??event?.action??timing.eventType,
   player:moment?.player??(event?.player?{name:event.player}:null),
   team:moment?.team??[match?.home_team,match?.away_team].find(team=>team?.name===event?.team),has360:true,pitchImage};
 }
@@ -90,7 +91,7 @@ function openBroadcast(ref,mode,summary,end=null){
  if(sources.clip||sources.embed)modes.push('clip');
  if(sources.frame)modes.push('frame');
  if(sources.compare&&(sources.frame||sources.clip||sources.embed))modes.push('compare');
- const session={ref,end,sources,mode,modes,clipNudge:0,frameNudge:0,preRoll:false,preview:null};
+ const session={ref,end,sources,mode,modes,clipNudge:0,frameNudge:0,preview:null};
  theater=session;
  theaterIdentity(ref,summary);
  if(!broadcastDialog.open)broadcastDialog.showModal();
@@ -148,7 +149,7 @@ function renderTheater(restoreFocus){
  }));
  if(still){
   controls.replaceChildren(...[-2,-1,0,1,2].map(offset=>{
-   const button=theaterControl(offset===0?'Exact':(offset<0?'−':'+')+Math.abs(offset)+'s',()=>{
+   const button=theaterControl(offset===0?'Action frame':(offset<0?'−':'+')+Math.abs(offset)+'s',()=>{
     session.frameNudge=offset;
     refresh(button);
    },nudge===offset);
@@ -164,14 +165,11 @@ function renderTheater(restoreFocus){
    button.dataset.nudge=offset;
    return button;
   });
-  const replay=theaterControl('Pre-clip / Replay',()=>{
-   if(session.preRoll){
-    const video=content.querySelector('video');
-    if(video?.readyState){video.currentTime=0;video.play().catch(()=>{});return;}
-   }
-   session.preRoll=true;
+  const replay=theaterControl('Replay',()=>{
+   const video=content.querySelector('video');
+   if(video?.readyState){video.currentTime=0;video.play().catch(()=>{});return;}
    refresh(replay);
-  },session.preRoll);
+  });
   controls.replaceChildren(...steps,element('span',(nudge>0?'+':'')+nudge+' s sync','broadcast-offset'),replay);
  }
  if(restoreFocus)[...tabs.children,...controls.children].find(button=>button.textContent===restoreFocus)?.focus();
@@ -202,10 +200,11 @@ function renderTheater(restoreFocus){
  }
  const params=new URLSearchParams({match_id:ref.matchId,period:ref.period,timestamp:ref.timestamp,nudge_sec:nudge});
  if(ref.eventId&&!end)params.set('event_id',ref.eventId);
- if(!still){
-  params.set('pre_roll',session.preRoll?(end?4:5):0);
-  if(end){params.set('end_period',end.period);params.set('end_timestamp',end.timestamp);}
- }
+ if(ref.category)params.set('category',ref.category);
+ if(typeof ref.eventType==='string')params.set('event_type',ref.eventType);
+ if(still)params.set('action_lead','1');
+ if(embed)params.set('pre_roll',end?5:6);
+ if(!still&&end){params.set('end_period',end.period);params.set('end_timestamp',end.timestamp);}
  const error=()=>{
   if(!active())return;
   loading.hidden=true;
@@ -673,7 +672,7 @@ function renderFullMatch(data,job){
   const card=element('article',undefined,'pitch-snapshot-card');
   setSnapshotMetadata(card,source);
   const src='/api/images/'+job+'/'+image_index;
-  const ref=broadcastRef(source,card.dataset,src,event);
+  const ref=broadcastRef(source,{...card.dataset,eventType:snapshot.action},src,event);
   broadcastRefs.push({...ref,summary:summary||title});
   const image=element('img');
   image.alt=title+' · '+clock;
@@ -780,7 +779,7 @@ function configureSnapshots(panels,job){
  if(sequencePitch.hidden)return;
  const scenario=scenarioBroadcast(panels.map(({source,action})=>broadcastRef(source,{
   matchId:source.match_id??$('matches').value,period:source.period,timestamp:source.timestamp,
-  matchClock:L.matchClock(timed(source)),summary:L.action(action)
+  matchClock:L.matchClock(timed(source)),summary:L.action(action),eventType:action
  })));
  if(scenario)heading.append(scenario);
 }
@@ -799,7 +798,8 @@ function showMoment(index,playing=false){
  sequenceActions.querySelector('.sequence-broadcast-frame')?.remove();
  if(meta){
   const source=meta.source;
-  const ref=broadcastRef(source,{matchId:source.match_id??$('matches').value,period:source.period,timestamp:source.timestamp},
+  const ref=broadcastRef(source,{matchId:source.match_id??$('matches').value,period:source.period,
+   timestamp:source.timestamp,eventType:meta.action},
    '/api/images/'+state.imageJob+'/'+state.moment);
   if(broadcastSources(ref).frame)sequenceActions.append(broadcastButton('Real-life screenshot',
    ()=>openBroadcast(ref,'frame',L.action(meta.action)),'secondary broadcast-trigger sequence-broadcast-frame'));
@@ -1242,7 +1242,7 @@ function eventGlyph(symbol){
 }
 function incidentBroadcastRef(m){
  return {matchId:$('matches').value,period:m.period,timestamp:m.timestamp,clock:m.clock,eventId:m.event_uuid,
-  player:m.player,team:m.team,has360:m.frame_available};
+  category:m.categories[0],player:m.player,team:m.team,has360:m.frame_available};
 }
 function incidentBroadcastLabel(moment){
  if(moment.categories.includes('goal')&&moment.categories.includes('penalty'))return 'Goal · Penalty';
@@ -1869,7 +1869,7 @@ const matchLineups=(()=>{
    const chips=[];
    for(const moment of player.broadcast_moments||[]){
     const ref={matchId:match.match_id,period:moment.period,timestamp:moment.timestamp,clock:moment.clock,
-     eventId:moment.event_id,player:identity,team,has360:moment.has_360};
+     eventId:moment.event_id,category:moment.category,player:identity,team,has360:moment.has_360};
     const sources=broadcastSources(ref);
     if(!sources.clip&&!sources.embed)continue;
     const clock=ref.clock?.label||L.eventClock(ref);

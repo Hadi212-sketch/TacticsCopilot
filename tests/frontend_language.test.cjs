@@ -606,7 +606,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  }
 });
 
-test('Chromium Final broadcast gates other matches and opens the Media Theater', {
+test('Chromium Final broadcast and Morocco broadcast gate unconfigured matches', {
  skip:!workspaceUrl||!broadcastMode, timeout:130000
 },async t=>{
  const {command,evaluate,until,embedRequests}=await launchWorkspace(t);
@@ -655,21 +655,25 @@ test('Chromium Final broadcast gates other matches and opens the Media Theater',
  assert.ok(await evaluate("get('broadcast-identity').querySelector('.player-mark') instanceof HTMLElement"));
  assert.deepEqual(await evaluate(modes),local?['Video Clip','Real-Life Frame','Side-by-Side 360 vs. Broadcast']:
   ['Video Clip','Side-by-Side 360 vs. Broadcast']);
- assert.deepEqual(await evaluate(visibleControls),['−3s','+3s','Pre-clip / Replay']);
+ assert.deepEqual(await evaluate(visibleControls),['−3s','+3s','Replay']);
 
  if(local){
   await until(clip,'decoded Final broadcast clip');
   assert.equal(await mediaParam('video','timestamp'),'00:34:24.975');
+  assert.equal(await mediaParam('video','category'),'goal');
+  assert.equal(await mediaParam('video','pre_roll'),null);
   await step(3);
   await until(clip,'nudged clip');
   assert.equal(await mediaParam('video','nudge_sec'),'3');
   for(let i=0;i<5;i++)await step(3);
   assert.equal(await mediaParam('video','nudge_sec'),'15');
   await evaluate("get('broadcast-controls').lastElementChild.click()");
-  assert.equal(await mediaParam('video','pre_roll'),'5');
+  assert.equal(await mediaParam('video','pre_roll'),null);
   await viewMode('frame');
-  await until(jpeg,'exact Final broadcast JPEG');
-  assert.deepEqual(await evaluate(visibleControls),['−2s','−1s','Exact','+1s','+2s']);
+  await until(jpeg,'Final action-lead broadcast JPEG');
+  assert.deepEqual(await evaluate(visibleControls),['−2s','−1s','Action frame','+1s','+2s']);
+  assert.equal(await mediaParam('img','category'),'goal');
+  assert.equal(await mediaParam('img','action_lead'),'1');
   await step(-1);
   await until(jpeg,'previous-second Final JPEG');
   assert.equal(await mediaParam('img','nudge_sec'),'-1');
@@ -677,13 +681,13 @@ test('Chromium Final broadcast gates other matches and opens the Media Theater',
   assert.equal(await mediaParam('img','nudge_sec'),'0');
  }else{
   const start=()=>mediaParam('iframe','start');
-  await until(()=>embedRequests.some(url=>new URL(url).searchParams.get('start')==='2094'),'calibrated embed response');
-  assert.equal(await start(),'2094');
+  await until(()=>embedRequests.some(url=>new URL(url).searchParams.get('start')==='2088'),'calibrated embed response');
+  assert.equal(await start(),'2088');
   assert.equal(await mediaParam('iframe','autoplay'),'1');
   assert.equal(await mediaParam('iframe','rel'),'0');
   await step(3);
-  await until(async()=>await start()==='2097','nudged embed');
-  assert.equal(await start(),'2097');
+  await until(async()=>await start()==='2091','nudged embed');
+  assert.equal(await start(),'2091');
   assert.equal(await evaluate("get('broadcast-content').querySelector('iframe').allowFullscreen"),true);
  }
 
@@ -736,6 +740,16 @@ test('Chromium Final broadcast gates other matches and opens the Media Theater',
  assert.equal(await evaluate("get('broadcast-modal').open"),true);
  assert.equal(await evaluate("get('broadcast-clock').textContent"),'79:24 · Second half');
  assert.ok(await evaluate("document.querySelector('#broadcast-modes [data-broadcast-mode=compare]')"));
+ await evaluate("get('broadcast-close').click()");
+
+ await choose(3869552);
+ assert.equal(await evaluate("get('broadcast-sync-badge').hidden"),false);
+ const theoGoal='f4d06d6c-d7fb-41e4-b25e-1cb9a106f88b';
+ const event=await evaluate("fetch('/api/media/event?match_id=3869552&event_id="+theoGoal+"').then(r=>r.json())");
+ assert.match(event.player.name,/Theo.*Hernández/);
+ await evaluate("document.querySelector('.incident-broadcast[data-event-id=\""+theoGoal+"\"]').click()");
+ await until(local?clip:()=>evaluate(media+".querySelector('iframe')"),'France–Morocco playback');
+ assert.equal(await evaluate("get('broadcast-modal').open"),true);
  await evaluate("get('broadcast-close').click()");
 
  for(const [id,team] of [[3869118,'England'],[3869117,'Netherlands']]){

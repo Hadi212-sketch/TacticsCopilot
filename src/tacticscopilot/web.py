@@ -18,7 +18,7 @@ from tacticscopilot.integration.benchmark import historical_inventory
 from tacticscopilot.match_browser import MatchBrowser, source_clock
 from tacticscopilot.match_analytics import MatchAnalytics
 from tacticscopilot.match_lineups import MatchLineups
-from tacticscopilot.media_sync import MediaError, MediaSync, featured_media_match_id
+from tacticscopilot.media_sync import DEFAULT_POST_SEC, DEFAULT_PRE_SEC, MediaError, MediaSync
 from tacticscopilot.player_portraits import MIME_TYPES, PORTRAIT_URL, portrait_path, public_manifest, storage_root
 from tacticscopilot.mcp_tools import REVISION
 from tacticscopilot import mcp_tools
@@ -127,8 +127,6 @@ class Prototype:
         return browser.local_match_moments(match_id,offset=offset)
 
     def broadcast_event(self, match_id, event_id):
-        if match_id != featured_media_match_id():
-            raise MediaError(404, 'BROADCAST_EVENT_UNAVAILABLE', 'No broadcast event is available for this match.')
         mcp_tools._uuid(event_id)
         service = self.workflow.service
         with service._lock:
@@ -411,9 +409,15 @@ def make_server(port,application=None,*,media_root=None,portrait_root=None):
                     self.reply(200, {'url': media.embed_for_event(*event, event_id=params.get('event_id'),
                                                                  nudge_sec=nudge, pre_roll=params.get('pre_roll', 0))})
                 elif path == '/api/media/frame':
-                    self.media_reply(media.extract_frame(*event, nudge_sec=nudge), 'image/jpeg')
+                    lead = params.get('action_lead')
+                    if lead not in (None, '0', '1'):
+                        raise ValueError()
+                    frame = media.extract_frame(*event, nudge_sec=nudge, category=params.get('category'),
+                                                event_type=params.get('event_type'),
+                                                action_lead=None if lead is None else lead == '1')
+                    self.media_reply(frame, 'image/jpeg')
                 else:
-                    clip = media.extract_clip(*event, duration=params.get('duration', 12),
+                    clip = media.extract_clip(*event, duration=params.get('duration', DEFAULT_PRE_SEC + DEFAULT_POST_SEC),
                                               pre_roll=params.get('pre_roll'),
                                               end_period=params.get('end_period'),
                                               end_timestamp=params.get('end_timestamp'), nudge_sec=nudge)

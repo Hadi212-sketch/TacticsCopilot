@@ -294,7 +294,7 @@ def test_final_broadcast_gates_and_theater_in_chromium(mode, monkeypatch, tmp_pa
                         '-pix_fmt', 'yuv420p', '-preset', 'ultrafast', str(video)], timeout=40, check=True)
         source_entry = {'video_path': video.name}
     manifest = {'3869685': {**source_entry, 'period_offsets_sec': dict.fromkeys('12345', 30)},
-                **{mid: {'embed_url': embed, 'period_offsets_sec': {'2': 30}} for mid in ('3869118', '3869117')}}
+                '3869552': {**source_entry, 'period_offsets_sec': dict.fromkeys('12', 30)}}
     (media_root / 'media_manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
     server = make_server(0, app, media_root=media_root, portrait_root=tmp_path / 'portraits')
     thread = threading.Thread(target=server.serve_forever, daemon=True)

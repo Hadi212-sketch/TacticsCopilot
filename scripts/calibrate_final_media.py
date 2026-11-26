@@ -1,8 +1,9 @@
-"""Configure and optionally prewarm private media for the Qatar 2022 final."""
+"""Configure and optionally prewarm private broadcast media for a StatsBomb match."""
 
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -12,21 +13,37 @@ from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from tacticscopilot.media_sync import (  # noqa: E402
-    DEFAULT_ROOT, MediaError, MediaSync, _embed_url, _seconds, featured_media_match_id,
+    DEFAULT_ROOT, MATCH_ID, PERIODS, MediaError, MediaSync, _embed_url, _seconds, featured_media_match_id,
 )
 
 
-# Period-relative timestamps and source clocks from the pinned final event log.
-CALIBRATION_EVENTS = (
+# Period-relative timestamps and source clocks from the pinned StatsBomb event logs.
+FINAL_ID = featured_media_match_id()
+SEMI_FINAL_ID = '3869552'
+MATCH_LABELS = {
+    FINAL_ID: 'Argentina vs France · FIFA World Cup Qatar 2022 Final',
+    SEMI_FINAL_ID: 'France vs Morocco · FIFA World Cup Qatar 2022 Semi-Final',
+}
+FINAL_CALIBRATION_EVENTS = (
     (1, '00:22:24.114', '22-24-messi-penalty'),
     (2, '00:34:24.975', '79-24-mbappe-penalty'),
     (3, '00:14:28.023', '104-28-lautaro-martinez-shot'),
     (4, '00:12:05.189', '117-05-mbappe-penalty'),
 )
-DEMO_EVENTS = CALIBRATION_EVENTS + (
+FINAL_DEMO_EVENTS = FINAL_CALIBRATION_EVENTS + (
     (2, '00:35:59.025', '80-59-mbappe-goal'),
     (4, '00:02:58.079', '107-58-messi-goal'),
     (4, '00:17:44.589', '122-44-emiliano-martinez-save'),
+)
+SEMI_FINAL_CALIBRATION_EVENTS = (
+    (1, '00:04:40.089', '04-40-theo-hernandez-goal'),
+    (2, '00:33:49.922', '78-49-randal-kolo-muani-goal'),
+)
+SEMI_FINAL_DEMO_EVENTS = SEMI_FINAL_CALIBRATION_EVENTS + (
+    (1, '00:09:38.266', '09-38-azzedine-ounahi-shot-saved'),
+    (1, '00:16:32.848', '16-32-olivier-giroud-shot-post'),
+    (1, '00:26:14.283', '26-14-sofiane-boufal-yellow-card'),
+    (1, '00:43:53.387', '43-53-jawad-el-yamiq-shot-saved-to-post'),
 )
 
 
@@ -55,26 +72,36 @@ def normalize_embed_url(url):
     return f'https://www.youtube.com/embed/{video_id}'
 
 
-def build_manifest(offsets, *, video_path=None, embed_url=None):
+def build_manifest(offsets, *, match_id=FINAL_ID, video_path=None, embed_url=None):
+    if not MATCH_ID.fullmatch(match_id):
+        raise ValueError('Provide a numeric StatsBomb match ID.')
     if (video_path is None) == (embed_url is None):
         raise ValueError('Choose one broadcast source.')
-    if not {'1', '2', '3', '4'} <= offsets.keys() <= {'1', '2', '3', '4', '5'}:
-        raise ValueError('Provide the four kickoff offsets and optionally the shootout offset.')
+    required = {'1', '2', '3', '4'} if match_id == FINAL_ID else {'1', '2'}
+    if not required <= offsets.keys() <= set(PERIODS):
+        raise ValueError(f'Provide kickoff offsets for {", ".join("--p" + p for p in sorted(required))}.')
     source = {'video_path': video_path} if video_path is not None else {'embed_url': normalize_embed_url(embed_url)}
-    return {featured_media_match_id(): {
-        'label': 'Argentina vs France · FIFA World Cup Qatar 2022 Final',
+    return {match_id: {
+        'label': MATCH_LABELS.get(match_id, f'StatsBomb match {match_id}'),
         **source,
         'period_offsets_sec': {period: _seconds(value) for period, value in offsets.items()},
     }}
 
 
 def write_manifest(root, manifest):
-    root.mkdir(parents=True, exist_ok=True)
-    destination = root / 'media_manifest.json'
+    destination = MediaSync(root)._inside('media_manifest.json')
+    try:
+        existing = json.loads(destination.read_text(encoding='utf-8-sig'))
+    except FileNotFoundError:
+        existing = {}
+    if not isinstance(existing, dict):
+        raise ValueError('The existing media manifest must be a JSON object.')
+    existing.update(manifest)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=root, delete=False) as pending:
         temporary = Path(pending.name)
     try:
-        temporary.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        temporary.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         temporary.replace(destination)
     finally:
         temporary.unlink(missing_ok=True)
@@ -91,10 +118,10 @@ def stage_video(root, source):
     videos = MediaSync(root)._inside('videos')
     videos.mkdir(parents=True, exist_ok=True)
     identity = sha256(f'{source}\n{stat.st_size}\n{stat.st_mtime_ns}'.encode()).hexdigest()[:24]
-    destination = videos / f'world-cup-final-{identity}.mp4'
+    destination = videos / f'broadcast-{identity}.mp4'
     if destination.is_file() and not destination.is_symlink() and destination.stat().st_size == stat.st_size:
         return destination.relative_to(root).as_posix()
-    with NamedTemporaryFile(dir=videos, prefix='world-cup-final-', suffix='.mp4', delete=False) as pending:
+    with NamedTemporaryFile(dir=videos, prefix='broadcast-', suffix='.mp4', delete=False) as pending:
         temporary = Path(pending.name)
     try:
         shutil.copyfile(source, temporary)
@@ -107,46 +134,67 @@ def stage_video(root, source):
     return destination.relative_to(root).as_posix()
 
 
-def verify_and_prewarm(root):
+def verify_and_prewarm(root, match_id, *, rewarm_only=False):
     sync = MediaSync(root)
-    check = sync._inside('calibration_check')
-    check.mkdir(parents=True, exist_ok=True)
-    match_id = featured_media_match_id()
-    for period, timestamp, label in CALIBRATION_EVENTS:
-        frame = sync.extract_frame(match_id, period, timestamp)
-        destination = check / f'p{period}-{label}.jpg'
-        shutil.copyfile(frame, destination)
-        print(destination)
-    for period, timestamp, _ in DEMO_EVENTS:
-        sync.extract_clip(match_id, period, timestamp, pre_roll=0)
-    print(f'Prewarmed {len(DEMO_EVENTS)} clips in {sync.root / ".cache" / "clips"}')
+    status = sync.status(match_id)
+    if not status['capabilities']['clip']:
+        raise ValueError('Verification and rewarming require a calibrated local MP4 and ffmpeg.')
+    if match_id == FINAL_ID:
+        checks, demos = FINAL_CALIBRATION_EVENTS, FINAL_DEMO_EVENTS
+    elif match_id == SEMI_FINAL_ID:
+        checks, demos = SEMI_FINAL_CALIBRATION_EVENTS, SEMI_FINAL_DEMO_EVENTS
+    else:
+        checks = tuple((period, '00:00:00.000', 'kickoff') for period in status['calibrated_periods'])
+        demos = checks
+    if not rewarm_only:
+        check = sync._inside(f'calibration_check/{match_id}')
+        check.mkdir(parents=True, exist_ok=True)
+        for period, timestamp, label in checks:
+            frame = sync.extract_frame(match_id, period, timestamp, action_lead=False)
+            destination = sync._inside(check.relative_to(sync.root) / f'p{period}-{label}.jpg')
+            shutil.copyfile(frame, destination)
+            print(destination)
+    for period, timestamp, _ in demos:
+        sync.extract_clip(match_id, period, timestamp)
+    print(f'Prewarmed {len(demos)} clips in {sync.root / ".cache" / "clips"}')
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument('--match-id', default=FINAL_ID, help='StatsBomb match ID (default: %(default)s)')
+    source = parser.add_mutually_exclusive_group()
     source.add_argument('--video', type=Path, help='Path to your authorized MP4 recording')
     source.add_argument('--embed-url', help='HTTPS iframe URL or YouTube video link')
     for period in range(1, 6):
-        parser.add_argument(f'--p{period}', metavar='HH:MM:SS', required=period < 5,
+        parser.add_argument(f'--p{period}', metavar='HH:MM:SS',
                             help=f'Kickoff offset for period {period}' if period < 5 else 'Start of the shootout')
-    parser.add_argument('--verify', action='store_true', help='Extract four local calibration frames and prewarm clips')
+    verify = parser.add_mutually_exclusive_group()
+    verify.add_argument('--verify', action='store_true', help='Extract exact calibration frames and prewarm clips')
+    verify.add_argument('--rewarm-only', action='store_true', help='Prewarm clips from an existing calibration')
     args = parser.parse_args(argv)
     try:
-        if args.verify and args.video is None:
-            raise ValueError('--verify requires a local MP4.')
+        if not MATCH_ID.fullmatch(args.match_id):
+            raise ValueError('Provide a numeric StatsBomb match ID.')
         offsets = {str(period): parse_hhmmss(raw) for period in range(1, 6)
                    if (raw := getattr(args, f'p{period}')) is not None}
-        root = DEFAULT_ROOT.resolve()
-        video_path = None
+        root = Path(os.environ.get('TACTICSCOPILOT_MEDIA_ROOT', DEFAULT_ROOT)).resolve()
+        if args.rewarm_only or (args.verify and args.video is None and args.embed_url is None):
+            if offsets or args.video is not None or args.embed_url is not None:
+                raise ValueError('When using the existing calibration, omit the source and kickoff offsets.')
+            verify_and_prewarm(root, args.match_id, rewarm_only=args.rewarm_only)
+            return
+        if args.verify and args.video is None:
+            raise ValueError('--verify requires a local MP4.')
+        manifest = build_manifest(offsets, match_id=args.match_id,
+                                  video_path=str(args.video) if args.video is not None else None,
+                                  embed_url=args.embed_url)
         if args.video is not None:
             if not shutil.which('ffmpeg'):
                 raise ValueError('Install ffmpeg and add it to PATH before configuring a recording.')
-            video_path = stage_video(root, args.video)
-        manifest = build_manifest(offsets, video_path=video_path, embed_url=args.embed_url)
+            manifest[args.match_id]['video_path'] = stage_video(root, args.video)
         print(f'Configured {write_manifest(root, manifest)}')
         if args.verify:
-            verify_and_prewarm(root)
+            verify_and_prewarm(root, args.match_id)
     except (MediaError, OSError, ValueError) as exc:
         parser.exit(2, f'Calibration failed: {exc}\n')
 
