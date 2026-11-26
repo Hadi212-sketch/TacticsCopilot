@@ -263,6 +263,12 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await command('Fetch.enable',{patterns:[{urlPattern:'https://example.test/embed/*'}]});
  await command('Page.navigate',{url:workspaceUrl});
  await until(()=>evaluate('document.querySelector("#matches")?.options.length > 1'),'match catalogue');
+ assert.deepEqual(await evaluate(`[
+  document.querySelector('#hub-tab-analyst').getAttribute('aria-selected'),
+  document.querySelector('#hub-tab-analyst').textContent,
+  document.querySelector('#hub-analyst').hidden,
+  document.querySelector('#hub-stats').hidden
+ ]`),['true','AI Tactical Analyst',false,true]);
  await evaluate(`
   window.sentAnalyses=[];
   const originalFetch=window.fetch;
@@ -509,4 +515,42 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('candidates').value,get('question-scope').textContent,get('switch-full-match').hidden,
   get('question').value,document.activeElement.id
  ]`),['','Full match',true,'My own question','question']);
+ assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/api/matches/10/stats'))"),false);
+ await evaluate("get('hub-tab-stats').click()");
+ await until(()=>evaluate("get('stats-view')?.querySelectorAll('.stats-ring').length===6"),'Match Stats Summary');
+ assert.deepEqual(await evaluate(`[
+  get('hub-tab-stats').getAttribute('aria-selected'),get('hub-analyst').hidden,get('hub-stats').hidden,
+  get('search').getClientRects().length > 0
+ ]`),['true',true,false,true]);
+ assert.match(await evaluate("getComputedStyle(get('hub-stats')).backgroundImage"),/rgb\(86, 4, 44\)/);
+ const statsScore="[...get('stats-header').querySelector('.stats-scoreline').children].map(row=>row.lastElementChild?.textContent??row.textContent)";
+ assert.deepEqual(await evaluate(statsScore),['Argentina','1 – 1','France']);
+ assert.equal(await evaluate("get('stats-view').querySelectorAll('.stats-compare-plot').length"),19);
+ await evaluate("get('stats-tab-shooting').click()");
+ assert.equal(await evaluate("get('stats-view').querySelectorAll('.stats-shot-map').length"),2);
+ await evaluate("get('stats-view').querySelector('.stats-shot-goal').dispatchEvent(new PointerEvent('pointerenter'))");
+ assert.match(await evaluate("get('stats-view').querySelector('.stats-detail').textContent"),/Test Forward.*0.64 xG/);
+ await evaluate("get('stats-tab-passing').click()");
+ assert.deepEqual(await evaluate(`['.stats-ring','.stats-pass-network','.stats-pass-link']
+  .map(selector=>get('stats-view').querySelectorAll(selector).length)`),[2,2,1]);
+ await evaluate("get('stats-tab-defending').click()");
+ assert.match(await evaluate("get('stats-view').textContent"),/Tackle win rate.*Goalkeeping.*Save rate/);
+ await evaluate("get('stats-tab-summary').click();get('stats-view').querySelector('.stats-link').click()");
+ assert.equal(await evaluate("get('stats-tab-leaders').getAttribute('aria-selected')"),'true');
+ assert.equal(await evaluate("get('stats-view').querySelector('.stats-leaders-grid').children.length"),6);
+ await until(()=>evaluate("get('stats-view').querySelector('.stats-spotlight [data-identity=portrait] img')?.naturalWidth > 0"),
+  'a Match Stats portrait served from Task 10');
+ assert.match(await evaluate("get('stats-view').textContent"),/StatsBomb Event Impact Score/);
+ await evaluate(`
+  get('search').value='Japan';
+  get('search').dispatchEvent(new Event('input',{bubbles:true}));
+  document.querySelector('[data-match="11"]').click();
+ `);
+ await until(()=>evaluate("get('stats-header').textContent.includes('Japan')&&get('stats-view')"),
+  'Match Stats refresh for a new fixture');
+ assert.deepEqual(await evaluate(statsScore),['Japan','1 – 1','Denmark']);
+ assert.match(await evaluate("get('stats-view').querySelector('.stats-spotlight').textContent"),/Denmark/);
+ assert.equal(await evaluate("get('stats-tab-leaders').getAttribute('aria-selected')"),'true');
+ await evaluate("get('hub-tab-analyst').click()");
+ assert.deepEqual(await evaluate("[get('hub-analyst').hidden,get('hub-stats').hidden,get('matches').value]"),[false,true,'11']);
 });

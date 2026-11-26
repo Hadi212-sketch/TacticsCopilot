@@ -391,7 +391,7 @@ function resetSelection(){state.generation++;state.loading=false;state.candidate
 function timed(ref){return {...ref,clock:state.clocks[ref.event_uuid]||ref.clock};}
 function panelTime(ref){return L.timeLabel(timed(ref));}
 async function loadCandidates(){
- resetSelection();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
+ resetSelection();matchStats.refresh();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
  const incidents=loadIncidents(Number(match),generation);
  try{
   let offset=0;const rows=[];
@@ -1187,3 +1187,311 @@ $('shot3d-canvas').addEventListener('pointercancel',()=>shotScene.drag=null);
 $('shot3d-canvas').addEventListener('wheel',event=>{event.preventDefault();shotScene.zoom=Math.max(.65,Math.min(2.5,shotScene.zoom*(event.deltaY<0?1.08:.93)));drawShotScene();},{passive:false});
 new ResizeObserver(drawShotScene).observe($('shot3d-canvas'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)shotScene.drag=null;});
+
+const matchStats=(()=>{
+ const charts=window.MatchStatsCharts;
+ const panel=$('hub-stats'),header=$('stats-header'),content=$('stats-content'),tabs=$('stats-tabs');
+ const cache=new Map();
+ let active=false,current=null,section='summary',revision=0;
+ const number=(value,key='')=>value==null?'—':key==='xg'||key==='non_penalty_xg'?value.toFixed(2):
+  key.endsWith('_pct')?value.toFixed(1)+'%':String(value);
+ const kit=team=>team.name.toLowerCase().replaceAll(' ','-');
+ const summaryRows=[
+  ['Possession','possession_pct'],['Shots','shots'],['Shots on target','shots_on_target'],['Expected goals','xg'],
+  ['Passes','passes_attempted'],['Tackles','tackles_attempted'],['Tackles won','tackles_won'],
+  ['Interceptions','interceptions'],['Saves','saves'],['Clearances','clearances'],['Fouls committed','fouls_committed'],
+  ['Offsides','offsides'],['Corners','corners'],['Free kicks','free_kicks'],['Yellow cards','yellow_cards'],['Red cards','red_cards']
+ ];
+ const shootingRows=[
+  ['Shots','shots'],['On target','shots_on_target'],['Off target','off_target'],['Woodwork','woodwork'],
+  ['Blocked','blocked_shots'],['Saved off target','saved_off_target'],
+  ['Shot accuracy','shot_accuracy_pct'],['Goals','goals'],['Penalty goals','penalty_goals'],
+  ['Expected goals','xg'],['Non-penalty xG','non_penalty_xg']
+ ];
+ const passingRows=[
+  ['Passes','passes_attempted'],['Completed','passes_completed'],['Incomplete or intercepted','passes_incomplete'],
+  ['Offside passes','offside_passes'],['Key passes','key_passes'],['Assists','assists'],
+  ['Crosses attempted','crosses_attempted'],['Crosses completed','crosses_completed'],
+  ['Through balls','through_balls'],['Passes under pressure','passes_under_pressure']
+ ];
+ const defendingRows=[
+  ['Tackles attempted','tackles_attempted'],['Tackles won','tackles_won'],['Tackle win rate','tackle_win_pct'],
+  ['Interceptions','interceptions'],['Clearances','clearances'],['Blocks','blocks'],['Ball recoveries','ball_recoveries'],
+  ['Counterpress actions','counterpress_actions'],['Dribbled past','dribbled_past'],['Fouls committed','fouls_committed'],
+  ['Penalties conceded','penalties_conceded'],['Yellow cards','yellow_cards'],['Red cards','red_cards']
+ ];
+ const keeperRows=[
+  ['Shots faced','shots_faced'],['Shots on target faced','on_target_faced'],['Saves','saves'],['Save rate','save_pct'],
+  ['Goals conceded','goals_conceded'],['Punches','punches'],['Claims','claims'],
+  ['Keeper sweeper actions','sweeper_actions'],['Smothers','smothers'],['Penalty saves','penalty_saves']
+ ].map(([label,key])=>[label,key,team=>team.goalkeeper[key]]);
+ const shootoutRows=[
+  ['Attempts','attempts'],['Goals','goals'],['Saves','saves']
+ ].map(([label,key])=>[label,key,team=>team.shootout[key]]);
+
+ function teamLabel(team){
+  const label=element('span',undefined,'stats-team-label');
+  label.append(teamMark(team),element('span',team.name));
+  return label;
+ }
+ function card(title){
+  const node=element('section',undefined,'stats-card');
+  node.append(element('h3',title));
+  return node;
+ }
+ function grid(...children){
+  const node=element('div',undefined,'stats-grid');
+  node.append(...children);
+  return node;
+ }
+ function compare(title,rows){
+  const node=card(title),teams=current.teams;
+  const labels=element('div',undefined,'stats-compare-teams');
+  labels.append(...teams.map(teamLabel));
+  node.append(labels);
+  for(const [label,key,read] of rows){
+   const values=teams.map(team=>read?read(team):team[key]);
+   const row=element('div',undefined,'stats-compare-row');
+   const left=element('strong',number(values[0],key),values[0]>values[1]&&values[1]!==null?'stats-win':'');
+   const right=element('strong',number(values[1],key),values[1]>values[0]&&values[0]!==null?'stats-win':'');
+   row.append(left,element('span',label),right,charts.comparison(values,teams.map(kit)));
+   node.append(row);
+  }
+  return node;
+ }
+ function breakdown(title,key,order=[]){
+  const names=[...new Set([...order,...current.teams.flatMap(team=>Object.keys(team[key]))])];
+  return compare(title,names.map(name=>[name,key,team=>team[key][name]||0]));
+ }
+ function rings(team,metrics){
+  const node=card(team.name);
+  node.dataset.kit=kit(team);
+  const items=element('div',undefined,'stats-rings');
+  for(const [label,key] of metrics){
+   const ring=element('figure',undefined,'stats-ring-item');
+   ring.append(charts.ring(team[key],label,{display:number(team[key],key)}),element('figcaption',label));
+   items.append(ring);
+  }
+  node.append(items);
+  return node;
+ }
+ function pitchCards(draw,title,prompt){
+  return grid(...current.teams.map(team=>{
+   const node=card(team.name+' · '+title);
+   node.dataset.kit=kit(team);
+   const detail=element('p',prompt,'stats-detail');
+   detail.setAttribute('aria-live','polite');
+   node.append(draw(team,label=>{detail.textContent=label;}),detail);
+   return node;
+  }));
+ }
+ function playerIdentity(player){
+  const match=selectedMatch();
+  const id={id:player.player_id,name:player.player};
+  return playerMark(id,portraitFor(id,{id:player.team_id},match.season));
+ }
+ function spotlight(player,title,compact=false){
+  const node=card(title);
+  if(!player)return node;
+  node.classList.add('stats-spotlight');
+  if(compact)node.classList.add('stats-spotlight-compact');
+  const row=element('div',undefined,'stats-player-row');
+  const info=element('div',undefined,'stats-player-info');
+  info.append(element('strong',player.player),element('p',[player.team,player.position,
+   player.jersey_number==null?'':'#'+player.jersey_number].filter(Boolean).join(' · ')));
+  const badge=compact?element('strong',player.impact_score.toFixed(1),'stats-score-badge'):
+   charts.ring(player.impact_score,'StatsBomb Event Impact Score',{max:10,display:player.impact_score.toFixed(1),highlight:true});
+  row.append(playerIdentity(player),info,badge);
+  const highlights=element('ul',undefined,'stats-chips');
+  highlights.append(...player.highlights.map(label=>element('li',label)));
+  node.append(row,highlights);
+  if(compact){
+   const button=element('button','See Leaders & Impact','stats-link');
+   button.type='button';
+   button.addEventListener('click',()=>{
+    selectSection('leaders');
+    $('stats-tab-leaders').focus();
+   });
+   node.append(button);
+  }
+  return node;
+ }
+ function eventSummary(){
+  const node=card('Match events');
+  const totals=element('ul',undefined,'stats-chips');
+  for(const [category,total] of Object.entries(current.event_counts))totals.append(element('li',total+' '+category.toLowerCase()));
+  const details=element('details');
+  details.append(element('summary','View event timeline'));
+  const list=element('ol',undefined,'stats-chips stats-timeline');
+  for(const row of current.timeline){
+   const labels=row.detail==='Own goal'?'Own goal against '+row.team:row.categories.join(' / ');
+   list.append(element('li',[row.clock,labels,row.player||row.team,row.detail==='Saved to post'?row.detail:''].filter(Boolean).join(' · ')));
+  }
+  if(list.children.length)details.append(list);
+  else details.append(element('p','No events in these categories.'));
+  node.append(totals,details);
+  return node;
+ }
+ function shootout(){
+  if(!current.shootout_timeline.length)return null;
+  const node=compare('Penalty shootout',shootoutRows);
+  const list=element('ol',undefined,'stats-chips stats-timeline');
+  for(const kick of current.shootout_timeline){
+   list.append(element('li',[kick.player,kick.team,kick.outcome].filter(Boolean).join(' · ')));
+  }
+  node.append(list);
+  return node;
+ }
+ function summary(){
+  const metrics=[['Dribble success','dribble_success_pct'],['Shot accuracy','shot_accuracy_pct'],['Pass accuracy','pass_accuracy_pct']];
+  const [home,away]=current.teams;
+  const columns=element('div',undefined,'stats-summary-grid');
+  columns.append(rings(home,metrics),compare('Team comparison',summaryRows),rings(away,metrics));
+  return [columns,element('p',current.source.possession_basis,'stats-note'),
+   spotlight(current.impact_leader,'Match Impact Leader',true),eventSummary(),shootout()].filter(Boolean);
+ }
+ function shooting(){
+  return [pitchCards(charts.shotMap,'Shot map','Gold goals · cyan saves · marker size shows xG. Hover or focus a shot for details.'),
+   grid(compare('Shooting breakdown',shootingRows),compare('Shot distance',[['Inside the box','inside_box'],['Outside the box','outside_box']])),
+   grid(breakdown('Shot types','shot_types',['Open Play','Free Kick','Penalty','Corner']),
+    breakdown('Body parts','body_parts',['Right Foot','Left Foot','Head','Other'])),
+   breakdown('Shot techniques','shot_techniques'),shootout()].filter(Boolean);
+ }
+ function passing(){
+  return [grid(...current.teams.map(team=>rings(team,[['Pass accuracy','pass_accuracy_pct']]))),
+   pitchCards(charts.passNetwork,'Passing distribution','Hover or focus a player to see their completed passes.'),
+   element('p',current.source.network_basis,'stats-note'),
+   grid(compare('Passing breakdown',passingRows),
+    breakdown('Pass heights','pass_heights',['Ground Pass','Low Pass','High Pass'])),
+   grid(breakdown('Set-piece passes','set_piece_passes',['Corner','Free Kick','Throw-in']),
+    breakdown('Pass outcomes','pass_outcomes'))];
+ }
+ function defending(){
+  const goalkeeper=compare('Goalkeeping',keeperRows);
+  goalkeeper.append(element('p',current.source.save_pct_basis,'stats-note'));
+  return [grid(compare('Defending breakdown',defendingRows),goalkeeper),shootout()].filter(Boolean);
+ }
+ function leaders(){
+  const cards=current.category_leaders.map(player=>{
+   const node=card(player.category);
+   const row=element('div',undefined,'stats-player-row');
+   const info=element('div',undefined,'stats-player-info');
+   info.append(element('strong',player.player),element('p',player.team));
+   row.append(playerIdentity(player),info);
+   node.append(row,element('strong',player.value_label,'stats-leader-value'),element('p',player.detail_label,'stats-detail'));
+   return node;
+  });
+  const categoryGrid=element('div',undefined,'stats-leaders-grid');
+  categoryGrid.append(...cards);
+  const impact=[spotlight(current.impact_leader,'Match Impact Leader')];
+  if(current.opposing_impact_leader)impact.push(spotlight(current.opposing_impact_leader,'Opposing Team Leader'));
+  return [grid(...impact),element('p',current.score_note,'stats-note'),categoryGrid];
+ }
+ const sections={
+  summary:['Summary',summary],shooting:['Shooting',shooting],passing:['Passing',passing],
+  defending:['Defending',defending],leaders:['Leaders & Impact',leaders]
+ };
+ function selectSection(next){
+  section=next;
+  for(const button of tabs.children){
+   const selected=button.dataset.statsSection===section;
+   button.setAttribute('aria-selected',String(selected));
+   button.tabIndex=selected?0:-1;
+  }
+  if(current){
+   const view=element('div');
+   view.id='stats-view';
+   view.setAttribute('role','tabpanel');
+   view.setAttribute('aria-labelledby','stats-tab-'+section);
+   view.append(...sections[section][1]());
+   content.replaceChildren(view);
+  }
+ }
+ for(const [id,[label]] of Object.entries(sections)){
+  const button=element('button',label);
+  button.type='button';
+  button.id='stats-tab-'+id;
+  button.dataset.statsSection=id;
+  button.setAttribute('role','tab');
+  button.setAttribute('aria-controls','stats-view');
+  button.addEventListener('click',()=>selectSection(id));
+  tabs.append(button);
+ }
+ function renderHeader(match){
+  const title=element('h2','Match Stats');
+  const stage=element('p',[match?.stage?.name,'FIFA World Cup Qatar 2022'].filter(Boolean).join(' · '),'stats-stage');
+  header.replaceChildren(title,stage);
+  if(!match)return;
+  const board=element('div',undefined,'stats-scoreline');
+  board.append(teamLabel(match.home_team),element('strong',current?current.score.join(' – '):'vs'),teamLabel(match.away_team));
+  header.append(board);
+  if(current){
+   const score=current.teams.map(team=>team.shootout?.goals);
+   const detail=score[0]===undefined?current.regulation_minutes+' minutes':
+    current.regulation_minutes+' minutes · Penalty shootout '+score.join(' – ');
+   header.append(element('p',detail,'stats-stage'));
+  }
+ }
+ function status(message){
+  const node=element('p',message,'stats-status');
+  node.setAttribute('role','status');
+  content.replaceChildren(node);
+  return node;
+ }
+ async function refresh(){
+  if(!active)return;
+  const version=++revision,match=selectedMatch();
+  current=null;
+  tabs.hidden=true;
+  renderHeader(match);
+  if(!match){status('Choose a match in the Match Desk to see its statistics.');return;}
+  status('Loading StatsBomb match statistics…');
+  const id=match.match_id;
+  if(!cache.has(id)){
+   cache.set(id,request('/api/matches/'+id+'/stats').catch(error=>{
+    cache.delete(id);
+    throw error;
+   }));
+  }
+  try{
+   const [stats]=await Promise.all([cache.get(id),localPortraitsReady]);
+   if(version!==revision||!active)return;
+   current=stats;
+   renderHeader(match);
+   tabs.hidden=false;
+   selectSection(section);
+  }catch{
+   if(version!==revision||!active)return;
+   const message=status('Match statistics could not load.');
+   const retry=element('button','Retry','stats-link');
+   retry.type='button';
+   retry.addEventListener('click',refresh);
+   message.after(retry);
+  }
+ }
+ const hubTabs=$('match-hub-tabs');
+ hubTabs.addEventListener('click',event=>{
+  const tab=event.target.closest('[role=tab]');
+  if(!tab)return;
+  active=tab.id==='hub-tab-stats';
+  for(const button of hubTabs.children){
+   button.setAttribute('aria-selected',String(button===tab));
+   button.tabIndex=button===tab?0:-1;
+   $(button.getAttribute('aria-controls')).hidden=button!==tab;
+  }
+  $('match-hub-workspace').classList.toggle('match-hub-stats-active',active);
+  if(active)refresh();
+ });
+ for(const tabList of [hubTabs,tabs])tabList.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  const buttons=[...tabList.children],position=buttons.indexOf(event.target);
+  if(position<0)return;
+  event.preventDefault();
+  const index=event.key==='Home'?0:event.key==='End'?buttons.length-1:
+   (position+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+  buttons[index].click();
+  buttons[index].focus();
+ });
+ selectSection(section);
+ return {refresh};
+})();

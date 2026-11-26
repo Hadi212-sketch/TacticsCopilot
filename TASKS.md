@@ -14,5 +14,5 @@ Complete one task per fresh chat. Preserve the invariants and frozen assets in S
 - [x] **Task 9 — Full-match player rollups, chronological stage order and universal question starters**: Ground player questions in StatsBomb event actors, order the World Cup stages, redesign the starters and improve Key Match Moments wrapping.
 - [x] **Task 10 — Local player portraits**: Audit all 52 match timelines, sync licensed Wikimedia photos for missing players, serve the local cache with initials fallback, and refresh the clean submission ZIP.
 - [x] **Task 11 — Comparative filtering, AI-first answers, and full-match snapshot stack**: Filter source event counts, verify AI prose with a deterministic fallback, and reuse the interactive stack for full-match freeze frames.
-- [ ] **Task 12 — Match Stats dashboard**
+- [x] **Task 12 — Match Stats dashboard**
 - [ ] **Task 13 — Interactive Lineups**

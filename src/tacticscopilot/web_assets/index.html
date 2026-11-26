@@ -120,7 +120,12 @@
         <p id="fixture-moment" class="fixture-moment"></p>
       </section>
 
-      <div class="workspace">
+      <div id="match-hub-tabs" class="match-hub-tabs" role="tablist" aria-label="Match Hub">
+        <button type="button" role="tab" id="hub-tab-analyst" aria-controls="hub-analyst" aria-selected="true">AI Tactical Analyst</button>
+        <button type="button" role="tab" id="hub-tab-stats" aria-controls="hub-stats" aria-selected="false" tabindex="-1">Match Stats</button>
+      </div>
+
+      <div id="match-hub-workspace" class="workspace">
         <form id="analysis-form" class="card controls">
           <div class="section-title section-title-compact"><span class="step-number">01</span><h2 id="match-selection-title">Choose a Match</h2></div>
           <div id="fixture-picker" class="fixture-picker">
@@ -194,7 +199,7 @@
           </div>
         </form>
 
-        <div class="results">
+        <div id="hub-analyst" class="results" role="tabpanel" aria-labelledby="hub-tab-analyst">
           <section id="incident-detail" class="card event-inspector" aria-label="Selected recorded event" tabindex="-1" hidden></section>
           <section id="activity" class="card activity" hidden>
             <div class="activity-heading">
@@ -318,6 +323,11 @@
             <div id="limits" class="tab-panel" role="tabpanel" aria-labelledby="tab-limits" hidden><p class="placeholder">Source references, exact values and observation limits appear after analysis.</p></div>
           </section>
         </div>
+        <section id="hub-stats" class="match-stats" role="tabpanel" aria-labelledby="hub-tab-stats" hidden>
+          <header id="stats-header" class="match-stats-header"></header>
+          <div id="stats-tabs" class="match-stats-tabs" role="tablist" aria-label="Match statistics" hidden></div>
+          <div id="stats-content"></div>
+        </section>
       </div>
     </section>
 

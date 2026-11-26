@@ -16,6 +16,7 @@ from tacticscopilot.mcp_server import create_server
 from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
 from tacticscopilot.match_browser import MatchBrowser
+from tacticscopilot.match_analytics import MatchAnalytics
 from tacticscopilot.media_sync import MediaError, MediaSync
 from tacticscopilot.player_portraits import MIME_TYPES, PORTRAIT_URL, portrait_path, public_manifest, storage_root
 from tacticscopilot.mcp_tools import REVISION
@@ -51,6 +52,7 @@ class Prototype:
         self.workflow=workflow or FootballWorkflow(service=create_demo_football_tools(),
                                                   corpus_root=literature_context_root())
         self.match_browser=None  # Optional catalogue is initialized only when requested.
+        self.match_analytics=MatchAnalytics()
         self.factory=model_factory;self.token=secrets.token_urlsafe(32)
         self.jobs={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1)
         self.closed=False
@@ -413,6 +415,11 @@ def make_server(port,application=None,*,media_root=None,portrait_root=None):
                     self.reply(200,(ASSETS/name).read_bytes(),kind)
                 elif path=='/api/status':self.reply(200,app.status())
                 elif path=='/api/matches':self.reply(200,app.matches())
+                elif re.fullmatch(r'/api/matches/[1-9][0-9]{0,7}/stats', path):
+                    match_id=int(path.split('/')[3])
+                    match=next((row for row in app.matches()['matches'] if row['match_id']==match_id),None)
+                    if match is None:self.reply(404,{'error':'UNKNOWN_MATCH'})
+                    else:self.reply(200,app.match_analytics.get(match))
                 elif path=='/api/benchmark':self.reply(200,historical_inventory())
                 elif path=='/api/media/portraits/manifest':
                     self.reply(200,public_manifest(portraits))

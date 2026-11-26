@@ -669,3 +669,90 @@ document.addEventListener('toggle',schedule,true);
 document.fonts?.ready.then(schedule);
 schedule();
 })();
+
+/* Match Hub charts use the original StatsBomb 120×80 event coordinate system. */
+(function(root){
+'use strict';
+function svgNode(tag,attrs={},text){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+function ring(value,label,{max=100,display=value===null?'—':value+'%',highlight=false}={}){
+ const svg=svgNode('svg',{viewBox:'0 0 88 88',class:'stats-ring',role:'img','aria-label':label+' '+display});
+ const circle={cx:44,cy:44,r:35,pathLength:100};
+ svg.append(svgNode('circle',{...circle,class:'stats-ring-track'}));
+ if(value!==null&&value>0)svg.append(svgNode('circle',{...circle,
+  class:highlight?'stats-ring-fill stats-ring-gold':'stats-ring-fill',
+  transform:'rotate(-90 44 44)','stroke-dasharray':(100*value/max)+' 100'}));
+ svg.append(svgNode('text',{x:44,y:44,class:'stats-ring-value'},display));
+ return svg;
+}
+function comparison(values,teams){
+ const svg=svgNode('svg',{viewBox:'0 0 200 8',preserveAspectRatio:'none',class:'stats-compare-plot','aria-hidden':'true'});
+ svg.append(svgNode('rect',{x:0,y:1,width:98,height:6,rx:2,class:'stats-compare-track'}),
+  svgNode('rect',{x:102,y:1,width:98,height:6,rx:2,class:'stats-compare-track'}));
+ const total=(values[0]||0)+(values[1]||0);
+ if(total)values.forEach((value,i)=>{
+  if(!(value>0))return;
+  const width=98*value/total;
+  svg.append(svgNode('rect',{x:i===0?98-width:102,y:1,width,height:6,rx:2,
+   class:'stats-compare-fill','data-kit':teams[i]}));
+ });
+ return svg;
+}
+function pitch(label,kind){
+ const svg=svgNode('svg',{viewBox:'-3 -3 126 86',class:'stats-pitch '+kind,role:'group','aria-label':label});
+ const marks=svgNode('g',{class:'stats-pitch-lines','aria-hidden':'true'});
+ marks.append(svgNode('rect',{x:0,y:0,width:120,height:80,rx:1,class:'stats-pitch-turf'}),
+  svgNode('path',{d:'M60 0V80 M0 18H18V62H0 M120 18H102V62H120 M0 30H6V50H0 M120 30H114V50H120 M0 36H-2V44H0 M120 36H122V44H120'}),
+  svgNode('circle',{cx:60,cy:40,r:10}),
+  svgNode('path',{d:'M18 32 A10 10 0 0 1 18 48 M102 32 A10 10 0 0 0 102 48'}));
+ for(const cx of [12,60,108])marks.append(svgNode('circle',{cx,cy:40,r:.55,class:'stats-pitch-spot'}));
+ svg.append(marks);
+ return svg;
+}
+function interactive(mark,label,onDetail){
+ mark.setAttribute('tabindex','0');
+ mark.setAttribute('role','img');
+ mark.setAttribute('aria-label',label);
+ mark.append(svgNode('title',{},label));
+ mark.addEventListener('pointerenter',()=>onDetail(label));
+ mark.addEventListener('focus',()=>onDetail(label));
+}
+function shotMap(team,onDetail){
+ const svg=pitch(team.name+' shot map','stats-shot-map');
+ const shots=[...team.shot_map].sort((a,b)=>Number(a.is_goal)-Number(b.is_goal));
+ for(const shot of shots){
+  const label=[shot.player||team.name,shot.clock,shot.outcome,
+   shot.xg===null?'xG unavailable':shot.xg.toFixed(2)+' xG',shot.body_part].filter(Boolean).join(' · ');
+  const kind=shot.is_goal?'goal':shot.outcome?.startsWith('Saved')?'saved':'other';
+  const mark=svgNode('circle',{cx:shot.x,cy:shot.y,r:1.35+3*Math.sqrt(shot.xg||0),
+   class:'stats-shot-mark stats-shot-'+kind});
+  interactive(mark,label,onDetail);
+  svg.append(mark);
+ }
+ return svg;
+}
+function passNetwork(team,onDetail){
+ const svg=pitch(team.name+' passing distribution','stats-pass-network');
+ const nodes=new Map(team.pass_network.nodes.map(node=>[node.player_id,node]));
+ for(const link of [...team.pass_network.links].reverse()){
+  const source=nodes.get(link.source),target=nodes.get(link.target);
+  const line=svgNode('line',{x1:source.avg_x,y1:source.avg_y,x2:target.avg_x,y2:target.avg_y,
+   'stroke-width':.4+Math.sqrt(link.count)*.35,class:'stats-pass-link'});
+  line.append(svgNode('title',{},source.short_name+' → '+target.short_name+' · '+link.count+' completed passes'));
+  svg.append(line);
+ }
+ for(const node of nodes.values()){
+  const mark=svgNode('g',{class:'stats-pass-node'});
+  mark.append(svgNode('circle',{cx:node.avg_x,cy:node.avg_y,r:3.15}),
+   svgNode('text',{x:node.avg_x,y:node.avg_y},node.jersey_number??''));
+  interactive(mark,node.player+' · '+node.completed_passes+' completed passes from recorded locations',onDetail);
+  svg.append(mark);
+ }
+ return svg;
+}
+root.MatchStatsCharts={ring,comparison,shotMap,passNetwork};
+})(typeof window!=='undefined'?window:globalThis);

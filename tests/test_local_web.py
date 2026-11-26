@@ -141,9 +141,12 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     import subprocess
 
     from tacticscopilot.integration.workflow import FootballWorkflow
+    from tacticscopilot.match_analytics import build_match_stats
     from test_full_match_qa import Model, long_literature
+    from test_match_analytics import synthetic_log
     from test_media_sync import generate_video, write_manifest
     from test_mcp_tools import fixture_source, install_source
+    from test_player_portraits import cache_photo
     from test_selection import event
 
     browser = next((candidate for candidate in (
@@ -159,6 +162,8 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     _stage_fixture(matches)
     matches[0]['home_team']['home_team_name'] = 'Argentina'
     matches[0]['away_team']['away_team_name'] = 'France'
+    matches[1]['home_team'] = dict(matches[1]['home_team'], home_team_name='Japan')
+    matches[1]['away_team'] = dict(matches[1]['away_team'], away_team_name='Denmark')
     for row, name, second in zip(events, ('Pass', 'Ball Recovery', 'Carry', 'Carry'), (19, 20, 22, 25)):
         row.update(period=2, minute=46, second=second, timestamp=f'00:01:{second:02d}.000')
         row['type']['name'] = name
@@ -188,12 +193,15 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
             return super().request(operation, question, packet, image_path)
 
     app = Prototype(workflow, BrowserModel)
+    monkeypatch.setattr(app.match_analytics, 'get', lambda match: build_match_stats(match, *synthetic_log(match)))
     media_root = tmp_path / 'media'
+    portrait_root = tmp_path / 'portraits'
+    cache_photo(portrait_root)
     ffmpeg = shutil.which('ffmpeg')
     if ffmpeg:
         generate_video(media_root / 'fixture.mp4', 96, audio=False)
         write_manifest(media_root, {'video_path': 'fixture.mp4', 'period_offsets_sec': {'2': 0}}, match_id='10')
-    server = make_server(0, app, media_root=media_root)
+    server = make_server(0, app, media_root=media_root, portrait_root=portrait_root)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
