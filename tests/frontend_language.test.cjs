@@ -613,6 +613,7 @@ test('Chromium Final broadcast and Morocco broadcast gate unconfigured matches',
  const local=broadcastMode==='local';
  const trigger='.incident-broadcast,.broadcast-trigger,.lineup-broadcast-chip,.stats-broadcast-trigger';
  const goal='6cc0d5e2-6999-4006-8a7a-34de4cbe3ffd';
+ const shootout='d0f76056-0d67-4aae-b44a-83bef0b1cf27';
  const visibleControls="[...document.querySelectorAll('#broadcast-controls button')].map(button=>button.textContent)";
  const modes="[...document.querySelectorAll('#broadcast-modes button')].map(button=>button.textContent)";
  const viewMode=name=>evaluate("document.querySelector('[data-broadcast-mode="+name+"]').click()");
@@ -700,7 +701,14 @@ test('Chromium Final broadcast and Morocco broadcast gate unconfigured matches',
  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
  await until(()=>evaluate("!get('broadcast-modal').open"),'Escape dismissal');
  assert.equal(await evaluate(media+'.children.length'),0);
+ await evaluate("state.incidents.find(moment=>moment.event_uuid==='"+shootout+"').frame_available=true;renderIncidents()");
+ await evaluate("document.querySelector('.incident-broadcast[data-event-id=\""+shootout+"\"]').click()");
+ const shootoutModes=local?['Video Clip','Real-Life Frame']:['Video Clip'];
+ assert.equal(await evaluate("get('broadcast-modal').open"),true);
+ assert.deepEqual(await evaluate(modes),shootoutModes);
+ await evaluate("get('broadcast-close').click()");
  if(local){
+  await evaluate("document.querySelector('.incident-button[data-event-id=\""+goal+"\"]').click()");
   await heroAction('Real-life frame');
   await until(jpeg,'hero card exact broadcast frame');
   await evaluate("get('broadcast-modal').click()");
@@ -740,6 +748,10 @@ test('Chromium Final broadcast and Morocco broadcast gate unconfigured matches',
  assert.equal(await evaluate("get('broadcast-modal').open"),true);
  assert.equal(await evaluate("get('broadcast-clock').textContent"),'79:24 · Second half');
  assert.ok(await evaluate("document.querySelector('#broadcast-modes [data-broadcast-mode=compare]')"));
+ await evaluate("get('broadcast-close').click()");
+ await evaluate("document.querySelector('.lineup-broadcast-chip[data-event-id=\""+shootout+"\"]').click()");
+ assert.equal(await evaluate("get('broadcast-modal').open"),true);
+ assert.deepEqual(await evaluate(modes),shootoutModes);
  await evaluate("get('broadcast-close').click()");
 
  await choose(3869552);

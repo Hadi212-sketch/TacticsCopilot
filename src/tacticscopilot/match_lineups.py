@@ -154,7 +154,7 @@ def _broadcast_reels(events, frame_ids):
         selected = sorted(moments, key=lambda row: (-row[0], row[1]["index"]))[:6]
         reels[pid] = [dict(event_id=event["id"], label=label, clock=source_clock(event),
                            period=event["period"], timestamp=event["timestamp"], category=category,
-                           has_360=event["id"] in frame_ids)
+                           has_360=event["period"] != 5 and event["id"] in frame_ids)
                       for _, event, category, label in sorted(selected, key=lambda row: row[1]["index"])]
     return reels
 

@@ -33,7 +33,7 @@ function broadcastSources(ref,end){
   clip:status.capabilities.clip&&calibrated(ref)&&(!end||calibrated(end)),
   embed:status.capabilities.embed&&((!end&&status.moment_embeds?.[ref.eventId])||
     (status.embed_url&&calibrated(ref))),
-  compare:status.capabilities.side_by_side&&ref.has360
+  compare:status.capabilities.side_by_side&&Number(ref.period)!==5&&ref.has360
  };
 }
 function scenarioBroadcast(snapshots){

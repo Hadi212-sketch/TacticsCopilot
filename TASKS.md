@@ -19,3 +19,4 @@ Complete one task per fresh chat. Preserve the invariants and frozen assets in S
 - [x] **Task 14 — Player performance synthesis, evidence badges and 2022 World Cup clubs**
 - [x] **Task 15 — Final-only broadcast media integration and submission package**
 - [x] **Task 16 — Action-lead broadcast pre-roll, multi-match calibration, and final submission ZIP refresh**
+- [x] **Task 17 — Hide the Side-by-Side 360 tab for Period 5 penalty shootouts and refresh the final submission ZIP**
