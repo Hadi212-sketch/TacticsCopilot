@@ -97,7 +97,8 @@ def test_lineups_roles_actions_and_substitutions(fixture_match):
 
 def test_lineups_http_status_and_cache(fixture_match, monkeypatch):
     events, lineups, metadata = lineup_log(fixture_match)
-    source = {"events/10.json": events, "lineups/10.json": lineups, "matches/43/106.json": [metadata]}
+    source = {"events/10.json": events, "lineups/10.json": lineups, "matches/43/106.json": [metadata],
+              "three-sixty/10.json": []}
     loads = []
 
     def pinned(path):
@@ -197,8 +198,8 @@ def test_pinned_lineups_all_52_fixtures(pinned_catalogue, monkeypatch):
 def test_pinned_final_starting_xis_coaches_substitutes_and_keepers(pinned_catalogue):
     records, _ = pinned_catalogue
     mid = 3869685
-    result = build_match_lineups(DemoFootballTools._match_summary(records[mid]),
-                                 mcp_tools._pinned_raw(f"events/{mid}.json"),
+    events = mcp_tools._pinned_raw(f"events/{mid}.json")
+    result = build_match_lineups(DemoFootballTools._match_summary(records[mid]), events,
                                  mcp_tools._pinned_raw(f"lineups/{mid}.json"), records[mid])
     argentina, france = result["teams"]
     assert [p["player_id"] for p in argentina["starters"]] == [
@@ -221,5 +222,22 @@ def test_pinned_final_starting_xis_coaches_substitutes_and_keepers(pinned_catalo
         assert not reserve["used"] and reserve["minutes_played"] is None
     fields = ("saves", "shots_faced", "on_target_faced", "goals_conceded", "save_pct", "shootout_saves", "shootout_conceded")
     assert [players[6909]["goalkeeping"][key] for key in fields] == [2, 10, 5, 3, 40.0, 1, 2]
+    by_id = {event["id"]: event for event in events}
+    for player in (p for p in players.values() if p["used"]):
+        reel = player["broadcast_moments"]
+        assert len(reel) <= 6
+        indices = [by_id[row["event_id"]]["index"] for row in reel]
+        assert indices == sorted(set(indices))
+        for row in reel:
+            event = by_id[row["event_id"]]
+            assert event["player"]["id"] == player["player_id"]
+            assert (row["period"], row["timestamp"]) == (event["period"], event["timestamp"])
+    mbappe = players[3009]["broadcast_moments"]
+    assert [(row["clock"]["label"], row["label"]) for row in mbappe if row["category"] == "goal"] == [
+        ("79:24", "Goal (Penalty)"), ("80:59", "Goal (Open Play)"), ("117:05", "Goal (Penalty)")]
+    assert any(row["category"] == "shootout" for row in mbappe)
+    martinez = players[6909]["broadcast_moments"]
+    assert any(row["clock"]["label"] == "122:44" and row["category"] == "save" for row in martinez)
+    assert any(row["period"] == 5 and row["label"] == "Shootout save" for row in martinez)
     assert [players[3099]["goalkeeping"][key] for key in fields] == [7, 20, 10, 3, 70.0, 0, 4]
     assert players[6909]["minutes_played"] == players[3099]["minutes_played"] == 120

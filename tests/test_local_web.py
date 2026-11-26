@@ -148,7 +148,6 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     from test_full_match_qa import ENGLAND_SENEGAL, Model, long_literature
     from test_match_analytics import synthetic_log
     from test_match_lineups import lineup_log
-    from test_media_sync import generate_video, write_manifest
     from test_mcp_tools import fixture_source, install_source
     from test_player_portraits import cache_photo
     from test_selection import event
@@ -227,10 +226,6 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     media_root = tmp_path / 'media'
     portrait_root = tmp_path / 'portraits'
     cache_photo(portrait_root)
-    ffmpeg = shutil.which('ffmpeg')
-    if ffmpeg:
-        generate_video(media_root / 'fixture.mp4', 96, audio=False)
-        write_manifest(media_root, {'video_path': 'fixture.mp4', 'period_offsets_sec': {'2': 0}}, match_id='10')
     server = make_server(0, app, media_root=media_root, portrait_root=portrait_root)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -239,9 +234,79 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
             [node, '--test', '--test-name-pattern=Chromium workspace', str(Path(__file__).with_name('frontend_language.test.cjs'))],
             env={**os.environ, 'TACTICSCOPILOT_TEST_URL': f'http://127.0.0.1:{server.server_port}',
                  'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path/'chromium'),
-                 'TACTICSCOPILOT_BROWSER_LOCAL_MEDIA': '1' if ffmpeg else '0',
                  'TACTICSCOPILOT_BROWSER_ENGLAND_LINEUP': '1' if real_lineup else '0'},
             capture_output=True, text=True, encoding='utf-8', timeout=100)
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert 'pass 1' in result.stdout and 'skipped 0' in result.stdout, result.stdout
+    finally:
+        server.shutdown()
+        server.server_close()
+        app.close()
+        thread.join(timeout=5)
+
+
+@pytest.mark.parametrize('mode', ['local', 'embed'])
+def test_final_broadcast_gates_and_theater_in_chromium(mode, monkeypatch, tmp_path):
+    from functools import lru_cache
+    from pathlib import Path
+    import shutil
+    import subprocess
+
+    from tacticscopilot import demo_data, demo_tools, mcp_tools
+    from tacticscopilot.integration.workflow import FootballWorkflow
+
+    browser = next((candidate for candidate in (
+        os.getenv('TACTICSCOPILOT_CHROMIUM'), shutil.which('chromium'), shutil.which('google-chrome'),
+        r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+        r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+    ) if candidate and Path(candidate).is_file()), None)
+    node = shutil.which('node')
+    ffmpeg = shutil.which('ffmpeg')
+    if not browser or not node or (mode == 'local' and not ffmpeg):
+        pytest.skip('Chromium, Node.js, and ffmpeg for local media are required')
+
+    pinned = ASSETS.parents[2] / '.pytest_cache' / 'match-stats' / mcp_tools.REVISION
+    original_read = mcp_tools._pinned_raw
+
+    @lru_cache(maxsize=16)
+    def source(path):
+        cached = pinned / path
+        return json.loads(cached.read_bytes()) if cached.is_file() else original_read(path)
+
+    service = demo_tools.create_demo_football_tools()
+    monkeypatch.setattr(service, '_pinned_match_rows', lambda: source('matches/43/106.json'))
+    for module in (mcp_tools, demo_tools):
+        monkeypatch.setattr(module, '_pinned_raw', source)
+    monkeypatch.setattr(demo_data, 'get_events', lambda mid, **_: [
+        dict(row, match_id=mid) for row in source(f'events/{mid}.json')])
+    monkeypatch.setattr(demo_data, 'get_frames', lambda mid, **_: [
+        dict(row, match_id=mid) for row in source(f'three-sixty/{mid}.json')])
+    workflow = FootballWorkflow(service=service, private_root=tmp_path)
+    app = Prototype(workflow)
+    media_root = tmp_path / 'media'
+    media_root.mkdir()
+    embed = 'https://example.test/embed/final'
+    source_entry = {'embed_url': embed}
+    if mode == 'local':
+        video = media_root / 'fixture.mp4'
+        subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-f', 'lavfi',
+                        '-i', 'testsrc2=size=96x54:rate=2', '-t', '2400', '-c:v', 'libx264',
+                        '-pix_fmt', 'yuv420p', '-preset', 'ultrafast', str(video)], timeout=40, check=True)
+        source_entry = {'video_path': video.name}
+    manifest = {'3869685': {**source_entry, 'period_offsets_sec': dict.fromkeys('12345', 30)},
+                **{mid: {'embed_url': embed, 'period_offsets_sec': {'2': 30}} for mid in ('3869118', '3869117')}}
+    (media_root / 'media_manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+    server = make_server(0, app, media_root=media_root, portrait_root=tmp_path / 'portraits')
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        result = subprocess.run(
+            [node, '--test', '--test-name-pattern=Chromium Final broadcast',
+             str(Path(__file__).with_name('frontend_language.test.cjs'))],
+            env={**os.environ, 'TACTICSCOPILOT_TEST_URL': f'http://127.0.0.1:{server.server_port}',
+                 'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path / 'chromium'),
+                 'TACTICSCOPILOT_BROADCAST_MODE': mode},
+            capture_output=True, text=True, encoding='utf-8', timeout=145)
         assert result.returncode == 0, result.stdout + result.stderr
         assert 'pass 1' in result.stdout and 'skipped 0' in result.stdout, result.stdout
     finally:

@@ -3,11 +3,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import shutil
 import subprocess
 import threading
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 import pytest
 
@@ -121,6 +122,8 @@ def test_http_frame_clip_cache_and_ranges(tmp_path, media_http):
     code, _, body = media_http('status')
     status = json.loads(body)
     assert code == 200 and status['mode'] == 'local_video'
+    assert status['available'] is True and status['featured_media_match_id'] == MATCH_ID
+    assert status['capabilities'] == dict(clip=True, frame=True, embed=False, side_by_side=True)
     assert status['calibrated_periods'] == ['1', '2']
     event = dict(period=1, timestamp='00:00:06.000')
     code, headers, jpeg = media_http('frame', **event)
@@ -129,6 +132,11 @@ def test_http_frame_clip_cache_and_ranges(tmp_path, media_http):
     before = frame.stat().st_mtime_ns
     assert media_http('frame', **event)[2] == jpeg
     assert frame.stat().st_mtime_ns == before
+    assert media_http('frame', **event, nudge_sec=-1)[2] != jpeg
+    assert list((tmp_path / '.cache/frames').glob('*-5000.jpg'))
+    assert media_http('frame', **event, nudge_sec=-999)[2] == media_http('frame', **event, nudge_sec=-15)[2]
+    assert list((tmp_path / '.cache/frames').glob('*-0.jpg'))
+    assert media_http('frame', **event, nudge_sec='NaN')[0] == 422
     missing = media_http('frame', period=3, timestamp=event['timestamp'])
     assert missing[0] == 422 and json.loads(missing[2])['error'] == 'PERIOD_NOT_CALIBRATED'
 
@@ -170,6 +178,9 @@ def test_silent_clip_and_duration_clamping(tmp_path, media_http):
         assert list((tmp_path / '.cache/clips').glob(f'*-6000-{clamped}.mp4'))
     invalid = media_http('clip', period=1, timestamp='00:00:06.000', duration='NaN')
     assert invalid[0] == 422
+    assert media_http('clip', period=1, timestamp='00:00:06.000', nudge_sec=3, pre_roll=0)[0] == 200
+    assert list((tmp_path / '.cache/clips').glob('*-9000-12000.mp4'))
+    assert media_http('clip', period=1, timestamp='00:00:06.000', nudge_sec='inf')[0] == 422
 
 
 @pytest.mark.parametrize('url,accepted', [
@@ -182,6 +193,8 @@ def test_https_embed_and_fallback(tmp_path, url, accepted):
     write_manifest(tmp_path, {'embed_url': url, 'moment_embeds': {'event': url}})
     status = MediaSync(tmp_path).status(MATCH_ID)
     assert status['mode'] == ('iframe' if accepted else 'unavailable')
+    assert status['available'] is accepted
+    assert status['capabilities'] == dict(clip=False, frame=False, embed=accepted, side_by_side=accepted)
     assert status['embed_url'] == (url if accepted else None)
     assert status['moment_embeds'] == ({'event': url} if accepted else {})
 
@@ -189,7 +202,7 @@ def test_https_embed_and_fallback(tmp_path, url, accepted):
 def test_unavailable_media_traversal_and_missing_ffmpeg(tmp_path, media_http, monkeypatch):
     media_root = tmp_path
     assert json.loads(media_http('status')[2])['mode'] == 'unavailable'
-    (tmp_path / 'outside.mp4').touch()
+    (tmp_path / 'outside.mp4').write_bytes(b'fixture')
     (tmp_path / 'videos').mkdir()
     write_manifest(media_root, {'video_path': 'videos/../outside.mp4', 'period_offsets_sec': {'1': 0}})
     assert not json.loads(media_http('status')[2])['has_local_video']
@@ -202,19 +215,78 @@ def test_unavailable_media_traversal_and_missing_ffmpeg(tmp_path, media_http, mo
     assert media_http('frame', period=1, timestamp='00:00:02.000')[0] == 503
 
 
+def test_only_configured_final_can_expose_broadcast(tmp_path, media_http):
+    assert json.loads(media_http('status')[2])['available'] is False
+    (tmp_path / 'calibrations').mkdir()
+    (tmp_path / 'calibrations' / f'{MATCH_ID}.json').write_text(json.dumps({'embed_url': EMBED}), encoding='utf8')
+    assert json.loads(media_http('status')[2])['available'] is False
+    manifest = {mid: {'embed_url': EMBED, 'period_offsets_sec': {'1': 10}}
+                for mid in (MATCH_ID, '3869118', '3869117')}
+    (tmp_path / 'media_manifest.json').write_text(json.dumps(manifest), encoding='utf8')
+    for match_id in ('3869118', '3869117'):
+        status = json.loads(media_http('status', match_id=match_id)[2])
+        assert status['available'] is False and not any(status['capabilities'].values())
+        for resource in ('embed', 'clip', 'frame', 'event'):
+            assert media_http(resource, match_id=match_id, period=1, timestamp='00:00:06.000')[0] == 404
+    assert json.loads(media_http('status')[2])['available'] is True
+
+
+def test_embed_applies_source_clock_and_bounded_nudge(tmp_path, media_http):
+    write_manifest(tmp_path, {'embed_url': EMBED + '?playlist=final&start=999',
+                              'period_offsets_sec': {'2': 80.5},
+                              'moment_embeds': {'event': EMBED + '-moment?start=20'}})
+
+    def start(**params):
+        code, _, body = media_http('embed', period=2, timestamp='00:00:06.650', **params)
+        assert code == 200
+        return parse_qs(urlsplit(json.loads(body)['url']).query)
+
+    assert start(nudge_sec=3) == {'playlist': ['final'], 'start': ['90'], 'autoplay': ['1'], 'rel': ['0']}
+    assert start(nudge_sec=300)['start'] == ['102']
+    assert start(nudge_sec=-300, pre_roll=4, event_id='event')['start'] == ['1']
+    assert media_http('embed', period=2, timestamp='00:00:06.650', nudge_sec='NaN')[0] == 422
+
+
 def test_example_manifest_matches_the_pinned_catalogue(tmp_path):
     raw = (ROOT / 'docs/media_manifest.example.json').read_text(encoding='utf8')
     manifest = json.loads(raw)
     audit = (ROOT / 'docs/data_feasibility.md').read_text(encoding='utf8')
-    fixtures = {'3869685': ('Argentina - France', {'1', '2', '3', '4'}),
-                '3869117': ('Netherlands - United States', {'1', '2'}),
-                '3857259': ('Cameroon - Serbia', {'1', '2'})}
-    assert manifest.keys() == fixtures.keys()
+    assert set(manifest) == {MATCH_ID}
     assert len(MATCHES_WITH_COMPLETE_SEQUENCES) == 52
     (tmp_path / 'media_manifest.json').write_text(raw, encoding='utf8')
-    sync = MediaSync(tmp_path)
-    for match_id, (fixture, periods) in fixtures.items():
-        assert int(match_id) in MATCHES_WITH_COMPLETE_SEQUENCES
-        assert any(line.startswith(f'| {match_id} |') and fixture in line for line in audit.splitlines())
-        assert manifest[match_id]['period_offsets_sec'] == dict.fromkeys(periods)
-        assert sync.status(match_id)['mode'] == 'unavailable'
+    assert int(MATCH_ID) in MATCHES_WITH_COMPLETE_SEQUENCES
+    assert any(line.startswith(f'| {MATCH_ID} |') and 'Argentina - France' in line for line in audit.splitlines())
+    assert manifest[MATCH_ID]['period_offsets_sec'] == dict.fromkeys('12345')
+    assert MediaSync(tmp_path).status(MATCH_ID)['available'] is False
+
+
+def test_calibration_helper_parses_normalizes_and_writes_both_modes(tmp_path, monkeypatch):
+    spec = spec_from_file_location('calibrate_final_media', ROOT / 'scripts/calibrate_final_media.py')
+    calibrate = module_from_spec(spec)
+    spec.loader.exec_module(calibrate)
+    assert calibrate.parse_hhmmss('01:02:03.125') == 3723.125
+    with pytest.raises(ValueError):
+        calibrate.parse_hhmmss('01:60:03')
+    embed = 'https://www.youtube.com/embed/abcdefghijk'
+    for url in ('https://www.youtube.com/watch?v=abcdefghijk&t=33', 'https://youtu.be/abcdefghijk', embed):
+        assert calibrate.normalize_embed_url(url) == embed
+    with pytest.raises(ValueError):
+        calibrate.normalize_embed_url('http://youtu.be/abcdefghijk')
+    with pytest.raises(ValueError):
+        calibrate.normalize_embed_url('https://youtube.com/watch?v=short')
+    root = tmp_path / '.local_media'
+    monkeypatch.setattr(calibrate, 'DEFAULT_ROOT', root)
+    flags = ['--p1', '00:00:01', '--p2', '00:50:02', '--p3', '01:45:03', '--p4', '02:01:04']
+    calibrate.main(['--embed-url', 'https://youtu.be/abcdefghijk', *flags])
+    path = root / 'media_manifest.json'
+    manifest = json.loads(path.read_text(encoding='utf8'))
+    assert set(manifest) == {MATCH_ID} and manifest[MATCH_ID]['embed_url'] == embed
+    assert manifest[MATCH_ID]['period_offsets_sec'] == {'1': 1, '2': 3002, '3': 6303, '4': 7264}
+    source = tmp_path / 'fixture.mp4'
+    source.write_bytes(b'synthetic media fixture')
+    monkeypatch.setattr(calibrate.shutil, 'which', lambda _: 'ffmpeg')
+    calibrate.main(['--video', str(source), *flags, '--p5', '02:20:00'])
+    manifest = json.loads(path.read_text(encoding='utf8'))
+    assert set(manifest) == {MATCH_ID} and 'embed_url' not in manifest[MATCH_ID]
+    assert manifest[MATCH_ID]['period_offsets_sec']['5'] == 8400
+    assert (root / manifest[MATCH_ID]['video_path']).read_bytes() == source.read_bytes()

@@ -3,9 +3,11 @@
 from collections import Counter, defaultdict
 from threading import Lock
 
+from requests import HTTPError
+
 from . import mcp_tools
 from .match_analytics import (
-    KEEPER_ACTIONS, ON_TARGET, PENALTY_SAVES, SAVES, _PinnedMatchCache, _location,
+    KEEPER_ACTIONS, ON_TARGET, PENALTY_SAVES, SAVES, WON_TACKLES, _PinnedMatchCache, _location,
     _name, _pct, build_match_stats,
 )
 from .match_browser import source_clock
@@ -96,6 +98,65 @@ def _regulation_ms(event):
 def _dismissal(event):
     payload = event.get("bad_behaviour") or event.get("foul_committed") or {}
     return _name(payload, "card") in {"Red Card", "Second Yellow"}
+
+
+def _broadcast_highlight(event, shots):
+    kind = _name(event, "type")
+    if kind == "Shot":
+        shot = event["shot"]
+        outcome, play = _name(shot, "outcome"), _name(shot, "type")
+        xg = shot.get("statsbomb_xg") or 0
+        if event["period"] == 5 and play == "Penalty":
+            return 90, "shootout", "Shootout penalty · " + outcome
+        if outcome == "Goal":
+            return 100, "goal", f"Goal ({play})"
+        if play == "Penalty":
+            return 95, "penalty", "Penalty · " + outcome
+        if outcome in ON_TARGET:
+            return 70 + xg, "shot_on_target", "Shot on target · " + outcome
+        return 30 + xg, "shot", "Shot"
+    if kind == "Goal Keeper":
+        save = _name(event["goalkeeper"], "type")
+        if save in PENALTY_SAVES:
+            return 95, "save", "Shootout save" if event["period"] == 5 else "Penalty save"
+        if save in SAVES:
+            xg = max((shots.get(uid, 0) for uid in event.get("related_events", ())), default=0)
+            return 82 + xg, "save", "Save"
+    if kind == "Pass":
+        if event["pass"].get("goal_assist"):
+            return 88, "assist", "Assist"
+        if event["pass"].get("shot_assist"):
+            return 62 + shots.get(event["pass"].get("assisted_shot_id"), 0), "key_pass", "Key pass"
+    card = _name(event.get("bad_behaviour") or event.get("foul_committed") or {}, "card")
+    if card:
+        return (86 if _dismissal(event) else 55), "card", card
+    if kind == "Duel" and _name(event["duel"], "type") == "Tackle":
+        if _name(event["duel"], "outcome") in WON_TACKLES:
+            return 40 + bool(event.get("under_pressure")), "tackle", "Tackle won"
+    if kind == "Interception" and _name(event.get("interception") or {}, "outcome") in WON_TACKLES:
+        return 40 + bool(event.get("under_pressure")), "interception", "Interception"
+    return None
+
+
+def _broadcast_reels(events, frame_ids):
+    shots = {event["id"]: event["shot"].get("statsbomb_xg") or 0 for event in events if "shot" in event}
+    candidates = defaultdict(list)
+    for event in events:
+        player = event.get("player")
+        if not player or event["period"] not in (1, 2, 3, 4, 5):
+            continue
+        highlight = _broadcast_highlight(event, shots)
+        if highlight is not None:
+            priority, category, label = highlight
+            candidates[player["id"]].append((priority, event, category, label))
+    reels = {}
+    for pid, moments in candidates.items():
+        selected = sorted(moments, key=lambda row: (-row[0], row[1]["index"]))[:6]
+        reels[pid] = [dict(event_id=event["id"], label=label, clock=source_clock(event),
+                           period=event["period"], timestamp=event["timestamp"], category=category,
+                           has_360=event["id"] in frame_ids)
+                      for _, event, category, label in sorted(selected, key=lambda row: row[1]["index"])]
+    return reels
 
 
 def _squads(match, metadata, events, lineups, end_minute, period_lengths):
@@ -287,7 +348,7 @@ def _event_details(events, teams, players, changes):
     return counts, maps, techniques, body_parts
 
 
-def build_match_lineups(match, events, lineups, metadata=None):
+def build_match_lineups(match, events, lineups, metadata=None, *, frame_ids=()):
     """Return two source-backed squads and inspector detail for every participant."""
     events = sorted(events, key=lambda row: row["index"])
     stats = build_match_stats(match, events, lineups)
@@ -300,6 +361,7 @@ def build_match_lineups(match, events, lineups, metadata=None):
     teams, players, changes = _squads(match, metadata or match, events, lineups,
                                      stats["regulation_minutes"], period_lengths)
     counts, maps, techniques, body_parts = _event_details(events, teams, players, changes)
+    reels = _broadcast_reels(events, set(frame_ids))
     for pid, player in players.items():
         if not player["used"]:
             continue
@@ -325,7 +387,8 @@ def build_match_lineups(match, events, lineups, metadata=None):
         highlights = [dict(label=label, stats=_select(values, keys))
                       for label, *keys in HIGHLIGHTS.get(player["role_group"], ())]
         player.update(summary=summary, shooting=shooting, passing=passing, defending=defending,
-                      goalkeeping=goalkeeping, role_highlights=highlights, pitch_map=maps[pid])
+                      goalkeeping=goalkeeping, role_highlights=highlights, pitch_map=maps[pid],
+                      broadcast_moments=reels.get(pid, []))
     leader = stats["impact_leader"]
     return dict(match_id=match["match_id"], teams=teams,
                 impact_leader_id=leader["player_id"] if leader else None,
@@ -345,4 +408,11 @@ class MatchLineups(_PinnedMatchCache):
             if self._matches is None:
                 self._matches = {row["match_id"]: row for row in mcp_tools._pinned_raw("matches/43/106.json")}
             metadata = self._matches.get(match["match_id"])
-        return build_match_lineups(match, events, lineups, metadata)
+        try:
+            frames = mcp_tools._pinned_raw(f'three-sixty/{match["match_id"]}.json')
+        except HTTPError as exc:
+            if exc.response is None or exc.response.status_code != 404:
+                raise
+            frames = []
+        return build_match_lineups(match, events, lineups, metadata,
+                                   frame_ids={frame["event_uuid"] for frame in frames})

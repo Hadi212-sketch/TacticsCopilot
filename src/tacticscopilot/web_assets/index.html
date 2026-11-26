@@ -117,6 +117,7 @@
           <div class="fixture-score"><span id="fixture-score"></span><small id="fixture-score-label"></small><a id="fixture-score-source" target="_blank" rel="noopener noreferrer" hidden>StatsBomb score source</a></div>
           <div class="fixture-team fixture-away"><span id="fixture-away-mark" class="team-mark" aria-hidden="true"></span><strong id="fixture-away"></strong><small>Away</small></div>
         </div>
+        <span id="broadcast-sync-badge" class="broadcast-sync-badge" hidden>Broadcast Sync Active</span>
         <p id="fixture-moment" class="fixture-moment"></p>
       </section>
 
@@ -1181,14 +1182,19 @@
 }}
   </script>
   <dialog id="broadcast-modal" aria-labelledby="broadcast-title" aria-describedby="broadcast-summary">
-    <div class="modal-head">
-      <div><h2 id="broadcast-title">Broadcast preview</h2><p id="broadcast-clock" class="micro broadcast-clock"></p></div>
-      <button id="broadcast-close" class="modal-close" type="button" autofocus>Close</button>
+    <header class="broadcast-header">
+      <h2 id="broadcast-title">Qatar 2022 Media Theater</h2>
+      <button id="broadcast-close" class="broadcast-pill" type="button" autofocus>Close</button>
+      <div id="broadcast-identity"></div>
+      <p id="broadcast-clock" class="broadcast-clock"></p>
+      <p id="broadcast-summary"></p>
+    </header>
+    <div class="broadcast-toolbar">
+      <div id="broadcast-modes" role="group" aria-label="Media Theater views"></div>
+      <div id="broadcast-controls" role="group" aria-label="Broadcast sync controls"></div>
     </div>
-    <p id="broadcast-summary"></p>
-    <p id="broadcast-loading" role="status" hidden><span class="broadcast-spinner" aria-hidden="true"></span> Loading broadcast preview...</p>
+    <p id="broadcast-loading" role="status" hidden><span class="broadcast-spinner" aria-hidden="true"></span> Loading broadcast media…</p>
     <div id="broadcast-content"></div>
-    <button id="broadcast-play" class="secondary" type="button" hidden>Play video clip around this moment</button>
   </dialog>
 </body>
 </html>

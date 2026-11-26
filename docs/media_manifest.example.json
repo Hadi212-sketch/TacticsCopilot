@@ -1,17 +1,16 @@
 {
   "3869685": {
-    "label": "Argentina vs France (Final, 120 min)",
+    "label": "Argentina vs France · FIFA World Cup Qatar 2022 Final",
+    "_setup": [
+      "Copy to .local_media/media_manifest.json. Keep this single match entry.",
+      "Local MP4 — set video_path relative to .local_media and install ffmpeg. Leave embed_url null.",
+      "HTTPS embed — set embed_url to an iframe URL such as https://www.youtube.com/embed/VIDEO_ID. Set video_path to null.",
+      "Set offsets to each kickoff in the recording or embed. Use HH:MM:SS (optionally with milliseconds) or seconds. Period 5 is optional.",
+      "Optional moment_embeds maps an event UUID to its own HTTPS embed. Set start in that URL if the moment starts after 0 seconds."
+    ],
     "video_path": "videos/argentina_vs_france.mp4",
-    "period_offsets_sec": { "1": null, "2": null, "3": null, "4": null }
-  },
-  "3869117": {
-    "label": "Netherlands vs USA (3–1)",
-    "video_path": "videos/netherlands_vs_usa.mp4",
-    "period_offsets_sec": { "1": null, "2": null }
-  },
-  "3857259": {
-    "label": "Cameroon vs Serbia (3–3)",
-    "video_path": "videos/cameroon_vs_serbia.mp4",
-    "period_offsets_sec": { "1": null, "2": null }
+    "embed_url": null,
+    "period_offsets_sec": { "1": null, "2": null, "3": null, "4": null, "5": null },
+    "moment_embeds": {}
   }
 }

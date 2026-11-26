@@ -166,9 +166,8 @@ test('analysis controls and starters use the correct scope',()=>{
 });
 
 const workspaceUrl=process.env.TACTICSCOPILOT_TEST_URL;
-test('Chromium workspace switches between full-match and sequence analysis', {
- skip:!workspaceUrl, timeout:90000
-},async t=>{
+const broadcastMode=process.env.TACTICSCOPILOT_BROADCAST_MODE;
+async function launchWorkspace(t){
  const {spawn}=require('node:child_process');
  const {once}=require('node:events');
  const {setTimeout:delay}=require('node:timers/promises');
@@ -223,6 +222,17 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   return response.result.value;
  }
 
+ await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await command('Fetch.enable',{patterns:[{urlPattern:'https://example.test/embed/*'}]});
+ await command('Page.navigate',{url:workspaceUrl});
+ await until(()=>evaluate('document.querySelector("#matches")?.options.length > 1'),'match catalogue');
+ return {command,evaluate,until,embedRequests};
+}
+
+test('Chromium workspace switches between full-match and sequence analysis', {
+ skip:!workspaceUrl, timeout:90000
+},async t=>{
+ const {command,evaluate,until}=await launchWorkspace(t);
  async function waitForAnalysis(description){
   await until(()=>evaluate(`
    (() => {
@@ -259,10 +269,6 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.equal(await evaluate(`${visible}.length`),4);
  }
 
- await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
- await command('Fetch.enable',{patterns:[{urlPattern:'https://example.test/embed/*'}]});
- await command('Page.navigate',{url:workspaceUrl});
- await until(()=>evaluate('document.querySelector("#matches")?.options.length > 1'),'match catalogue');
  assert.deepEqual(await evaluate(`[
   document.querySelector('#hub-tab-analyst').getAttribute('aria-selected'),
   document.querySelector('#hub-tab-analyst').textContent,
@@ -276,9 +282,6 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   window.fetch=async (url,options)=>{
    if(url==='/api/discover')await discoveryGate;
    if(url==='/api/analyze')window.sentAnalyses.push(JSON.parse(options.body));
-   if(typeof url==='string'&&url.startsWith('/api/media/status?')&&window.testBroadcastStatus){
-    return Response.json(window.testBroadcastStatus);
-   }
    return originalFetch(url,options);
   };
   window.get=id=>document.getElementById(id);
@@ -327,7 +330,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  const cards=await evaluate(`[...document.querySelectorAll('.pitch-snapshot-card')].map(card=>({
   ...card.dataset, text:card.textContent,src:card.querySelector('img').getAttribute('src'),
   loaded:card.querySelector('img').naturalWidth>0,href:card.querySelector('a').getAttribute('href'),
-  linkText:card.querySelector('a').textContent,preview:card.querySelector('.broadcast-actions button').textContent
+  linkText:card.querySelector('a').textContent,preview:card.querySelector('.broadcast-actions button')?.textContent??null
  }))`);
  assert.equal(cards.length,3);
  assert.equal(await evaluate("get('candidates').value"),'');
@@ -357,31 +360,9 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.equal(card.loaded,true);
   assert.equal(card.href,card.src);
   assert.equal(card.linkText,'Open this view at full size');
-  assert.equal(card.preview,'Real-life screenshot');
+  assert.equal(card.preview,null);
  }
- assert.equal(await evaluate("get('full-match-pitch').querySelector('.moment-heading button').textContent"),
-  'Watch real-life scenario video');
- if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
-  await evaluate("document.querySelector('.pitch-snapshot-card .broadcast-trigger').click()");
-  await until(()=>evaluate("get('broadcast-content').querySelector('img')?.naturalWidth > 0"),'broadcast JPEG');
-  assert.equal(await evaluate("get('broadcast-clock').textContent"),cards[0].matchClock);
-  assert.match(await evaluate("get('broadcast-summary').textContent"),/France/);
-  assert.equal(await evaluate("get('broadcast-play').textContent"),'Play video clip around this moment');
-  await evaluate("get('broadcast-play').click()");
-  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'broadcast MP4');
-  await evaluate("window.closedVideo=get('broadcast-content').querySelector('video')");
-  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
-  await until(()=>evaluate("!get('broadcast-modal').open"),'Escape closing the preview');
-  assert.deepEqual(await evaluate("[closedVideo.paused,closedVideo.hasAttribute('src'),get('broadcast-content').children.length]"),
-   [true,false,0]);
-  await evaluate("get('full-match-pitch').querySelector('.moment-heading button').click()");
-  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'full-match scenario MP4');
-  const clipSpan=await evaluate("Object.fromEntries(new URL(get('broadcast-content').querySelector('video').src).searchParams)");
-  const times=cards.map(card=>card.timestamp).sort();
-  assert.deepEqual(clipSpan,{match_id:'10',period:'2',timestamp:times[0],end_period:'2',end_timestamp:times.at(-1)});
-  await evaluate("get('broadcast-close').click()");
- }
-
+ assert.equal(await evaluate("get('full-match-pitch').querySelector('.moment-heading .broadcast-trigger')"),null);
  await evaluate("get('condition').value='B';setQuestion('Who carried the ball?');get('analyze').click()");
  await waitForAnalysis('the two-layer answer');
  assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-spatial-panel]:not([hidden])')].map(el=>el.textContent)"),
@@ -422,40 +403,10 @@ test('Chromium workspace switches between full-match and sequence analysis', {
    return result;
   })()
  `),['normal','normal','normal','France',true]);
- if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
-  await until(()=>evaluate("document.querySelector('.incident-broadcast[data-synced=true]')"),'synced moment indicator');
- }
- await evaluate(`
-  window.testBroadcastStatus={mode:'iframe',calibrated_periods:[],embed_url:'https://example.test/embed/match',
-   moment_embeds:{[document.querySelector('.incident-broadcast').dataset.eventId]:'https://example.test/embed/event'}};
-  document.querySelector('.incident-broadcast').click();
- `);
- await until(()=>evaluate("get('broadcast-content').querySelector('iframe')"),'the moment-specific embed');
- assert.deepEqual(await evaluate(`(() => {
-  const iframe=get('broadcast-content').querySelector('iframe');
-  return [iframe.src,iframe.getAttribute('sandbox'),iframe.referrerPolicy,iframe.allowFullscreen,
-   get('incident-detail').hidden,document.querySelector('.incident-button').getAttribute('aria-pressed')];
- })()`),['https://example.test/embed/event','allow-scripts allow-same-origin allow-presentation','no-referrer',true,true,'false']);
- await until(()=>embedRequests.includes('https://example.test/embed/event'),'the synthetic HTTPS embed response');
- await evaluate("get('broadcast-close').click()");
- assert.equal(await evaluate("get('broadcast-content').children.length"),0);
- await evaluate(`
-  window.testBroadcastStatus={mode:'unavailable',calibrated_periods:[],moment_embeds:{},message:'No recording configured.'};
-  document.querySelector('.incident-button').click();
-  get('incident-detail').querySelector('.broadcast-trigger').click();
- `);
- assert.equal(await evaluate("get('incident-detail').querySelector('.broadcast-trigger').textContent"),'Watch real-life clip');
- await until(()=>evaluate("get('broadcast-content').querySelector('.broadcast-fallback')"),'the no-media fallback');
- assert.match(await evaluate("get('broadcast-content').textContent"),/StatsBomb Open Data contains no broadcast video or images/);
- await evaluate("get('broadcast-modal').click();delete window.testBroadcastStatus");
+ await evaluate("document.querySelector('.incident-button').click()");
+ assert.equal(await evaluate("document.querySelectorAll('.incident-broadcast,.broadcast-trigger').length"),0);
+ assert.equal(await evaluate("get('broadcast-sync-badge').hidden"),true);
  assert.equal(await evaluate("get('broadcast-modal').open"),false);
- await evaluate(`
-  window.testBroadcastStatus={mode:'local_video',calibrated_periods:['1'],moment_embeds:{}};
-  get('incident-detail').querySelector('.broadcast-trigger').click();
- `);
- await until(()=>evaluate("get('broadcast-content').textContent.includes('Add a kickoff offset for period 2')"),
-  'the uncalibrated-period fallback');
- await evaluate("get('broadcast-close').click();delete window.testBroadcastStatus");
  const candidate=await evaluate(`
   get('candidates').selectedIndex=1;
   get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
@@ -489,18 +440,9 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   assert.deepEqual(snapshot,layer);
   assert.match(await evaluate("get('snapshot-caption').textContent"),new RegExp(['Start','Middle','End'][index]));
   assert.deepEqual(await evaluate("[...get('image-section').querySelector('.broadcast-actions').children].map(el=>el.textContent)"),
-   ['Open this view at full size','Real-life screenshot']);
+   ['Open this view at full size']);
  }
- assert.equal(await evaluate("get('image-section').querySelector('.moment-heading button').textContent"),
-  'Watch real-life scenario video');
- if(process.env.TACTICSCOPILOT_BROWSER_LOCAL_MEDIA==='1'){
-  await evaluate("get('image-section').querySelector('.moment-heading button').click()");
-  await until(()=>evaluate("get('broadcast-content').querySelector('video')?.readyState >= 2"),'selected-sequence scenario MP4');
-  const span=await evaluate("Object.fromEntries(new URL(get('broadcast-content').querySelector('video').src).searchParams)");
-  assert.equal(span.timestamp,layers[0].timestamp);
-  assert.equal(span.end_timestamp,layers[2].timestamp);
-  await evaluate("get('broadcast-close').click()");
- }
+ assert.equal(await evaluate("get('image-section').querySelector('.moment-heading .broadcast-trigger')"),null);
  await evaluate("setQuestion('How many defenders are visible at the start? Let the model time out.');get('analyze').click()");
  await waitForAnalysis('the sequence timeout fallback');
  assert.equal(await evaluate("get('verified-answer')"),null);
@@ -661,5 +603,149 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   await until(()=>evaluate("get('stats-header').textContent.includes('Senegal')&&get('stats-view')"),
    'England–Senegal Match Stats');
   assert.ok(await evaluate("get('stats-view').querySelector('.stats-spotlight .stats-player-club')?.textContent"));
+ }
+});
+
+test('Chromium Final broadcast gates other matches and opens the Media Theater', {
+ skip:!workspaceUrl||!broadcastMode, timeout:130000
+},async t=>{
+ const {command,evaluate,until,embedRequests}=await launchWorkspace(t);
+ const local=broadcastMode==='local';
+ const trigger='.incident-broadcast,.broadcast-trigger,.lineup-broadcast-chip,.stats-broadcast-trigger';
+ const goal='6cc0d5e2-6999-4006-8a7a-34de4cbe3ffd';
+ const visibleControls="[...document.querySelectorAll('#broadcast-controls button')].map(button=>button.textContent)";
+ const modes="[...document.querySelectorAll('#broadcast-modes button')].map(button=>button.textContent)";
+ const viewMode=name=>evaluate("document.querySelector('[data-broadcast-mode="+name+"]').click()");
+ const step=offset=>evaluate("document.querySelector('#broadcast-controls [data-nudge=\""+offset+"\"]').click()");
+ const media="get('broadcast-content')";
+ const mediaParam=(tag,key)=>evaluate("(() => {const node="+media+".querySelector('"+tag+"');"+
+  "return node?new URL(node.src).searchParams.get('"+key+"'):null;})()");
+ const jpeg=()=>evaluate(media+".querySelector('img[src*=\"/api/media/frame\"]')?.naturalWidth>0");
+ const clip=()=>evaluate(media+".querySelector('video')?.readyState>=2");
+ const assertGated=async ()=>{
+  assert.equal(await evaluate("document.querySelectorAll("+JSON.stringify(trigger)+").length"),0);
+  assert.equal(await evaluate("get('broadcast-sync-badge').hidden"),true);
+  assert.equal(await evaluate("get('broadcast-modal').open"),false);
+ };
+ await evaluate('window.get=id=>document.getElementById(id)');
+ async function choose(id){
+  await evaluate("get('hub-tab-analyst').click();chooseFixture("+id+")");
+  await until(()=>evaluate("get('matches').value==='"+id+"'&&document.querySelector('.incident-button')"),
+   'recorded incidents for '+id);
+ }
+ async function analyze(){
+  await evaluate("get('condition').value='C';get('question').value='What happened around minute 46:20?';"+
+   "get('question').dispatchEvent(new Event('input'));get('analyze').click()");
+  await until(()=>evaluate("get('activity').classList.contains('finished')&&"+
+   "document.querySelector('.pitch-snapshot-card img')?.naturalWidth>0"),'analyzed match snapshots');
+ }
+ await choose(3869685);
+ assert.equal(await evaluate("get('broadcast-sync-badge').textContent"),'Broadcast Sync Active');
+ assert.equal(await evaluate("get('broadcast-sync-badge').getClientRects().length"),1);
+ const heroAction=label=>evaluate("[...get('incident-detail').querySelectorAll('.broadcast-trigger')]"+
+  ".find(button=>button.textContent==="+JSON.stringify(label)+").click()");
+ await evaluate("document.querySelector('.incident-button[data-event-id=\""+goal+"\"]').click()");
+ assert.deepEqual(await evaluate("[...get('incident-detail').querySelectorAll('.broadcast-trigger')]"+
+  ".map(button=>button.textContent)"),local?['Watch real-life clip','Real-life frame']:['Watch real-life clip']);
+ await evaluate("document.querySelector('.incident-broadcast[data-event-id=\""+goal+"\"]').click()");
+ assert.equal(await evaluate("get('broadcast-title').textContent"),'Qatar 2022 Media Theater');
+ assert.equal(await evaluate("get('broadcast-clock').textContent"),'79:24 · Second half');
+ assert.equal(await evaluate("get('broadcast-summary').textContent"),'Goal · Penalty');
+ assert.match(await evaluate("get('broadcast-identity').textContent"),/France.*Kylian Mbappé/);
+ assert.ok(await evaluate("get('broadcast-identity').querySelector('.player-mark') instanceof HTMLElement"));
+ assert.deepEqual(await evaluate(modes),local?['Video Clip','Real-Life Frame','Side-by-Side 360 vs. Broadcast']:
+  ['Video Clip','Side-by-Side 360 vs. Broadcast']);
+ assert.deepEqual(await evaluate(visibleControls),['−3s','+3s','Pre-clip / Replay']);
+
+ if(local){
+  await until(clip,'decoded Final broadcast clip');
+  assert.equal(await mediaParam('video','timestamp'),'00:34:24.975');
+  await step(3);
+  await until(clip,'nudged clip');
+  assert.equal(await mediaParam('video','nudge_sec'),'3');
+  for(let i=0;i<5;i++)await step(3);
+  assert.equal(await mediaParam('video','nudge_sec'),'15');
+  await evaluate("get('broadcast-controls').lastElementChild.click()");
+  assert.equal(await mediaParam('video','pre_roll'),'5');
+  await viewMode('frame');
+  await until(jpeg,'exact Final broadcast JPEG');
+  assert.deepEqual(await evaluate(visibleControls),['−2s','−1s','Exact','+1s','+2s']);
+  await step(-1);
+  await until(jpeg,'previous-second Final JPEG');
+  assert.equal(await mediaParam('img','nudge_sec'),'-1');
+  await step(0);
+  assert.equal(await mediaParam('img','nudge_sec'),'0');
+ }else{
+  const start=()=>mediaParam('iframe','start');
+  await until(()=>embedRequests.some(url=>new URL(url).searchParams.get('start')==='2094'),'calibrated embed response');
+  assert.equal(await start(),'2094');
+  assert.equal(await mediaParam('iframe','autoplay'),'1');
+  assert.equal(await mediaParam('iframe','rel'),'0');
+  await step(3);
+  await until(async()=>await start()==='2097','nudged embed');
+  assert.equal(await start(),'2097');
+  assert.equal(await evaluate("get('broadcast-content').querySelector('iframe').allowFullscreen"),true);
+ }
+
+ await viewMode('compare');
+ await until(()=>evaluate(media+".querySelector('.broadcast-pane img')?.naturalWidth>0"),'event-linked StatsBomb 360 pitch');
+ await until(local?jpeg:()=>evaluate(media+".querySelector('iframe')"),'synced comparison broadcast pane');
+ const captions=await evaluate("[...get('broadcast-content').querySelectorAll('figcaption')].map(node=>node.textContent)");
+ assert.match(captions[0],/StatsBomb 360 Tactical Pitch View.*79:24 · Second half.*camera/);
+ assert.match(captions[1],/Synced Broadcast (Frame|Video).*79:24 · Second half.*Kylian Mbappé/);
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+ await until(()=>evaluate("!get('broadcast-modal').open"),'Escape dismissal');
+ assert.equal(await evaluate(media+'.children.length'),0);
+ if(local){
+  await heroAction('Real-life frame');
+  await until(jpeg,'hero card exact broadcast frame');
+  await evaluate("get('broadcast-modal').click()");
+  assert.equal(await evaluate("get('broadcast-modal').open"),false);
+ }
+
+ await analyze();
+ const scenario=".moment-heading .broadcast-trigger";
+ assert.equal(await evaluate("get('full-match-pitch').querySelector("+JSON.stringify(scenario)+").textContent"),
+  'Watch real-life scenario video');
+ const cardPreview=".pitch-snapshot-card .broadcast-trigger";
+ assert.equal(await evaluate("document.querySelector("+JSON.stringify(cardPreview)+")?.textContent??null"),
+  local?'Real-life screenshot':null);
+ if(local){
+  await evaluate("document.querySelector("+JSON.stringify(cardPreview)+").click()");
+  await until(jpeg,'AI-card broadcast frame');
+  await viewMode('compare');
+  await until(()=>evaluate(media+".querySelector('.broadcast-pane img')?.naturalWidth>0"),'AI-card StatsBomb snapshot');
+  await evaluate("get('broadcast-close').click()");
+ }
+ await until(()=>evaluate("!get('candidates').disabled&&get('candidates').options.length>1"),'Final sequences');
+ await evaluate("get('candidates').selectedIndex=1;get('candidates').dispatchEvent(new Event('change'));get('preview').click()");
+ await until(()=>evaluate("(()=>{if(get('activity').classList.contains('failed'))throw new Error(get('status').textContent);"+
+  "return get('activity').classList.contains('finished')&&"+
+  "get('image-section').querySelector('.moment-heading .broadcast-trigger');})()"),'sequence broadcast controls');
+ assert.equal(await evaluate("get('image-section').querySelector('.sequence-broadcast-frame')?.textContent??null"),
+  local?'Real-life screenshot':null);
+ await evaluate("get('hub-tab-stats').click()");
+ await until(()=>evaluate("document.querySelector('.stats-broadcast-trigger')"),'Match Stats broadcast playback');
+ assert.equal(await evaluate("get('broadcast-sync-badge').getClientRects().length"),1);
+ await evaluate("get('hub-tab-lineups').click()");
+ const reel=".lineup-broadcast-reel";
+ await until(()=>evaluate("document.querySelector('"+reel+" .lineup-broadcast-chip')"),'Final player reel');
+ assert.match(await evaluate("document.querySelector('"+reel+" h3').textContent"),/^Watch Kylian Mbappé/);
+ assert.match(await evaluate("document.querySelector('"+reel+"').textContent"),/79:24 Goal \(Penalty\).*80:59 Goal \(Open Play\).*117:05 Goal \(Penalty\)/);
+ await evaluate("document.querySelector('.lineup-broadcast-chip[data-event-id=\""+goal+"\"]').click()");
+ assert.equal(await evaluate("get('broadcast-modal').open"),true);
+ assert.equal(await evaluate("get('broadcast-clock').textContent"),'79:24 · Second half');
+ assert.ok(await evaluate("document.querySelector('#broadcast-modes [data-broadcast-mode=compare]')"));
+ await evaluate("get('broadcast-close').click()");
+
+ for(const [id,team] of [[3869118,'England'],[3869117,'Netherlands']]){
+  await choose(id);
+  await evaluate("document.querySelector('.incident-button').click()");
+  await assertGated();
+  await analyze();
+  await assertGated();
+  await evaluate("get('hub-tab-lineups').click()");
+  await until(()=>evaluate("document.querySelector('.lineup-squad h3')?.textContent==='"+team+"'"),team+' lineups');
+  await assertGated();
  }
 });

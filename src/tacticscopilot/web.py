@@ -15,10 +15,10 @@ from mcp import Client
 from tacticscopilot.mcp_server import create_server
 from tacticscopilot.integration.workflow import FootballWorkflow, ROOT
 from tacticscopilot.integration.benchmark import historical_inventory
-from tacticscopilot.match_browser import MatchBrowser
+from tacticscopilot.match_browser import MatchBrowser, source_clock
 from tacticscopilot.match_analytics import MatchAnalytics
 from tacticscopilot.match_lineups import MatchLineups
-from tacticscopilot.media_sync import MediaError, MediaSync
+from tacticscopilot.media_sync import MediaError, MediaSync, featured_media_match_id
 from tacticscopilot.player_portraits import MIME_TYPES, PORTRAIT_URL, portrait_path, public_manifest, storage_root
 from tacticscopilot.mcp_tools import REVISION
 from tacticscopilot import mcp_tools
@@ -126,6 +126,21 @@ class Prototype:
             browser=self.match_browser
         return browser.local_match_moments(match_id,offset=offset)
 
+    def broadcast_event(self, match_id, event_id):
+        if match_id != featured_media_match_id():
+            raise MediaError(404, 'BROADCAST_EVENT_UNAVAILABLE', 'No broadcast event is available for this match.')
+        mcp_tools._uuid(event_id)
+        service = self.workflow.service
+        with service._lock:
+            event = service._load(int(match_id))['by_event'].get(event_id)
+        if event is None:
+            raise MediaError(404, 'BROADCAST_EVENT_UNAVAILABLE', 'This event is not in the match log.')
+        label = event['type']['name']
+        if label == 'Shot':
+            shot = event['shot']
+            label = shot['outcome']['name'] + ' · ' + shot['type']['name']
+        return dict(player=event.get('player'), team=event.get('team'), clock=source_clock(event), label=label)
+
     def moment_preview(self,req):
         from uuid import UUID
         if (type(req) is not dict or set(req)!={'match_id','event_uuid'} or type(req['match_id']) is not int
@@ -147,7 +162,6 @@ class Prototype:
                 return
             from tacticscopilot.evidence_view import build_evidence_view
             from tacticscopilot.presentation import render_event_snapshot
-            from tacticscopilot.match_browser import source_clock
             view=build_evidence_view(req['match_id'],event,frame)
             image,provenance=render_event_snapshot(view,match_clock=source_clock(event))
             with self.lock:self.jobs[job].update(status='DONE',incident_image=image,
@@ -386,14 +400,23 @@ def make_server(port,application=None,*,media_root=None,portrait_root=None):
                 if path == '/api/media/status':
                     self.reply(200, media.status(match_id))
                     return
+                if path == '/api/media/event':
+                    if not media.status(match_id)['available']:
+                        raise MediaError(404, 'BROADCAST_EVENT_UNAVAILABLE', 'No broadcast is configured for this match.')
+                    self.reply(200, app.broadcast_event(match_id, params.get('event_id')))
+                    return
                 event = (match_id, params.get('period'), params.get('timestamp'))
-                if path == '/api/media/frame':
-                    self.media_reply(media.extract_frame(*event), 'image/jpeg')
+                nudge = params.get('nudge_sec', 0)
+                if path == '/api/media/embed':
+                    self.reply(200, {'url': media.embed_for_event(*event, event_id=params.get('event_id'),
+                                                                 nudge_sec=nudge, pre_roll=params.get('pre_roll', 0))})
+                elif path == '/api/media/frame':
+                    self.media_reply(media.extract_frame(*event, nudge_sec=nudge), 'image/jpeg')
                 else:
                     clip = media.extract_clip(*event, duration=params.get('duration', 12),
                                               pre_roll=params.get('pre_roll'),
                                               end_period=params.get('end_period'),
-                                              end_timestamp=params.get('end_timestamp'))
+                                              end_timestamp=params.get('end_timestamp'), nudge_sec=nudge)
                     self.media_reply(clip, 'video/mp4')
             except MediaError as exc:
                 self.reply(exc.status, {'error': exc.code, 'message': str(exc)})
@@ -435,7 +458,7 @@ def make_server(port,application=None,*,media_root=None,portrait_root=None):
                         content=None
                     if not content:self.reply(404,{'error':'PORTRAIT_UNAVAILABLE'})
                     else:self.reply(200,content,MIME_TYPES[image.suffix],cache_control='public, max-age=86400')
-                elif path in ('/api/media/status', '/api/media/frame', '/api/media/clip'):
+                elif path in ('/api/media/status', '/api/media/frame', '/api/media/clip', '/api/media/embed', '/api/media/event'):
                     self.serve_media(path, url.query)
                 elif path.startswith('/api/jobs/'):
                     job=path.removeprefix('/api/jobs/')

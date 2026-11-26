@@ -251,8 +251,7 @@ def test_chromium_sidebar_and_detail_portrait_fallback(tmp_path, mode):
 
     setup = part('const $=', 'const L=') + part('function element(', 'const broadcastDialog=')
     setup += part('function teamMonogram(', 'const competitionStyles=')
-    renderers = part('function portraitFor(', 'function incidentBroadcast(')
-    renderers += part('function showIncident(', "$('moment-filter').addEventListener")
+    renderers = part('function portraitFor(', "$('moment-filter').addEventListener")
     harness = r"""
 const L={incidentLabel:()=> '1:00'};
 const state={matches:[],incidents:[{
@@ -260,9 +259,7 @@ const state={matches:[],incidents:[{
  categories:['foul'],title:'Foul',team:{id:1,name:'France'},period:1
 }]};
 const teamMark=()=>element('span','FR');
-const broadcastButton=()=>element('button');
-const incidentBroadcast=()=>()=>{};
-const updateIncidentBroadcast=()=>{};
+const broadcastSources=()=>({});
 const report=result=>fetch('/test-result',{method:'POST',body:JSON.stringify(result)});
 localPortraitsReady.then(async()=>{
  renderIncidents();

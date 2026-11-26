@@ -11,13 +11,17 @@ import shutil
 import subprocess
 from tempfile import NamedTemporaryFile
 from threading import Lock
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / '.local_media'
 PERIODS = ('1', '2', '3', '4', '5')
 MATCH_ID = re.compile(r'[0-9]{1,12}')
 CLOCK = re.compile(r'([0-9]{2,}):([0-5][0-9]):([0-5][0-9](?:\.[0-9]+)?)')
+
+
+def featured_media_match_id():
+    return '3869685'
 
 
 class MediaError(Exception):
@@ -45,6 +49,13 @@ def _seconds(value):
     if not 0 <= number <= 1_000_000_000:
         raise ValueError()
     return number
+
+
+def _nudge(value):
+    try:
+        return max(-15.0, min(15.0, _number(value)))
+    except (TypeError, ValueError, OverflowError):
+        raise MediaError(422, 'INVALID_MEDIA_NUDGE', 'Provide a finite sync adjustment in seconds.') from None
 
 
 def _embed_url(value):
@@ -111,9 +122,8 @@ class MediaSync:
     def _calibration(self, match_id):
         if not isinstance(match_id, str) or not MATCH_ID.fullmatch(match_id):
             raise MediaError(422, 'INVALID_MATCH_ID', 'Provide a numeric StatsBomb match ID.')
-        base = _mapping(self._read('media_manifest.json').get(match_id))
-        overrides = self._read(f'calibrations/{match_id}.json')
-        entry = {**base, **overrides}
+        base = _mapping(self._read('media_manifest.json').get(match_id)) if match_id == featured_media_match_id() else {}
+        overrides = self._read(f'calibrations/{match_id}.json') if base else {}
         offsets = {}
         for period, value in {**_mapping(base.get('period_offsets_sec')),
                               **_mapping(overrides.get('period_offsets_sec'))}.items():
@@ -122,19 +132,21 @@ class MediaSync:
                     offsets[period] = _seconds(value)
                 except (TypeError, ValueError, OverflowError):
                     continue
-        embeds = {**_mapping(base.get('moment_embeds')), **_mapping(overrides.get('moment_embeds'))}
+        embeds = _mapping(base.get('moment_embeds'))
+        if embeds:
+            embeds = {**embeds, **_mapping(overrides.get('moment_embeds'))}
         video = None
         try:
-            raw_path = entry.get('video_path')
+            raw_path = base.get('video_path')
             if isinstance(raw_path, str) and Path(raw_path).suffix.lower() == '.mp4':
                 path = self._inside(raw_path)
-                if path.is_file():
+                if path.is_file() and path.stat().st_size:
                     video = path
         except (OSError, RuntimeError, ValueError):
             pass
-        label = entry.get('label')
+        label = base.get('label')
         return Calibration(label if isinstance(label, str) else '', video, offsets,
-                           _embed_url(entry.get('embed_url')),
+                           _embed_url(base.get('embed_url')),
                            {key: url for key, value in embeds.items() if (url := _embed_url(value))})
 
     def status(self, match_id):
@@ -142,7 +154,9 @@ class MediaSync:
         ffmpeg_available = bool(shutil.which('ffmpeg'))
         has_local_video = config.video is not None
         has_embed = bool(config.embed_url or config.moment_embeds)
-        if has_local_video and ffmpeg_available and config.offsets:
+        local = bool(has_local_video and ffmpeg_available and config.offsets)
+        available = local or has_embed
+        if local:
             mode, message = 'local_video', 'Local recording is ready for the calibrated periods.'
         elif has_embed:
             mode, message = 'iframe', 'A broadcast embed is available for this match or selected moments.'
@@ -152,7 +166,10 @@ class MediaSync:
             mode, message = 'unavailable', 'Add a kickoff offset for the local recording.'
         else:
             mode, message = 'unavailable', 'No local broadcast recording or embed is configured.'
-        return dict(match_id=match_id, mode=mode, ffmpeg_available=ffmpeg_available,
+        return dict(match_id=match_id, featured_media_match_id=featured_media_match_id(),
+                    available=available, capabilities=dict(clip=local, frame=local, embed=has_embed,
+                                                           side_by_side=available),
+                    mode=mode, ffmpeg_available=ffmpeg_available,
                     calibrated_periods=sorted(config.offsets), has_local_video=has_local_video,
                     has_embed_url=bool(config.embed_url), embed_url=config.embed_url,
                     moment_embeds=config.moment_embeds, message=message)
@@ -166,32 +183,56 @@ class MediaSync:
             raise MediaError(503, 'FFMPEG_UNAVAILABLE', 'Install ffmpeg and make it available on PATH.')
         return config, ffmpeg
 
-    def extract_frame(self, match_id, period, timestamp):
+    def embed_for_event(self, match_id, period, timestamp, event_id=None, nudge_sec=0, pre_roll=0):
+        config = self._calibration(match_id)
+        adjustment = _nudge(nudge_sec)
+        try:
+            padding = max(0.0, min(15.0, _number(pre_roll)))
+        except (TypeError, ValueError, OverflowError):
+            raise MediaError(422, 'INVALID_CLIP_WINDOW', 'Provide a valid clip time window.') from None
+        moment_url = config.moment_embeds.get(event_id)
+        url = moment_url or config.embed_url
+        if url is None:
+            raise MediaError(404, 'EMBED_UNAVAILABLE', 'No embed is attached to this moment.')
+        parsed = urlsplit(url)
+        params = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        if moment_url:
+            try:
+                start = _seconds(params.get('start', 0))
+            except (TypeError, ValueError, OverflowError):
+                start = 0
+        else:
+            start = config.video_time(period, timestamp)
+        params.update(start=int(max(0, start + adjustment - padding)), autoplay=1, rel=0)
+        return urlunsplit(parsed._replace(query=urlencode(params)))
+
+    def extract_frame(self, match_id, period, timestamp, *, nudge_sec=0):
         config, ffmpeg = self._source(match_id)
-        start_ms = round(1000 * config.video_time(period, timestamp))
+        start_ms = round(1000 * max(0, config.video_time(period, timestamp) + _nudge(nudge_sec)))
         return self._extract(ffmpeg, config.video, match_id, start_ms)
 
     def extract_clip(self, match_id, period, timestamp, duration=12, pre_roll=None,
-                     end_period=None, end_timestamp=None):
+                     end_period=None, end_timestamp=None, *, nudge_sec=0):
         config, ffmpeg = self._source(match_id)
         event = config.video_time(period, timestamp)
-        duration, start = self._clip_window(config, event, duration, pre_roll, end_period, end_timestamp)
+        duration, start = self._clip_window(config, event, duration, pre_roll, end_period, end_timestamp,
+                                            _nudge(nudge_sec))
         return self._extract(ffmpeg, config.video, match_id, round(start * 1000), round(duration * 1000))
 
     @staticmethod
-    def _clip_window(config, event, duration, pre_roll, end_period, end_timestamp):
+    def _clip_window(config, event, duration, pre_roll, end_period, end_timestamp, adjustment=0):
         scenario = end_period is not None or end_timestamp is not None
         try:
             length = max(3.0, min(60.0, _number(duration)))
             default_padding = 4 if scenario else min(5, length * 5 / 12)
             padding = _number(pre_roll) if pre_roll is not None else default_padding
             padding = max(0.0, min(padding, (60 if scenario else length) - .001))
-            start = max(0.0, event - padding)
+            start = max(0.0, event + adjustment - padding)
             if scenario:
                 end = config.video_time(end_period, end_timestamp)
                 if end < event:
                     raise ValueError()
-                length = max(5.0, min(60.0, end - start + 4))
+                length = max(5.0, min(60.0, end + adjustment - start + 4))
         except (TypeError, ValueError, OverflowError):
             raise MediaError(422, 'INVALID_CLIP_WINDOW', 'Provide a valid clip duration and time window.') from None
         return length, start
