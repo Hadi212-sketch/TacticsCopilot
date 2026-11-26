@@ -419,7 +419,7 @@ def build_match_stats(match, events, lineups):
         category_leaders=categories, players=all_players, score_note=SCORE_NOTE)
 
 
-class MatchAnalytics:
+class _PinnedMatchCache:
     """One in-flight calculation per fixture. Failed loads can be retried."""
 
     def __init__(self):
@@ -441,9 +441,13 @@ class MatchAnalytics:
                 lineups = mcp_tools._pinned_raw(f"lineups/{match_id}.json")
                 data._events([dict(event, match_id=match_id) for event in events], match_id)
                 data._records(lineups, "lineups")
-                future.set_result(build_match_stats(match, events, lineups))
+                future.set_result(self._build(match, events, lineups))
             except Exception as exc:
                 future.set_exception(exc)
                 with self._lock:
                     del self._cache[match_id]
         return future.result()
+
+
+class MatchAnalytics(_PinnedMatchCache):
+    _build = staticmethod(build_match_stats)

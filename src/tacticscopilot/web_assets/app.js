@@ -391,7 +391,7 @@ function resetSelection(){state.generation++;state.loading=false;state.candidate
 function timed(ref){return {...ref,clock:state.clocks[ref.event_uuid]||ref.clock};}
 function panelTime(ref){return L.timeLabel(timed(ref));}
 async function loadCandidates(){
- resetSelection();matchStats.refresh();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
+ resetSelection();matchStats.refresh();matchLineups.refresh();const match=$('matches').value;if(!match)return;const generation=state.generation;state.loading=true;ready();$('selection-meta').textContent='Checking this match for real sequences and complete snapshots…';$('moments-summary').textContent='Loading recorded events…';
  const incidents=loadIncidents(Number(match),generation);
  try{
   let offset=0;const rows=[];
@@ -1188,6 +1188,8 @@ $('shot3d-canvas').addEventListener('wheel',event=>{event.preventDefault();shotS
 new ResizeObserver(drawShotScene).observe($('shot3d-canvas'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)shotScene.drag=null;});
 
+const teamKit=team=>team.name.toLowerCase().replaceAll(' ','-');
+
 const matchStats=(()=>{
  const charts=window.MatchStatsCharts;
  const panel=$('hub-stats'),header=$('stats-header'),content=$('stats-content'),tabs=$('stats-tabs');
@@ -1195,7 +1197,7 @@ const matchStats=(()=>{
  let active=false,current=null,section='summary',revision=0;
  const number=(value,key='')=>value==null?'—':key==='xg'||key==='non_penalty_xg'?value.toFixed(2):
   key.endsWith('_pct')?value.toFixed(1)+'%':String(value);
- const kit=team=>team.name.toLowerCase().replaceAll(' ','-');
+ const kit=teamKit;
  const summaryRows=[
   ['Possession','possession_pct'],['Shots','shots'],['Shots on target','shots_on_target'],['Expected goals','xg'],
   ['Passes','passes_attempted'],['Tackles','tackles_attempted'],['Tackles won','tackles_won'],
@@ -1479,8 +1481,9 @@ const matchStats=(()=>{
    button.tabIndex=button===tab?0:-1;
    $(button.getAttribute('aria-controls')).hidden=button!==tab;
   }
-  $('match-hub-workspace').classList.toggle('match-hub-stats-active',active);
+  $('match-hub-workspace').classList.toggle('match-hub-dashboard-active',tab.id!=='hub-tab-analyst');
   if(active)refresh();
+  if(tab.id==='hub-tab-lineups')matchLineups.refresh();
  });
  for(const tabList of [hubTabs,tabs])tabList.addEventListener('keydown',event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
@@ -1493,5 +1496,238 @@ const matchStats=(()=>{
   buttons[index].focus();
  });
  selectSection(section);
+ return {refresh};
+})();
+
+const matchLineups=(()=>{
+ const panel=$('hub-lineups'),charts=window.MatchStatsCharts;
+ const sections={summary:'Role Summary',shooting:'Shooting',passing:'Passing',defending:'Defending',goalkeeping:'Goalkeeping'};
+ const layers={touches:'Action Heat Map',shots:'Shots',key_passes:'Key Passes',defensive_actions:'Defensive Actions'};
+ const labels={xg:'xG',non_penalty_xg:'Non-penalty xG',on_target_faced:'Shots on target faced',
+  off_target:'Shots off target',woodwork:'Shots off woodwork',passes_incomplete:'Incomplete or intercepted passes',
+  passes_other_unsuccessful:'Other unsuccessful passes',
+  passes_under_pressure:'Pressure passes attempted',passes_under_pressure_completed:'Pressure passes completed',
+  saves:'Saves',save_pct:'Save rate',sweeper_actions:'Keeper sweeper actions',shootout_conceded:'Shootout goals conceded',
+  dribble_success_pct:'Dribble success',tackle_success_pct:'Tackle success',pass_accuracy_pct:'Pass accuracy',
+  shot_accuracy_pct:'Shot accuracy',techniques:'Shot technique',body_parts:'Shot body part'};
+ const cache=new Map();
+ let shown=null,revision=0;
+ const labelFor=key=>labels[key]||key[0].toUpperCase()+key.slice(1).replaceAll('_',' ');
+ const format=(value,key)=>value==null?'—':key.endsWith('_pct')?value.toFixed(1)+'%':
+  key==='xg'||key==='non_penalty_xg'?value.toFixed(2):String(value);
+ function button(label,cls,action){
+  const node=element('button',label,cls);
+  node.type='button';
+  node.addEventListener('click',action);
+  return node;
+ }
+ function badges(player,{formation=false}={}){
+  const node=element('span',undefined,'lineup-badges');
+  const chip=(value,label)=>{const tag=element('span',value);tag.title=label;tag.setAttribute('aria-label',label);node.append(tag);};
+  if(player.goals)chip('⚽'+(player.goals>1?player.goals:''),player.goals+' goals');
+  if(!formation&&player.assists)chip(player.assists+' A',player.assists+' assists');
+  if(player.yellow_cards)chip('🟨'+(player.yellow_cards>1?player.yellow_cards:''),player.yellow_cards+' yellow cards');
+  if(player.red_cards)chip('🟥'+(player.red_cards>1?player.red_cards:''),player.red_cards+' red cards');
+  if(formation&&player.subbed_out_minute!=null)chip('↓'+player.subbed_out_minute+'′',
+   'Substituted off at '+player.subbed_out_minute+' minutes');
+  return node;
+ }
+ function render(data,match){
+  shown=data.match_id;
+  const roster=new Map(data.teams.flatMap(team=>[...team.starters,...team.substitutes]
+   .map(player=>[player.player_id,{player,team}])));
+  const stage=element('div',undefined,'lineup-stage');
+  const inspector=element('section',undefined,'lineup-inspector');
+  const hero=element('div',undefined,'lineup-hero');
+  const quick=element('div',undefined,'lineup-quick');
+  quick.setAttribute('role','group');
+  quick.setAttribute('aria-label','Switch player within this squad');
+  const body=element('div',undefined,'lineup-detail-grid');
+  const references=element('details',undefined,'lineup-source');
+  references.append(element('summary','How these figures are calculated'),
+   element('p',data.score_note),element('p',data.minutes_note),element('p',data.pitch_note),
+   element('p',data.source.save_pct_basis),
+   element('p','Source: '+data.source.name+' · '+data.source.revision));
+  inspector.append(hero,quick,body,references);
+
+  let selected,section='summary',layer='touches';
+  function picker(player,label,cls){
+   const node=button(label,cls,()=>select(player.player_id));
+   node.dataset.lineupPlayer=player.player_id;
+   node.setAttribute('aria-pressed','false');
+   node.title=player.full_name;
+   return node;
+  }
+  for(const team of data.teams){
+   const squad=element('section',undefined,'lineup-squad');
+   squad.dataset.kit=teamKit(team);
+   const banner=element('header',undefined,'lineup-team');
+   const heading=element('h3',team.name);
+   banner.append(teamMark(team),heading,element('span',team.formation,'lineup-formation'));
+   if(team.managers.length)banner.append(element('p','Coach · '+team.managers.join(', ')));
+   const field=element('div',undefined,'lineup-field');
+   field.setAttribute('aria-label',team.name+' Starting XI');
+   field.append(charts.lineupPitch());
+   for(const player of team.starters){
+    const mark=picker(player,undefined,'lineup-starter');
+    mark.dataset.role=player.role_group;
+    mark.style.setProperty('--slot-x',100*player.pitch_x+'%');
+    mark.style.setProperty('--slot-y',100*player.pitch_y+'%');
+    mark.setAttribute('aria-label','#'+player.jersey_number+' '+player.full_name+' · '+player.position_name);
+    mark.append(charts.jersey(player.jersey_number),element('b',player.short_name,'lineup-nameplate'),
+     badges(player,{formation:true}));
+    field.append(mark);
+   }
+   const bench=element('details',undefined,'lineup-bench');
+   bench.open=true;
+   bench.append(element('summary','Substitutes · '+team.substitutes.filter(player=>player.used).length+' used'));
+   const list=element('div',undefined,'lineup-bench-list');
+   for(const player of team.substitutes){
+    const row=picker(player,undefined,'lineup-sub');
+    row.dataset.used=String(player.used);
+    const status=player.used?'↑ '+player.subbed_in_minute+'′':'Unused';
+    row.append(element('b',player.jersey_number),element('span',player.short_name),badges(player),element('strong',status));
+    list.append(row);
+   }
+   bench.append(list);
+   squad.append(banner,field,bench);
+   stage.append(squad);
+  }
+  panel.replaceChildren(stage,element('p','Jersey illustrations use tournament team colors and contrasting keeper colors.','lineup-kit-note'),
+   inspector);
+  function controls(values,current,onChoose,ariaLabel){
+   const group=element('div',undefined,'lineup-controls');
+   group.setAttribute('role','group');
+   group.setAttribute('aria-label',ariaLabel);
+   for(const [key,label] of Object.entries(values)){
+    const node=button(label,'lineup-pill',()=>{
+     for(const sibling of group.children)sibling.setAttribute('aria-pressed',String(sibling===node));
+     onChoose(key);
+    });
+    node.setAttribute('aria-pressed',String(key===current));
+    group.append(node);
+   }
+   return group;
+  }
+  function details(player){
+   if(!player.used){
+    body.replaceChildren(element('p','Unused substitute — did not enter the match','lineup-empty'));
+    return;
+   }
+   const stats=element('section',undefined,'lineup-detail');
+   const statsView=element('div',undefined,'lineup-stat-grid');
+   function renderStats(){
+    const content=section==='summary'?[
+     ...player.role_highlights.map(item=>[item.label,Object.entries(item.stats).map(([key,value])=>format(value,key)).join(' · ')]),
+     ['Passing · dribbling · tackling accuracy',['pass_accuracy_pct','dribble_success_pct','tackle_success_pct']
+      .map(key=>format(player.summary[key],key)).join(' · ')]
+    ]:Object.entries(player[section]).map(([key,value])=>[labelFor(key),
+     value!==null&&typeof value==='object'?Object.entries(value).map(([name,count])=>name+' '+count).join(' · ')||'—':
+      format(value,key)]);
+    statsView.replaceChildren(...content.map(([label,value])=>{
+     const tile=element('div',undefined,'lineup-stat');
+     tile.append(element('span',label),element('strong',value));
+     return tile;
+    }));
+   }
+   stats.append(controls(sections,section,key=>{section=key;renderStats();},'Player statistics'),statsView);
+   renderStats();
+   const map=element('section',undefined,'lineup-detail');
+   const mapView=element('div');
+   const tooltip=element('p',undefined,'lineup-tooltip');
+   tooltip.setAttribute('aria-live','polite');
+   function renderMap(){
+    const actions=player.pitch_map[layer];
+    tooltip.textContent=actions.length?'Hover or focus a marker for details.':'No recorded actions in this layer.';
+    mapView.replaceChildren(charts.playerPitch(player,layer,text=>{tooltip.textContent=text;}));
+   }
+   map.append(element('h3','Player Pitch Map'),controls(layers,layer,key=>{layer=key;renderMap();},'Pitch map layers'),
+    mapView,tooltip);
+   renderMap();
+   body.replaceChildren(stats,map);
+  }
+  function select(id){
+   const entry=roster.get(id);
+   if(!entry)return;
+   const {player,team}=entry;
+   if(selected!==id){section='summary';layer='touches';}
+   const changedSquad=roster.get(selected)?.team!==team;
+   selected=id;
+   if(changedSquad){
+    quick.replaceChildren(...[...team.starters,...team.substitutes].map(row=>
+     picker(row,'#'+row.jersey_number+' '+row.short_name,'lineup-pill')));
+    quick.scrollLeft=0;
+   }
+   for(const node of panel.querySelectorAll('[data-lineup-player]')){
+    node.setAttribute('aria-pressed',String(Number(node.dataset.lineupPlayer)===id));
+   }
+   const identity={id,name:player.full_name};
+   const portrait=playerMark(identity,portraitFor(identity,team,match.season));
+   portrait.classList.add('lineup-portrait');
+   const title=element('div',undefined,'lineup-player-title');
+   const nation=element('div',undefined,'lineup-player-nation');
+   nation.append(teamMark(team),element('span',team.name),
+    element('b',player.role_group??'Role unavailable','lineup-role'));
+   const meta=element('p',[player.position_name,
+    player.used?(player.minutes_played?player.minutes_played+'′ played':'Under 1′ on regulation clock'):null]
+    .filter(Boolean).join(' · '));
+   if(player.used&&player.observed_seconds_played!=null){
+    const seconds=Math.floor(player.observed_seconds_played);
+    const recorded=Math.floor(seconds/60)+' min '+seconds%60+' s recorded';
+    if(player.minutes_played===0)meta.append(' · '+recorded);
+    meta.title=recorded+', including added time';
+   }
+   title.append(nation,element('h2','#'+player.jersey_number+' '+player.full_name),meta,badges(player));
+   hero.replaceChildren(portrait,title);
+   if(player.used){
+    const score=element('figure',undefined,'stats-ring-item');
+    score.append(charts.ring(player.impact_score,'StatsBomb Event Impact Score',
+     {max:10,display:player.impact_score.toFixed(1),highlight:true}),element('figcaption','Event Impact Score'));
+    hero.append(score);
+   }
+   const playerName=player.short_name||player.full_name;
+   hero.append(button('Ask TacticsCopilot about '+playerName,'lineup-ask',()=>{
+    $('hub-tab-analyst').click();
+    $('candidates').value='';
+    selectCandidate();
+    const question=$('question');
+    const prompt=player.role_group==='GK'?'saves, distribution, and key moments':
+     player.role_group==='DEF'?'defensive actions, passing, and key moments':
+      player.role_group==='MID'?'passing, chance creation, and key moments':'goals, shots, and key moments';
+    question.value=player.used?"Analyze "+player.full_name+"'s "+prompt+" in this match.":
+     "Did "+player.full_name+" play in this match?";
+    question.dispatchEvent(new Event('input',{bubbles:true}));
+    question.closest('.question-block').scrollIntoView({behavior:'smooth',block:'start'});
+    question.focus({preventScroll:true});
+   }));
+   details(player);
+  }
+  select(roster.has(data.impact_leader_id)?data.impact_leader_id:data.teams[0]?.starters[0]?.player_id);
+ }
+ async function refresh(){
+  if(panel.hidden)return;
+  const match=selectedMatch(),version=++revision;
+  if(!match){shown=null;panel.replaceChildren(element('p','Choose a match to see the lineups.','lineup-empty'));return;}
+  const id=match.match_id;
+  if(id===shown)return;
+  shown=null;
+  const status=element('p','Loading starting lineups…','lineup-empty');
+  status.setAttribute('role','status');
+  panel.replaceChildren(status);
+  try{
+   if(!cache.has(id)){
+    cache.set(id,fetch('/api/matches/'+id+'/lineups').then(response=>{
+     if(!response.ok)throw new Error('Lineups unavailable');
+     return response.json();
+    }).catch(error=>{cache.delete(id);throw error;}));
+   }
+   const [data]=await Promise.all([cache.get(id),localPortraitsReady]);
+   if(version===revision&&!panel.hidden&&selectedMatch()?.match_id===id)render(data,match);
+  }catch{
+   if(version!==revision||panel.hidden)return;
+   status.textContent='The lineups could not load.';
+   status.append(button('Retry','lineup-pill',refresh));
+  }
+ }
  return {refresh};
 })();

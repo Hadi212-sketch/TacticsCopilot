@@ -739,11 +739,11 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
 .match-stats-tabs button:focus-visible,
 .match-stats button:focus-visible { outline:2px solid white; outline-offset:2px; }
 #hub-analyst[hidden], .match-stats[hidden], .match-stats-tabs[hidden] { display:none; }
-.match-hub-stats-active { grid-template-columns:minmax(0,1fr); }
-.match-hub-stats-active .controls > :not(:first-child):not(#fixture-picker) { display:none; }
-.match-hub-stats-active .controls > .section-title .step-number { display:none; }
-.match-hub-stats-active .controls { padding:12px 16px; }
-.match-hub-stats-active #fixture-picker { max-width:46rem; }
+.match-hub-dashboard-active { grid-template-columns:minmax(0,1fr); }
+.match-hub-dashboard-active .controls > :not(:first-child):not(#fixture-picker) { display:none; }
+.match-hub-dashboard-active .controls > .section-title .step-number { display:none; }
+.match-hub-dashboard-active .controls { padding:12px 16px; }
+.match-hub-dashboard-active #fixture-picker { max-width:46rem; }
 
 .match-stats {
   --stats-gold:#fec310;
@@ -871,38 +871,38 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
   cursor:pointer;
 }
 .stats-status { padding:14px 0; }
-.match-stats [data-kit="argentina"] { --stats-kit:#49bce3; }
-.match-stats [data-kit="australia"] { --stats-kit:#ffcb4f; }
-.match-stats [data-kit="belgium"] { --stats-kit:#fb5968; }
-.match-stats [data-kit="brazil"] { --stats-kit:#fec310; }
-.match-stats [data-kit="cameroon"] { --stats-kit:#40ce81; }
-.match-stats [data-kit="canada"] { --stats-kit:#fb5367; }
-.match-stats [data-kit="costa-rica"] { --stats-kit:#fc677b; }
-.match-stats [data-kit="croatia"] { --stats-kit:#ef4444; }
-.match-stats [data-kit="denmark"] { --stats-kit:#f76175; }
-.match-stats [data-kit="ecuador"] { --stats-kit:#ffdc45; }
-.match-stats [data-kit="england"] { --stats-kit:#e63946; }
-.match-stats [data-kit="france"] { --stats-kit:#1077c3; }
-.match-stats [data-kit="germany"] { --stats-kit:#f7f5f2; }
-.match-stats [data-kit="ghana"] { --stats-kit:#ffd96b; }
-.match-stats [data-kit="iran"] { --stats-kit:#64df9b; }
-.match-stats [data-kit="japan"] { --stats-kit:#5ba7ff; }
-.match-stats [data-kit="mexico"] { --stats-kit:#51ca99; }
-.match-stats [data-kit="morocco"] { --stats-kit:#c1272d; }
-.match-stats [data-kit="netherlands"] { --stats-kit:#f97316; }
-.match-stats [data-kit="poland"] { --stats-kit:#ff859f; }
-.match-stats [data-kit="portugal"] { --stats-kit:#54d597; }
-.match-stats [data-kit="qatar"] { --stats-kit:#f88dbd; }
-.match-stats [data-kit="saudi-arabia"] { --stats-kit:#65dfb0; }
-.match-stats [data-kit="senegal"] { --stats-kit:#a9df61; }
-.match-stats [data-kit="serbia"] { --stats-kit:#ff5d5b; }
-.match-stats [data-kit="south-korea"] { --stats-kit:#ff668f; }
-.match-stats [data-kit="spain"] { --stats-kit:#ff8b70; }
-.match-stats [data-kit="switzerland"] { --stats-kit:#ff7272; }
-.match-stats [data-kit="tunisia"] { --stats-kit:#f87d91; }
-.match-stats [data-kit="united-states"] { --stats-kit:#75adfa; }
-.match-stats [data-kit="uruguay"] { --stats-kit:#8dd9ff; }
-.match-stats [data-kit="wales"] { --stats-kit:#f67b7b; }
+:is(.match-stats,.match-lineups) [data-kit="argentina"] { --stats-kit:#49bce3; }
+:is(.match-stats,.match-lineups) [data-kit="australia"] { --stats-kit:#ffcb4f; }
+:is(.match-stats,.match-lineups) [data-kit="belgium"] { --stats-kit:#fb5968; }
+:is(.match-stats,.match-lineups) [data-kit="brazil"] { --stats-kit:#fec310; }
+:is(.match-stats,.match-lineups) [data-kit="cameroon"] { --stats-kit:#40ce81; }
+:is(.match-stats,.match-lineups) [data-kit="canada"] { --stats-kit:#fb5367; }
+:is(.match-stats,.match-lineups) [data-kit="costa-rica"] { --stats-kit:#fc677b; }
+:is(.match-stats,.match-lineups) [data-kit="croatia"] { --stats-kit:#ef4444; }
+:is(.match-stats,.match-lineups) [data-kit="denmark"] { --stats-kit:#f76175; }
+:is(.match-stats,.match-lineups) [data-kit="ecuador"] { --stats-kit:#ffdc45; }
+:is(.match-stats,.match-lineups) [data-kit="england"] { --stats-kit:#e63946; }
+:is(.match-stats,.match-lineups) [data-kit="france"] { --stats-kit:#1077c3; }
+:is(.match-stats,.match-lineups) [data-kit="germany"] { --stats-kit:#f7f5f2; }
+:is(.match-stats,.match-lineups) [data-kit="ghana"] { --stats-kit:#ffd96b; }
+:is(.match-stats,.match-lineups) [data-kit="iran"] { --stats-kit:#64df9b; }
+:is(.match-stats,.match-lineups) [data-kit="japan"] { --stats-kit:#5ba7ff; }
+:is(.match-stats,.match-lineups) [data-kit="mexico"] { --stats-kit:#51ca99; }
+:is(.match-stats,.match-lineups) [data-kit="morocco"] { --stats-kit:#c1272d; }
+:is(.match-stats,.match-lineups) [data-kit="netherlands"] { --stats-kit:#f97316; }
+:is(.match-stats,.match-lineups) [data-kit="poland"] { --stats-kit:#ff859f; }
+:is(.match-stats,.match-lineups) [data-kit="portugal"] { --stats-kit:#54d597; }
+:is(.match-stats,.match-lineups) [data-kit="qatar"] { --stats-kit:#f88dbd; }
+:is(.match-stats,.match-lineups) [data-kit="saudi-arabia"] { --stats-kit:#65dfb0; }
+:is(.match-stats,.match-lineups) [data-kit="senegal"] { --stats-kit:#a9df61; }
+:is(.match-stats,.match-lineups) [data-kit="serbia"] { --stats-kit:#ff5d5b; }
+:is(.match-stats,.match-lineups) [data-kit="south-korea"] { --stats-kit:#ff668f; }
+:is(.match-stats,.match-lineups) [data-kit="spain"] { --stats-kit:#ff8b70; }
+:is(.match-stats,.match-lineups) [data-kit="switzerland"] { --stats-kit:#ff7272; }
+:is(.match-stats,.match-lineups) [data-kit="tunisia"] { --stats-kit:#f87d91; }
+:is(.match-stats,.match-lineups) [data-kit="united-states"] { --stats-kit:#75adfa; }
+:is(.match-stats,.match-lineups) [data-kit="uruguay"] { --stats-kit:#8dd9ff; }
+:is(.match-stats,.match-lineups) [data-kit="wales"] { --stats-kit:#f67b7b; }
 .stats-ring-fill { stroke:color-mix(in srgb,var(--stats-kit),white 21%); }
 .stats-compare-fill { fill:color-mix(in srgb,var(--stats-kit),white 14%); }
 .stats-pass-node circle { fill:color-mix(in srgb,var(--stats-kit),white 30%); }
@@ -919,4 +919,154 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
   .stats-summary-grid .stats-ring-item figcaption { font-size:.65rem; }
   .match-stats-tabs button { padding:5px 8px; font-size:.81rem; }
   .stats-player-row { flex-wrap:wrap; }
+}
+
+.match-lineups {
+  --stats-cream:#f7f5f2;
+  --stats-gold:#fec310;
+  --lineup-maroon:#7f1431;
+  color:var(--stats-cream);
+  min-width:0;
+  padding:clamp(9px,2.1vw,26px);
+  border-radius:16px;
+  border:1px solid #fec31042;
+  background:linear-gradient(145deg,#56042c,#3a031e);
+}
+.match-lineups[hidden] { display:none; }
+.match-lineups h2,.match-lineups h3,.match-lineups p { margin:0; color:inherit; }
+.match-lineups button { cursor:pointer; }
+.match-lineups button:focus-visible,.match-lineups summary:focus-visible {
+  outline:2px solid #fec310; outline-offset:2px;
+}
+.lineup-stage,.lineup-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.8vw,22px); }
+.lineup-squad {
+  --lineup-ink:#fff;
+  --lineup-stripe:transparent;
+  --lineup-trim:#f7f5f2a8;
+  border-radius:13px; overflow:hidden; min-width:0; border:1px solid #f7f5f24d;
+}
+.lineup-team {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:5px 9px;
+  padding:11px 14px; background:var(--lineup-maroon);
+}
+.lineup-team h3 { font-size:clamp(1.05rem,2.2vw,1.6rem); }
+.lineup-team p { grid-column:2/-1; font-size:.82rem; color:#ffe2ee; }
+.lineup-formation,.lineup-role { border-radius:5px; background:var(--stats-gold); color:#3a031e; font-weight:850; padding:3px 8px; }
+.lineup-field {
+  position:relative;
+  height:clamp(470px,48vw,560px);
+  background:repeating-linear-gradient(0deg,#16553c 0 10%,#195b40 10% 20%);
+}
+.lineup-field-markings { position:absolute; inset:4% 4%; width:92%; height:92%; }
+.lineup-field-markings .stats-pitch-turf { fill:none; }
+.lineup-starter {
+  position:absolute; z-index:1; display:grid; justify-items:center; align-content:start;
+  width:18%; padding:0; left:var(--slot-x); top:var(--slot-y); transform:translate(-50%,-50%);
+  background:none; border:0; color:#fff; height:49px;
+}
+.lineup-starter:hover,.lineup-starter:focus-visible,.lineup-starter[aria-pressed="true"] { z-index:2; }
+.lineup-starter[aria-pressed="true"] .lineup-jersey {
+  filter:drop-shadow(1px 0 1px #fec310) drop-shadow(-1px 0 1px #fec310) drop-shadow(0 0 4px #fec310);
+}
+.lineup-starter[aria-pressed="true"] .lineup-nameplate { background:#fec310; color:#30121c; }
+.lineup-jersey { display:block; width:38px; height:35px; overflow:visible; filter:drop-shadow(0 1px 2px #0c211c); }
+.lineup-shirt { fill:var(--lineup-shirt,var(--stats-kit,#7f1431)); stroke:#172721; stroke-width:1.3; }
+.lineup-shirt-stripe { fill:var(--lineup-stripe); }
+.lineup-shirt-trim { fill:none; stroke:var(--lineup-trim); stroke-width:1.5; }
+.lineup-jersey text { fill:var(--lineup-ink); font-size:17px; font-weight:900; text-anchor:middle; dominant-baseline:central; }
+.lineup-starter[data-role="GK"] {
+  --lineup-shirt:#c4ec60; --lineup-ink:#20300e; --lineup-trim:#457630; --lineup-stripe:transparent;
+}
+.lineup-squad:is([data-kit="brazil"],[data-kit="australia"],[data-kit="ecuador"],[data-kit="senegal"],[data-kit="cameroon"]) .lineup-starter[data-role="GK"] {
+  --lineup-shirt:#eb9ffa; --lineup-ink:#43114a; --lineup-trim:#751981;
+}
+.lineup-squad[data-kit="argentina"] { --lineup-shirt:#f7f5f2; --lineup-stripe:#54b7df; --lineup-ink:#102c38; --lineup-trim:#172a31; }
+.lineup-squad[data-kit="croatia"] { --lineup-shirt:#c71c32; --lineup-stripe:#f7f5f2; --lineup-ink:#521021; }
+.lineup-squad[data-kit="germany"] { --lineup-shirt:#f7f5f2; --lineup-stripe:#191c22; }
+.lineup-squad[data-kit="france"] { --lineup-shirt:#16254c; --lineup-ink:#f2da89; }
+.lineup-squad[data-kit="qatar"] { --lineup-shirt:#8a1538; }
+.lineup-squad[data-kit="netherlands"] { --lineup-ink:#2d1b10; }
+.lineup-squad[data-kit="japan"] { --lineup-shirt:#184aa7; }
+.lineup-squad[data-kit="portugal"] { --lineup-shirt:#ac1f34; --lineup-stripe:#146a43; }
+.lineup-squad[data-kit="mexico"] { --lineup-shirt:#186447; }
+.lineup-squad[data-kit="tunisia"] { --lineup-shirt:#b11e34; }
+.lineup-squad[data-kit="south-korea"] { --lineup-shirt:#de2146; }
+.lineup-squad:is([data-kit="england"],[data-kit="ghana"],[data-kit="iran"],[data-kit="poland"],[data-kit="saudi-arabia"],[data-kit="senegal"],[data-kit="united-states"]) {
+  --lineup-shirt:#f7f5f2; --lineup-ink:#17202c; --lineup-trim:var(--stats-kit);
+}
+.lineup-squad[data-kit="england"] { --lineup-trim:#233960; }
+.lineup-squad:is([data-kit="australia"],[data-kit="brazil"],[data-kit="ecuador"],[data-kit="uruguay"]) { --lineup-ink:#17202c; --lineup-trim:#344b54; }
+.lineup-nameplate {
+  display:block; width:100%; padding:2px 3px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  border-radius:3px; background:#08281fe8; color:white; font-size:clamp(9px,1.08vw,12px); line-height:1.18;
+}
+.lineup-badges { display:flex; flex-wrap:wrap; align-items:center; gap:3px; font-size:.78rem; font-weight:800; }
+.lineup-badges:empty { display:none; }
+.lineup-starter .lineup-badges {
+  position:absolute; bottom:100%; width:max-content; max-width:120%; justify-content:center;
+  flex-wrap:nowrap; color:white; background:#09271ff0; padding:0 2px; border-radius:3px; font-size:9px; line-height:1.2;
+}
+.lineup-bench { background:var(--stats-cream); color:#3a031e; }
+.lineup-bench summary { padding:10px 13px; cursor:pointer; font-weight:800; }
+.lineup-bench-list { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:0 8px 9px; }
+.lineup-sub {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; text-align:left;
+  gap:4px; padding:5px; min-width:0; border:1px solid transparent; border-radius:5px;
+  color:#3a031e; background:#eedfe5; font-size:.77rem; min-height:30px;
+}
+.lineup-sub span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lineup-sub[data-used="false"] { color:#62555e; background:none; }
+.lineup-sub[aria-pressed="true"] { border-color:#8f6217; background:#ffedab; color:#3a031e; }
+.lineup-sub strong { font-size:.69rem; }
+.lineup-kit-note { padding:8px 0 14px; color:#ffe6ef; font-size:.76rem; }
+.lineup-inspector {
+  display:grid; gap:12px; border:1px solid #fec31042; border-radius:13px;
+  background:#31061d8c; padding:clamp(10px,2vw,22px);
+}
+.lineup-hero { display:grid; grid-template-columns:auto minmax(0,1fr) 85px; align-items:center; gap:10px 14px; }
+.lineup-hero .lineup-portrait { width:clamp(58px,10vw,96px); height:clamp(62px,11vw,108px); border-radius:10px; }
+.lineup-player-title h2 { font-size:clamp(1.18rem,2.65vw,2.3rem); line-height:1.12; overflow-wrap:anywhere; }
+.lineup-player-title p { font-size:.86rem; }
+.lineup-player-nation { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:4px; }
+.lineup-role { font-size:.7rem; padding:2px 5px; }
+.lineup-ask { grid-column:1/-1; justify-self:start; background:#fec310; color:#3a031e; border:0; border-radius:8px; padding:9px 14px; font-weight:850; text-align:left; }
+.lineup-quick { display:flex; gap:5px; overflow-x:auto; padding:3px 2px 8px; scrollbar-color:#a13f62 #3a031e; }
+.lineup-quick button { flex:none; }
+.lineup-controls { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px; }
+.lineup-pill {
+  background:#450c29; color:#fff; border:1px solid #ffde7b48; border-radius:6px;
+  padding:5px 8px; font-size:.78rem; font-weight:700;
+}
+.lineup-pill:hover,.lineup-pill[aria-pressed="true"] { border-color:#fec310; }
+.lineup-pill[aria-pressed="true"] { background:#fec310; color:#31061d; }
+.lineup-detail { min-width:0; padding:11px; border-radius:10px; background:#7f143183; }
+.lineup-detail h3 { padding-bottom:5px; }
+.lineup-stat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.lineup-stat { display:grid; align-content:start; gap:4px; padding:7px 9px; background:#420a25; border-radius:7px; }
+.lineup-stat span { font-size:.75rem; color:#ffe2ec; }
+.lineup-stat strong { font-size:.96rem; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.lineup-tooltip,.lineup-source { font-size:.8rem; color:#ffe2ec; }
+.lineup-tooltip { padding:4px 0 0; min-height:2.3em; }
+.lineup-source summary { cursor:pointer; }
+.lineup-source p { padding:4px 0; overflow-wrap:anywhere; }
+.lineup-action-pitch .stats-pitch-turf { fill:#21553c; }
+.lineup-heat-zone { fill:#fec310; stroke:#0b492c; stroke-width:.3; }
+.lineup-heat-zone:focus,.lineup-heat-zone:hover { stroke:#fff; stroke-width:1; }
+.lineup-map-mark { cursor:help; }
+.lineup-map-mark line { stroke:#fed582; stroke-width:.7; }
+.lineup-map-point { fill:#f7f5f2; }
+.lineup-pass-end { fill:#fed582; }
+.lineup-map-goal { fill:#fec310; }
+.lineup-map-mark circle { stroke:#2e1d26; stroke-width:.5; }
+.lineup-map-mark:focus circle,.lineup-map-mark:hover circle { stroke:#fec310; stroke-width:1.2; }
+.lineup-empty { grid-column:1/-1; padding:14px; border-radius:8px; background:#6d193a; }
+.lineup-empty button { margin-inline-start:7px; }
+@media(max-width:760px) {
+  .lineup-stage,.lineup-detail-grid { grid-template-columns:minmax(0,1fr); }
+  .lineup-bench-list { padding-inline:6px; }
+}
+@media(max-width:420px) {
+  .lineup-hero { grid-template-columns:auto minmax(0,1fr) 58px; gap:8px; }
+  .lineup-field { height:480px; }
+  .lineup-bench-list { grid-template-columns:1fr; }
 }

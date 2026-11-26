@@ -754,5 +754,53 @@ function passNetwork(team,onDetail){
  }
  return svg;
 }
-root.MatchStatsCharts={ring,comparison,shotMap,passNetwork};
+function lineupPitch(){
+ const svg=pitch('Starting formation','lineup-field-markings');
+ svg.setAttribute('viewBox','0 0 80 120');
+ svg.setAttribute('preserveAspectRatio','none');
+ svg.setAttribute('aria-hidden','true');
+ svg.firstElementChild.setAttribute('transform','translate(0 120) rotate(-90)');
+ return svg;
+}
+function jersey(number){
+ const svg=svgNode('svg',{viewBox:'0 0 52 48',class:'lineup-jersey','aria-hidden':'true'});
+ svg.append(svgNode('path',{class:'lineup-shirt',d:'M18 5 5 10 1 22 11 27 15 21 15 44 37 44 37 21 41 27 51 22 47 10 34 5Q26 12 18 5Z'}),
+  svgNode('path',{class:'lineup-shirt-stripe',d:'M21 10H31V43H21Z'}),
+  svgNode('path',{class:'lineup-shirt-trim',d:'M18 6Q26 16 34 6M2 21l9 5m39-5-9 5M16 42h20'}),
+  svgNode('text',{x:26,y:28},number??''));
+ return svg;
+}
+function playerPitch(player,layer,onDetail){
+ const svg=pitch(player.full_name+' player pitch map','lineup-action-pitch');
+ const map=player.pitch_map;
+ if(layer==='touches'){
+  const grid=Array(24).fill(0);
+  for(const [x,y] of map.touches)grid[Math.min(3,Math.floor(y/20))*6+Math.min(5,Math.floor(x/20))]++;
+  const max=Math.max(...grid);
+  grid.forEach((count,i)=>{
+   if(!count)return;
+   const mark=svgNode('rect',{x:(i%6)*20,y:Math.floor(i/6)*20,width:20,height:20,rx:1,
+    class:'lineup-heat-zone','fill-opacity':.16+.73*count/max});
+   interactive(mark,count+' recorded on-ball actions in this zone',onDetail);
+   svg.append(mark);
+  });
+  return svg;
+ }
+ for(const event of map[layer]){
+  const mark=svgNode('g',{class:'lineup-map-mark'});
+  let detail=event.action_type;
+  if(layer==='shots')detail=[event.outcome,event.xg==null?'xG unavailable':event.xg.toFixed(2)+' xG'].join(' · ');
+  if(layer==='key_passes'){
+   detail=(event.is_assist?'Assist':'Key pass')+(event.recipient?' to '+event.recipient:'');
+   mark.append(svgNode('line',{x1:event.x,y1:event.y,x2:event.end_x,y2:event.end_y}),
+    svgNode('circle',{cx:event.end_x,cy:event.end_y,r:1.4,class:'lineup-pass-end'}));
+  }
+  mark.append(svgNode('circle',{cx:event.x,cy:event.y,r:event.is_goal?2.5:1.8,
+   class:event.is_goal?'lineup-map-goal':'lineup-map-point'}));
+  interactive(mark,event.clock+' · '+detail,onDetail);
+  svg.append(mark);
+ }
+ return svg;
+}
+root.MatchStatsCharts={ring,comparison,shotMap,passNetwork,lineupPitch,jersey,playerPitch};
 })(typeof window!=='undefined'?window:globalThis);

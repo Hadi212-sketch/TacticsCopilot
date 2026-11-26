@@ -541,6 +541,72 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await until(()=>evaluate("get('stats-view').querySelector('.stats-spotlight [data-identity=portrait] img')?.naturalWidth > 0"),
   'a Match Stats portrait served from Task 10');
  assert.match(await evaluate("get('stats-view').textContent"),/StatsBomb Event Impact Score/);
+ assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/api/matches/10/lineups'))"),false);
+ await evaluate(`
+  get('hub-tab-analyst').click();
+  get('candidates').selectedIndex=1;
+  get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
+  get('hub-tab-lineups').click();
+ `);
+ const lineupPanel="get('hub-lineups')";
+ const lineupQuery=(selector)=>lineupPanel+'.querySelector('+JSON.stringify(selector)+')';
+ const lineupText=(selector)=>lineupQuery(selector)+'.textContent';
+ await until(()=>evaluate(lineupQuery('.lineup-stage')+'!==null'),'both World Cup lineups');
+ assert.deepEqual(await evaluate(`[
+  get('hub-tab-lineups').getAttribute('aria-selected'),get('hub-analyst').hidden,get('hub-stats').hidden,
+  ...[...get('hub-lineups').querySelectorAll('.lineup-field')].map(pitch=>pitch.querySelectorAll('.lineup-jersey text').length)
+ ]`),['true',true,true,11,11]);
+ assert.match(await evaluate(lineupText('.lineup-stage')),/Argentina Coach.*France Coach/);
+ assert.equal(await evaluate(lineupPanel+".querySelectorAll('.lineup-bench').length"),2);
+ assert.match(await evaluate(lineupText('.lineup-player-title')),/Dayotchanculle Upamecano/);
+ await until(()=>evaluate(lineupQuery('.lineup-portrait img')+'?.naturalWidth > 0'),'lineup archive portrait');
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Tackles won.*Interceptions.*Clearances.*Blocks/);
+
+ const choose=(id)=>evaluate(lineupQuery(`[data-lineup-player="${id}"]`)+'.click()');
+ const chooseControl=(group,label)=>evaluate(`[...get('hub-lineups').querySelectorAll('[aria-label="${group}"] button')]
+  .find(button=>button.textContent===${JSON.stringify(label)}).click()`);
+ await choose(3);
+ assert.match(await evaluate(lineupText('.lineup-player-title')),/GK.*Test Keeper/);
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Saves.*Save rate.*Shots faced.*Goals conceded/);
+ await chooseControl('Player statistics','Goalkeeping');
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Shootout saves/);
+ await choose(4);
+ await chooseControl('Pitch map layers','Defensive Actions');
+ assert.equal(await evaluate(lineupPanel+".querySelectorAll('.lineup-map-mark').length"),6);
+ await choose(1);
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Completed passes.*Key passes.*Pressure passes.*Completed dribbles/);
+ assert.ok(await evaluate(lineupQuery('.lineup-heat-zone')+' instanceof SVGElement'));
+ await chooseControl('Pitch map layers','Key Passes');
+ assert.ok(await evaluate(lineupQuery('.lineup-map-mark line')+' instanceof SVGElement'));
+ await choose(2);
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Goals · xG.*Shots · on target.*Assists/);
+ await chooseControl('Player statistics','Shooting');
+ assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Shot technique.*Normal 6/);
+ await chooseControl('Pitch map layers','Shots');
+ await evaluate(lineupQuery('.lineup-map-goal')+".parentNode.dispatchEvent(new PointerEvent('pointerenter'))");
+ assert.match(await evaluate(lineupText('.lineup-tooltip')),/Goal · 0.64 xG/);
+ await choose(6);
+ assert.match(await evaluate(lineupText('.lineup-empty')),/Unused substitute — did not enter the match/);
+ assert.equal(await evaluate(lineupQuery('.lineup-hero .stats-ring')+'===null'),true);
+ await choose(5);
+ assert.match(await evaluate(lineupText('.lineup-player-title')),/Test Substitute.*15′ played/);
+ assert.equal(await evaluate(lineupQuery('.lineup-sub[aria-pressed="true"]')+".dataset.used"),'true');
+ assert.ok(await evaluate(lineupQuery('.lineup-action-pitch')+' instanceof SVGElement'));
+ const stagesStack=()=>evaluate(`(() => {
+  const pitches=[...get('hub-lineups').querySelectorAll('.lineup-field')];
+  return pitches[1].getBoundingClientRect().top>pitches[0].getBoundingClientRect().bottom;
+ })()`);
+ assert.equal(await stagesStack(),false);
+ await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ assert.equal(await stagesStack(),true);
+ await command('Emulation.clearDeviceMetricsOverride');
+ await evaluate(lineupQuery('.lineup-ask')+'.click()');
+ assert.deepEqual(await evaluate(`[
+  get('hub-analyst').hidden,get('hub-lineups').hidden,get('candidates').value,
+  get('question-scope').textContent,document.activeElement.id
+ ]`),[false,true,'','Full match','question']);
+ assert.match(await evaluate("get('question').value"),/Analyze Test Substitute's passing, chance creation, and key moments/);
+ await evaluate("get('hub-tab-stats').click()");
  await evaluate(`
   get('search').value='Japan';
   get('search').dispatchEvent(new Event('input',{bubbles:true}));
@@ -553,4 +619,13 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  assert.equal(await evaluate("get('stats-tab-leaders').getAttribute('aria-selected')"),'true');
  await evaluate("get('hub-tab-analyst').click()");
  assert.deepEqual(await evaluate("[get('hub-analyst').hidden,get('hub-stats').hidden,get('matches').value]"),[false,true,'11']);
+ await evaluate("get('hub-tab-lineups').click()");
+ await until(()=>evaluate(lineupQuery('.lineup-squad h3')+"?.textContent==='Japan'"),'lineups for match 11');
+ await evaluate(`
+  get('search').value='Argentina';
+  get('search').dispatchEvent(new Event('input',{bubbles:true}));
+  document.querySelector('[data-match="10"]').click();
+ `);
+ await until(()=>evaluate(lineupQuery('.lineup-squad h3')+"?.textContent==='Argentina'"),'active lineups refreshed for match 10');
+ assert.match(await evaluate(lineupText('.lineup-player-title')),/Dayotchanculle Upamecano/);
 });

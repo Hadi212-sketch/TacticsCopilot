@@ -73,6 +73,8 @@ StatsBomb 360 samples camera-visible positions at individual events. It cannot e
 
 The source package requires separately authorized model and literature assets for B/C. For broadcast frames and clips, supply a permitted local recording and calibrate each period. Embedded media depends on the provider allowing iframe playback.
 
+The World Cup Match Stats hub computes deterministic event totals and impact scores. Interactive Starting XIs and a role-tailored Player Inspector share ratings and map recorded actions. Comparative full-match queries filter event counts by player, team and period.
+
 ### Team contributions
 
 Hamzzah led the StatsBomb data pipeline, selection and geometry, and the local football MCP tools. Hadi led literature ingestion and BM25, local model integration, evidence contracts and evaluation tooling. Both are responsible for the integrated evaluation, interpretation and report.

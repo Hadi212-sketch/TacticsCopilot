@@ -142,8 +142,10 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
 
     from tacticscopilot.integration.workflow import FootballWorkflow
     from tacticscopilot.match_analytics import build_match_stats
+    from tacticscopilot.match_lineups import build_match_lineups
     from test_full_match_qa import Model, long_literature
     from test_match_analytics import synthetic_log
+    from test_match_lineups import lineup_log
     from test_media_sync import generate_video, write_manifest
     from test_mcp_tools import fixture_source, install_source
     from test_player_portraits import cache_photo
@@ -194,6 +196,7 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
 
     app = Prototype(workflow, BrowserModel)
     monkeypatch.setattr(app.match_analytics, 'get', lambda match: build_match_stats(match, *synthetic_log(match)))
+    monkeypatch.setattr(app.match_lineups, 'get', lambda match: build_match_lineups(match, *lineup_log(match)))
     media_root = tmp_path / 'media'
     portrait_root = tmp_path / 'portraits'
     cache_photo(portrait_root)
