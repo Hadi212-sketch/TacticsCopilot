@@ -1,0 +1,5509 @@
+{
+  "source": "2022 FIFA World Cup official squad club affiliations (November 2022)",
+  "source_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads?oldid=1384209849",
+  "statsbomb_revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "audited_matches": 52,
+  "verified_players": 826,
+  "squads": {
+    "Argentina": {
+      "1": {
+        "player": "Franco Armani",
+        "club": "River Plate",
+        "statsbomb_id": 6312
+      },
+      "2": {
+        "player": "Juan Foyth",
+        "club": "Villarreal",
+        "statsbomb_id": 21081,
+        "statsbomb_aliases": [
+          "Juan Marcos Foyth"
+        ]
+      },
+      "3": {
+        "player": "Nicolás Tagliafico",
+        "club": "Lyon",
+        "statsbomb_id": 5507,
+        "statsbomb_aliases": [
+          "Nicolás Alejandro Tagliafico"
+        ]
+      },
+      "4": {
+        "player": "Gonzalo Montiel",
+        "club": "Sevilla",
+        "statsbomb_id": 28263,
+        "statsbomb_aliases": [
+          "Gonzalo Ariel Montiel"
+        ]
+      },
+      "5": {
+        "player": "Leandro Paredes",
+        "club": "Juventus",
+        "statsbomb_id": 16308,
+        "statsbomb_aliases": [
+          "Leandro Daniel Paredes"
+        ]
+      },
+      "6": {
+        "player": "Germán Pezzella",
+        "club": "Real Betis",
+        "statsbomb_id": 7161,
+        "statsbomb_aliases": [
+          "Germán Alejandro Pezzella"
+        ]
+      },
+      "7": {
+        "player": "Rodrigo De Paul",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 7797,
+        "statsbomb_aliases": [
+          "Rodrigo Javier De Paul"
+        ]
+      },
+      "8": {
+        "player": "Marcos Acuña",
+        "club": "Sevilla",
+        "statsbomb_id": 19597,
+        "statsbomb_aliases": [
+          "Marcos Javier Acuña"
+        ]
+      },
+      "9": {
+        "player": "Julián Alvarez",
+        "club": "Manchester City",
+        "statsbomb_id": 29560,
+        "statsbomb_aliases": [
+          "Julián Álvarez"
+        ]
+      },
+      "10": {
+        "player": "Lionel Messi",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 5503,
+        "statsbomb_aliases": [
+          "Lionel Andrés Messi Cuccittini"
+        ]
+      },
+      "11": {
+        "player": "Ángel Di María (vice-captain)",
+        "club": "Juventus",
+        "statsbomb_id": 2995,
+        "statsbomb_aliases": [
+          "Ángel Di María",
+          "Ángel Fabián Di María Hernández"
+        ]
+      },
+      "12": {
+        "player": "Gerónimo Rulli",
+        "club": "Villarreal",
+        "statsbomb_id": 6694,
+        "statsbomb_aliases": [
+          "Gero Rulli"
+        ]
+      },
+      "13": {
+        "player": "Cristian Romero",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 20572,
+        "statsbomb_aliases": [
+          "Cristian Gabriel Romero"
+        ]
+      },
+      "14": {
+        "player": "Exequiel Palacios",
+        "club": "Bayer Leverkusen",
+        "statsbomb_id": 28268,
+        "statsbomb_aliases": [
+          "Exequiel Alejandro Palacios"
+        ]
+      },
+      "15": {
+        "player": "Ángel Correa",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 6377,
+        "statsbomb_aliases": [
+          "Ángel Martín Correa"
+        ]
+      },
+      "16": {
+        "player": "Thiago Almada",
+        "club": "Atlanta United FC",
+        "statsbomb_id": 28637,
+        "statsbomb_aliases": [
+          "Thiago Ezequiel Almada"
+        ]
+      },
+      "17": {
+        "player": "Papu Gómez",
+        "club": "Sevilla",
+        "statsbomb_id": 7006,
+        "statsbomb_aliases": [
+          "Alejandro Darío Gómez"
+        ]
+      },
+      "18": {
+        "player": "Guido Rodríguez",
+        "club": "Real Betis",
+        "statsbomb_id": 26404
+      },
+      "19": {
+        "player": "Nicolás Otamendi",
+        "club": "Benfica",
+        "statsbomb_id": 3090,
+        "statsbomb_aliases": [
+          "Nicolás Hernán Otamendi"
+        ]
+      },
+      "20": {
+        "player": "Alexis Mac Allister",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 27886,
+        "statsbomb_aliases": [
+          "Alexis MacAllister"
+        ]
+      },
+      "21": {
+        "player": "Paulo Dybala",
+        "club": "Roma",
+        "statsbomb_id": 5743,
+        "statsbomb_aliases": [
+          "Paulo Bruno Exequiel Dybala"
+        ]
+      },
+      "22": {
+        "player": "Lautaro Martínez",
+        "club": "Inter Milan",
+        "statsbomb_id": 11456,
+        "statsbomb_aliases": [
+          "Lautaro Javier Martínez"
+        ]
+      },
+      "23": {
+        "player": "Emiliano Martínez",
+        "club": "Aston Villa",
+        "statsbomb_id": 6909,
+        "statsbomb_aliases": [
+          "Damián Emiliano Martínez"
+        ]
+      },
+      "24": {
+        "player": "Enzo Fernández",
+        "club": "Benfica",
+        "statsbomb_id": 38718,
+        "statsbomb_aliases": [
+          "Enzo Fernandez"
+        ]
+      },
+      "25": {
+        "player": "Lisandro Martínez",
+        "club": "Manchester United",
+        "statsbomb_id": 27768
+      },
+      "26": {
+        "player": "Nahuel Molina",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 29201,
+        "statsbomb_aliases": [
+          "Nahuel Molina Lucero"
+        ]
+      }
+    },
+    "Australia": {
+      "1": {
+        "player": "Mathew Ryan",
+        "club": "Copenhagen",
+        "statsbomb_id": 3240,
+        "statsbomb_aliases": [
+          "Mat Ryan"
+        ]
+      },
+      "2": {
+        "player": "Miloš Degenek",
+        "club": "Columbus Crew",
+        "statsbomb_id": 15957
+      },
+      "3": {
+        "player": "Nathaniel Atkinson",
+        "club": "Heart of Midlothian",
+        "statsbomb_id": 33572
+      },
+      "4": {
+        "player": "Kye Rowles",
+        "club": "Heart of Midlothian",
+        "statsbomb_id": 33495
+      },
+      "5": {
+        "player": "Fran Karačić",
+        "club": "Brescia",
+        "statsbomb_id": 28370
+      },
+      "6": {
+        "player": "Marco Tilio",
+        "club": "Melbourne City",
+        "statsbomb_id": 36158
+      },
+      "7": {
+        "player": "Mathew Leckie",
+        "club": "Melbourne City",
+        "statsbomb_id": 5481
+      },
+      "8": {
+        "player": "Bailey Wright",
+        "club": "Sunderland",
+        "statsbomb_id": 22371
+      },
+      "9": {
+        "player": "Jamie Maclaren",
+        "club": "Melbourne City",
+        "statsbomb_id": 9980,
+        "statsbomb_aliases": [
+          "Jamie MacLaren"
+        ]
+      },
+      "10": {
+        "player": "Ajdin Hrustic",
+        "club": "Hellas Verona",
+        "statsbomb_id": 8859
+      },
+      "11": {
+        "player": "Awer Mabil",
+        "club": "Cádiz",
+        "statsbomb_id": 24475,
+        "statsbomb_aliases": [
+          "Awer Denis Bul Mabil"
+        ]
+      },
+      "12": {
+        "player": "Andrew Redmayne",
+        "club": "Sydney FC",
+        "statsbomb_id": 33564
+      },
+      "13": {
+        "player": "Aaron Mooy",
+        "club": "Celtic",
+        "statsbomb_id": 3281
+      },
+      "14": {
+        "player": "Riley McGree",
+        "club": "Middlesbrough",
+        "statsbomb_id": 33477
+      },
+      "15": {
+        "player": "Mitchell Duke",
+        "club": "Fagiano Okayama",
+        "statsbomb_id": 33492,
+        "statsbomb_aliases": [
+          "Mitchell Thomas Duke"
+        ]
+      },
+      "16": {
+        "player": "Aziz Behich",
+        "club": "Dundee United",
+        "statsbomb_id": 5479,
+        "statsbomb_aliases": [
+          "Aziz Eraltay Behich"
+        ]
+      },
+      "17": {
+        "player": "Cameron Devlin",
+        "club": "Heart of Midlothian",
+        "statsbomb_id": 33502,
+        "statsbomb_aliases": [
+          "Cameron Peter Devlin"
+        ]
+      },
+      "18": {
+        "player": "Danny Vukovic",
+        "club": "Central Coast Mariners",
+        "statsbomb_id": 16549,
+        "statsbomb_aliases": [
+          "Danny Vuković"
+        ]
+      },
+      "19": {
+        "player": "Harry Souttar",
+        "club": "Stoke City",
+        "statsbomb_id": 22293
+      },
+      "20": {
+        "player": "Thomas Deng",
+        "club": "Albirex Niigata",
+        "statsbomb_id": 33446
+      },
+      "21": {
+        "player": "Garang Kuol",
+        "club": "Central Coast Mariners",
+        "statsbomb_id": 227697
+      },
+      "22": {
+        "player": "Jackson Irvine",
+        "club": "FC St. Pauli",
+        "statsbomb_id": 5490
+      },
+      "23": {
+        "player": "Craig Goodwin",
+        "club": "Adelaide United",
+        "statsbomb_id": 8346
+      },
+      "24": {
+        "player": "Joel King",
+        "club": "OB",
+        "statsbomb_id": 33465
+      },
+      "25": {
+        "player": "Jason Cummings",
+        "club": "Central Coast Mariners",
+        "statsbomb_id": 9430
+      },
+      "26": {
+        "player": "Keanu Baccus",
+        "club": "St Mirren",
+        "statsbomb_id": 33488
+      }
+    },
+    "Belgium": {
+      "1": {
+        "player": "Thibaut Courtois",
+        "club": "Real Madrid",
+        "statsbomb_id": 3509
+      },
+      "2": {
+        "player": "Toby Alderweireld",
+        "club": "Antwerp",
+        "statsbomb_id": 20005
+      },
+      "3": {
+        "player": "Arthur Theate",
+        "club": "Rennes",
+        "statsbomb_id": 43913
+      },
+      "4": {
+        "player": "Wout Faes",
+        "club": "Leicester City",
+        "statsbomb_id": 8854
+      },
+      "5": {
+        "player": "Jan Vertonghen",
+        "club": "Anderlecht",
+        "statsbomb_id": 3077
+      },
+      "6": {
+        "player": "Axel Witsel",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 5642
+      },
+      "7": {
+        "player": "Kevin De Bruyne",
+        "club": "Manchester City",
+        "statsbomb_id": 3089
+      },
+      "8": {
+        "player": "Youri Tielemans",
+        "club": "Leicester City",
+        "statsbomb_id": 2954
+      },
+      "9": {
+        "player": "Romelu Lukaku",
+        "club": "Inter Milan",
+        "statsbomb_id": 3289,
+        "statsbomb_aliases": [
+          "Romelu Lukaku Menama"
+        ]
+      },
+      "10": {
+        "player": "Eden Hazard",
+        "club": "Real Madrid",
+        "statsbomb_id": 3621
+      },
+      "11": {
+        "player": "Yannick Carrasco",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 5633,
+        "statsbomb_aliases": [
+          "Yannick Ferreira Carrasco"
+        ]
+      },
+      "12": {
+        "player": "Simon Mignolet",
+        "club": "Club Brugge",
+        "statsbomb_id": 3539
+      },
+      "13": {
+        "player": "Koen Casteels",
+        "club": "VfL Wolfsburg",
+        "statsbomb_id": 8240
+      },
+      "14": {
+        "player": "Dries Mertens",
+        "club": "Galatasaray",
+        "statsbomb_id": 5630
+      },
+      "15": {
+        "player": "Thomas Meunier",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 3176
+      },
+      "16": {
+        "player": "Thorgan Hazard",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 5632
+      },
+      "17": {
+        "player": "Leandro Trossard",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 16559
+      },
+      "18": {
+        "player": "Amadou Onana",
+        "club": "Everton",
+        "statsbomb_id": 48347
+      },
+      "19": {
+        "player": "Leander Dendoncker",
+        "club": "Aston Villa",
+        "statsbomb_id": 6331
+      },
+      "20": {
+        "player": "Hans Vanaken",
+        "club": "Club Brugge",
+        "statsbomb_id": 16281
+      },
+      "21": {
+        "player": "Timothy Castagne",
+        "club": "Leicester City",
+        "statsbomb_id": 6989
+      },
+      "22": {
+        "player": "Charles De Ketelaere",
+        "club": "Milan",
+        "statsbomb_id": 32688
+      },
+      "23": {
+        "player": "Michy Batshuayi",
+        "club": "Fenerbahçe",
+        "statsbomb_id": 3457,
+        "statsbomb_aliases": [
+          "Michy Batshuayi Tunga"
+        ]
+      },
+      "24": {
+        "player": "Loïs Openda",
+        "club": "Lens",
+        "statsbomb_id": 16275,
+        "statsbomb_aliases": [
+          "Ikoma Loïs Openda"
+        ]
+      },
+      "25": {
+        "player": "Jérémy Doku",
+        "club": "Rennes",
+        "statsbomb_id": 23650,
+        "statsbomb_aliases": [
+          "Jeremy Doku"
+        ]
+      },
+      "26": {
+        "player": "Zeno Debast",
+        "club": "Anderlecht",
+        "statsbomb_id": 114832
+      }
+    },
+    "Brazil": {
+      "1": {
+        "player": "Alisson",
+        "club": "Liverpool",
+        "statsbomb_id": 5547,
+        "statsbomb_aliases": [
+          "Alisson Ramsés Becker"
+        ]
+      },
+      "2": {
+        "player": "Danilo",
+        "club": "Juventus",
+        "statsbomb_id": 3063,
+        "statsbomb_aliases": [
+          "Danilo Luiz da Silva"
+        ]
+      },
+      "3": {
+        "player": "Thiago Silva",
+        "club": "Chelsea",
+        "statsbomb_id": 3295,
+        "statsbomb_aliases": [
+          "Thiago Emiliano da Silva"
+        ]
+      },
+      "4": {
+        "player": "Marquinhos",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 4372,
+        "statsbomb_aliases": [
+          "Marcos Aoás Corrêa"
+        ]
+      },
+      "5": {
+        "player": "Casemiro",
+        "club": "Manchester United",
+        "statsbomb_id": 5539,
+        "statsbomb_aliases": [
+          "Carlos Henrique Casimiro"
+        ]
+      },
+      "6": {
+        "player": "Alex Sandro",
+        "club": "Juventus",
+        "statsbomb_id": 6945,
+        "statsbomb_aliases": [
+          "Alex Sandro Lobo Silva"
+        ]
+      },
+      "7": {
+        "player": "Lucas Paquetá",
+        "club": "West Ham United",
+        "statsbomb_id": 22600,
+        "statsbomb_aliases": [
+          "Lucas Tolentino Coelho de Lima"
+        ]
+      },
+      "8": {
+        "player": "Fred",
+        "club": "Manchester United",
+        "statsbomb_id": 9904,
+        "statsbomb_aliases": [
+          "Frederico Rodrigues Santos"
+        ]
+      },
+      "9": {
+        "player": "Richarlison",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 3280,
+        "statsbomb_aliases": [
+          "Richarlison de Andrade"
+        ]
+      },
+      "10": {
+        "player": "Neymar",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 4320,
+        "statsbomb_aliases": [
+          "Neymar da Silva Santos Junior"
+        ]
+      },
+      "11": {
+        "player": "Raphinha",
+        "club": "Barcelona",
+        "statsbomb_id": 10595,
+        "statsbomb_aliases": [
+          "Raphael Dias Belloli"
+        ]
+      },
+      "12": {
+        "player": "Weverton",
+        "club": "Palmeiras",
+        "statsbomb_id": 25101,
+        "statsbomb_aliases": [
+          "Weverton Pereira da Silva",
+          "Wéverton"
+        ]
+      },
+      "13": {
+        "player": "Dani Alves",
+        "club": "UNAM",
+        "statsbomb_id": 4324,
+        "statsbomb_aliases": [
+          "Daniel Alves da Silva"
+        ]
+      },
+      "14": {
+        "player": "Éder Militão",
+        "club": "Real Madrid",
+        "statsbomb_id": 13620,
+        "statsbomb_aliases": [
+          "Éder Gabriel Militão"
+        ]
+      },
+      "15": {
+        "player": "Fabinho",
+        "club": "Liverpool",
+        "statsbomb_id": 3247,
+        "statsbomb_aliases": [
+          "Fábio Henrique Tavares"
+        ]
+      },
+      "16": {
+        "player": "Alex Telles",
+        "club": "Sevilla",
+        "statsbomb_id": 11183,
+        "statsbomb_aliases": [
+          "Alex Nicolao Telles"
+        ]
+      },
+      "17": {
+        "player": "Bruno Guimarães",
+        "club": "Newcastle United",
+        "statsbomb_id": 25142,
+        "statsbomb_aliases": [
+          "Bruno Guimarães Rodriguez Moura"
+        ]
+      },
+      "18": {
+        "player": "Gabriel Jesus",
+        "club": "Arsenal",
+        "statsbomb_id": 3202,
+        "statsbomb_aliases": [
+          "Gabriel Fernando de Jesus"
+        ]
+      },
+      "19": {
+        "player": "Antony",
+        "club": "Manchester United",
+        "statsbomb_id": 25363,
+        "statsbomb_aliases": [
+          "Antony Matheus dos Santos"
+        ]
+      },
+      "20": {
+        "player": "Vinícius Júnior",
+        "club": "Real Madrid",
+        "statsbomb_id": 18395,
+        "statsbomb_aliases": [
+          "Vinícius José Paixão de Oliveira Júnior"
+        ]
+      },
+      "21": {
+        "player": "Rodrygo",
+        "club": "Real Madrid",
+        "statsbomb_id": 25104,
+        "statsbomb_aliases": [
+          "Rodrygo Silva de Goes"
+        ]
+      },
+      "22": {
+        "player": "Éverton Ribeiro",
+        "club": "Flamengo",
+        "statsbomb_id": 25154,
+        "statsbomb_aliases": [
+          "Éverton Augusto de Barros Ribeiro"
+        ]
+      },
+      "23": {
+        "player": "Ederson",
+        "club": "Manchester City",
+        "statsbomb_id": 3067,
+        "statsbomb_aliases": [
+          "Ederson Moraes",
+          "Ederson Santana de Moraes"
+        ]
+      },
+      "24": {
+        "player": "Bremer",
+        "club": "Juventus",
+        "statsbomb_id": 11493,
+        "statsbomb_aliases": [
+          "Gleison Bremer Silva Nascimento"
+        ]
+      },
+      "25": {
+        "player": "Pedro",
+        "club": "Flamengo",
+        "statsbomb_id": 25305,
+        "statsbomb_aliases": [
+          "Pedro Guilherme Abreu dos Santos"
+        ]
+      },
+      "26": {
+        "player": "Gabriel Martinelli",
+        "club": "Arsenal",
+        "statsbomb_id": 29976,
+        "statsbomb_aliases": [
+          "Gabriel Teodoro Martinelli Silva"
+        ]
+      }
+    },
+    "Cameroon": {
+      "1": {
+        "player": "Simon Ngapandouetnbu",
+        "club": "Marseille",
+        "statsbomb_id": 44842,
+        "statsbomb_aliases": [
+          "Simon Brady Ngapandouetnbu"
+        ]
+      },
+      "2": {
+        "player": "Jerome Ngom Mbekeli",
+        "club": "Colombe Sportive",
+        "statsbomb_id": 33813,
+        "statsbomb_aliases": [
+          "Jerome Mbekeli"
+        ]
+      },
+      "3": {
+        "player": "Nicolas Nkoulou",
+        "club": "Aris",
+        "statsbomb_id": 7472,
+        "statsbomb_aliases": [
+          "Nicolas Alexis Julio N'Koulou Ndoubena",
+          "Nicolas N'Koulou"
+        ]
+      },
+      "4": {
+        "player": "Christopher Wooh",
+        "club": "Rennes",
+        "statsbomb_id": 74588
+      },
+      "5": {
+        "player": "Gaël Ondoua",
+        "club": "Hannover 96",
+        "statsbomb_id": 28966
+      },
+      "6": {
+        "player": "Moumi Ngamaleu",
+        "club": "Dynamo Moscow",
+        "statsbomb_id": 16015,
+        "statsbomb_aliases": [
+          "Nicolas Moumi Ngamaleu"
+        ]
+      },
+      "7": {
+        "player": "Georges-Kévin Nkoudou",
+        "club": "Beşiktaş",
+        "statsbomb_id": 3639,
+        "statsbomb_aliases": [
+          "Georges-Kevin N'Koudou",
+          "Georges-Kévin Nkoudou Mbida"
+        ]
+      },
+      "8": {
+        "player": "André-Frank Zambo Anguissa",
+        "club": "Napoli",
+        "statsbomb_id": 3141,
+        "statsbomb_aliases": [
+          "André Zambo Anguissa"
+        ]
+      },
+      "9": {
+        "player": "Jean-Pierre Nsame",
+        "club": "Young Boys",
+        "statsbomb_id": 16014,
+        "statsbomb_aliases": [
+          "Jean Pierre Nsamé"
+        ]
+      },
+      "10": {
+        "player": "Vincent Aboubakar",
+        "club": "Al-Nassr",
+        "statsbomb_id": 11174,
+        "statsbomb_aliases": [
+          "Vincent Paté Aboubakar"
+        ]
+      },
+      "11": {
+        "player": "Christian Bassogog",
+        "club": "Shanghai Shenhua",
+        "statsbomb_id": 46903,
+        "statsbomb_aliases": [
+          "Christian Mougang Bassogog"
+        ]
+      },
+      "12": {
+        "player": "Karl Toko Ekambi",
+        "club": "Lyon",
+        "statsbomb_id": 3551,
+        "statsbomb_aliases": [
+          "Karl Brillant Toko Ekambi"
+        ]
+      },
+      "13": {
+        "player": "Eric Maxim Choupo-Moting",
+        "club": "Bayern Munich",
+        "statsbomb_id": 3499,
+        "statsbomb_aliases": [
+          "Jean-Eric Maxim Choupo-Moting"
+        ]
+      },
+      "14": {
+        "player": "Samuel Gouet",
+        "club": "Mechelen",
+        "statsbomb_id": 8591,
+        "statsbomb_aliases": [
+          "Samuel Yves Oum Gwet"
+        ]
+      },
+      "15": {
+        "player": "Pierre Kunde",
+        "club": "Olympiacos",
+        "statsbomb_id": 12623,
+        "statsbomb_aliases": [
+          "Pierre Kunde Malong"
+        ]
+      },
+      "16": {
+        "player": "Devis Epassy",
+        "club": "Abha",
+        "statsbomb_id": 15326,
+        "statsbomb_aliases": [
+          "Devis Rogers Epassy Mboka"
+        ]
+      },
+      "17": {
+        "player": "Olivier Mbaizo",
+        "club": "Philadelphia Union",
+        "statsbomb_id": 21456,
+        "statsbomb_aliases": [
+          "Olivier Mbaissidara Mbaizo"
+        ]
+      },
+      "18": {
+        "player": "Martin Hongla",
+        "club": "Hellas Verona",
+        "statsbomb_id": 30016,
+        "statsbomb_aliases": [
+          "Martin Hongla Yma II"
+        ]
+      },
+      "19": {
+        "player": "Collins Fai",
+        "club": "Al-Tai",
+        "statsbomb_id": 16346,
+        "statsbomb_aliases": [
+          "Ngoran Suiru Fai Collins"
+        ]
+      },
+      "20": {
+        "player": "Bryan Mbeumo",
+        "club": "Brentford",
+        "statsbomb_id": 4935
+      },
+      "21": {
+        "player": "Jean-Charles Castelletto",
+        "club": "Nantes",
+        "statsbomb_id": 7426
+      },
+      "22": {
+        "player": "Olivier Ntcham",
+        "club": "Swansea City",
+        "statsbomb_id": 10530,
+        "statsbomb_aliases": [
+          "Jules Olivier Ntcham"
+        ]
+      },
+      "23": {
+        "player": "André Onana",
+        "club": "Inter Milan",
+        "statsbomb_id": 8064
+      },
+      "24": {
+        "player": "Enzo Ebosse",
+        "club": "Udinese",
+        "statsbomb_id": 7551
+      },
+      "25": {
+        "player": "Nouhou Tolo",
+        "club": "Seattle Sounders FC",
+        "statsbomb_id": 13454
+      },
+      "26": {
+        "player": "Souaibou Marou",
+        "club": "Coton Sport",
+        "statsbomb_id": 349913
+      }
+    },
+    "Canada": {
+      "1": {
+        "player": "Dayne St. Clair",
+        "club": "Minnesota United FC",
+        "statsbomb_id": 36794,
+        "statsbomb_aliases": [
+          "Dayne Tristan St. Clair"
+        ]
+      },
+      "2": {
+        "player": "Alistair Johnston",
+        "club": "CF Montréal",
+        "statsbomb_id": 44703
+      },
+      "3": {
+        "player": "Sam Adekugbe",
+        "club": "Hatayspor",
+        "statsbomb_id": 29758
+      },
+      "4": {
+        "player": "Kamal Miller",
+        "club": "CF Montréal",
+        "statsbomb_id": 23828
+      },
+      "5": {
+        "player": "Steven Vitória",
+        "club": "Chaves",
+        "statsbomb_id": 11846,
+        "statsbomb_aliases": [
+          "Steven de Sousa Vitoria"
+        ]
+      },
+      "6": {
+        "player": "Samuel Piette",
+        "club": "CF Montréal",
+        "statsbomb_id": 12779
+      },
+      "7": {
+        "player": "Stephen Eustáquio",
+        "club": "Porto",
+        "statsbomb_id": 11187,
+        "statsbomb_aliases": [
+          "Stephen Antunes Eustáquio"
+        ]
+      },
+      "8": {
+        "player": "Liam Fraser",
+        "club": "Deinze",
+        "statsbomb_id": 13885
+      },
+      "9": {
+        "player": "Lucas Cavallini",
+        "club": "Vancouver Whitecaps FC",
+        "statsbomb_id": 26348,
+        "statsbomb_aliases": [
+          "Lucas Daniel Cavallini"
+        ]
+      },
+      "10": {
+        "player": "Junior Hoilett",
+        "club": "Reading",
+        "statsbomb_id": 9922,
+        "statsbomb_aliases": [
+          "David Junior Hoilett"
+        ]
+      },
+      "11": {
+        "player": "Tajon Buchanan",
+        "club": "Club Brugge",
+        "statsbomb_id": 24024
+      },
+      "12": {
+        "player": "Iké Ugbo",
+        "club": "Troyes",
+        "statsbomb_id": 4106,
+        "statsbomb_aliases": [
+          "Ike Ugbo"
+        ]
+      },
+      "13": {
+        "player": "Atiba Hutchinson",
+        "club": "Beşiktaş",
+        "statsbomb_id": 31684
+      },
+      "14": {
+        "player": "Mark-Anthony Kaye",
+        "club": "Toronto FC",
+        "statsbomb_id": 16252,
+        "statsbomb_aliases": [
+          "Mark Anthony Kaye"
+        ]
+      },
+      "15": {
+        "player": "Ismaël Koné",
+        "club": "CF Montréal",
+        "statsbomb_id": 133229,
+        "statsbomb_aliases": [
+          "Ismael Koné"
+        ]
+      },
+      "16": {
+        "player": "James Pantemis",
+        "club": "CF Montréal",
+        "statsbomb_id": 49259
+      },
+      "17": {
+        "player": "Cyle Larin",
+        "club": "Club Brugge",
+        "statsbomb_id": 16459
+      },
+      "18": {
+        "player": "Milan Borjan",
+        "club": "Red Star Belgrade",
+        "statsbomb_id": 15958
+      },
+      "19": {
+        "player": "Alphonso Davies",
+        "club": "Bayern Munich",
+        "statsbomb_id": 12365
+      },
+      "20": {
+        "player": "Jonathan David",
+        "club": "Lille",
+        "statsbomb_id": 23640
+      },
+      "21": {
+        "player": "Jonathan Osorio",
+        "club": "Toronto FC",
+        "statsbomb_id": 12770
+      },
+      "22": {
+        "player": "Richie Laryea",
+        "club": "Toronto FC",
+        "statsbomb_id": 16120
+      },
+      "23": {
+        "player": "Liam Millar",
+        "club": "Basel",
+        "statsbomb_id": 23363
+      },
+      "24": {
+        "player": "David Wotherspoon",
+        "club": "St Johnstone",
+        "statsbomb_id": 9036,
+        "statsbomb_aliases": [
+          "David Wallace Wotherspoon"
+        ]
+      },
+      "25": {
+        "player": "Derek Cornelius",
+        "club": "Panetolikos",
+        "statsbomb_id": 23760
+      },
+      "26": {
+        "player": "Joel Waterman",
+        "club": "CF Montréal",
+        "statsbomb_id": 35707
+      }
+    },
+    "Costa Rica": {
+      "1": {
+        "player": "Keylor Navas",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 5597,
+        "statsbomb_aliases": [
+          "Keylor Navas Gamboa"
+        ]
+      },
+      "2": {
+        "player": "Daniel Chacón",
+        "club": "Cartaginés",
+        "statsbomb_id": 132772,
+        "statsbomb_aliases": [
+          "Daniel Alonso Chacón Salas"
+        ]
+      },
+      "3": {
+        "player": "Juan Pablo Vargas",
+        "club": "Millonarios",
+        "statsbomb_id": 27163,
+        "statsbomb_aliases": [
+          "Juan Pablo Vargas Campos"
+        ]
+      },
+      "4": {
+        "player": "Keysher Fuller",
+        "club": "Herediano",
+        "statsbomb_id": 130185,
+        "statsbomb_aliases": [
+          "Keysher Fuller Spence"
+        ]
+      },
+      "5": {
+        "player": "Celso Borges",
+        "club": "Alajuelense",
+        "statsbomb_id": 5582,
+        "statsbomb_aliases": [
+          "Celso Borges Mora"
+        ]
+      },
+      "6": {
+        "player": "Óscar Duarte",
+        "club": "Al-Wehda",
+        "statsbomb_id": 5598,
+        "statsbomb_aliases": [
+          "Óscar Esau Duarte Gaitán"
+        ]
+      },
+      "7": {
+        "player": "Anthony Contreras",
+        "club": "Herediano",
+        "statsbomb_id": 132296,
+        "statsbomb_aliases": [
+          "Anthony Daniel Contreras Enríquez"
+        ]
+      },
+      "8": {
+        "player": "Bryan Oviedo",
+        "club": "Real Salt Lake",
+        "statsbomb_id": 5836
+      },
+      "9": {
+        "player": "Jewison Bennette",
+        "club": "Sunderland",
+        "statsbomb_id": 132728
+      },
+      "10": {
+        "player": "Bryan Ruiz",
+        "club": "Alajuelense",
+        "statsbomb_id": 5592,
+        "statsbomb_aliases": [
+          "Bryan Ruiz González"
+        ]
+      },
+      "11": {
+        "player": "Johan Venegas",
+        "club": "Alajuelense",
+        "statsbomb_id": 5595,
+        "statsbomb_aliases": [
+          "Johan Alberto Venegas Ulloa"
+        ]
+      },
+      "12": {
+        "player": "Joel Campbell",
+        "club": "León",
+        "statsbomb_id": 5581,
+        "statsbomb_aliases": [
+          "Joel Nathaniel Campbell Samuels"
+        ]
+      },
+      "13": {
+        "player": "Gerson Torres",
+        "club": "Herediano",
+        "statsbomb_id": 132497,
+        "statsbomb_aliases": [
+          "Gerson Torres Barrantes"
+        ]
+      },
+      "14": {
+        "player": "Youstin Salas",
+        "club": "Saprissa",
+        "statsbomb_id": 132756,
+        "statsbomb_aliases": [
+          "Youstin Delfin Salas Gómez"
+        ]
+      },
+      "15": {
+        "player": "Francisco Calvo",
+        "club": "Konyaspor"
+      },
+      "16": {
+        "player": "Carlos Martínez",
+        "club": "San Carlos",
+        "statsbomb_id": 132271,
+        "statsbomb_aliases": [
+          "Carlos Manuel Martínez Castro"
+        ]
+      },
+      "17": {
+        "player": "Yeltsin Tejeda",
+        "club": "Herediano",
+        "statsbomb_id": 5839,
+        "statsbomb_aliases": [
+          "Yeltsin Ignacio Tejeda Valverde"
+        ]
+      },
+      "18": {
+        "player": "Esteban Alvarado",
+        "club": "Herediano",
+        "statsbomb_id": 130194,
+        "statsbomb_aliases": [
+          "Esteban Alvarado Brown"
+        ]
+      },
+      "19": {
+        "player": "Kendall Waston",
+        "club": "Saprissa",
+        "statsbomb_id": 6328,
+        "statsbomb_aliases": [
+          "Kendall Jamaal Waston Manley"
+        ]
+      },
+      "20": {
+        "player": "Brandon Aguilera",
+        "club": "Guanacasteca",
+        "statsbomb_id": 108340,
+        "statsbomb_aliases": [
+          "Brandon Aguilera Zamora"
+        ]
+      },
+      "21": {
+        "player": "Douglas López",
+        "club": "Herediano",
+        "statsbomb_id": 132743,
+        "statsbomb_aliases": [
+          "Douglas Andrey López Araya"
+        ]
+      },
+      "22": {
+        "player": "Rónald Matarrita",
+        "club": "FC Cincinnati",
+        "statsbomb_id": 15477,
+        "statsbomb_aliases": [
+          "Ronald Alberto Matarrita Ulate",
+          "Ronald Matarrita"
+        ]
+      },
+      "23": {
+        "player": "Patrick Sequeira",
+        "club": "Lugo",
+        "statsbomb_id": 97291,
+        "statsbomb_aliases": [
+          "Patrick Gilmar Sequeira Mejías"
+        ]
+      },
+      "24": {
+        "player": "Roan Wilson",
+        "club": "Municipal Grecia",
+        "statsbomb_id": 135271,
+        "statsbomb_aliases": [
+          "Roan Roberto Wilson Gordon"
+        ]
+      },
+      "25": {
+        "player": "Anthony Hernández",
+        "club": "Puntarenas",
+        "statsbomb_id": 283799,
+        "statsbomb_aliases": [
+          "Anthony William Hernández González"
+        ]
+      },
+      "26": {
+        "player": "Álvaro Zamora",
+        "club": "Saprissa",
+        "statsbomb_id": 184468,
+        "statsbomb_aliases": [
+          "Álvaro José Zamora Mata"
+        ]
+      }
+    },
+    "Croatia": {
+      "1": {
+        "player": "Dominik Livaković",
+        "club": "Dinamo Zagreb",
+        "statsbomb_id": 16531
+      },
+      "2": {
+        "player": "Josip Stanišić",
+        "club": "Bayern Munich",
+        "statsbomb_id": 49337
+      },
+      "3": {
+        "player": "Borna Barišić",
+        "club": "Rangers",
+        "statsbomb_id": 11127
+      },
+      "4": {
+        "player": "Ivan Perišić",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 5474
+      },
+      "5": {
+        "player": "Martin Erlić",
+        "club": "Sassuolo",
+        "statsbomb_id": 32689
+      },
+      "6": {
+        "player": "Dejan Lovren",
+        "club": "Zenit Saint Petersburg",
+        "statsbomb_id": 3471
+      },
+      "7": {
+        "player": "Lovro Majer",
+        "club": "Rennes",
+        "statsbomb_id": 28914
+      },
+      "8": {
+        "player": "Mateo Kovačić",
+        "club": "Chelsea",
+        "statsbomb_id": 5456
+      },
+      "9": {
+        "player": "Andrej Kramarić",
+        "club": "1899 Hoffenheim",
+        "statsbomb_id": 5460
+      },
+      "10": {
+        "player": "Luka Modrić",
+        "club": "Real Madrid",
+        "statsbomb_id": 5463
+      },
+      "11": {
+        "player": "Marcelo Brozović",
+        "club": "Inter Milan",
+        "statsbomb_id": 5469
+      },
+      "12": {
+        "player": "Ivo Grbić",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 29342
+      },
+      "13": {
+        "player": "Nikola Vlašić",
+        "club": "Torino",
+        "statsbomb_id": 3441
+      },
+      "14": {
+        "player": "Marko Livaja",
+        "club": "Hajduk Split",
+        "statsbomb_id": 22041
+      },
+      "15": {
+        "player": "Mario Pašalić",
+        "club": "Atalanta",
+        "statsbomb_id": 11603
+      },
+      "16": {
+        "player": "Bruno Petković",
+        "club": "Dinamo Zagreb",
+        "statsbomb_id": 7693
+      },
+      "17": {
+        "player": "Ante Budimir",
+        "club": "Osasuna",
+        "statsbomb_id": 8654
+      },
+      "18": {
+        "player": "Mislav Oršić",
+        "club": "Dinamo Zagreb",
+        "statsbomb_id": 16527
+      },
+      "19": {
+        "player": "Borna Sosa",
+        "club": "VfB Stuttgart",
+        "statsbomb_id": 12625
+      },
+      "20": {
+        "player": "Joško Gvardiol",
+        "club": "RB Leipzig",
+        "statsbomb_id": 33018
+      },
+      "21": {
+        "player": "Domagoj Vida",
+        "club": "AEK Athens",
+        "statsbomb_id": 5468
+      },
+      "22": {
+        "player": "Josip Juranović",
+        "club": "Celtic",
+        "statsbomb_id": 29163
+      },
+      "23": {
+        "player": "Ivica Ivušić",
+        "club": "Osijek",
+        "statsbomb_id": 28835
+      },
+      "24": {
+        "player": "Josip Šutalo",
+        "club": "Dinamo Zagreb",
+        "statsbomb_id": 37148
+      },
+      "25": {
+        "player": "Luka Sučić",
+        "club": "Red Bull Salzburg",
+        "statsbomb_id": 39490
+      },
+      "26": {
+        "player": "Kristijan Jakić",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 32602
+      }
+    },
+    "Denmark": {
+      "1": {
+        "player": "Kasper Schmeichel",
+        "club": "Nice",
+        "statsbomb_id": 3815
+      },
+      "2": {
+        "player": "Joachim Andersen",
+        "club": "Crystal Palace",
+        "statsbomb_id": 8247
+      },
+      "3": {
+        "player": "Victor Nelsson",
+        "club": "Galatasaray",
+        "statsbomb_id": 17043
+      },
+      "4": {
+        "player": "Simon Kjær",
+        "club": "Milan",
+        "statsbomb_id": 5534,
+        "statsbomb_aliases": [
+          "Simon Thorup Kjær"
+        ]
+      },
+      "5": {
+        "player": "Joakim Mæhle",
+        "club": "Atalanta",
+        "statsbomb_id": 16554,
+        "statsbomb_aliases": [
+          "Joakim Maehle"
+        ]
+      },
+      "6": {
+        "player": "Andreas Christensen",
+        "club": "Barcelona",
+        "statsbomb_id": 3959
+      },
+      "7": {
+        "player": "Mathias Jensen",
+        "club": "Brentford",
+        "statsbomb_id": 18722
+      },
+      "8": {
+        "player": "Thomas Delaney",
+        "club": "Sevilla",
+        "statsbomb_id": 5527
+      },
+      "9": {
+        "player": "Martin Braithwaite",
+        "club": "Espanyol",
+        "statsbomb_id": 4447,
+        "statsbomb_aliases": [
+          "Martin Braithwaite Christensen"
+        ]
+      },
+      "10": {
+        "player": "Christian Eriksen",
+        "club": "Manchester United",
+        "statsbomb_id": 3043,
+        "statsbomb_aliases": [
+          "Christian Dannemann Eriksen"
+        ]
+      },
+      "11": {
+        "player": "Andreas Skov Olsen",
+        "club": "Club Brugge",
+        "statsbomb_id": 17042
+      },
+      "12": {
+        "player": "Kasper Dolberg",
+        "club": "Sevilla",
+        "statsbomb_id": 6302
+      },
+      "13": {
+        "player": "Rasmus Kristensen",
+        "club": "Leeds United",
+        "statsbomb_id": 16190,
+        "statsbomb_aliases": [
+          "Rasmus Nissen Kristensen"
+        ]
+      },
+      "14": {
+        "player": "Mikkel Damsgaard",
+        "club": "Brentford",
+        "statsbomb_id": 24443
+      },
+      "15": {
+        "player": "Christian Nørgaard",
+        "club": "Brentford",
+        "statsbomb_id": 7097
+      },
+      "16": {
+        "player": "Oliver Christensen",
+        "club": "Hertha BSC",
+        "statsbomb_id": 27038
+      },
+      "17": {
+        "player": "Jens Stryger Larsen",
+        "club": "Trabzonspor",
+        "statsbomb_id": 5524
+      },
+      "18": {
+        "player": "Daniel Wass",
+        "club": "Brøndby",
+        "statsbomb_id": 6797
+      },
+      "19": {
+        "player": "Jonas Wind",
+        "club": "VfL Wolfsburg",
+        "statsbomb_id": 21261,
+        "statsbomb_aliases": [
+          "Jonas Older Wind"
+        ]
+      },
+      "20": {
+        "player": "Yussuf Poulsen",
+        "club": "RB Leipzig",
+        "statsbomb_id": 5536,
+        "statsbomb_aliases": [
+          "Yussuf Yurary Poulsen"
+        ]
+      },
+      "21": {
+        "player": "Andreas Cornelius",
+        "club": "Copenhagen",
+        "statsbomb_id": 5732,
+        "statsbomb_aliases": [
+          "Andreas Evald Cornelius"
+        ]
+      },
+      "22": {
+        "player": "Frederik Rønnow",
+        "club": "Union Berlin",
+        "statsbomb_id": 12420
+      },
+      "23": {
+        "player": "Pierre-Emile Højbjerg",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 3570
+      },
+      "24": {
+        "player": "Robert Skov",
+        "club": "1899 Hoffenheim",
+        "statsbomb_id": 16294
+      },
+      "25": {
+        "player": "Jesper Lindstrøm",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 27569
+      },
+      "26": {
+        "player": "Alexander Bah",
+        "club": "Benfica",
+        "statsbomb_id": 24547,
+        "statsbomb_aliases": [
+          "Alexander Hartmann Bah"
+        ]
+      }
+    },
+    "Ecuador": {
+      "1": {
+        "player": "Hernán Galíndez",
+        "club": "Aucas",
+        "statsbomb_id": 37522,
+        "statsbomb_aliases": [
+          "Hernán Ismael Galíndez"
+        ]
+      },
+      "2": {
+        "player": "Félix Torres",
+        "club": "Santos Laguna",
+        "statsbomb_id": 30111,
+        "statsbomb_aliases": [
+          "Felix Eduardo Torres Caicedo"
+        ]
+      },
+      "3": {
+        "player": "Piero Hincapié",
+        "club": "Bayer Leverkusen",
+        "statsbomb_id": 38004,
+        "statsbomb_aliases": [
+          "Piero Martín Hincapié Reyna"
+        ]
+      },
+      "4": {
+        "player": "Robert Arboleda",
+        "club": "São Paulo",
+        "statsbomb_id": 25352,
+        "statsbomb_aliases": [
+          "Robert Abel Arboleda Escobar"
+        ]
+      },
+      "5": {
+        "player": "José Cifuentes",
+        "club": "Los Angeles FC",
+        "statsbomb_id": 36148,
+        "statsbomb_aliases": [
+          "José Adoni Cifuentes Charcopa"
+        ]
+      },
+      "6": {
+        "player": "Willian Pacho",
+        "club": "Antwerp",
+        "statsbomb_id": 41593,
+        "statsbomb_aliases": [
+          "Willian Joel Pacho Tenorio"
+        ]
+      },
+      "7": {
+        "player": "Pervis Estupiñán",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 24085,
+        "statsbomb_aliases": [
+          "Pervis Josué Estupiñán Tenorio"
+        ]
+      },
+      "8": {
+        "player": "Carlos Gruezo",
+        "club": "FC Augsburg",
+        "statsbomb_id": 12583,
+        "statsbomb_aliases": [
+          "Carlos Armando Gruezo Arboleda"
+        ]
+      },
+      "9": {
+        "player": "Ayrton Preciado",
+        "club": "Santos Laguna",
+        "statsbomb_id": 34194,
+        "statsbomb_aliases": [
+          "Eduar Ayrton Preciado García"
+        ]
+      },
+      "10": {
+        "player": "Romario Ibarra",
+        "club": "Pachuca",
+        "statsbomb_id": 12803,
+        "statsbomb_aliases": [
+          "Romario Andrés Ibarra Mina"
+        ]
+      },
+      "11": {
+        "player": "Michael Estrada",
+        "club": "Cruz Azul",
+        "statsbomb_id": 34396,
+        "statsbomb_aliases": [
+          "Michael Steveen Estrada Martínez"
+        ]
+      },
+      "12": {
+        "player": "Moisés Ramírez",
+        "club": "Independiente del Valle",
+        "statsbomb_id": 37742,
+        "statsbomb_aliases": [
+          "Wellington Moisés Ramírez Preciado"
+        ]
+      },
+      "13": {
+        "player": "Enner Valencia",
+        "club": "Fenerbahçe",
+        "statsbomb_id": 28559,
+        "statsbomb_aliases": [
+          "Enner Remberto Valencia Lastra"
+        ]
+      },
+      "14": {
+        "player": "Xavier Arreaga",
+        "club": "Seattle Sounders FC",
+        "statsbomb_id": 25083,
+        "statsbomb_aliases": [
+          "Xavier Ricardo Arreaga Bermello"
+        ]
+      },
+      "15": {
+        "player": "Ángel Mena",
+        "club": "León",
+        "statsbomb_id": 28511,
+        "statsbomb_aliases": [
+          "Ángel Israel Mena Delgado"
+        ]
+      },
+      "16": {
+        "player": "Jeremy Sarmiento",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 40211,
+        "statsbomb_aliases": [
+          "Jeremy Leonel Sarmiento Morante"
+        ]
+      },
+      "17": {
+        "player": "Ángelo Preciado",
+        "club": "Genk",
+        "statsbomb_id": 37737,
+        "statsbomb_aliases": [
+          "Angelo Preciado",
+          "Angelo Smit Preciado Quiñónez"
+        ]
+      },
+      "18": {
+        "player": "Diego Palacios",
+        "club": "Los Angeles FC",
+        "statsbomb_id": 15486,
+        "statsbomb_aliases": [
+          "Diego José Palacios Espinoza"
+        ]
+      },
+      "19": {
+        "player": "Gonzalo Plata",
+        "club": "Valladolid",
+        "statsbomb_id": 31152,
+        "statsbomb_aliases": [
+          "Gonzalo Jordy Plata Jiménez"
+        ]
+      },
+      "20": {
+        "player": "Sebas Méndez",
+        "club": "Los Angeles FC",
+        "statsbomb_id": 23830,
+        "statsbomb_aliases": [
+          "Jhegson Méndez",
+          "Jhegson Sebastián Méndez Carabalí"
+        ]
+      },
+      "21": {
+        "player": "Alan Franco",
+        "club": "Talleres",
+        "statsbomb_id": 37945,
+        "statsbomb_aliases": [
+          "Alan Steven Franco Palma"
+        ]
+      },
+      "22": {
+        "player": "Alexander Domínguez",
+        "club": "LDU Quito",
+        "statsbomb_id": 32677,
+        "statsbomb_aliases": [
+          "Alexander Domínguez Carabalí"
+        ]
+      },
+      "23": {
+        "player": "Moisés Caicedo",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 37726,
+        "statsbomb_aliases": [
+          "Moisés Isaac Caicedo Corozo"
+        ]
+      },
+      "24": {
+        "player": "Djorkaeff Reasco",
+        "club": "Newell's Old Boys",
+        "statsbomb_id": 91090,
+        "statsbomb_aliases": [
+          "Djorkaeff Neicer Reasco González"
+        ]
+      },
+      "25": {
+        "player": "Jackson Porozo",
+        "club": "Troyes",
+        "statsbomb_id": 51969,
+        "statsbomb_aliases": [
+          "Jackson Gabriel Porozo Vernaza"
+        ]
+      },
+      "26": {
+        "player": "Kevin Rodríguez",
+        "club": "Imbabura",
+        "statsbomb_id": 348757,
+        "statsbomb_aliases": [
+          "Kevin José Rodríguez Cortez"
+        ]
+      }
+    },
+    "England": {
+      "1": {
+        "player": "Jordan Pickford",
+        "club": "Everton",
+        "statsbomb_id": 3468
+      },
+      "2": {
+        "player": "Kyle Walker",
+        "club": "Manchester City",
+        "statsbomb_id": 3205
+      },
+      "3": {
+        "player": "Luke Shaw",
+        "club": "Manchester United",
+        "statsbomb_id": 3382
+      },
+      "4": {
+        "player": "Declan Rice",
+        "club": "West Ham United",
+        "statsbomb_id": 3943
+      },
+      "5": {
+        "player": "John Stones",
+        "club": "Manchester City",
+        "statsbomb_id": 3244
+      },
+      "6": {
+        "player": "Harry Maguire",
+        "club": "Manchester United",
+        "statsbomb_id": 3336
+      },
+      "7": {
+        "player": "Jack Grealish",
+        "club": "Manchester City",
+        "statsbomb_id": 9638
+      },
+      "8": {
+        "player": "Jordan Henderson",
+        "club": "Liverpool",
+        "statsbomb_id": 3532,
+        "statsbomb_aliases": [
+          "Jordan Brian Henderson"
+        ]
+      },
+      "9": {
+        "player": "Harry Kane",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 10955
+      },
+      "10": {
+        "player": "Raheem Sterling",
+        "club": "Chelsea",
+        "statsbomb_id": 3233
+      },
+      "11": {
+        "player": "Marcus Rashford",
+        "club": "Manchester United",
+        "statsbomb_id": 3318
+      },
+      "12": {
+        "player": "Kieran Trippier",
+        "club": "Newcastle United",
+        "statsbomb_id": 3308
+      },
+      "13": {
+        "player": "Nick Pope",
+        "club": "Newcastle United",
+        "statsbomb_id": 3474
+      },
+      "14": {
+        "player": "Kalvin Phillips",
+        "club": "Manchester City",
+        "statsbomb_id": 4706
+      },
+      "15": {
+        "player": "Eric Dier",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 10956
+      },
+      "16": {
+        "player": "Conor Coady",
+        "club": "Everton",
+        "statsbomb_id": 9928
+      },
+      "17": {
+        "player": "Bukayo Saka",
+        "club": "Arsenal",
+        "statsbomb_id": 22084
+      },
+      "18": {
+        "player": "Trent Alexander-Arnold",
+        "club": "Liverpool",
+        "statsbomb_id": 3664
+      },
+      "19": {
+        "player": "Mason Mount",
+        "club": "Chelsea",
+        "statsbomb_id": 7843
+      },
+      "20": {
+        "player": "Phil Foden",
+        "club": "Manchester City",
+        "statsbomb_id": 4354,
+        "statsbomb_aliases": [
+          "Philip Foden"
+        ]
+      },
+      "21": {
+        "player": "Ben White",
+        "club": "Arsenal",
+        "statsbomb_id": 22809
+      },
+      "22": {
+        "player": "Jude Bellingham",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 30714
+      },
+      "23": {
+        "player": "Aaron Ramsdale",
+        "club": "Arsenal",
+        "statsbomb_id": 22783
+      },
+      "24": {
+        "player": "Callum Wilson",
+        "club": "Newcastle United",
+        "statsbomb_id": 3616
+      },
+      "25": {
+        "player": "James Maddison",
+        "club": "Leicester City",
+        "statsbomb_id": 9905
+      },
+      "26": {
+        "player": "Conor Gallagher",
+        "club": "Chelsea",
+        "statsbomb_id": 29399
+      }
+    },
+    "France": {
+      "1": {
+        "player": "Hugo Lloris",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 3099
+      },
+      "2": {
+        "player": "Benjamin Pavard",
+        "club": "Bayern Munich",
+        "statsbomb_id": 5476
+      },
+      "3": {
+        "player": "Axel Disasi",
+        "club": "Monaco",
+        "statsbomb_id": 7439
+      },
+      "4": {
+        "player": "Raphaël Varane",
+        "club": "Manchester United",
+        "statsbomb_id": 5485
+      },
+      "5": {
+        "player": "Jules Koundé",
+        "club": "Barcelona",
+        "statsbomb_id": 4445
+      },
+      "6": {
+        "player": "Mattéo Guendouzi",
+        "club": "Marseille",
+        "statsbomb_id": 7345,
+        "statsbomb_aliases": [
+          "Mattéo Guendouzi Olié"
+        ]
+      },
+      "7": {
+        "player": "Antoine Griezmann",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 5487
+      },
+      "8": {
+        "player": "Aurélien Tchouaméni",
+        "club": "Real Madrid",
+        "statsbomb_id": 10481,
+        "statsbomb_aliases": [
+          "Aurélien Djani Tchouaméni"
+        ]
+      },
+      "9": {
+        "player": "Olivier Giroud",
+        "club": "Milan",
+        "statsbomb_id": 3604
+      },
+      "10": {
+        "player": "Kylian Mbappé",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 3009,
+        "statsbomb_aliases": [
+          "Kylian Mbappé Lottin"
+        ]
+      },
+      "11": {
+        "player": "Ousmane Dembélé",
+        "club": "Barcelona",
+        "statsbomb_id": 5477
+      },
+      "12": {
+        "player": "Randal Kolo Muani",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 22097,
+        "statsbomb_aliases": [
+          "Randal Kolo"
+        ]
+      },
+      "13": {
+        "player": "Youssouf Fofana",
+        "club": "Monaco",
+        "statsbomb_id": 11990
+      },
+      "14": {
+        "player": "Adrien Rabiot",
+        "club": "Juventus",
+        "statsbomb_id": 3026
+      },
+      "15": {
+        "player": "Jordan Veretout",
+        "club": "Marseille",
+        "statsbomb_id": 7153
+      },
+      "16": {
+        "player": "Steve Mandanda",
+        "club": "Rennes",
+        "statsbomb_id": 3543
+      },
+      "17": {
+        "player": "William Saliba",
+        "club": "Arsenal",
+        "statsbomb_id": 17592
+      },
+      "18": {
+        "player": "Dayot Upamecano",
+        "club": "Bayern Munich",
+        "statsbomb_id": 8519,
+        "statsbomb_aliases": [
+          "Dayotchanculle Upamecano"
+        ]
+      },
+      "19": {
+        "player": "Karim Benzema",
+        "club": "Real Madrid"
+      },
+      "20": {
+        "player": "Kingsley Coman",
+        "club": "Bayern Munich",
+        "statsbomb_id": 8217
+      },
+      "21": {
+        "player": "Lucas Hernandez",
+        "club": "Bayern Munich",
+        "statsbomb_id": 5484,
+        "statsbomb_aliases": [
+          "Lucas Hernández Pi"
+        ]
+      },
+      "22": {
+        "player": "Théo Hernandez",
+        "club": "Milan",
+        "statsbomb_id": 6704,
+        "statsbomb_aliases": [
+          "Theo Bernard François Hernández",
+          "Theo Hernández"
+        ]
+      },
+      "23": {
+        "player": "Alphonse Areola",
+        "club": "West Ham United",
+        "statsbomb_id": 3379
+      },
+      "24": {
+        "player": "Ibrahima Konaté",
+        "club": "Liverpool",
+        "statsbomb_id": 11135
+      },
+      "25": {
+        "player": "Eduardo Camavinga",
+        "club": "Real Madrid",
+        "statsbomb_id": 24778
+      },
+      "26": {
+        "player": "Marcus Thuram",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 2972
+      }
+    },
+    "Germany": {
+      "1": {
+        "player": "Manuel Neuer",
+        "club": "Bayern Munich",
+        "statsbomb_id": 5570
+      },
+      "2": {
+        "player": "Antonio Rüdiger",
+        "club": "Real Madrid",
+        "statsbomb_id": 3167
+      },
+      "3": {
+        "player": "David Raum",
+        "club": "RB Leipzig",
+        "statsbomb_id": 12034
+      },
+      "4": {
+        "player": "Matthias Ginter",
+        "club": "SC Freiburg",
+        "statsbomb_id": 8808
+      },
+      "5": {
+        "player": "Thilo Kehrer",
+        "club": "West Ham United",
+        "statsbomb_id": 8511
+      },
+      "6": {
+        "player": "Joshua Kimmich",
+        "club": "Bayern Munich",
+        "statsbomb_id": 5579
+      },
+      "7": {
+        "player": "Kai Havertz",
+        "club": "Chelsea",
+        "statsbomb_id": 8966
+      },
+      "8": {
+        "player": "Leon Goretzka",
+        "club": "Bayern Munich",
+        "statsbomb_id": 6324
+      },
+      "9": {
+        "player": "Niclas Füllkrug",
+        "club": "Werder Bremen",
+        "statsbomb_id": 8546
+      },
+      "10": {
+        "player": "Serge Gnabry",
+        "club": "Bayern Munich",
+        "statsbomb_id": 8400
+      },
+      "11": {
+        "player": "Mario Götze",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 8227
+      },
+      "12": {
+        "player": "Kevin Trapp",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 4440
+      },
+      "13": {
+        "player": "Thomas Müller",
+        "club": "Bayern Munich",
+        "statsbomb_id": 5562
+      },
+      "14": {
+        "player": "Jamal Musiala",
+        "club": "Bayern Munich",
+        "statsbomb_id": 39565
+      },
+      "15": {
+        "player": "Niklas Süle",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 6322
+      },
+      "16": {
+        "player": "Lukas Klostermann",
+        "club": "RB Leipzig",
+        "statsbomb_id": 8507
+      },
+      "17": {
+        "player": "Julian Brandt",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 5555
+      },
+      "18": {
+        "player": "Jonas Hofmann",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 8804
+      },
+      "19": {
+        "player": "Leroy Sané",
+        "club": "Bayern Munich",
+        "statsbomb_id": 3053
+      },
+      "20": {
+        "player": "Christian Günter",
+        "club": "SC Freiburg",
+        "statsbomb_id": 8945
+      },
+      "21": {
+        "player": "İlkay Gündoğan",
+        "club": "Manchester City",
+        "statsbomb_id": 10287
+      },
+      "22": {
+        "player": "Marc-André ter Stegen",
+        "club": "Barcelona",
+        "statsbomb_id": 20055
+      },
+      "23": {
+        "player": "Nico Schlotterbeck",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 24118
+      },
+      "24": {
+        "player": "Karim Adeyemi",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 35609,
+        "statsbomb_aliases": [
+          "Karim-David Adeyemi"
+        ]
+      },
+      "25": {
+        "player": "Armel Bella-Kotchap",
+        "club": "Southampton",
+        "statsbomb_id": 24916
+      },
+      "26": {
+        "player": "Youssoufa Moukoko",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 38837
+      }
+    },
+    "Ghana": {
+      "1": {
+        "player": "Lawrence Ati-Zigi",
+        "club": "St. Gallen",
+        "statsbomb_id": 8108
+      },
+      "2": {
+        "player": "Tariq Lamptey",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 33602
+      },
+      "3": {
+        "player": "Denis Odoi",
+        "club": "Club Brugge",
+        "statsbomb_id": 12259
+      },
+      "4": {
+        "player": "Mohammed Salisu",
+        "club": "Southampton",
+        "statsbomb_id": 30519,
+        "statsbomb_aliases": [
+          "Mohamed Salisu"
+        ]
+      },
+      "5": {
+        "player": "Thomas Partey",
+        "club": "Arsenal",
+        "statsbomb_id": 6383,
+        "statsbomb_aliases": [
+          "Thomas Teye Partey"
+        ]
+      },
+      "6": {
+        "player": "Elisha Owusu",
+        "club": "Gent",
+        "statsbomb_id": 9859
+      },
+      "7": {
+        "player": "Abdul Fatawu Issahaku",
+        "club": "Sporting CP",
+        "statsbomb_id": 136306,
+        "statsbomb_aliases": [
+          "Abdul Fatawu"
+        ]
+      },
+      "8": {
+        "player": "Daniel-Kofi Kyereh",
+        "club": "SC Freiburg",
+        "statsbomb_id": 28616
+      },
+      "9": {
+        "player": "Jordan Ayew",
+        "club": "Crystal Palace",
+        "statsbomb_id": 3450
+      },
+      "10": {
+        "player": "André Ayew",
+        "club": "Al-Sadd",
+        "statsbomb_id": 3347,
+        "statsbomb_aliases": [
+          "André Ayew Pelé"
+        ]
+      },
+      "11": {
+        "player": "Osman Bukari",
+        "club": "Red Star Belgrade",
+        "statsbomb_id": 44225
+      },
+      "12": {
+        "player": "Ibrahim Danlad",
+        "club": "Asante Kotoko",
+        "statsbomb_id": 147563
+      },
+      "13": {
+        "player": "Daniel Afriyie",
+        "club": "Hearts of Oak",
+        "statsbomb_id": 136305,
+        "statsbomb_aliases": [
+          "Daniel Afriyie Barnieh"
+        ]
+      },
+      "14": {
+        "player": "Gideon Mensah",
+        "club": "Auxerre",
+        "statsbomb_id": 23615
+      },
+      "15": {
+        "player": "Joseph Aidoo",
+        "club": "Celta Vigo",
+        "statsbomb_id": 16555
+      },
+      "16": {
+        "player": "Abdul Manaf Nurudeen",
+        "club": "Eupen",
+        "statsbomb_id": 52091
+      },
+      "17": {
+        "player": "Baba Rahman",
+        "club": "Reading",
+        "statsbomb_id": 12325,
+        "statsbomb_aliases": [
+          "Abdul Rahman Baba"
+        ]
+      },
+      "18": {
+        "player": "Daniel Amartey",
+        "club": "Leicester City",
+        "statsbomb_id": 3709
+      },
+      "19": {
+        "player": "Iñaki Williams",
+        "club": "Athletic Bilbao",
+        "statsbomb_id": 6393,
+        "statsbomb_aliases": [
+          "Iñaki Williams Arthuer"
+        ]
+      },
+      "20": {
+        "player": "Mohammed Kudus",
+        "club": "Ajax",
+        "statsbomb_id": 17033
+      },
+      "21": {
+        "player": "Salis Abdul Samed",
+        "club": "Lens",
+        "statsbomb_id": 31029
+      },
+      "22": {
+        "player": "Kamaldeen Sulemana",
+        "club": "Rennes",
+        "statsbomb_id": 35658
+      },
+      "23": {
+        "player": "Alexander Djiku",
+        "club": "Strasbourg",
+        "statsbomb_id": 2989
+      },
+      "24": {
+        "player": "Kamal Sowah",
+        "club": "Club Brugge",
+        "statsbomb_id": 43891
+      },
+      "25": {
+        "player": "Antoine Semenyo",
+        "club": "Bristol City",
+        "statsbomb_id": 9286
+      },
+      "26": {
+        "player": "Alidu Seidu",
+        "club": "Clermont",
+        "statsbomb_id": 45047
+      }
+    },
+    "Iran": {
+      "1": {
+        "player": "Alireza Beiranvand",
+        "club": "Persepolis",
+        "statsbomb_id": 5227,
+        "statsbomb_aliases": [
+          "Alireza Safar Beiranvand"
+        ]
+      },
+      "2": {
+        "player": "Sadegh Moharrami",
+        "club": "Dinamo Zagreb",
+        "statsbomb_id": 23538
+      },
+      "3": {
+        "player": "Ehsan Hajsafi",
+        "club": "AEK Athens",
+        "statsbomb_id": 5230
+      },
+      "4": {
+        "player": "Shojae Khalilzadeh",
+        "club": "Al-Ahli Doha",
+        "statsbomb_id": 124177,
+        "statsbomb_aliases": [
+          "Shoja Khalilzadeh"
+        ]
+      },
+      "5": {
+        "player": "Milad Mohammadi",
+        "club": "AEK Athens",
+        "statsbomb_id": 5720
+      },
+      "6": {
+        "player": "Saeid Ezatolahi",
+        "club": "Vejle",
+        "statsbomb_id": 5722,
+        "statsbomb_aliases": [
+          "Saeid Ezatolahi Afagh"
+        ]
+      },
+      "7": {
+        "player": "Alireza Jahanbakhsh",
+        "club": "Feyenoord",
+        "statsbomb_id": 5239
+      },
+      "8": {
+        "player": "Morteza Pouraliganji",
+        "club": "Persepolis",
+        "statsbomb_id": 5220
+      },
+      "9": {
+        "player": "Mehdi Taremi",
+        "club": "Porto",
+        "statsbomb_id": 5226
+      },
+      "10": {
+        "player": "Karim Ansarifard",
+        "club": "Omonia",
+        "statsbomb_id": 5231
+      },
+      "11": {
+        "player": "Vahid Amiri",
+        "club": "Persepolis",
+        "statsbomb_id": 5241
+      },
+      "12": {
+        "player": "Payam Niazmand",
+        "club": "Sepahan",
+        "statsbomb_id": 124183
+      },
+      "13": {
+        "player": "Hossein Kanaanizadegan",
+        "club": "Al-Ahli Doha",
+        "statsbomb_id": 124175,
+        "statsbomb_aliases": [
+          "Mohammad Hossein Kanani Zadegan"
+        ]
+      },
+      "14": {
+        "player": "Saman Ghoddos",
+        "club": "Brentford",
+        "statsbomb_id": 5240
+      },
+      "15": {
+        "player": "Rouzbeh Cheshmi",
+        "club": "Esteghlal",
+        "statsbomb_id": 5222,
+        "statsbomb_aliases": [
+          "Roozbeh Cheshmi"
+        ]
+      },
+      "16": {
+        "player": "Mehdi Torabi",
+        "club": "Persepolis",
+        "statsbomb_id": 124161
+      },
+      "17": {
+        "player": "Ali Gholizadeh",
+        "club": "Charleroi",
+        "statsbomb_id": 23874
+      },
+      "18": {
+        "player": "Ali Karimi",
+        "club": "Kayserispor",
+        "statsbomb_id": 125818
+      },
+      "19": {
+        "player": "Majid Hosseini",
+        "club": "Kayserispor",
+        "statsbomb_id": 5228,
+        "statsbomb_aliases": [
+          "Seyed Majid Hosseini"
+        ]
+      },
+      "20": {
+        "player": "Sardar Azmoun",
+        "club": "Bayer Leverkusen",
+        "statsbomb_id": 5224
+      },
+      "21": {
+        "player": "Ahmad Nourollahi",
+        "club": "Shabab Al-Ahli",
+        "statsbomb_id": 124167
+      },
+      "22": {
+        "player": "Amir Abedzadeh",
+        "club": "Ponferradina",
+        "statsbomb_id": 11224
+      },
+      "23": {
+        "player": "Ramin Rezaeian",
+        "club": "Sepahan",
+        "statsbomb_id": 5235
+      },
+      "24": {
+        "player": "Hossein Hosseini",
+        "club": "Esteghlal",
+        "statsbomb_id": 125823,
+        "statsbomb_aliases": [
+          "Seyed Hossein Hosseini"
+        ]
+      },
+      "25": {
+        "player": "Abolfazl Jalali",
+        "club": "Esteghlal",
+        "statsbomb_id": 326758
+      }
+    },
+    "Japan": {
+      "1": {
+        "player": "Eiji Kawashima",
+        "club": "Strasbourg",
+        "statsbomb_id": 3175
+      },
+      "2": {
+        "player": "Miki Yamane",
+        "club": "Kawasaki Frontale",
+        "statsbomb_id": 37209
+      },
+      "3": {
+        "player": "Shōgo Taniguchi",
+        "club": "Kawasaki Frontale",
+        "statsbomb_id": 37215,
+        "statsbomb_aliases": [
+          "Shogo Taniguchi"
+        ]
+      },
+      "4": {
+        "player": "Kō Itakura",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 29595,
+        "statsbomb_aliases": [
+          "Ko Itakura"
+        ]
+      },
+      "5": {
+        "player": "Yūto Nagatomo",
+        "club": "FC Tokyo",
+        "statsbomb_id": 5690,
+        "statsbomb_aliases": [
+          "Yuto Nagatomo"
+        ]
+      },
+      "6": {
+        "player": "Wataru Endo",
+        "club": "VfB Stuttgart",
+        "statsbomb_id": 23721
+      },
+      "7": {
+        "player": "Gaku Shibasaki",
+        "club": "Leganés",
+        "statsbomb_id": 5693
+      },
+      "8": {
+        "player": "Ritsu Dōan",
+        "club": "SC Freiburg",
+        "statsbomb_id": 8361,
+        "statsbomb_aliases": [
+          "Ritsu Doan"
+        ]
+      },
+      "9": {
+        "player": "Kaoru Mitoma",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 37211
+      },
+      "10": {
+        "player": "Takumi Minamino",
+        "club": "Monaco",
+        "statsbomb_id": 8776
+      },
+      "11": {
+        "player": "Takefusa Kubo",
+        "club": "Real Sociedad",
+        "statsbomb_id": 31090
+      },
+      "12": {
+        "player": "Shūichi Gonda",
+        "club": "Shimizu S-Pulse",
+        "statsbomb_id": 25719
+      },
+      "13": {
+        "player": "Hidemasa Morita",
+        "club": "Sporting CP",
+        "statsbomb_id": 37221
+      },
+      "14": {
+        "player": "Junya Itō",
+        "club": "Reims",
+        "statsbomb_id": 23527,
+        "statsbomb_aliases": [
+          "Junya Ito"
+        ]
+      },
+      "15": {
+        "player": "Daichi Kamada",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 9411
+      },
+      "16": {
+        "player": "Takehiro Tomiyasu",
+        "club": "Arsenal",
+        "statsbomb_id": 23730
+      },
+      "17": {
+        "player": "Ao Tanaka",
+        "club": "Fortuna Düsseldorf",
+        "statsbomb_id": 37208
+      },
+      "18": {
+        "player": "Takuma Asano",
+        "club": "VfL Bochum",
+        "statsbomb_id": 8949
+      },
+      "19": {
+        "player": "Hiroki Sakai",
+        "club": "Urawa Red Diamonds",
+        "statsbomb_id": 3530
+      },
+      "20": {
+        "player": "Shūto Machino",
+        "club": "Shonan Bellmare",
+        "statsbomb_id": 100436,
+        "statsbomb_aliases": [
+          "Shuto Machino"
+        ]
+      },
+      "21": {
+        "player": "Ayase Ueda",
+        "club": "Cercle Brugge",
+        "statsbomb_id": 38285
+      },
+      "22": {
+        "player": "Maya Yoshida",
+        "club": "Schalke 04",
+        "statsbomb_id": 3300
+      },
+      "23": {
+        "player": "Daniel Schmidt",
+        "club": "Sint-Truiden",
+        "statsbomb_id": 29366
+      },
+      "24": {
+        "player": "Yūki Sōma",
+        "club": "Nagoya Grampus",
+        "statsbomb_id": 37122,
+        "statsbomb_aliases": [
+          "Yuki Soma"
+        ]
+      },
+      "25": {
+        "player": "Daizen Maeda",
+        "club": "Celtic",
+        "statsbomb_id": 30628
+      },
+      "26": {
+        "player": "Hiroki Itō",
+        "club": "VfB Stuttgart",
+        "statsbomb_id": 95272,
+        "statsbomb_aliases": [
+          "Hiroki Ito"
+        ]
+      }
+    },
+    "Korea Republic": {
+      "1": {
+        "player": "Kim Seung-gyu",
+        "club": "Al-Shabab",
+        "statsbomb_id": 37641,
+        "statsbomb_aliases": [
+          "Kim Seung-Gyu",
+          "Seung-Gyu Kim"
+        ]
+      },
+      "2": {
+        "player": "Yoon Jong-gyu",
+        "club": "FC Seoul",
+        "statsbomb_id": 41495,
+        "statsbomb_aliases": [
+          "Jong-Gyu Yoon",
+          "Yoon Jong-Gyu"
+        ]
+      },
+      "3": {
+        "player": "Kim Jin-su",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 40538,
+        "statsbomb_aliases": [
+          "Jin-Su Kim",
+          "Kim Jin-Su"
+        ]
+      },
+      "4": {
+        "player": "Kim Min-jae",
+        "club": "Napoli",
+        "statsbomb_id": 43565,
+        "statsbomb_aliases": [
+          "Min Jae Kim"
+        ]
+      },
+      "5": {
+        "player": "Jung Woo-young",
+        "club": "Al-Sadd",
+        "statsbomb_id": 5618,
+        "statsbomb_aliases": [
+          "Jung Woo-Young",
+          "Woo-Young Jung"
+        ]
+      },
+      "6": {
+        "player": "Hwang In-beom",
+        "club": "Olympiacos",
+        "statsbomb_id": 23763,
+        "statsbomb_aliases": [
+          "Hwang In-Beom",
+          "In-Beom Hwang"
+        ]
+      },
+      "7": {
+        "player": "Son Heung-min",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 3083,
+        "statsbomb_aliases": [
+          "Heung-Min Son",
+          "Son Heung-Min"
+        ]
+      },
+      "8": {
+        "player": "Paik Seung-ho",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 23264,
+        "statsbomb_aliases": [
+          "Paik Seung-Ho",
+          "Seung-Ho Paik"
+        ]
+      },
+      "9": {
+        "player": "Cho Gue-sung",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 40542,
+        "statsbomb_aliases": [
+          "Cho Kyu-Sung",
+          "Gue-Sung Cho"
+        ]
+      },
+      "10": {
+        "player": "Lee Jae-sung",
+        "club": "Mainz 05",
+        "statsbomb_id": 5623,
+        "statsbomb_aliases": [
+          "Jae-Sung Lee",
+          "Lee Jae-Sung"
+        ]
+      },
+      "11": {
+        "player": "Hwang Hee-chan",
+        "club": "Wolverhampton Wanderers",
+        "statsbomb_id": 5620,
+        "statsbomb_aliases": [
+          "Hee-Chan Hwang",
+          "Hwang Hee-Chan"
+        ]
+      },
+      "12": {
+        "player": "Song Bum-keun",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 40550,
+        "statsbomb_aliases": [
+          "Bum-Keun Song",
+          "Song Bum-Keun"
+        ]
+      },
+      "13": {
+        "player": "Son Jun-ho",
+        "club": "Shandong Taishan",
+        "statsbomb_id": 40558,
+        "statsbomb_aliases": [
+          "Jun-Ho Son",
+          "Son Jun-Ho"
+        ]
+      },
+      "14": {
+        "player": "Hong Chul",
+        "club": "Daegu FC",
+        "statsbomb_id": 5986,
+        "statsbomb_aliases": [
+          "Chul Hong"
+        ]
+      },
+      "15": {
+        "player": "Kim Moon-hwan",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 40672,
+        "statsbomb_aliases": [
+          "Kim Moon-Hwan",
+          "Moon-Hwan Kim"
+        ]
+      },
+      "16": {
+        "player": "Hwang Ui-jo",
+        "club": "Olympiacos",
+        "statsbomb_id": 29966,
+        "statsbomb_aliases": [
+          "Ui-Jo Hwang"
+        ]
+      },
+      "17": {
+        "player": "Na Sang-ho",
+        "club": "FC Seoul",
+        "statsbomb_id": 41711,
+        "statsbomb_aliases": [
+          "Na Sangho",
+          "Sang-Ho Na"
+        ]
+      },
+      "18": {
+        "player": "Lee Kang-in",
+        "club": "Mallorca",
+        "statsbomb_id": 22740,
+        "statsbomb_aliases": [
+          "Kang-In Lee",
+          "Lee Kang-In"
+        ]
+      },
+      "19": {
+        "player": "Kim Young-gwon",
+        "club": "Ulsan Hyundai",
+        "statsbomb_id": 5604,
+        "statsbomb_aliases": [
+          "Kim Young-Gwon",
+          "Young-Gwon Kim"
+        ]
+      },
+      "20": {
+        "player": "Kwon Kyung-won",
+        "club": "Gamba Osaka",
+        "statsbomb_id": 40564,
+        "statsbomb_aliases": [
+          "Kwon Kyung-Won",
+          "Kyung-Won Kwon"
+        ]
+      },
+      "21": {
+        "player": "Jo Hyeon-woo",
+        "club": "Ulsan Hyundai",
+        "statsbomb_id": 5619,
+        "statsbomb_aliases": [
+          "Hyeon-Woo Jo"
+        ]
+      },
+      "22": {
+        "player": "Kwon Chang-hoon",
+        "club": "Gimcheon Sangmu",
+        "statsbomb_id": 3135,
+        "statsbomb_aliases": [
+          "Chang-Hoon Kwon",
+          "Kwon Chang-Hoon"
+        ]
+      },
+      "23": {
+        "player": "Kim Tae-hwan",
+        "club": "Ulsan Hyundai",
+        "statsbomb_id": 40578,
+        "statsbomb_aliases": [
+          "Kim Tae-Hwan",
+          "Tae-Hwan Kim"
+        ]
+      },
+      "24": {
+        "player": "Cho Yu-min",
+        "club": "Daejeon Hana Citizen",
+        "statsbomb_id": 99479,
+        "statsbomb_aliases": [
+          "Cho Yu-Min",
+          "Yu-Min Cho"
+        ]
+      },
+      "25": {
+        "player": "Jeong Woo-yeong",
+        "club": "SC Freiburg",
+        "statsbomb_id": 22067,
+        "statsbomb_aliases": [
+          "Jeong Woo-Yeong",
+          "Woo-Yeong Jeong"
+        ]
+      },
+      "26": {
+        "player": "Song Min-kyu",
+        "club": "Jeonbuk Hyundai Motors",
+        "statsbomb_id": 40664,
+        "statsbomb_aliases": [
+          "Min-Kyu Song",
+          "Song Min-Kyu"
+        ]
+      }
+    },
+    "Mexico": {
+      "1": {
+        "player": "Alfredo Talavera",
+        "club": "Juárez",
+        "statsbomb_id": 26389,
+        "statsbomb_aliases": [
+          "Alfredo Talavera Díaz"
+        ]
+      },
+      "2": {
+        "player": "Néstor Araujo",
+        "club": "América",
+        "statsbomb_id": 11388,
+        "statsbomb_aliases": [
+          "Néstor Alejandro Araújo Razo"
+        ]
+      },
+      "3": {
+        "player": "César Montes",
+        "club": "Monterrey",
+        "statsbomb_id": 26368,
+        "statsbomb_aliases": [
+          "César Jasib Montes Castro"
+        ]
+      },
+      "4": {
+        "player": "Edson Álvarez",
+        "club": "Ajax",
+        "statsbomb_id": 5567,
+        "statsbomb_aliases": [
+          "Edson Omar Álvarez Velázquez"
+        ]
+      },
+      "5": {
+        "player": "Johan Vásquez",
+        "club": "Cremonese",
+        "statsbomb_id": 26336,
+        "statsbomb_aliases": [
+          "Johan Felipe Vásquez Ibarra"
+        ]
+      },
+      "6": {
+        "player": "Gerardo Arteaga",
+        "club": "Genk",
+        "statsbomb_id": 27896,
+        "statsbomb_aliases": [
+          "Gerardo Daniel Arteaga Zamora"
+        ]
+      },
+      "7": {
+        "player": "Luis Romo",
+        "club": "Monterrey",
+        "statsbomb_id": 26386,
+        "statsbomb_aliases": [
+          "Luis Francisco Romo Barrón"
+        ]
+      },
+      "8": {
+        "player": "Carlos Rodríguez",
+        "club": "Cruz Azul",
+        "statsbomb_id": 26297,
+        "statsbomb_aliases": [
+          "Carlos Alberto Rodríguez",
+          "Carlos Alberto Rodríguez Gómez"
+        ]
+      },
+      "9": {
+        "player": "Raúl Jiménez",
+        "club": "Wolverhampton Wanderers",
+        "statsbomb_id": 5568,
+        "statsbomb_aliases": [
+          "Raúl Alonso Jiménez Rodríguez"
+        ]
+      },
+      "10": {
+        "player": "Alexis Vega",
+        "club": "Guadalajara",
+        "statsbomb_id": 26301,
+        "statsbomb_aliases": [
+          "Ernesto Alexis Vega Rojas"
+        ]
+      },
+      "11": {
+        "player": "Rogelio Funes Mori",
+        "club": "Monterrey",
+        "statsbomb_id": 26318,
+        "statsbomb_aliases": [
+          "Rogelio Gabriel Funes Mori"
+        ]
+      },
+      "12": {
+        "player": "Rodolfo Cota",
+        "club": "León",
+        "statsbomb_id": 28522,
+        "statsbomb_aliases": [
+          "Rodolfo Cota Robles"
+        ]
+      },
+      "13": {
+        "player": "Guillermo Ochoa",
+        "club": "América",
+        "statsbomb_id": 5577,
+        "statsbomb_aliases": [
+          "Francisco Guillermo Ochoa Magaña"
+        ]
+      },
+      "14": {
+        "player": "Érick Gutiérrez",
+        "club": "PSV Eindhoven",
+        "statsbomb_id": 15872,
+        "statsbomb_aliases": [
+          "Erick Gutiérrez",
+          "Érick Gabriel Gutiérrez Galaviz"
+        ]
+      },
+      "15": {
+        "player": "Héctor Moreno",
+        "club": "Monterrey",
+        "statsbomb_id": 5573,
+        "statsbomb_aliases": [
+          "Héctor Alfredo Moreno Herrera"
+        ]
+      },
+      "16": {
+        "player": "Héctor Herrera",
+        "club": "Houston Dynamo FC",
+        "statsbomb_id": 5575,
+        "statsbomb_aliases": [
+          "Héctor Miguel Herrera López"
+        ]
+      },
+      "17": {
+        "player": "Orbelín Pineda",
+        "club": "AEK Athens",
+        "statsbomb_id": 26280,
+        "statsbomb_aliases": [
+          "Orbelín Pineda Alvarado"
+        ]
+      },
+      "18": {
+        "player": "Andrés Guardado",
+        "club": "Real Betis",
+        "statsbomb_id": 5563,
+        "statsbomb_aliases": [
+          "José Andrés Guardado Hernández"
+        ]
+      },
+      "19": {
+        "player": "Jorge Sánchez",
+        "club": "Ajax",
+        "statsbomb_id": 26406,
+        "statsbomb_aliases": [
+          "Jorge Eduardo Sánchez Ramos"
+        ]
+      },
+      "20": {
+        "player": "Henry Martín",
+        "club": "América",
+        "statsbomb_id": 26400,
+        "statsbomb_aliases": [
+          "Henry Josué Martín Mex"
+        ]
+      },
+      "21": {
+        "player": "Uriel Antuna",
+        "club": "Cruz Azul",
+        "statsbomb_id": 15452,
+        "statsbomb_aliases": [
+          "Carlos Uriel Antuna Romero"
+        ]
+      },
+      "22": {
+        "player": "Hirving Lozano",
+        "club": "Napoli",
+        "statsbomb_id": 5571,
+        "statsbomb_aliases": [
+          "Hirving Rodrigo Lozano Bahena"
+        ]
+      },
+      "23": {
+        "player": "Jesús Gallardo",
+        "club": "Monterrey",
+        "statsbomb_id": 5576,
+        "statsbomb_aliases": [
+          "Jesús Daniel Gallardo Vasconcelos"
+        ]
+      },
+      "24": {
+        "player": "Luis Chávez",
+        "club": "Pachuca",
+        "statsbomb_id": 28825,
+        "statsbomb_aliases": [
+          "Luis Gerardo Chávez Magallón"
+        ]
+      },
+      "25": {
+        "player": "Roberto Alvarado",
+        "club": "Guadalajara",
+        "statsbomb_id": 26375,
+        "statsbomb_aliases": [
+          "Roberto Carlos Alvarado Hernández"
+        ]
+      },
+      "26": {
+        "player": "Kevin Álvarez",
+        "club": "Pachuca",
+        "statsbomb_id": 30500,
+        "statsbomb_aliases": [
+          "Kevin Nahin Álvarez Campos"
+        ]
+      }
+    },
+    "Morocco": {
+      "1": {
+        "player": "Yassine Bounou",
+        "club": "Sevilla",
+        "statsbomb_id": 6785
+      },
+      "2": {
+        "player": "Achraf Hakimi",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 5245,
+        "statsbomb_aliases": [
+          "Achraf Hakimi Mouh"
+        ]
+      },
+      "3": {
+        "player": "Noussair Mazraoui",
+        "club": "Bayern Munich",
+        "statsbomb_id": 15890
+      },
+      "4": {
+        "player": "Sofyan Amrabat",
+        "club": "Fiorentina",
+        "statsbomb_id": 5234
+      },
+      "5": {
+        "player": "Nayef Aguerd",
+        "club": "West Ham United",
+        "statsbomb_id": 12149
+      },
+      "6": {
+        "player": "Romain Saïss",
+        "club": "Beşiktaş",
+        "statsbomb_id": 5219
+      },
+      "7": {
+        "player": "Hakim Ziyech",
+        "club": "Chelsea",
+        "statsbomb_id": 5237
+      },
+      "8": {
+        "player": "Azzedine Ounahi",
+        "club": "Angers",
+        "statsbomb_id": 46258
+      },
+      "9": {
+        "player": "Abderrazak Hamdallah",
+        "club": "Al-Ittihad",
+        "statsbomb_id": 59493
+      },
+      "10": {
+        "player": "Anass Zaroury",
+        "club": "Burnley",
+        "statsbomb_id": 131037
+      },
+      "11": {
+        "player": "Abdelhamid Sabiri",
+        "club": "Sampdoria",
+        "statsbomb_id": 3634
+      },
+      "12": {
+        "player": "Munir Mohamedi",
+        "club": "Al-Wehda",
+        "statsbomb_id": 5233,
+        "statsbomb_aliases": [
+          "Munir",
+          "Munir Mohand Mohamedi"
+        ]
+      },
+      "13": {
+        "player": "Ilias Chair",
+        "club": "Queens Park Rangers",
+        "statsbomb_id": 21214
+      },
+      "14": {
+        "player": "Zakaria Aboukhlal",
+        "club": "Toulouse",
+        "statsbomb_id": 21736
+      },
+      "15": {
+        "player": "Selim Amallah",
+        "club": "Standard Liège",
+        "statsbomb_id": 23774
+      },
+      "16": {
+        "player": "Abde Ezzalzouli",
+        "club": "Osasuna",
+        "statsbomb_id": 149714,
+        "statsbomb_aliases": [
+          "Abdessamad Ezzalzouli"
+        ]
+      },
+      "17": {
+        "player": "Sofiane Boufal",
+        "club": "Angers",
+        "statsbomb_id": 3625
+      },
+      "18": {
+        "player": "Jawad El Yamiq",
+        "club": "Valladolid",
+        "statsbomb_id": 7459
+      },
+      "19": {
+        "player": "Youssef En-Nesyri",
+        "club": "Sevilla",
+        "statsbomb_id": 6301
+      },
+      "20": {
+        "player": "Achraf Dari",
+        "club": "Brest",
+        "statsbomb_id": 139016
+      },
+      "21": {
+        "player": "Walid Cheddira",
+        "club": "Bari",
+        "statsbomb_id": 296254
+      },
+      "22": {
+        "player": "Ahmed Reda Tagnaouti",
+        "club": "Wydad AC",
+        "statsbomb_id": 139011
+      },
+      "23": {
+        "player": "Bilal El Khannous",
+        "club": "Genk",
+        "statsbomb_id": 156734
+      },
+      "24": {
+        "player": "Badr Benoun",
+        "club": "Qatar SC",
+        "statsbomb_id": 67700,
+        "statsbomb_aliases": [
+          "Badr Banoun"
+        ]
+      },
+      "25": {
+        "player": "Yahia Attiyat Allah",
+        "club": "Wydad AC",
+        "statsbomb_id": 31295,
+        "statsbomb_aliases": [
+          "Yahia Attiyat allah"
+        ]
+      },
+      "26": {
+        "player": "Yahya Jabrane",
+        "club": "Wydad AC",
+        "statsbomb_id": 102668
+      }
+    },
+    "Netherlands": {
+      "1": {
+        "player": "Remko Pasveer",
+        "club": "Ajax",
+        "statsbomb_id": 7838
+      },
+      "2": {
+        "player": "Jurriën Timber",
+        "club": "Ajax",
+        "statsbomb_id": 21809,
+        "statsbomb_aliases": [
+          "Jurriën David Norman Timber"
+        ]
+      },
+      "3": {
+        "player": "Matthijs de Ligt",
+        "club": "Bayern Munich",
+        "statsbomb_id": 8069
+      },
+      "4": {
+        "player": "Virgil van Dijk",
+        "club": "Liverpool",
+        "statsbomb_id": 3669
+      },
+      "5": {
+        "player": "Nathan Aké",
+        "club": "Manchester City",
+        "statsbomb_id": 3306
+      },
+      "6": {
+        "player": "Stefan de Vrij",
+        "club": "Inter Milan",
+        "statsbomb_id": 7787
+      },
+      "7": {
+        "player": "Steven Bergwijn",
+        "club": "Ajax",
+        "statsbomb_id": 8259
+      },
+      "8": {
+        "player": "Cody Gakpo",
+        "club": "PSV Eindhoven",
+        "statsbomb_id": 20750,
+        "statsbomb_aliases": [
+          "Cody Mathès Gakpo"
+        ]
+      },
+      "9": {
+        "player": "Luuk de Jong",
+        "club": "PSV Eindhoven",
+        "statsbomb_id": 20033
+      },
+      "10": {
+        "player": "Memphis Depay",
+        "club": "Barcelona",
+        "statsbomb_id": 2988
+      },
+      "11": {
+        "player": "Steven Berghuis",
+        "club": "Ajax",
+        "statsbomb_id": 7745
+      },
+      "12": {
+        "player": "Noa Lang",
+        "club": "Club Brugge",
+        "statsbomb_id": 21547
+      },
+      "13": {
+        "player": "Justin Bijlow",
+        "club": "Feyenoord",
+        "statsbomb_id": 16185
+      },
+      "14": {
+        "player": "Davy Klaassen",
+        "club": "Ajax",
+        "statsbomb_id": 4318
+      },
+      "15": {
+        "player": "Marten de Roon",
+        "club": "Atalanta",
+        "statsbomb_id": 6994
+      },
+      "16": {
+        "player": "Tyrell Malacia",
+        "club": "Manchester United",
+        "statsbomb_id": 8124
+      },
+      "17": {
+        "player": "Daley Blind",
+        "club": "Ajax",
+        "statsbomb_id": 3311
+      },
+      "18": {
+        "player": "Vincent Janssen",
+        "club": "Antwerp",
+        "statsbomb_id": 3264
+      },
+      "19": {
+        "player": "Wout Weghorst",
+        "club": "Beşiktaş",
+        "statsbomb_id": 7829
+      },
+      "20": {
+        "player": "Teun Koopmeiners",
+        "club": "Atalanta",
+        "statsbomb_id": 7891
+      },
+      "21": {
+        "player": "Frenkie de Jong",
+        "club": "Barcelona",
+        "statsbomb_id": 8118
+      },
+      "22": {
+        "player": "Denzel Dumfries",
+        "club": "Inter Milan",
+        "statsbomb_id": 8125
+      },
+      "23": {
+        "player": "Andries Noppert",
+        "club": "Heerenveen",
+        "statsbomb_id": 8326
+      },
+      "24": {
+        "player": "Kenneth Taylor",
+        "club": "Ajax",
+        "statsbomb_id": 21879
+      },
+      "25": {
+        "player": "Xavi Simons",
+        "club": "PSV Eindhoven",
+        "statsbomb_id": 39167
+      },
+      "26": {
+        "player": "Jeremie Frimpong",
+        "club": "Bayer Leverkusen",
+        "statsbomb_id": 32712
+      }
+    },
+    "Poland": {
+      "1": {
+        "player": "Wojciech Szczęsny",
+        "club": "Juventus",
+        "statsbomb_id": 5669
+      },
+      "2": {
+        "player": "Matty Cash",
+        "club": "Aston Villa",
+        "statsbomb_id": 4734
+      },
+      "3": {
+        "player": "Artur Jędrzejczyk",
+        "club": "Legia Warsaw",
+        "statsbomb_id": 4685
+      },
+      "4": {
+        "player": "Mateusz Wieteska",
+        "club": "Clermont",
+        "statsbomb_id": 8704
+      },
+      "5": {
+        "player": "Jan Bednarek",
+        "club": "Aston Villa",
+        "statsbomb_id": 4626
+      },
+      "6": {
+        "player": "Krystian Bielik",
+        "club": "Birmingham City",
+        "statsbomb_id": 11737
+      },
+      "7": {
+        "player": "Arkadiusz Milik",
+        "club": "Juventus",
+        "statsbomb_id": 5665
+      },
+      "8": {
+        "player": "Damian Szymański",
+        "club": "AEK Athens",
+        "statsbomb_id": 8714
+      },
+      "9": {
+        "player": "Robert Lewandowski",
+        "club": "Barcelona",
+        "statsbomb_id": 5668
+      },
+      "10": {
+        "player": "Grzegorz Krychowiak",
+        "club": "Al-Shabab",
+        "statsbomb_id": 3637
+      },
+      "11": {
+        "player": "Kamil Grosicki",
+        "club": "Pogoń Szczecin",
+        "statsbomb_id": 5667
+      },
+      "12": {
+        "player": "Łukasz Skorupski",
+        "club": "Bologna",
+        "statsbomb_id": 11508
+      },
+      "13": {
+        "player": "Jakub Kamiński",
+        "club": "VfL Wolfsburg",
+        "statsbomb_id": 31955
+      },
+      "14": {
+        "player": "Jakub Kiwior",
+        "club": "Spezia",
+        "statsbomb_id": 44166,
+        "statsbomb_aliases": [
+          "Jakub Piotr Kiwior"
+        ]
+      },
+      "15": {
+        "player": "Kamil Glik",
+        "club": "Benevento",
+        "statsbomb_id": 3034
+      },
+      "16": {
+        "player": "Karol Świderski",
+        "club": "Charlotte FC",
+        "statsbomb_id": 8836
+      },
+      "17": {
+        "player": "Szymon Żurkowski",
+        "club": "Fiorentina",
+        "statsbomb_id": 8021
+      },
+      "18": {
+        "player": "Bartosz Bereszyński",
+        "club": "Sampdoria",
+        "statsbomb_id": 5673
+      },
+      "19": {
+        "player": "Sebastian Szymański",
+        "club": "Feyenoord",
+        "statsbomb_id": 4664
+      },
+      "20": {
+        "player": "Piotr Zieliński",
+        "club": "Napoli",
+        "statsbomb_id": 5660
+      },
+      "21": {
+        "player": "Nicola Zalewski",
+        "club": "Roma",
+        "statsbomb_id": 50502
+      },
+      "22": {
+        "player": "Kamil Grabara",
+        "club": "Copenhagen",
+        "statsbomb_id": 24413
+      },
+      "23": {
+        "player": "Krzysztof Piątek",
+        "club": "Salernitana",
+        "statsbomb_id": 12493
+      },
+      "24": {
+        "player": "Przemysław Frankowski",
+        "club": "Lens",
+        "statsbomb_id": 7979
+      },
+      "25": {
+        "player": "Robert Gumny",
+        "club": "FC Augsburg",
+        "statsbomb_id": 4682
+      },
+      "26": {
+        "player": "Michał Skóraś",
+        "club": "Lech Poznań",
+        "statsbomb_id": 28453
+      }
+    },
+    "Portugal": {
+      "1": {
+        "player": "Rui Patrício",
+        "club": "Roma",
+        "statsbomb_id": 5205,
+        "statsbomb_aliases": [
+          "Rui Pedro dos Santos Patrício"
+        ]
+      },
+      "2": {
+        "player": "Diogo Dalot",
+        "club": "Manchester United",
+        "statsbomb_id": 16028,
+        "statsbomb_aliases": [
+          "José Diogo Dalot Teixeira"
+        ]
+      },
+      "3": {
+        "player": "Pepe",
+        "club": "Porto",
+        "statsbomb_id": 20016,
+        "statsbomb_aliases": [
+          "Kléper Laveran Lima Ferreira"
+        ]
+      },
+      "4": {
+        "player": "Rúben Dias",
+        "club": "Manchester City",
+        "statsbomb_id": 5206,
+        "statsbomb_aliases": [
+          "Rúben Santos Gato Alves Dias"
+        ]
+      },
+      "5": {
+        "player": "Raphaël Guerreiro",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 5209,
+        "statsbomb_aliases": [
+          "Raphaël Adelino José Guerreiro"
+        ]
+      },
+      "6": {
+        "player": "João Palhinha",
+        "club": "Fulham",
+        "statsbomb_id": 12169,
+        "statsbomb_aliases": [
+          "João Maria Lobo Alves Palhinha Gonçalves"
+        ]
+      },
+      "7": {
+        "player": "Cristiano Ronaldo",
+        "club": "Manchester United",
+        "statsbomb_id": 5207,
+        "statsbomb_aliases": [
+          "Cristiano Ronaldo dos Santos Aveiro"
+        ]
+      },
+      "8": {
+        "player": "Bruno Fernandes",
+        "club": "Manchester United",
+        "statsbomb_id": 5204,
+        "statsbomb_aliases": [
+          "Bruno Miguel Borges Fernandes"
+        ]
+      },
+      "9": {
+        "player": "André Silva",
+        "club": "RB Leipzig",
+        "statsbomb_id": 5218,
+        "statsbomb_aliases": [
+          "André Miguel Valente Silva"
+        ]
+      },
+      "10": {
+        "player": "Bernardo Silva",
+        "club": "Manchester City",
+        "statsbomb_id": 3193,
+        "statsbomb_aliases": [
+          "Bernardo Mota Veiga de Carvalho e Silva"
+        ]
+      },
+      "11": {
+        "player": "João Félix",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 12041,
+        "statsbomb_aliases": [
+          "João Félix Sequeira"
+        ]
+      },
+      "12": {
+        "player": "José Sá",
+        "club": "Wolverhampton Wanderers",
+        "statsbomb_id": 18866,
+        "statsbomb_aliases": [
+          "José Pedro Malheiro de Sá"
+        ]
+      },
+      "13": {
+        "player": "Danilo Pereira",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 13621,
+        "statsbomb_aliases": [
+          "Danilo Luís Hélio Pereira"
+        ]
+      },
+      "14": {
+        "player": "William Carvalho",
+        "club": "Real Betis",
+        "statsbomb_id": 5214,
+        "statsbomb_aliases": [
+          "William Silva de Carvalho"
+        ]
+      },
+      "15": {
+        "player": "Rafael Leão",
+        "club": "Milan",
+        "statsbomb_id": 18360,
+        "statsbomb_aliases": [
+          "Rafael Alexandre Conceição Leão"
+        ]
+      },
+      "16": {
+        "player": "Vitinha",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 34639,
+        "statsbomb_aliases": [
+          "Vitor Machado Ferreira"
+        ]
+      },
+      "17": {
+        "player": "João Mário",
+        "club": "Benfica",
+        "statsbomb_id": 4272,
+        "statsbomb_aliases": [
+          "João Mário Naval da Costa Eduardo"
+        ]
+      },
+      "18": {
+        "player": "Rúben Neves",
+        "club": "Wolverhampton Wanderers",
+        "statsbomb_id": 9927,
+        "statsbomb_aliases": [
+          "Rúben Diogo Da Silva Neves"
+        ]
+      },
+      "19": {
+        "player": "Nuno Mendes",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 41092
+      },
+      "20": {
+        "player": "João Cancelo",
+        "club": "Manchester City",
+        "statsbomb_id": 7005,
+        "statsbomb_aliases": [
+          "João Pedro Cavaco Cancelo"
+        ]
+      },
+      "21": {
+        "player": "Ricardo Horta",
+        "club": "Braga",
+        "statsbomb_id": 10868,
+        "statsbomb_aliases": [
+          "Ricardo Jorge Luz Horta"
+        ]
+      },
+      "22": {
+        "player": "Diogo Costa",
+        "club": "Porto",
+        "statsbomb_id": 32975,
+        "statsbomb_aliases": [
+          "Diogo Meireles Costa"
+        ]
+      },
+      "23": {
+        "player": "Matheus Nunes",
+        "club": "Wolverhampton Wanderers",
+        "statsbomb_id": 40874,
+        "statsbomb_aliases": [
+          "Matheus Luiz Nunes"
+        ]
+      },
+      "24": {
+        "player": "António Silva",
+        "club": "Benfica",
+        "statsbomb_id": 143854,
+        "statsbomb_aliases": [
+          "António João Pereira Albuquerque Tavares Silva"
+        ]
+      },
+      "25": {
+        "player": "Otávio",
+        "club": "Porto",
+        "statsbomb_id": 11184,
+        "statsbomb_aliases": [
+          "Otavinho",
+          "Otávio Edmilson da Silva Monteiro"
+        ]
+      },
+      "26": {
+        "player": "Gonçalo Ramos",
+        "club": "Benfica",
+        "statsbomb_id": 38803,
+        "statsbomb_aliases": [
+          "Gonçalo Matias Ramos"
+        ]
+      }
+    },
+    "Qatar": {
+      "1": {
+        "player": "Saad Al-Sheeb",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124496,
+        "statsbomb_aliases": [
+          "Saad Abdullah Al Sheeb",
+          "Saad Al Sheeb"
+        ]
+      },
+      "2": {
+        "player": "Pedro Miguel",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124506,
+        "statsbomb_aliases": [
+          "Pedro Miguel Correia"
+        ]
+      },
+      "3": {
+        "player": "Abdelkarim Hassan",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124494,
+        "statsbomb_aliases": [
+          "Abdelkarim Hassan Al Haj Fadlalla"
+        ]
+      },
+      "4": {
+        "player": "Mohammed Waad",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124909,
+        "statsbomb_aliases": [
+          "Mohammed Al Bayati",
+          "Mohammed Waed Abdulwahhab Al Bayati"
+        ]
+      },
+      "5": {
+        "player": "Tarek Salman",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124504,
+        "statsbomb_aliases": [
+          "Tarek Salman Salman"
+        ]
+      },
+      "6": {
+        "player": "Abdulaziz Hatem",
+        "club": "Al-Rayyan",
+        "statsbomb_id": 124514,
+        "statsbomb_aliases": [
+          "Abdulaziz Hatem Mohammed Abdullah"
+        ]
+      },
+      "7": {
+        "player": "Ahmed Alaaeldin",
+        "club": "Al-Gharafa",
+        "statsbomb_id": 124490,
+        "statsbomb_aliases": [
+          "Ahmed Alaa Eldin",
+          "Ahmed Alaa Eldin Abdelmotaal"
+        ]
+      },
+      "8": {
+        "player": "Ali Assadalla",
+        "club": "Al-Sadd",
+        "statsbomb_id": 149463,
+        "statsbomb_aliases": [
+          "Ali Assadalla Thaimn Qambar"
+        ]
+      },
+      "9": {
+        "player": "Mohammed Muntari",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124901
+      },
+      "10": {
+        "player": "Hassan Al-Haydos",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124488,
+        "statsbomb_aliases": [
+          "Hassan Al Heidos",
+          "Hassan Khalid Al Heidos"
+        ]
+      },
+      "11": {
+        "player": "Akram Afif",
+        "club": "Al-Sadd",
+        "statsbomb_id": 40784,
+        "statsbomb_aliases": [
+          "Akram Hassan Afif"
+        ]
+      },
+      "12": {
+        "player": "Karim Boudiaf",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124492
+      },
+      "13": {
+        "player": "Musab Kheder",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124512,
+        "statsbomb_aliases": [
+          "Mosaab Khoder",
+          "Mosaab Khoder Jibril"
+        ]
+      },
+      "14": {
+        "player": "Homam Ahmed",
+        "club": "Al-Gharafa",
+        "statsbomb_id": 124900,
+        "statsbomb_aliases": [
+          "Homam Alamin Ahmed"
+        ]
+      },
+      "15": {
+        "player": "Bassam Al-Rawi",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124503,
+        "statsbomb_aliases": [
+          "Bassam Hisham",
+          "Bassam Hisham Al Rawi"
+        ]
+      },
+      "16": {
+        "player": "Boualem Khoukhi",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124493
+      },
+      "17": {
+        "player": "Ismaeel Mohammad",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124899,
+        "statsbomb_aliases": [
+          "Ismaeel Mohammad Mohammad"
+        ]
+      },
+      "18": {
+        "player": "Khalid Muneer",
+        "club": "Al-Wakrah",
+        "statsbomb_id": 146267,
+        "statsbomb_aliases": [
+          "Khalid Muneer Mazeed"
+        ]
+      },
+      "19": {
+        "player": "Almoez Ali",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124495,
+        "statsbomb_aliases": [
+          "Almoez Ali Zainalabiddin Abdulla"
+        ]
+      },
+      "20": {
+        "player": "Salem Al-Hajri",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124526,
+        "statsbomb_aliases": [
+          "Salem Al Hajri",
+          "Salem Ali Al Hajri"
+        ]
+      },
+      "21": {
+        "player": "Yousef Hassan",
+        "club": "Al-Gharafa",
+        "statsbomb_id": 130272,
+        "statsbomb_aliases": [
+          "Yousef Hassan Mohamed Ali"
+        ]
+      },
+      "22": {
+        "player": "Meshaal Barsham",
+        "club": "Al-Sadd",
+        "statsbomb_id": 124510,
+        "statsbomb_aliases": [
+          "Meshaal Aissa Barsham"
+        ]
+      },
+      "23": {
+        "player": "Assim Madibo",
+        "club": "Al-Duhail",
+        "statsbomb_id": 124500,
+        "statsbomb_aliases": [
+          "Assim Omer Al Haj Madibo"
+        ]
+      },
+      "24": {
+        "player": "Naif Al-Hadhrami",
+        "club": "Al-Rayyan",
+        "statsbomb_id": 157455,
+        "statsbomb_aliases": [
+          "Naif Abdulraheem Al Hadhrami",
+          "Naif Al Hadhrami"
+        ]
+      },
+      "25": {
+        "player": "Jassem Gaber",
+        "club": "Al-Arabi",
+        "statsbomb_id": 126962,
+        "statsbomb_aliases": [
+          "Jassem Abdulsallam",
+          "Jassem Gaber Abdulsallam"
+        ]
+      },
+      "26": {
+        "player": "Mostafa Meshaal",
+        "club": "Al-Sadd",
+        "statsbomb_id": 150429,
+        "statsbomb_aliases": [
+          "Mostafa Mashaal",
+          "Mostafa Taerk Mashaal"
+        ]
+      }
+    },
+    "Saudi Arabia": {
+      "1": {
+        "player": "Mohammed Al-Rubaie",
+        "club": "Al-Ahli",
+        "statsbomb_id": 51663,
+        "statsbomb_aliases": [
+          "Mohammed Al Rubaie Al Yami",
+          "Mohammed Al Yami"
+        ]
+      },
+      "2": {
+        "player": "Sultan Al-Ghannam",
+        "club": "Al-Nassr",
+        "statsbomb_id": 57620,
+        "statsbomb_aliases": [
+          "Sultan Abdullah Salim Al Ghannam",
+          "Sultan Al Ghanam"
+        ]
+      },
+      "3": {
+        "player": "Abdullah Madu",
+        "club": "Al-Nassr",
+        "statsbomb_id": 51103,
+        "statsbomb_aliases": [
+          "Abdullah Mohammed Madu"
+        ]
+      },
+      "4": {
+        "player": "Abdulelah Al-Amri",
+        "club": "Al-Nassr",
+        "statsbomb_id": 51094,
+        "statsbomb_aliases": [
+          "Abdulelah Al Amri"
+        ]
+      },
+      "5": {
+        "player": "Ali Al-Bulaihi",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5715,
+        "statsbomb_aliases": [
+          "Ali Albulayhi"
+        ]
+      },
+      "6": {
+        "player": "Mohammed Al-Breik",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5191,
+        "statsbomb_aliases": [
+          "Mohammed Al Burayk"
+        ]
+      },
+      "7": {
+        "player": "Salman Al-Faraj",
+        "club": "Al-Hilal"
+      },
+      "8": {
+        "player": "Abdulellah Al-Malki",
+        "club": "Al-Hilal",
+        "statsbomb_id": 56755,
+        "statsbomb_aliases": [
+          "Abdulelah Al Malki",
+          "Abdulelah Saad Hameed Al-Malki"
+        ]
+      },
+      "9": {
+        "player": "Firas Al-Buraikan",
+        "club": "Al-Fateh",
+        "statsbomb_id": 51099,
+        "statsbomb_aliases": [
+          "Firas Albirakan",
+          "Firas Tariq Nasser Al Albirakan"
+        ]
+      },
+      "10": {
+        "player": "Salem Al-Dawsari",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5187,
+        "statsbomb_aliases": [
+          "Salem Al Dawsari",
+          "Salem Mohammed Al Dawsari"
+        ]
+      },
+      "11": {
+        "player": "Saleh Al-Shehri",
+        "club": "Al-Hilal",
+        "statsbomb_id": 51469,
+        "statsbomb_aliases": [
+          "Saleh Al Shehri",
+          "Saleh Khalid Al Shehri"
+        ]
+      },
+      "12": {
+        "player": "Saud Abdulhamid",
+        "club": "Al-Hilal",
+        "statsbomb_id": 51710,
+        "statsbomb_aliases": [
+          "Saud Abdul Hamid",
+          "Saud Abdullah Abdul Hamid"
+        ]
+      },
+      "13": {
+        "player": "Yasser Al-Shahrani",
+        "club": "Al-Hilal"
+      },
+      "14": {
+        "player": "Abdullah Otayf",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5173,
+        "statsbomb_aliases": [
+          "Abdullah Ibrahim Otayf"
+        ]
+      },
+      "15": {
+        "player": "Ali Al-Hassan",
+        "club": "Al-Nassr",
+        "statsbomb_id": 51096,
+        "statsbomb_aliases": [
+          "Ali Al Hassan"
+        ]
+      },
+      "16": {
+        "player": "Sami Al-Najei",
+        "club": "Al-Nassr",
+        "statsbomb_id": 51632,
+        "statsbomb_aliases": [
+          "Sami Al Naji",
+          "Sami Khalil Al Naji"
+        ]
+      },
+      "17": {
+        "player": "Hassan Al-Tambakti",
+        "club": "Al-Shabab",
+        "statsbomb_id": 51546,
+        "statsbomb_aliases": [
+          "Hassan Mohammed Al Tambakti",
+          "Hassan Mohammed Al-Tambakti"
+        ]
+      },
+      "18": {
+        "player": "Nawaf Al-Abed",
+        "club": "Al-Shabab",
+        "statsbomb_id": 54144,
+        "statsbomb_aliases": [
+          "Nawaf Al Abid",
+          "Nawaf Shaker Al Abid"
+        ]
+      },
+      "19": {
+        "player": "Hattan Bahebri",
+        "club": "Al-Shabab",
+        "statsbomb_id": 5188,
+        "statsbomb_aliases": [
+          "Hattan Babhir"
+        ]
+      },
+      "20": {
+        "player": "Abdulrahman Al-Aboud",
+        "club": "Al-Ittihad",
+        "statsbomb_id": 51705,
+        "statsbomb_aliases": [
+          "Abdulrahman Al Obod",
+          "Abdulrahman Al-Obood"
+        ]
+      },
+      "21": {
+        "player": "Mohammed Al-Owais",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5714,
+        "statsbomb_aliases": [
+          "Mohammed Al Owais",
+          "Mohammed Khalil Al Owais"
+        ]
+      },
+      "22": {
+        "player": "Nawaf Al-Aqidi",
+        "club": "Al-Nassr",
+        "statsbomb_id": 54149,
+        "statsbomb_aliases": [
+          "Nawaf Alaqidi"
+        ]
+      },
+      "23": {
+        "player": "Mohamed Kanno",
+        "club": "Al-Hilal",
+        "statsbomb_id": 5713,
+        "statsbomb_aliases": [
+          "Mohammed Kanoo"
+        ]
+      },
+      "24": {
+        "player": "Nasser Al-Dawsari",
+        "club": "Al-Hilal",
+        "statsbomb_id": 74623,
+        "statsbomb_aliases": [
+          "Nasser Al Dawsari"
+        ]
+      },
+      "25": {
+        "player": "Haitham Asiri",
+        "club": "Al-Ahli",
+        "statsbomb_id": 121539,
+        "statsbomb_aliases": [
+          "Haitham Mohammed Asiri"
+        ]
+      },
+      "26": {
+        "player": "Riyadh Sharahili",
+        "club": "Abha",
+        "statsbomb_id": 51470
+      }
+    },
+    "Senegal": {
+      "1": {
+        "player": "Seny Dieng",
+        "club": "Queens Park Rangers",
+        "statsbomb_id": 17456,
+        "statsbomb_aliases": [
+          "Timothy Dieng"
+        ]
+      },
+      "2": {
+        "player": "Formose Mendy",
+        "club": "Amiens",
+        "statsbomb_id": 39595
+      },
+      "3": {
+        "player": "Kalidou Koulibaly",
+        "club": "Chelsea",
+        "statsbomb_id": 5675
+      },
+      "4": {
+        "player": "Pape Abou Cissé",
+        "club": "Olympiacos",
+        "statsbomb_id": 15970
+      },
+      "5": {
+        "player": "Idrissa Gueye",
+        "club": "Everton",
+        "statsbomb_id": 3436,
+        "statsbomb_aliases": [
+          "Idrissa Gana Gueye"
+        ]
+      },
+      "6": {
+        "player": "Nampalys Mendy",
+        "club": "Leicester City",
+        "statsbomb_id": 4506
+      },
+      "7": {
+        "player": "Nicolas Jackson",
+        "club": "Villarreal",
+        "statsbomb_id": 50497
+      },
+      "8": {
+        "player": "Cheikhou Kouyaté",
+        "club": "Nottingham Forest",
+        "statsbomb_id": 3684
+      },
+      "9": {
+        "player": "Boulaye Dia",
+        "club": "Salernitana",
+        "statsbomb_id": 20611
+      },
+      "10": {
+        "player": "Moussa N'Diaye",
+        "club": "Anderlecht",
+        "statsbomb_id": 312414,
+        "statsbomb_aliases": [
+          "Moussa N''Diaye"
+        ]
+      },
+      "11": {
+        "player": "Pathé Ciss",
+        "club": "Rayo Vallecano",
+        "statsbomb_id": 31751,
+        "statsbomb_aliases": [
+          "Pathé Ismaël Ciss"
+        ]
+      },
+      "12": {
+        "player": "Fodé Ballo-Touré",
+        "club": "Milan",
+        "statsbomb_id": 3675,
+        "statsbomb_aliases": [
+          "Fodé Ballo Touré"
+        ]
+      },
+      "13": {
+        "player": "Iliman Ndiaye",
+        "club": "Sheffield United",
+        "statsbomb_id": 80484
+      },
+      "14": {
+        "player": "Ismail Jakobs",
+        "club": "Monaco",
+        "statsbomb_id": 32915
+      },
+      "15": {
+        "player": "Krépin Diatta",
+        "club": "Monaco",
+        "statsbomb_id": 20758
+      },
+      "16": {
+        "player": "Édouard Mendy",
+        "club": "Chelsea",
+        "statsbomb_id": 7379,
+        "statsbomb_aliases": [
+          "Edouard Mendy"
+        ]
+      },
+      "17": {
+        "player": "Pape Matar Sarr",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 50498,
+        "statsbomb_aliases": [
+          "Pape Sarr"
+        ]
+      },
+      "18": {
+        "player": "Ismaïla Sarr",
+        "club": "Watford",
+        "statsbomb_id": 2941
+      },
+      "19": {
+        "player": "Famara Diédhiou",
+        "club": "Alanyaspor",
+        "statsbomb_id": 13314,
+        "statsbomb_aliases": [
+          "Famara Diedhiou"
+        ]
+      },
+      "20": {
+        "player": "Bamba Dieng",
+        "club": "Marseille",
+        "statsbomb_id": 88123,
+        "statsbomb_aliases": [
+          "Cheikh Ahmadou Bamba Mbacke Dieng"
+        ]
+      },
+      "21": {
+        "player": "Youssouf Sabaly",
+        "club": "Real Betis",
+        "statsbomb_id": 3404
+      },
+      "22": {
+        "player": "Abdou Diallo",
+        "club": "RB Leipzig",
+        "statsbomb_id": 8553
+      },
+      "23": {
+        "player": "Alfred Gomis",
+        "club": "Rennes",
+        "statsbomb_id": 8870,
+        "statsbomb_aliases": [
+          "Alfred Benjamin Gomis"
+        ]
+      },
+      "24": {
+        "player": "Moustapha Name",
+        "club": "Pafos",
+        "statsbomb_id": 34893
+      },
+      "25": {
+        "player": "Mamadou Loum",
+        "club": "Reading",
+        "statsbomb_id": 10603,
+        "statsbomb_aliases": [
+          "Mamadou Loum N''Diaye",
+          "Mamadou Loum N'Diaye",
+          "Mamadou N'Diaye"
+        ]
+      },
+      "26": {
+        "player": "Pape Gueye",
+        "club": "Marseille",
+        "statsbomb_id": 21026
+      }
+    },
+    "Serbia": {
+      "1": {
+        "player": "Marko Dmitrović",
+        "club": "Sevilla",
+        "statsbomb_id": 6698
+      },
+      "2": {
+        "player": "Strahinja Pavlović",
+        "club": "Red Bull Salzburg",
+        "statsbomb_id": 27719
+      },
+      "3": {
+        "player": "Strahinja Eraković",
+        "club": "Red Star Belgrade",
+        "statsbomb_id": 43666
+      },
+      "4": {
+        "player": "Nikola Milenković",
+        "club": "Fiorentina",
+        "statsbomb_id": 5603
+      },
+      "5": {
+        "player": "Miloš Veljković",
+        "club": "Werder Bremen",
+        "statsbomb_id": 6321,
+        "statsbomb_aliases": [
+          "Milos Veljkovic"
+        ]
+      },
+      "6": {
+        "player": "Nemanja Maksimović",
+        "club": "Getafe",
+        "statsbomb_id": 6901
+      },
+      "7": {
+        "player": "Nemanja Radonjić",
+        "club": "Torino",
+        "statsbomb_id": 5833
+      },
+      "8": {
+        "player": "Nemanja Gudelj",
+        "club": "Sevilla",
+        "statsbomb_id": 16489
+      },
+      "9": {
+        "player": "Aleksandar Mitrović",
+        "club": "Fulham",
+        "statsbomb_id": 4269
+      },
+      "10": {
+        "player": "Dušan Tadić",
+        "club": "Ajax",
+        "statsbomb_id": 3831
+      },
+      "11": {
+        "player": "Luka Jović",
+        "club": "Fiorentina",
+        "statsbomb_id": 6319
+      },
+      "12": {
+        "player": "Predrag Rajković",
+        "club": "Mallorca",
+        "statsbomb_id": 15731
+      },
+      "13": {
+        "player": "Stefan Mitrović",
+        "club": "Getafe",
+        "statsbomb_id": 10477
+      },
+      "14": {
+        "player": "Andrija Živković",
+        "club": "PAOK",
+        "statsbomb_id": 6318
+      },
+      "15": {
+        "player": "Srđan Babić",
+        "club": "Almería",
+        "statsbomb_id": 18737
+      },
+      "16": {
+        "player": "Saša Lukić",
+        "club": "Torino",
+        "statsbomb_id": 6687
+      },
+      "17": {
+        "player": "Filip Kostić",
+        "club": "Juventus",
+        "statsbomb_id": 5591
+      },
+      "18": {
+        "player": "Dušan Vlahović",
+        "club": "Juventus",
+        "statsbomb_id": 18015
+      },
+      "19": {
+        "player": "Uroš Račić",
+        "club": "Braga",
+        "statsbomb_id": 24267
+      },
+      "20": {
+        "player": "Sergej Milinković-Savić",
+        "club": "Lazio",
+        "statsbomb_id": 5589
+      },
+      "21": {
+        "player": "Filip Đuričić",
+        "club": "Sampdoria",
+        "statsbomb_id": 7117,
+        "statsbomb_aliases": [
+          "Filip Djuricic"
+        ]
+      },
+      "22": {
+        "player": "Darko Lazović",
+        "club": "Hellas Verona",
+        "statsbomb_id": 7145
+      },
+      "23": {
+        "player": "Vanja Milinković-Savić",
+        "club": "Torino",
+        "statsbomb_id": 20600,
+        "statsbomb_aliases": [
+          "Vanja Milinković Savić"
+        ]
+      },
+      "24": {
+        "player": "Ivan Ilić",
+        "club": "Hellas Verona",
+        "statsbomb_id": 30179
+      },
+      "25": {
+        "player": "Filip Mladenović",
+        "club": "Legia Warsaw",
+        "statsbomb_id": 7993
+      },
+      "26": {
+        "player": "Marko Grujić",
+        "club": "Porto",
+        "statsbomb_id": 3512
+      }
+    },
+    "Spain": {
+      "1": {
+        "player": "Robert Sánchez",
+        "club": "Brighton & Hove Albion",
+        "statsbomb_id": 9843,
+        "statsbomb_aliases": [
+          "Robert Lynch Sanchez",
+          "Robert Sanchez"
+        ]
+      },
+      "2": {
+        "player": "César Azpilicueta",
+        "club": "Chelsea",
+        "statsbomb_id": 3957,
+        "statsbomb_aliases": [
+          "César Azpilicueta Tanco"
+        ]
+      },
+      "3": {
+        "player": "Eric García",
+        "club": "Barcelona",
+        "statsbomb_id": 31953,
+        "statsbomb_aliases": [
+          "Eric García Martret"
+        ]
+      },
+      "4": {
+        "player": "Pau Torres",
+        "club": "Villarreal",
+        "statsbomb_id": 6892,
+        "statsbomb_aliases": [
+          "Pau Francisco Torres"
+        ]
+      },
+      "5": {
+        "player": "Sergio Busquets",
+        "club": "Barcelona",
+        "statsbomb_id": 5203,
+        "statsbomb_aliases": [
+          "Sergio Busquets i Burgos"
+        ]
+      },
+      "6": {
+        "player": "Marcos Llorente",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 6840,
+        "statsbomb_aliases": [
+          "Marcos Llorente Moreno"
+        ]
+      },
+      "7": {
+        "player": "Álvaro Morata",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 3477,
+        "statsbomb_aliases": [
+          "Álvaro Borja Morata Martín"
+        ]
+      },
+      "8": {
+        "player": "Koke",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 5199,
+        "statsbomb_aliases": [
+          "Jorge Resurrección Merodio"
+        ]
+      },
+      "9": {
+        "player": "Gavi",
+        "club": "Barcelona",
+        "statsbomb_id": 133353,
+        "statsbomb_aliases": [
+          "Pablo Martín Páez Gavira"
+        ]
+      },
+      "10": {
+        "player": "Marco Asensio",
+        "club": "Real Madrid",
+        "statsbomb_id": 5719,
+        "statsbomb_aliases": [
+          "Marco Asensio Willemsen"
+        ]
+      },
+      "11": {
+        "player": "Ferran Torres",
+        "club": "Barcelona",
+        "statsbomb_id": 6748,
+        "statsbomb_aliases": [
+          "Ferrán Torres",
+          "Ferrán Torres García"
+        ]
+      },
+      "12": {
+        "player": "Nico Williams",
+        "club": "Athletic Bilbao",
+        "statsbomb_id": 68574,
+        "statsbomb_aliases": [
+          "Nicholas Williams Arthuer"
+        ]
+      },
+      "13": {
+        "player": "David Raya",
+        "club": "Brentford",
+        "statsbomb_id": 4127,
+        "statsbomb_aliases": [
+          "David Raya Martin"
+        ]
+      },
+      "14": {
+        "player": "Alejandro Balde",
+        "club": "Barcelona",
+        "statsbomb_id": 39161,
+        "statsbomb_aliases": [
+          "Alejandro Balde Martínez"
+        ]
+      },
+      "15": {
+        "player": "Hugo Guillamón",
+        "club": "Valencia",
+        "statsbomb_id": 35641,
+        "statsbomb_aliases": [
+          "Hugo Guillamón Sanmartín"
+        ]
+      },
+      "16": {
+        "player": "Rodri",
+        "club": "Manchester City",
+        "statsbomb_id": 6765,
+        "statsbomb_aliases": [
+          "Rodrigo Hernández Cascante"
+        ]
+      },
+      "17": {
+        "player": "Yéremy Pino",
+        "club": "Villarreal",
+        "statsbomb_id": 50494,
+        "statsbomb_aliases": [
+          "Yeremi Jesús Pino Santos",
+          "Yeremi Pino",
+          "Yeremy Jesús Pino Santos"
+        ]
+      },
+      "18": {
+        "player": "Jordi Alba",
+        "club": "Barcelona",
+        "statsbomb_id": 5211,
+        "statsbomb_aliases": [
+          "Jordi Alba Ramos"
+        ]
+      },
+      "19": {
+        "player": "Carlos Soler",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 6583,
+        "statsbomb_aliases": [
+          "Carlos Soler Barragán"
+        ]
+      },
+      "20": {
+        "player": "Dani Carvajal",
+        "club": "Real Madrid",
+        "statsbomb_id": 5721,
+        "statsbomb_aliases": [
+          "Daniel Carvajal",
+          "Daniel Carvajal Ramos"
+        ]
+      },
+      "21": {
+        "player": "Dani Olmo",
+        "club": "RB Leipzig",
+        "statsbomb_id": 16532,
+        "statsbomb_aliases": [
+          "Daniel Olmo",
+          "Daniel Olmo Carvajal"
+        ]
+      },
+      "22": {
+        "player": "Pablo Sarabia",
+        "club": "Paris Saint-Germain",
+        "statsbomb_id": 6720,
+        "statsbomb_aliases": [
+          "Pablo Sarabia García"
+        ]
+      },
+      "23": {
+        "player": "Unai Simón",
+        "club": "Athletic Bilbao",
+        "statsbomb_id": 11748,
+        "statsbomb_aliases": [
+          "Unai Simón Mendibil"
+        ]
+      },
+      "24": {
+        "player": "Aymeric Laporte",
+        "club": "Manchester City",
+        "statsbomb_id": 4353
+      },
+      "25": {
+        "player": "Ansu Fati",
+        "club": "Barcelona",
+        "statsbomb_id": 30756,
+        "statsbomb_aliases": [
+          "Anssumane Fati"
+        ]
+      },
+      "26": {
+        "player": "Pedri",
+        "club": "Barcelona",
+        "statsbomb_id": 30486,
+        "statsbomb_aliases": [
+          "Pedro González López"
+        ]
+      }
+    },
+    "Switzerland": {
+      "1": {
+        "player": "Yann Sommer",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 5550
+      },
+      "2": {
+        "player": "Edimilson Fernandes",
+        "club": "Mainz 05",
+        "statsbomb_id": 3913
+      },
+      "3": {
+        "player": "Silvan Widmer",
+        "club": "Mainz 05",
+        "statsbomb_id": 7796
+      },
+      "4": {
+        "player": "Nico Elvedi",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 8814
+      },
+      "5": {
+        "player": "Manuel Akanji",
+        "club": "Manchester City",
+        "statsbomb_id": 5549,
+        "statsbomb_aliases": [
+          "Manuel Obafemi Akanji"
+        ]
+      },
+      "6": {
+        "player": "Denis Zakaria",
+        "club": "Chelsea",
+        "statsbomb_id": 5538,
+        "statsbomb_aliases": [
+          "Denis Lemi Zakaria Lako Lado"
+        ]
+      },
+      "7": {
+        "player": "Breel Embolo",
+        "club": "Monaco",
+        "statsbomb_id": 5545,
+        "statsbomb_aliases": [
+          "Breel-Donald Embolo"
+        ]
+      },
+      "8": {
+        "player": "Remo Freuler",
+        "club": "Nottingham Forest",
+        "statsbomb_id": 6983
+      },
+      "9": {
+        "player": "Haris Seferovic",
+        "club": "Galatasaray",
+        "statsbomb_id": 5543,
+        "statsbomb_aliases": [
+          "Haris Seferović"
+        ]
+      },
+      "10": {
+        "player": "Granit Xhaka",
+        "club": "Arsenal",
+        "statsbomb_id": 3500
+      },
+      "11": {
+        "player": "Renato Steffen",
+        "club": "Lugano",
+        "statsbomb_id": 12326
+      },
+      "12": {
+        "player": "Jonas Omlin",
+        "club": "Montpellier",
+        "statsbomb_id": 29003
+      },
+      "13": {
+        "player": "Ricardo Rodriguez",
+        "club": "Torino",
+        "statsbomb_id": 5544,
+        "statsbomb_aliases": [
+          "Ricardo Iván Rodríguez Araya",
+          "Ricardo Rodríguez"
+        ]
+      },
+      "14": {
+        "player": "Michel Aebischer",
+        "club": "Bologna",
+        "statsbomb_id": 16016
+      },
+      "15": {
+        "player": "Djibril Sow",
+        "club": "Eintracht Frankfurt",
+        "statsbomb_id": 16026
+      },
+      "16": {
+        "player": "Christian Fassnacht",
+        "club": "Young Boys",
+        "statsbomb_id": 16022
+      },
+      "17": {
+        "player": "Rubén Vargas",
+        "club": "FC Augsburg",
+        "statsbomb_id": 30401,
+        "statsbomb_aliases": [
+          "Ruben Vargas"
+        ]
+      },
+      "18": {
+        "player": "Eray Cömert",
+        "club": "Valencia",
+        "statsbomb_id": 29012,
+        "statsbomb_aliases": [
+          "Eray Ervin Cömert"
+        ]
+      },
+      "19": {
+        "player": "Noah Okafor",
+        "club": "Red Bull Salzburg",
+        "statsbomb_id": 29006
+      },
+      "20": {
+        "player": "Fabian Frei",
+        "club": "Basel",
+        "statsbomb_id": 8561
+      },
+      "21": {
+        "player": "Gregor Kobel",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 17974
+      },
+      "22": {
+        "player": "Fabian Schär",
+        "club": "Newcastle United",
+        "statsbomb_id": 5537,
+        "statsbomb_aliases": [
+          "Fabian Lukas Schär"
+        ]
+      },
+      "23": {
+        "player": "Xherdan Shaqiri",
+        "club": "Chicago Fire FC",
+        "statsbomb_id": 3533
+      },
+      "24": {
+        "player": "Philipp Köhn",
+        "club": "Red Bull Salzburg",
+        "statsbomb_id": 46313
+      },
+      "25": {
+        "player": "Fabian Rieder",
+        "club": "Young Boys",
+        "statsbomb_id": 50436
+      },
+      "26": {
+        "player": "Ardon Jashari",
+        "club": "Luzern",
+        "statsbomb_id": 41655
+      }
+    },
+    "Tunisia": {
+      "1": {
+        "player": "Aymen Mathlouthi",
+        "club": "Étoile du Sahel",
+        "statsbomb_id": 6342,
+        "statsbomb_aliases": [
+          "Balbouli"
+        ]
+      },
+      "2": {
+        "player": "Bilel Ifa",
+        "club": "Kuwait SC",
+        "statsbomb_id": 163049
+      },
+      "3": {
+        "player": "Montassar Talbi",
+        "club": "Lorient",
+        "statsbomb_id": 32450,
+        "statsbomb_aliases": [
+          "Montassar Omar Talbi"
+        ]
+      },
+      "4": {
+        "player": "Yassine Meriah",
+        "club": "Espérance de Tunis",
+        "statsbomb_id": 5651
+      },
+      "5": {
+        "player": "Nader Ghandri",
+        "club": "Club Africain",
+        "statsbomb_id": 25582
+      },
+      "6": {
+        "player": "Dylan Bronn",
+        "club": "Salernitana",
+        "statsbomb_id": 5655,
+        "statsbomb_aliases": [
+          "Dylan Daniel Mahmoud Bronn"
+        ]
+      },
+      "7": {
+        "player": "Youssef Msakni",
+        "club": "Al-Arabi",
+        "statsbomb_id": 23910
+      },
+      "8": {
+        "player": "Hannibal Mejbri",
+        "club": "Birmingham City",
+        "statsbomb_id": 50988
+      },
+      "9": {
+        "player": "Issam Jebali",
+        "club": "OB",
+        "statsbomb_id": 16352
+      },
+      "10": {
+        "player": "Wahbi Khazri",
+        "club": "Montpellier",
+        "statsbomb_id": 3196
+      },
+      "11": {
+        "player": "Taha Yassine Khenissi",
+        "club": "Kuwait SC",
+        "statsbomb_id": 128793
+      },
+      "12": {
+        "player": "Ali Maâloul",
+        "club": "Al Ahly",
+        "statsbomb_id": 5647
+      },
+      "13": {
+        "player": "Ferjani Sassi",
+        "club": "Al-Duhail",
+        "statsbomb_id": 5650
+      },
+      "14": {
+        "player": "Aïssa Laïdouni",
+        "club": "Ferencváros",
+        "statsbomb_id": 44955,
+        "statsbomb_aliases": [
+          "Aïssa Bilal Laïdouni"
+        ]
+      },
+      "15": {
+        "player": "Mohamed Ali Ben Romdhane",
+        "club": "Espérance de Tunis",
+        "statsbomb_id": 102816
+      },
+      "16": {
+        "player": "Aymen Dahmen",
+        "club": "CS Sfaxien",
+        "statsbomb_id": 105943
+      },
+      "17": {
+        "player": "Ellyes Skhiri",
+        "club": "1. FC Köln",
+        "statsbomb_id": 3767,
+        "statsbomb_aliases": [
+          "Ellyes Joris Skhiri"
+        ]
+      },
+      "18": {
+        "player": "Ghailene Chaalali",
+        "club": "Espérance de Tunis",
+        "statsbomb_id": 6347,
+        "statsbomb_aliases": [
+          "Ghilane Chalali"
+        ]
+      },
+      "19": {
+        "player": "Seifeddine Jaziri",
+        "club": "Zamalek",
+        "statsbomb_id": 68749
+      },
+      "20": {
+        "player": "Mohamed Dräger",
+        "club": "Luzern",
+        "statsbomb_id": 9236
+      },
+      "21": {
+        "player": "Wajdi Kechrida",
+        "club": "Atromitos",
+        "statsbomb_id": 105944
+      },
+      "22": {
+        "player": "Bechir Ben Saïd",
+        "club": "US Monastir",
+        "statsbomb_id": 136296,
+        "statsbomb_aliases": [
+          "Bechir Ben Said"
+        ]
+      },
+      "23": {
+        "player": "Naïm Sliti",
+        "club": "Al-Ettifaq",
+        "statsbomb_id": 3557
+      },
+      "24": {
+        "player": "Ali Abdi",
+        "club": "Caen",
+        "statsbomb_id": 30681
+      },
+      "25": {
+        "player": "Anis Ben Slimane",
+        "club": "Brøndby",
+        "statsbomb_id": 35592,
+        "statsbomb_aliases": [
+          "Anis Slimane"
+        ]
+      },
+      "26": {
+        "player": "Mouez Hassen",
+        "club": "Club Africain",
+        "statsbomb_id": 5653
+      }
+    },
+    "United States": {
+      "1": {
+        "player": "Matt Turner",
+        "club": "Arsenal",
+        "statsbomb_id": 12352,
+        "statsbomb_aliases": [
+          "Matthew Charles Turner"
+        ]
+      },
+      "2": {
+        "player": "Sergiño Dest",
+        "club": "Milan",
+        "statsbomb_id": 21881,
+        "statsbomb_aliases": [
+          "Sergino Dest"
+        ]
+      },
+      "3": {
+        "player": "Walker Zimmerman",
+        "club": "Nashville SC",
+        "statsbomb_id": 12524
+      },
+      "4": {
+        "player": "Tyler Adams",
+        "club": "Leeds United",
+        "statsbomb_id": 12751
+      },
+      "5": {
+        "player": "Antonee Robinson",
+        "club": "Fulham",
+        "statsbomb_id": 4614
+      },
+      "6": {
+        "player": "Yunus Musah",
+        "club": "Valencia",
+        "statsbomb_id": 38792,
+        "statsbomb_aliases": [
+          "Yunus Dimoara Musah"
+        ]
+      },
+      "7": {
+        "player": "Giovanni Reyna",
+        "club": "Borussia Dortmund",
+        "statsbomb_id": 34339
+      },
+      "8": {
+        "player": "Weston McKennie",
+        "club": "Juventus",
+        "statsbomb_id": 8526
+      },
+      "9": {
+        "player": "Jesús Ferreira",
+        "club": "FC Dallas",
+        "statsbomb_id": 22433,
+        "statsbomb_aliases": [
+          "Jesus Ferreira"
+        ]
+      },
+      "10": {
+        "player": "Christian Pulisic",
+        "club": "Chelsea",
+        "statsbomb_id": 8246
+      },
+      "11": {
+        "player": "Brenden Aaronson",
+        "club": "Leeds United",
+        "statsbomb_id": 24243
+      },
+      "12": {
+        "player": "Ethan Horvath",
+        "club": "Luton Town",
+        "statsbomb_id": 21201
+      },
+      "13": {
+        "player": "Tim Ream",
+        "club": "Fulham",
+        "statsbomb_id": 18242
+      },
+      "14": {
+        "player": "Luca de la Torre",
+        "club": "Celta Vigo",
+        "statsbomb_id": 33274
+      },
+      "15": {
+        "player": "Aaron Long",
+        "club": "New York Red Bulls",
+        "statsbomb_id": 12757
+      },
+      "16": {
+        "player": "Jordan Morris",
+        "club": "Seattle Sounders FC",
+        "statsbomb_id": 23789
+      },
+      "17": {
+        "player": "Cristian Roldan",
+        "club": "Seattle Sounders FC",
+        "statsbomb_id": 13442,
+        "statsbomb_aliases": [
+          "Cristian Roldán León"
+        ]
+      },
+      "18": {
+        "player": "Shaq Moore",
+        "club": "Nashville SC",
+        "statsbomb_id": 6806,
+        "statsbomb_aliases": [
+          "Shaquell Moore"
+        ]
+      },
+      "19": {
+        "player": "Haji Wright",
+        "club": "Antalyaspor",
+        "statsbomb_id": 22008
+      },
+      "20": {
+        "player": "Cameron Carter-Vickers",
+        "club": "Celtic",
+        "statsbomb_id": 15971
+      },
+      "21": {
+        "player": "Timothy Weah",
+        "club": "Lille",
+        "statsbomb_id": 3377
+      },
+      "22": {
+        "player": "DeAndre Yedlin",
+        "club": "Inter Miami CF",
+        "statsbomb_id": 3658
+      },
+      "23": {
+        "player": "Kellyn Acosta",
+        "club": "Los Angeles FC",
+        "statsbomb_id": 13035,
+        "statsbomb_aliases": [
+          "Kellyn Kai Perry-Acosta"
+        ]
+      },
+      "24": {
+        "player": "Josh Sargent",
+        "club": "Norwich City",
+        "statsbomb_id": 22168,
+        "statsbomb_aliases": [
+          "Joshua Sargent"
+        ]
+      },
+      "25": {
+        "player": "Sean Johnson",
+        "club": "New York City FC",
+        "statsbomb_id": 12746
+      },
+      "26": {
+        "player": "Joe Scally",
+        "club": "Borussia Mönchengladbach",
+        "statsbomb_id": 36830,
+        "statsbomb_aliases": [
+          "Joseph Scally"
+        ]
+      }
+    },
+    "Uruguay": {
+      "1": {
+        "player": "Fernando Muslera",
+        "club": "Galatasaray",
+        "statsbomb_id": 5267,
+        "statsbomb_aliases": [
+          "Néstor Fernando Muslera Micol"
+        ]
+      },
+      "2": {
+        "player": "José Giménez",
+        "club": "Atlético Madrid",
+        "statsbomb_id": 5259,
+        "statsbomb_aliases": [
+          "José María Giménez de Vargas"
+        ]
+      },
+      "3": {
+        "player": "Diego Godín",
+        "club": "Vélez Sarsfield",
+        "statsbomb_id": 5249,
+        "statsbomb_aliases": [
+          "Diego Roberto Godín Leal"
+        ]
+      },
+      "4": {
+        "player": "Ronald Araújo",
+        "club": "Barcelona"
+      },
+      "5": {
+        "player": "Matías Vecino",
+        "club": "Lazio",
+        "statsbomb_id": 5255,
+        "statsbomb_aliases": [
+          "Matías Vecino Falero"
+        ]
+      },
+      "6": {
+        "player": "Rodrigo Bentancur",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 5260,
+        "statsbomb_aliases": [
+          "Rodrigo Bentancur Colmán"
+        ]
+      },
+      "7": {
+        "player": "Nicolás de la Cruz",
+        "club": "River Plate",
+        "statsbomb_id": 28729,
+        "statsbomb_aliases": [
+          "Diego Nicolás De La Cruz Arcosa",
+          "Nicolás De La Cruz"
+        ]
+      },
+      "8": {
+        "player": "Facundo Pellistri",
+        "club": "Manchester United",
+        "statsbomb_id": 36288,
+        "statsbomb_aliases": [
+          "Facundo Pellistri Rebollo"
+        ]
+      },
+      "9": {
+        "player": "Luis Suárez",
+        "club": "Nacional",
+        "statsbomb_id": 5246,
+        "statsbomb_aliases": [
+          "Luis Alberto Suárez Díaz"
+        ]
+      },
+      "10": {
+        "player": "Giorgian de Arrascaeta",
+        "club": "Flamengo",
+        "statsbomb_id": 5258,
+        "statsbomb_aliases": [
+          "Giorgian Daniel De Arrascaeta Benedetti",
+          "Giorgian De Arrascaeta"
+        ]
+      },
+      "11": {
+        "player": "Darwin Núñez",
+        "club": "Liverpool",
+        "statsbomb_id": 32478,
+        "statsbomb_aliases": [
+          "Darwin Gabriel Núñez Ribeiro"
+        ]
+      },
+      "12": {
+        "player": "Sebastián Sosa",
+        "club": "Independiente",
+        "statsbomb_id": 26323,
+        "statsbomb_aliases": [
+          "Carlos Sebastián Sosa Silva"
+        ]
+      },
+      "13": {
+        "player": "Guillermo Varela",
+        "club": "Flamengo",
+        "statsbomb_id": 5264,
+        "statsbomb_aliases": [
+          "Guillermo Varela Olivera"
+        ]
+      },
+      "14": {
+        "player": "Lucas Torreira",
+        "club": "Galatasaray",
+        "statsbomb_id": 5266,
+        "statsbomb_aliases": [
+          "Lucas Torreira Di Pascua"
+        ]
+      },
+      "15": {
+        "player": "Federico Valverde",
+        "club": "Real Madrid",
+        "statsbomb_id": 6773,
+        "statsbomb_aliases": [
+          "Federico Santiago Valverde Dipetta"
+        ]
+      },
+      "16": {
+        "player": "Mathías Olivera",
+        "club": "Napoli",
+        "statsbomb_id": 7104,
+        "statsbomb_aliases": [
+          "Mathías Olivera Miramontes"
+        ]
+      },
+      "17": {
+        "player": "Matías Viña",
+        "club": "Roma",
+        "statsbomb_id": 34476,
+        "statsbomb_aliases": [
+          "Matías Nicolás Viña Susperreguy"
+        ]
+      },
+      "18": {
+        "player": "Maxi Gómez",
+        "club": "Trabzonspor",
+        "statsbomb_id": 6297,
+        "statsbomb_aliases": [
+          "Maximiliano Gómez González"
+        ]
+      },
+      "19": {
+        "player": "Sebastián Coates",
+        "club": "Sporting CP",
+        "statsbomb_id": 6300,
+        "statsbomb_aliases": [
+          "Sebastián Coates Nión"
+        ]
+      },
+      "20": {
+        "player": "Facundo Torres",
+        "club": "Orlando City SC",
+        "statsbomb_id": 44649,
+        "statsbomb_aliases": [
+          "Facundo Daniel Torres Pérez"
+        ]
+      },
+      "21": {
+        "player": "Edinson Cavani",
+        "club": "Valencia",
+        "statsbomb_id": 4319,
+        "statsbomb_aliases": [
+          "Edinson Roberto Cavani Gómez"
+        ]
+      },
+      "22": {
+        "player": "Martín Cáceres",
+        "club": "LA Galaxy",
+        "statsbomb_id": 5248,
+        "statsbomb_aliases": [
+          "José Martín Cáceres Silva"
+        ]
+      },
+      "23": {
+        "player": "Sergio Rochet",
+        "club": "Nacional",
+        "statsbomb_id": 36710,
+        "statsbomb_aliases": [
+          "Sergio Rochet Álvarez"
+        ]
+      },
+      "24": {
+        "player": "Agustín Canobbio",
+        "club": "Athletico Paranaense",
+        "statsbomb_id": 36666,
+        "statsbomb_aliases": [
+          "Agustín Canobbio Graviz"
+        ]
+      },
+      "25": {
+        "player": "Manuel Ugarte",
+        "club": "Sporting CP",
+        "statsbomb_id": 36659,
+        "statsbomb_aliases": [
+          "Manuel Ugarte Ribeiro"
+        ]
+      },
+      "26": {
+        "player": "José Luis Rodríguez",
+        "club": "Nacional",
+        "statsbomb_id": 33099,
+        "statsbomb_aliases": [
+          "José Luis Rodríguez Bebanz"
+        ]
+      }
+    },
+    "Wales": {
+      "1": {
+        "player": "Wayne Hennessey",
+        "club": "Nottingham Forest",
+        "statsbomb_id": 3488
+      },
+      "2": {
+        "player": "Chris Gunter",
+        "club": "AFC Wimbledon",
+        "statsbomb_id": 10928
+      },
+      "3": {
+        "player": "Neco Williams",
+        "club": "Nottingham Forest",
+        "statsbomb_id": 34794
+      },
+      "4": {
+        "player": "Ben Davies",
+        "club": "Tottenham Hotspur",
+        "statsbomb_id": 3086
+      },
+      "5": {
+        "player": "Chris Mepham",
+        "club": "Bournemouth",
+        "statsbomb_id": 4767
+      },
+      "6": {
+        "player": "Joe Rodon",
+        "club": "Rennes",
+        "statsbomb_id": 11250
+      },
+      "7": {
+        "player": "Joe Allen",
+        "club": "Swansea City",
+        "statsbomb_id": 10931
+      },
+      "8": {
+        "player": "Harry Wilson",
+        "club": "Fulham",
+        "statsbomb_id": 9540
+      },
+      "9": {
+        "player": "Brennan Johnson",
+        "club": "Nottingham Forest",
+        "statsbomb_id": 29377
+      },
+      "10": {
+        "player": "Aaron Ramsey",
+        "club": "Nice",
+        "statsbomb_id": 3517
+      },
+      "11": {
+        "player": "Gareth Bale",
+        "club": "Los Angeles FC",
+        "statsbomb_id": 6399,
+        "statsbomb_aliases": [
+          "Gareth Frank Bale"
+        ]
+      },
+      "12": {
+        "player": "Danny Ward",
+        "club": "Leicester City",
+        "statsbomb_id": 9914,
+        "statsbomb_aliases": [
+          "Daniel Ward"
+        ]
+      },
+      "13": {
+        "player": "Kieffer Moore",
+        "club": "Bournemouth",
+        "statsbomb_id": 3853,
+        "statsbomb_aliases": [
+          "Kieffer Roberto Francisco Moore"
+        ]
+      },
+      "14": {
+        "player": "Connor Roberts",
+        "club": "Burnley",
+        "statsbomb_id": 4774
+      },
+      "15": {
+        "player": "Ethan Ampadu",
+        "club": "Spezia",
+        "statsbomb_id": 4934
+      },
+      "16": {
+        "player": "Joe Morrell",
+        "club": "Portsmouth",
+        "statsbomb_id": 22074,
+        "statsbomb_aliases": [
+          "Joseff Morrell"
+        ]
+      },
+      "17": {
+        "player": "Tom Lockyer",
+        "club": "Luton Town",
+        "statsbomb_id": 3839
+      },
+      "18": {
+        "player": "Jonny Williams",
+        "club": "Swindon Town",
+        "statsbomb_id": 10932,
+        "statsbomb_aliases": [
+          "Jonathan Williams"
+        ]
+      },
+      "19": {
+        "player": "Mark Harris",
+        "club": "Cardiff City",
+        "statsbomb_id": 12014,
+        "statsbomb_aliases": [
+          "Mark Thomas Harris"
+        ]
+      },
+      "20": {
+        "player": "Daniel James",
+        "club": "Fulham",
+        "statsbomb_id": 11252
+      },
+      "21": {
+        "player": "Adam Davies",
+        "club": "Sheffield United",
+        "statsbomb_id": 4584
+      },
+      "22": {
+        "player": "Sorba Thomas",
+        "club": "Huddersfield Town",
+        "statsbomb_id": 50528
+      },
+      "23": {
+        "player": "Dylan Levitt",
+        "club": "Dundee United",
+        "statsbomb_id": 33144
+      },
+      "24": {
+        "player": "Ben Cabango",
+        "club": "Swansea City",
+        "statsbomb_id": 33121,
+        "statsbomb_aliases": [
+          "Benjamin Cabango"
+        ]
+      },
+      "25": {
+        "player": "Rubin Colwill",
+        "club": "Cardiff City",
+        "statsbomb_id": 82257
+      },
+      "26": {
+        "player": "Matthew Smith",
+        "club": "Milton Keynes Dons",
+        "statsbomb_id": 21446,
+        "statsbomb_aliases": [
+          "Matthew Robert Smith"
+        ]
+      }
+    }
+  }
+}

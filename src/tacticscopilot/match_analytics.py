@@ -7,6 +7,7 @@ from threading import Lock
 
 from . import data, mcp_tools
 from .match_browser import source_clock
+from .wc2022_clubs import player_club
 
 ON_TARGET = {"Goal", "Saved", "Saved to Post"}
 WON_TACKLES = {"Won", "Success", "Success In Play", "Success Out"}
@@ -68,7 +69,8 @@ def _group():
 
 def _identity(team, player_id, name, *, nickname=None, jersey=None, position=None):
     return dict(player_id=player_id, player=name, short_name=nickname or name, team=team["name"],
-                team_id=team["id"], jersey_number=jersey, position=position)
+                team_id=team["id"], jersey_number=jersey, position=position,
+                club=player_club(team["name"], jersey, player_id))
 
 
 def _network(team_id, starters, players, points, edges):
@@ -130,7 +132,7 @@ def _leaders(players):
         stat = leader[detail]
         display = "—" if stat is None else f"{stat:.1f}%" if detail.endswith("_pct") else str(stat)
         cards.append(dict(category=category, player=leader["player"], player_id=leader["player_id"],
-                          team=leader["team"], team_id=leader["team_id"],
+                          team=leader["team"], team_id=leader["team_id"], club=leader["club"],
                           value_label=f"{leader[value]} {label.lower()}",
                           detail_label=f"{display} {detail_label}"))
     return impact, cards

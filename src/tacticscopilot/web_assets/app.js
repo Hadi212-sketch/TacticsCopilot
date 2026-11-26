@@ -286,7 +286,8 @@ function ready(){
   button.setAttribute('aria-pressed',String(button.dataset.question===question));
  }
  $('analyze').disabled=controlsDisabled||!question;
- $('preview').disabled=state.busy||!sequence?.all_selected_frames_available;
+ $('preview').hidden=!sequence?.all_selected_frames_available;
+ $('preview').disabled=state.busy||$('preview').hidden;
  $('pitch-preview').disabled=$('preview').disabled;
  $('search').disabled=state.busy||!state.ready;
  $('search-button').disabled=state.busy||!state.ready;
@@ -458,10 +459,8 @@ function showAnswer(data,pending=false){
  const badge=$('draft-mode-badge');
  $('draft-section').hidden=!text;
  $('draft').textContent=text||'';
- badge.textContent=pending?'LOCAL AI WORKING':!hasDraft?L.answerCopy.fallback:
-  data.draft_fallback?'TEXT-ONLY AI DRAFT':'DRAFT · CHECK AGAINST EVIDENCE';
- badge.classList.toggle('text-only',!hasDraft||Boolean(data.draft_fallback));
- $('draft-review-note').hidden=!hasDraft;
+ badge.textContent=pending?'LOCAL AI WORKING':hasDraft?L.answerCopy.grounded:L.answerCopy.fallback;
+ badge.classList.toggle('grounded',hasDraft&&!pending);
  $('draft-warning').hidden=hasDraft||!direct?.source_warnings?.length;
  $('draft-warning').textContent=(direct?.source_warnings||[]).map(w=>L.panel(w.panel)+' · '+(w.codes||[]).join(', ')).join(' · ');
  $('route-note').textContent=hasDraft&&data.route?(
@@ -495,13 +494,15 @@ function renderFullMatch(data,job){
 
  const focus=data.full_match_focus;
  const count=focus.matched_event_count;
+ const snapshots=data.snapshots||[],facts=data.verified_facts;
+ const profile=facts?.player_profile;
  scope.append(element('h3',focus.clock_window_label),
-  element('span',`${count} matching event${count===1?'':'s'}`),
+  element('span',profile?.played===false?'Unused substitute':
+   `${count} ${profile?'player':'matching'} event${count===1?'':'s'}`),
   element('p',focus.summary_note,'micro'));
 
- const snapshots=data.snapshots||[],facts=data.verified_facts;
  renderFullMatchStack(data.layers||[]);
- if(!snapshots.length||focus.has_360_geometry===false){
+ if(profile?.played!==false&&(!snapshots.length||focus.has_360_geometry===false)){
   note.hidden=false;
   note.textContent=snapshots.length?'StatsBomb 360 freeze frames are available, but spatial measurements could not be calculated.':
    facts?.focal_event?.frame_available===false?'No StatsBomb 360 freeze frame was recorded for this event.':
@@ -845,8 +846,17 @@ function showSources(data){
  }
  if(data.draft){
   const raw=element('details');
-  raw.append(element('summary','Original AI wording'),element('pre',data.draft.draft));
+  const spotlight=data.draft.synthesis==='EVIDENCE_BOUND_PLAYER_PROFILE';
+  raw.append(element('summary',spotlight?'Source-checked player breakdown':'Original AI wording'),
+   element('pre',data.draft.draft));
   audit.append(raw);
+ }
+ const playerProfile=data.verified_facts?.player_profile;
+ const assistSource=playerProfile?.assists?.find(assist=>assist.source?.startsWith('https://www.englandfootball.com/'));
+ if(assistSource){
+  const source=element('a','England Football match report · assist attribution');
+  source.href=assistSource.source;source.target='_blank';source.rel='noopener noreferrer';
+  audit.append(source);
  }
  if(data.image?.available&&state.imageJob){
   const link=element('a',fullMatch?'Original full-match audit image':'Original three-panel audit image');
@@ -1301,6 +1311,7 @@ const matchStats=(()=>{
   const info=element('div',undefined,'stats-player-info');
   info.append(element('strong',player.player),element('p',[player.team,player.position,
    player.jersey_number==null?'':'#'+player.jersey_number].filter(Boolean).join(' · ')));
+  if(player.club)info.append(element('p',player.club,'stats-player-club'));
   const badge=compact?element('strong',player.impact_score.toFixed(1),'stats-score-badge'):
    charts.ring(player.impact_score,'StatsBomb Event Impact Score',{max:10,display:player.impact_score.toFixed(1),highlight:true});
   row.append(playerIdentity(player),info,badge);
@@ -1555,7 +1566,7 @@ const matchLineups=(()=>{
    const node=button(label,cls,()=>select(player.player_id));
    node.dataset.lineupPlayer=player.player_id;
    node.setAttribute('aria-pressed','false');
-   node.title=player.full_name;
+   node.title=[player.full_name,player.club].filter(Boolean).join(' · ');
    return node;
   }
   for(const team of data.teams){
@@ -1666,8 +1677,9 @@ const matchLineups=(()=>{
    portrait.classList.add('lineup-portrait');
    const title=element('div',undefined,'lineup-player-title');
    const nation=element('div',undefined,'lineup-player-nation');
-   nation.append(teamMark(team),element('span',team.name),
-    element('b',player.role_group??'Role unavailable','lineup-role'));
+   nation.append(teamMark(team),element('span',team.name));
+   if(player.club)nation.append(element('span','· '+player.club,'lineup-player-club'));
+   if(player.role_group)nation.append(element('span','·'),element('b',player.role_group,'lineup-role'));
    const meta=element('p',[player.position_name,
     player.used?(player.minutes_played?player.minutes_played+'′ played':'Under 1′ on regulation clock'):null]
     .filter(Boolean).join(' · '));
@@ -1691,11 +1703,7 @@ const matchLineups=(()=>{
     $('candidates').value='';
     selectCandidate();
     const question=$('question');
-    const prompt=player.role_group==='GK'?'saves, distribution, and key moments':
-     player.role_group==='DEF'?'defensive actions, passing, and key moments':
-      player.role_group==='MID'?'passing, chance creation, and key moments':'goals, shots, and key moments';
-    question.value=player.used?"Analyze "+player.full_name+"'s "+prompt+" in this match.":
-     "Did "+player.full_name+" play in this match?";
+    question.value=L.playerQuestion(player);
     question.dispatchEvent(new Event('input',{bubbles:true}));
     question.closest('.question-block').scrollIntoView({behavior:'smooth',block:'start'});
     question.focus({preventScroll:true});

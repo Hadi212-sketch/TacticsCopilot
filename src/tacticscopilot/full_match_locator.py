@@ -8,6 +8,7 @@ import re
 import unicodedata
 
 from .match_browser import CARD_TYPES, PERIODS, SHOT_OUTCOMES, SHOT_TYPES, _name, _pair
+from .match_analytics import KEEPER_ACTIONS, PENALTY_SAVES, SAVES, WON_TACKLES, _location
 from .selection import PASS_OUTCOMES, PASS_TYPES
 
 PERIOD_START = {1: 0, 2: 45, 3: 90, 4: 105, 5: 120}
@@ -78,9 +79,17 @@ ORDINALS = {
 }
 ORDINAL = r'\b(' + '|'.join(ORDINALS) + r'|\d{1,2}(?:st|nd|rd|th))\s+'
 NAME_STOPWORDS = set('a al an and at by can da de del den di do dos du for from how in is it la le match of on or so the to van who with'.split())
+PROFILE_WORDS = re.compile(
+    r'\b(?:analys[ei]s|analy[sz]e|how did|tell me about|did .+ play|profile|spotlight|performance|key moments?|'
+    r'impact|goals?|scor(?:e|ed|ing)|shots?|shooting|assists?|saves?|goalkeeping|defensive actions?|passing|'
+    r'distribution|chance creation|dribbles?|tackles?|clearances?|interceptions?|blocks?|duels?|fouls?|'
+    r'offsides?|cards?|minutes played)\b'
+)
+NON_PROFILE_WORDS = re.compile(
+    r'^when\b|\b(?:first|last|second|third) (?:goal|shot|assist|save|tackle)\b|'
+    r'\b(?:who|which players?|compare|versus|vs|more than|fewer than|at least|at most)\b'
+)
 PASS_OFFSIDE = {key: name for key, name in PASS_OUTCOMES.items() if name == 'Pass Offside'}
-PENALTY_SAVES = {'Penalty Saved', 'Penalty Saved To Post'}
-GOALKEEPER_SAVES = PENALTY_SAVES | {'Shot Saved', 'Shot Saved Off Target', 'Shot Saved To Post'}
 NUMBER_WORDS = dict(zip(('zero', 'one', 'two', 'three', 'four', 'five', 'six'), range(7)))
 COUNT_NUMBER = r'(?:[0-9]+(?![\d:+])|' + '|'.join(NUMBER_WORDS) + r')\b'
 COUNT_OPERATORS = {
@@ -277,8 +286,12 @@ def _ordinal_value(value):
     return ORDINALS[value] if value in ORDINALS else int(value[:-2])
 
 
-def _people(events, question, team_names):
+def _people(events, question, team_names, roster=()):
     names = defaultdict(set)
+    for player in roster:
+        for name in (player['player_name'], player.get('player_nickname')):
+            if name:
+                names[player['player_id']].add(fold(name))
     for event in events:
         additions = (event.get('player'), event.get('substitution', {}).get('replacement'),
                      event.get('pass', {}).get('recipient'))
@@ -287,10 +300,11 @@ def _people(events, question, team_names):
                 names[player['id']].add(fold(player['name']))
     team_words = set(' '.join(fold(name) for name in team_names).split())
     words = question.split()
+    max_name_words = max((len(name.split()) for aliases in names.values() for name in aliases), default=0)
     matches = set()
     index = 0
     while index < len(words):
-        for length in range(min(6, len(words) - index), 0, -1):
+        for length in range(min(max_name_words, len(words) - index), 0, -1):
             parts = words[index:index + length]
             if length == 1 and (parts[0] in NAME_STOPWORDS | team_words or len(parts[0]) < 3):
                 continue
@@ -305,10 +319,136 @@ def _people(events, question, team_names):
     return matches
 
 
+def player_spotlight_candidate(question):
+    clock, unphased = parse_clock(question)
+    text = fold(unphased)
+    return (clock.kind == 'match_summary' and clock.periods == (1, 2, 3, 4)
+            and bool(PROFILE_WORDS.search(text)) and not NON_PROFILE_WORDS.search(text)
+            and not _count_constraint(unphased.lower(), [key for key, _ in _categories(text)]))
+
+
+def spotlight_player_id(events, team_names, question, roster=()):
+    ids = _people(events, fold(question), team_names, roster)
+    return next(iter(ids)) if len(ids) == 1 else None
+
+
+def spotlight_events(events, player_id):
+    """Keep the complete match record, including entry as a replacement."""
+    rows = [event for event in events if event['period'] in PERIOD_END and (
+        (event.get('player') or {}).get('id') == player_id or
+        (event.get('substitution', {}).get('replacement') or {}).get('id') == player_id)]
+    if not rows:
+        rows = [event for event in events if event['type']['name'] == 'Starting XI'
+                and any(member['player']['id'] == player_id for member in event['tactics']['lineup'])]
+    return sorted(rows, key=lambda event: event['index'])
+
+
+def spotlight_offsides(events, player_id):
+    """Attribute an offside pass to its receiver, as in the match actor rollups."""
+    offsides = []
+    for event in events:
+        if event['period'] not in PERIOD_END or event['type']['name'] not in ('Pass', 'Offside', 'Foul Committed'):
+            continue
+        tags, action = _event_tags(event)
+        if 'offside' in tags and (_category_actor(event, action, 'offside') or {}).get('id') == player_id:
+            offsides.append(event)
+    return offsides
+
+
+def _spotlight_rank(row, profile):
+    event, tags, action = row
+    kind = event['type']['name']
+    if 'goal' in tags:
+        return 0
+    if event['id'] in profile['assist_event_ids']:
+        return 1
+    if 'shot' in tags:
+        return 2
+    if 'shot_assist' in tags:
+        return 3
+    if 'save' in tags:
+        return 4
+    if (('tackle' in tags and _name(action.get('outcome')) in WON_TACKLES)
+            or kind in ('Interception', 'Clearance', 'Block')):
+        return 5
+    if kind == 'Dribble' and _name(action.get('outcome')) == 'Complete':
+        return 6
+    if kind == 'Pass' and not action.get('outcome'):
+        start = _location(event)
+        end = _location({'location': action.get('end_location')})
+        # Prefer completed passes that gain at least ten StatsBomb pitch-map units.
+        if start and end and end[0] - start[0] >= 10:
+            return 6
+    if kind == 'Goal Keeper' and _name(event.get('goalkeeper', {}).get('type')) in KEEPER_ACTIONS:
+        return 7
+    return 8
+
+
+def _locate_spotlight(match_id, events, frame_ids, player_profile):
+    profile, rows = player_profile
+    ranked = sorted(((event, *_event_tags(event)) for event in rows),
+                    key=lambda row: (_spotlight_rank(row, profile), row[0]['index']))
+    anchors, frame_context = [], {}
+    for row in ranked:
+        event = row[0]
+        uid = event['id'] if event['id'] in frame_ids else profile['related_frame_events'].get(event['id'])
+        if uid in frame_ids and uid not in anchors:
+            anchors.append(uid)
+            if uid != event['id']:
+                frame_context[uid] = ('Related event', event['id'])
+        if len(anchors) == 3:
+            break
+    if not anchors:
+        for event in rows:
+            for uid in event.get('related_events', ()):
+                if uid in frame_ids and uid not in anchors:
+                    anchors.append(uid)
+                    frame_context[uid] = ('Related event', event['id'])
+                if len(anchors) == 3:
+                    break
+            if len(anchors) == 3:
+                break
+    if not anchors:
+        # A late substitute can have a lineup entry but no captured action.
+        # Show the next recorded frame only as context for that entry.
+        entry = next((event for event in rows
+                      if (event.get('substitution', {}).get('replacement') or {}).get('id') == profile['player_id']),
+                     None)
+        if entry:
+            clock = ClockScope('', (entry['period'],), '')
+            start = clock.seconds(entry)
+            after = min((event for event in events if event['id'] in frame_ids and event['period'] == entry['period']
+                         and event['index'] > entry['index'] and 0 <= clock.seconds(event) - start <= 45),
+                        key=lambda event: event['index'], default=None)
+            if after:
+                uid = after['id']
+                anchors.append(uid)
+                frame_context[uid] = ('After substitution', entry['id'])
+    by_id = {event['id']: event for event in events}
+    ordered_anchors = sorted(anchors, key=lambda uid: by_id[uid]['index'])
+    panels = sorted(ranked[:MAX_EVENT_SUMMARIES], key=lambda row: row[0]['index'])
+    periods = sorted({event['period'] for event in events if event['period'] in PERIOD_END})
+    note = ('Player performance uses the StatsBomb lineup and full match event log.' if profile['played']
+            else 'Named on the bench and did not enter the match.')
+    if frame_context:
+        note += ' Labeled context views show linked events or play after substitution.'
+    context = [(by_id[uid], *_event_tags(by_id[uid])) for uid in ordered_anchors if uid in frame_context]
+    return dict(locator_kind='player_spotlight', player_profile=profile,
+                clock_window_label='Full match through extra time' if 3 in periods else 'Full match',
+                matched_event_count=len(rows), exact_event_count=None, context_margin_seconds=None,
+                periods=periods, matched_team_names=[profile['team']], has_360_geometry=False,
+                summary_note=note,
+                matched_events=[_event_summary(match_id, row, frame_ids, set(), {}) for row in panels],
+                context_events=[_event_summary(match_id, row, frame_ids, set(), {}) for row in context],
+                focal_event=None, anchor_event_ids=ordered_anchors, anchor_context=frame_context,
+                category_counts=_totals(ranked, DEFAULT_COUNTS), counts_by_team={}, counts_by_period={},
+                actor_query=True, player_rollups=[])
+
+
 def _event_tags(event):
     kind = event['type']['name']
     tags = set()
-    action = event.get(kind.lower().replace(' ', '_'), {})
+    action = event.get('goalkeeper' if kind == 'Goal Keeper' else kind.lower().replace(' ', '_'), {})
     if kind == 'Shot':
         tags.add('shot')
         if _pair(action.get('outcome'), {97: SHOT_OUTCOMES[97]}):
@@ -344,7 +484,7 @@ def _event_tags(event):
     elif kind == 'Goal Keeper':
         tags.add('goalkeeper')
         keeper_action = _name(action.get('type'))
-        if keeper_action in GOALKEEPER_SAVES:
+        if keeper_action in SAVES:
             tags.add('save')
         if keeper_action in PENALTY_SAVES:
             tags.add('penalty_save')
@@ -531,8 +671,10 @@ def _team_tags(event, tags, awards, teams):
     return selected - {'penalty_awarded'}
 
 
-def locate_full_match(match_id, events, frames_by_event, team_names, question):
+def locate_full_match(match_id, events, frames_by_event, team_names, question, *, player_profile=None):
     """Project source facts, with representative frame candidates ordered by source."""
+    if player_profile is not None:
+        return _locate_spotlight(match_id, events, frames_by_event, player_profile)
     clock, unphased = parse_clock(question)
     text = fold(unphased)
     team_filters = [name for name in team_names if f' {fold(name)} ' in f' {text} ']

@@ -195,7 +195,7 @@
             <select id="condition"><option value="B">AI explanation + supporting research</option><option value="C" selected>AI explanation + research + pitch views</option></select>
             <p id="model-state" class="micro">Checking the local AI connection…</p>
             <button id="analyze" type="submit" class="primary" disabled><span id="analyze-label">Analyze full match</span> <span aria-hidden="true">↗</span></button>
-            <button id="preview" type="button" class="secondary preview-button" disabled>Explore the three snapshots</button>
+            <button id="preview" type="button" class="secondary preview-button" hidden disabled>Explore the three snapshots</button>
             <p id="ready-hint" class="micro">Choose a match to start asking questions.</p>
           </div>
         </form>
@@ -256,9 +256,8 @@
                 <a id="jump-chart" href="#metric-explorer">Metric chart</a>
               </nav>
               <section id="draft-section" hidden>
-                <div class="answer-heading"><h3>AI explanation</h3><span id="draft-mode-badge" class="muted-pill">DRAFT · CHECK AGAINST EVIDENCE</span></div>
+                <div class="answer-heading"><h3>AI explanation</h3><span id="draft-mode-badge" class="muted-pill">VERIFIED SUMMARY</span></div>
                 <p id="route-note" class="micro"></p><p id="draft"></p><p id="draft-warning" class="micro" hidden></p><div id="draft-source-links" class="answer-source-links" aria-label="Open the source snapshots referenced by this explanation"></div>
-                <p id="draft-review-note" class="micro">Check this explanation against the match evidence. The original wording is under Sources and limits.</p>
               </section>
               <p id="answer-note" class="answer-note" hidden></p>
 

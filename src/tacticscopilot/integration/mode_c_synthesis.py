@@ -113,6 +113,20 @@ def reading_choices(packet):
     return [json.dumps({'reading': choice}, separators=(',', ':')) for choice in packet['choices']]
 
 
+def verify_player_spotlight(draft, profile, *, visual):
+    """The model can choose emphasis. Every claim is rendered from verified facts."""
+    from .full_match_evidence import PLAYER_READINGS, player_spotlight_prose
+
+    try:
+        reading = json.loads(draft['draft'])
+    except (TypeError, KeyError, ValueError):
+        raise ValueError('FULL_MATCH_PROSE_VALIDATION_FAILED') from None
+    if not isinstance(reading, dict) or set(reading) != {'reading'} or reading['reading'] not in PLAYER_READINGS:
+        raise ValueError('FULL_MATCH_PROSE_VALIDATION_FAILED')
+    return dict(draft, draft=player_spotlight_prose(profile, reading['reading']),
+                synthesis='EVIDENCE_BOUND_PLAYER_PROFILE', visual_inspection=visual)
+
+
 def verify_match_prose(draft, sentences, *, visual):
     """Verify complete factual sentences, including actor/count/clock relationships."""
     raw = draft.get('draft') if isinstance(draft, dict) else None

@@ -252,6 +252,7 @@ textarea { min-height: 92px; }
 #metric-chart .metric-bar:hover { stroke: var(--text); stroke-width: 2px; }
 .pitch-preview-prompt { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
 .pitch-preview-prompt .secondary { width: auto; min-height: 36px; margin: 0; }
+#preview[hidden] { display: none; }
 .case-title, .moment-heading h3, .chart-heading h3 { color: var(--text); font-size: clamp(19px,2.4vw,29px); line-height: 1.17; }
 .case-subtitle, .metric small, .metric-help, .moment-facts p, .chart-intro, .chart-note, .spatial-caption, .spatial-legend, .pitch-legend { color: var(--muted); font-size: 13px; }
 .metric { border-color: var(--line); border-radius: 6px; background: var(--field); }
@@ -260,7 +261,11 @@ textarea { min-height: 92px; }
 #draft-section { padding: clamp(13px,2vw,20px); border: 1px solid var(--line); border-left: 3px solid var(--info); border-radius: 6px; background: var(--raised); color: var(--text); }
 #draft-section, .answer-note { border-color: var(--line); border-left-color: var(--warning); background: var(--warning-bg); color: var(--text); }
 #draft { color: var(--text); font-size: 15px; overflow-wrap: anywhere; white-space: pre-line; }
-#draft-mode-badge.text-only { color: var(--muted); }
+#draft-mode-badge {
+  color: var(--muted); border: 1px solid var(--line); background: var(--field);
+  border-radius: 999px; padding: 4px 9px; font-size: .68rem; font-weight: 700; letter-spacing: .035em;
+}
+#draft-mode-badge.grounded { color: #a8ead5; border-color: #538e81; background: #203d39; }
 #sequence-stack-home, #full-match-stack-home { display: none; }
 .answer-heading { flex-wrap: wrap; }
 .answer-heading .muted-pill { margin-left: 0; }
@@ -845,6 +850,7 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
 .stats-player-info { flex:auto; min-width:0; overflow-wrap:anywhere; }
 .stats-player-info strong { font-size:clamp(.9rem,1.55vw,1.3rem); }
 .stats-player-info p { color:var(--stats-muted); font-size:.82rem; }
+.stats-player-info .stats-player-club { color:#f2d9ac; margin-top:2px; }
 .stats-player-row .stats-ring { flex:none; width:clamp(52px,7vw,88px); }
 .stats-score-badge {
   padding:6px 10px;
@@ -1028,6 +1034,7 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
 .lineup-player-title h2 { font-size:clamp(1.18rem,2.65vw,2.3rem); line-height:1.12; overflow-wrap:anywhere; }
 .lineup-player-title p { font-size:.86rem; }
 .lineup-player-nation { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:4px; }
+.lineup-player-club { color:#f2d9ac; }
 .lineup-role { font-size:.7rem; padding:2px 5px; }
 .lineup-ask { grid-column:1/-1; justify-self:start; background:#fec310; color:#3a031e; border:0; border-radius:8px; padding:9px 14px; font-weight:850; text-align:left; }
 .lineup-quick { display:flex; gap:5px; overflow-x:auto; padding:3px 2px 8px; scrollbar-color:#a13f62 #3a031e; }

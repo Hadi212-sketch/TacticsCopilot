@@ -293,6 +293,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('question').disabled,get('condition').disabled,get('candidates').disabled,
   get('analyze').disabled,get('analyze-label').textContent,get('sequence-starters').hidden
  ]`),[false,false,true,true,'Analyze full match',true]);
+ assert.equal(await evaluate("get('preview').getClientRects().length"),0);
  assert.deepEqual(await evaluate("[...get('condition').options].map(option=>[option.value,option.text,option.selected])"),[
   ['B','AI explanation + supporting research',false],
   ['C','AI explanation + research + pitch views',true]
@@ -317,6 +318,10 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  assert.match(await evaluate("get('full-match-focus').textContent"),/46:20.*Second half.*matching events.*source events/);
  assert.equal(await evaluate("get('verified-answer')"),null);
  assert.equal(await evaluate("get('draft-section').querySelector('h3').textContent"),'AI explanation');
+ assert.equal(await evaluate("get('draft-mode-badge').textContent"),'EVIDENCE-GROUNDED');
+ assert.equal(await evaluate("get('draft-mode-badge').classList.contains('grounded')"),true);
+ assert.doesNotMatch(await evaluate("get('draft-section').textContent"),
+  /DRAFT · CHECK AGAINST EVIDENCE|Check this explanation against the match evidence/);
  assert.match(await evaluate("get('draft').textContent"),/France recovered the ball at 46:20/i);
  assert.match(await evaluate("get('limits').textContent"),/StatsBomb 360/);
  const cards=await evaluate(`[...document.querySelectorAll('.pitch-snapshot-card')].map(card=>({
@@ -456,6 +461,7 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('candidates').dispatchEvent(new Event('change',{bubbles:true}));
   get('candidates').value
  `);
+ assert.equal(await evaluate("get('preview').getClientRects().length"),1);
  assert.equal(await evaluate("get('analyze-label').textContent"),'Analyze selected sequence');
  assert.deepEqual(await evaluate("[get('full-match-starters').hidden,get('sequence-starters').hidden]"),[true,false]);
  await checkStarters('sequence',L.questionStarters.sequence);
@@ -567,10 +573,14 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   .find(button=>button.textContent===${JSON.stringify(label)}).click()`);
  await choose(3);
  assert.match(await evaluate(lineupText('.lineup-player-title')),/GK.*Test Keeper/);
+ assert.equal(await evaluate("FootballLanguage.playerQuestion({used:true,full_name:'Test Keeper',role_group:'GK'})"),
+  "Analyze Test Keeper's saves, distribution, and key goalkeeping moments in this match.");
  assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Saves.*Save rate.*Shots faced.*Goals conceded/);
  await chooseControl('Player statistics','Goalkeeping');
  assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Shootout saves/);
  await choose(4);
+ assert.equal(await evaluate("FootballLanguage.playerQuestion({used:true,full_name:'Harry Maguire',role_group:'DEF'})"),
+  "Analyze Harry Maguire's defensive actions, passing, and key moments in this match.");
  await chooseControl('Pitch map layers','Defensive Actions');
  assert.equal(await evaluate(lineupPanel+".querySelectorAll('.lineup-map-mark').length"),6);
  await choose(1);
@@ -579,6 +589,8 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  await chooseControl('Pitch map layers','Key Passes');
  assert.ok(await evaluate(lineupQuery('.lineup-map-mark line')+' instanceof SVGElement'));
  await choose(2);
+ assert.equal(await evaluate("FootballLanguage.playerQuestion({used:true,full_name:'Bukayo Saka',role_group:'FWD'})"),
+  "Analyze Bukayo Saka's goals, assists, shots, and key moments in this match.");
  assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Goals · xG.*Shots · on target.*Assists/);
  await chooseControl('Player statistics','Shooting');
  assert.match(await evaluate(lineupText('.lineup-stat-grid')),/Shot technique.*Normal 6/);
@@ -605,7 +617,9 @@ test('Chromium workspace switches between full-match and sequence analysis', {
   get('hub-analyst').hidden,get('hub-lineups').hidden,get('candidates').value,
   get('question-scope').textContent,document.activeElement.id
  ]`),[false,true,'','Full match','question']);
- assert.match(await evaluate("get('question').value"),/Analyze Test Substitute's passing, chance creation, and key moments/);
+ assert.equal(await evaluate("get('question').value"),
+  "Analyze Test Substitute's passing, assists, chance creation, and key moments in this match.");
+ assert.equal(await evaluate("get('preview').getClientRects().length"),0);
  await evaluate("get('hub-tab-stats').click()");
  await evaluate(`
   get('search').value='Japan';
@@ -628,4 +642,24 @@ test('Chromium workspace switches between full-match and sequence analysis', {
  `);
  await until(()=>evaluate(lineupQuery('.lineup-squad h3')+"?.textContent==='Argentina'"),'active lineups refreshed for match 10');
  assert.match(await evaluate(lineupText('.lineup-player-title')),/Dayotchanculle Upamecano/);
+ if(process.env.TACTICSCOPILOT_BROWSER_ENGLAND_LINEUP==='1'){
+  await evaluate(`
+   get('search').value='England';
+   get('search').dispatchEvent(new Event('input',{bubbles:true}));
+   document.querySelector('[data-match="3869118"]').click();
+  `);
+  await until(()=>evaluate(lineupQuery('.lineup-squad h3')+"?.textContent==='England'"),'England–Senegal lineups');
+  await choose(3336);
+  assert.match(await evaluate(lineupText('.lineup-player-nation')),/England\s*· Manchester United\s*·\s*DEF/);
+  assert.match(await evaluate(lineupQuery('.lineup-starter[data-lineup-player="3336"]')+'.title'),
+   /^Harry Maguire · Manchester United$/);
+  await evaluate(lineupQuery('.lineup-ask')+'.click()');
+  assert.equal(await evaluate("get('question').value"),
+   "Analyze Harry Maguire's defensive actions, passing, and key moments in this match.");
+  assert.equal(await evaluate("get('preview').getClientRects().length"),0);
+  await evaluate("get('hub-tab-stats').click()");
+  await until(()=>evaluate("get('stats-header').textContent.includes('Senegal')&&get('stats-view')"),
+   'England–Senegal Match Stats');
+  assert.ok(await evaluate("get('stats-view').querySelector('.stats-spotlight .stats-player-club')?.textContent"));
+ }
 });

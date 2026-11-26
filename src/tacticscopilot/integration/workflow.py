@@ -478,9 +478,10 @@ class FootballWorkflow:
                              on_progress=None, on_evidence=None, ensure_model=None):
         from tacticscopilot.full_match_locator import locate_full_match
         from .full_match_evidence import (
-            fallback_match_prose, match_answer_sentences, match_snapshots, snapshot_layers, verified_match_answer,
+            build_player_spotlight, fallback_match_prose, match_answer_sentences,
+            match_snapshots, snapshot_layers, verified_match_answer,
         )
-        from .mode_c_synthesis import verify_match_prose
+        from .mode_c_synthesis import verify_match_prose, verify_player_spotlight
         from .prototype_model import full_match_draft_packet
 
         validate_request(match_id, None, question, condition, allow_full_match=True)
@@ -497,7 +498,9 @@ class FootballWorkflow:
 
         progress('locate_full_match', 'RUNNING')
         artifacts = self.service.authenticated_match_log(match_id)
-        focus = locate_full_match(match_id, artifacts.events, artifacts.frames, artifacts.team_names, question)
+        spotlight = build_player_spotlight(match_id, question, artifacts)
+        focus = locate_full_match(match_id, artifacts.events, artifacts.frames, artifacts.team_names, question,
+                                  player_profile=spotlight)
         progress('locate_full_match', 'DONE', {'matched_event_count': focus['matched_event_count']})
         progress('prepare_readable_snapshots', 'RUNNING')
         panels, presentation, images, numeric, png = match_snapshots(
@@ -510,7 +513,7 @@ class FootballWorkflow:
             'player_rollups')}
         facts['reported_event_count'] = len(facts['matched_events'])
         facts['event_summary_sampled'] = facts['reported_event_count'] < focus['matched_event_count']
-        for key in ('count_constraint', 'filtered_matches', 'excluded_context', 'shootout_scope'):
+        for key in ('count_constraint', 'filtered_matches', 'excluded_context', 'shootout_scope', 'player_profile'):
             if key in focus:
                 facts[key] = focus[key]
         result = dict(version=VERSION, analysis_scope='full_match', condition=condition,
@@ -534,7 +537,8 @@ class FootballWorkflow:
                       image=dict(available=png is not None, sha256=sha256(png).hexdigest() if png else None,
                                  transmission='LOCAL_BROWSER_ONLY_NOT_MCP_OR_EXTERNAL_AI'))
         if condition != 'A':
-            result['answer_fallback'] = fallback_match_prose(match_answer_sentences(focus, panels))
+            result['answer_fallback'] = (result['verified_direct_answer']['text'] if spotlight else
+                                         fallback_match_prose(match_answer_sentences(focus, panels)))
             if on_evidence:
                 on_evidence(deepcopy(dict(result, literature=dict(status='NOT_REQUESTED', citations=[]))), png, images)
             progress('search_tactical_literature', 'RUNNING')
@@ -561,7 +565,8 @@ class FootballWorkflow:
                             draft = self.model.request('draft', question.strip(), packet, str(path))
                     else:
                         draft = self.model.request('draft', question.strip(), packet)
-                    result['draft'] = verify_match_prose(draft, packet['prose'], visual=bool(png))
+                    result['draft'] = (verify_player_spotlight(draft, focus['player_profile'], visual=bool(png))
+                                       if spotlight else verify_match_prose(draft, packet['prose'], visual=bool(png)))
                     progress(stage, 'DONE')
                 except Exception as exc:
                     # Worker startup, timeout and failed drafts all leave the same verified facts.

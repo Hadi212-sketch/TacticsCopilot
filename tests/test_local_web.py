@@ -140,10 +140,12 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
     import shutil
     import subprocess
 
+    from tacticscopilot import mcp_tools
+    from tacticscopilot.demo_tools import DemoFootballTools
     from tacticscopilot.integration.workflow import FootballWorkflow
     from tacticscopilot.match_analytics import build_match_stats
     from tacticscopilot.match_lineups import build_match_lineups
-    from test_full_match_qa import Model, long_literature
+    from test_full_match_qa import ENGLAND_SENEGAL, Model, long_literature
     from test_match_analytics import synthetic_log
     from test_match_lineups import lineup_log
     from test_media_sync import generate_video, write_manifest
@@ -195,8 +197,33 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
             return super().request(operation, question, packet, image_path)
 
     app = Prototype(workflow, BrowserModel)
-    monkeypatch.setattr(app.match_analytics, 'get', lambda match: build_match_stats(match, *synthetic_log(match)))
-    monkeypatch.setattr(app.match_lineups, 'get', lambda match: build_match_lineups(match, *lineup_log(match)))
+    pinned = ASSETS.parents[2] / '.pytest_cache' / 'match-stats' / mcp_tools.REVISION
+    files = [pinned / 'matches/43/106.json',
+             *(pinned / kind / f'{ENGLAND_SENEGAL}.json' for kind in ('events', 'lineups'))]
+    real_lineup = all(path.is_file() for path in files)
+    if real_lineup:
+        metadata, england_events, england_lineups = [json.loads(path.read_bytes()) for path in files]
+        england = next(row for row in metadata if row['match_id'] == ENGLAND_SENEGAL)
+        catalogue = app.matches
+
+        def matches_with_england():
+            menu = catalogue()
+            return dict(menu, matches=[*menu['matches'], DemoFootballTools._match_summary(england)])
+
+        monkeypatch.setattr(app, 'matches', matches_with_england)
+
+    def get_stats(match):
+        if real_lineup and match['match_id'] == ENGLAND_SENEGAL:
+            return build_match_stats(match, england_events, england_lineups)
+        return build_match_stats(match, *synthetic_log(match))
+
+    def get_lineups(match):
+        if real_lineup and match['match_id'] == ENGLAND_SENEGAL:
+            return build_match_lineups(match, england_events, england_lineups, england)
+        return build_match_lineups(match, *lineup_log(match))
+
+    monkeypatch.setattr(app.match_analytics, 'get', get_stats)
+    monkeypatch.setattr(app.match_lineups, 'get', get_lineups)
     media_root = tmp_path / 'media'
     portrait_root = tmp_path / 'portraits'
     cache_photo(portrait_root)
@@ -212,7 +239,8 @@ def test_frontend_runs_full_match_and_sequence_in_chromium(monkeypatch, tmp_path
             [node, '--test', '--test-name-pattern=Chromium workspace', str(Path(__file__).with_name('frontend_language.test.cjs'))],
             env={**os.environ, 'TACTICSCOPILOT_TEST_URL': f'http://127.0.0.1:{server.server_port}',
                  'TACTICSCOPILOT_CHROMIUM': browser, 'TACTICSCOPILOT_BROWSER_PROFILE': str(tmp_path/'chromium'),
-                 'TACTICSCOPILOT_BROWSER_LOCAL_MEDIA': '1' if ffmpeg else '0'},
+                 'TACTICSCOPILOT_BROWSER_LOCAL_MEDIA': '1' if ffmpeg else '0',
+                 'TACTICSCOPILOT_BROWSER_ENGLAND_LINEUP': '1' if real_lineup else '0'},
             capture_output=True, text=True, encoding='utf-8', timeout=100)
         assert result.returncode == 0, result.stdout + result.stderr
         assert 'pass 1' in result.stdout and 'skipped 0' in result.stdout, result.stdout

@@ -116,9 +116,20 @@ const analysisCopy=Object.freeze({
 const answerCopy=Object.freeze({
  online:'The local Qwen model uses match evidence and available research.',
  offline:'The local AI is offline. Answers will use the recorded match evidence.',
- fallback:'LOCAL-MODEL FALLBACK'
+ grounded:'EVIDENCE-GROUNDED',
+ fallback:'VERIFIED SUMMARY'
 });
+const playerQuestions=Object.freeze({
+ GK:'saves, distribution, and key goalkeeping moments',
+ DEF:'defensive actions, passing, and key moments',
+ MID:'passing, assists, chance creation, and key moments',
+ FWD:'goals, assists, shots, and key moments'
+});
+function playerQuestion(player){
+ return player.used?"Analyze "+player.full_name+"'s "+(playerQuestions[player.role_group]||playerQuestions.FWD)+" in this match.":
+  "Did "+player.full_name+" play in this match?";
+}
 function layerLabel(index){return 'Layer '+(index+1);}
-const api=Object.freeze({questionStarters,analysisCopy,answerCopy,layerLabel,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
+const api=Object.freeze({questionStarters,analysisCopy,answerCopy,playerQuestion,layerLabel,panel,period,clock,matchClock,eventClock,timeLabel,reportedMinute,incidentLabel,broadcastClock,duration,sequence,pressure,action,intent,plainDraft,metricLabel,metricUnit});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FootballLanguage=api;
 })(typeof window==='undefined'?globalThis:window);

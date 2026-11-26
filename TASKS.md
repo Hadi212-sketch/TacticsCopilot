@@ -16,3 +16,4 @@ Complete one task per fresh chat. Preserve the invariants and frozen assets in S
 - [x] **Task 11 — Comparative filtering, AI-first answers, and full-match snapshot stack**: Filter source event counts, verify AI prose with a deterministic fallback, and reuse the interactive stack for full-match freeze frames.
 - [x] **Task 12 — Match Stats dashboard**
 - [x] **Task 13 — Interactive Lineups**
+- [x] **Task 14 — Player performance synthesis, evidence badges and 2022 World Cup clubs**

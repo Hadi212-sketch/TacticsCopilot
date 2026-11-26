@@ -11,6 +11,7 @@ from tacticscopilot.demo_tools import DemoFootballTools
 from tacticscopilot.match_analytics import build_match_stats
 from tacticscopilot.match_lineups import build_match_lineups
 from tacticscopilot.web import Prototype, make_server
+from tacticscopilot.wc2022_clubs import ROSTER_PATH, _squads
 from test_local_web import request
 from test_match_analytics import fixture_match, named, pinned_catalogue, synthetic_log
 
@@ -125,9 +126,20 @@ def test_lineups_http_status_and_cache(fixture_match, monkeypatch):
         thread.join(timeout=5)
 
 
-def test_pinned_lineups_all_52_fixtures(pinned_catalogue):
+def test_pinned_lineups_all_52_fixtures(pinned_catalogue, monkeypatch):
     records, _ = pinned_catalogue
+    def unexpected_network(*args, **kwargs):
+        raise AssertionError("The roster must load offline.")
+
+    monkeypatch.setattr("requests.sessions.Session.request", unexpected_network)
+    _squads.cache_clear()
+    roster = json.loads(ROSTER_PATH.read_text(encoding="utf-8"))
+    assert roster["source"] == "2022 FIFA World Cup official squad club affiliations (November 2022)"
+    assert roster["statsbomb_revision"] == mcp_tools.REVISION
+    assert len(roster["squads"]) == 32
+    assert sum(len(squad) for squad in roster["squads"].values()) == 831
     checked = set()
+    clubs = {}
     for mid in MATCHES_WITH_COMPLETE_SEQUENCES:
         match = DemoFootballTools._match_summary(records[mid])
         events = mcp_tools._pinned_raw(f"events/{mid}.json")
@@ -135,6 +147,10 @@ def test_pinned_lineups_all_52_fixtures(pinned_catalogue):
         result = build_match_lineups(match, events, squads, records[mid])
         stats = build_match_stats(match, events, squads)
         shared = {p["player_id"]: p["impact_score"] for p in stats["players"]}
+        lineup_players = players_for(result)
+        leaders = [stats["impact_leader"], stats["opposing_impact_leader"], *stats["category_leaders"]]
+        for leader in leaders:
+            assert leader["club"] and leader["club"] == lineup_players[leader["player_id"]]["club"]
         points = defaultdict(set)
         pass_ends = defaultdict(set)
         for event in events:
@@ -151,7 +167,9 @@ def test_pinned_lineups_all_52_fixtures(pinned_catalogue):
             positions = [(player["pitch_x"], player["pitch_y"]) for player in team["starters"]]
             assert all(.1 <= x <= .9 and .1 <= y <= .9 for x, y in positions)
             assert all(abs(a-c) >= .18 or abs(b-d) >= .125 for (a, b), (c, d) in combinations(positions, 2))
-        for pid, player in players_for(result).items():
+        for pid, player in lineup_players.items():
+            assert pid not in clubs or clubs[pid] == player["club"]
+            clubs[pid] = player["club"]
             if not player["used"]:
                 assert player["minutes_played"] is None and player["impact_score"] is None
                 continue
@@ -165,7 +183,15 @@ def test_pinned_lineups_all_52_fixtures(pinned_catalogue):
                 assert all((item["x"], item["y"]) in points[pid] for item in pitch[layer])
             assert all((item["end_x"], item["end_y"]) in pass_ends[pid] for item in pitch["key_passes"])
         checked.add(mid)
-    assert len(checked) == 52
+    assert len(checked) == roster["audited_matches"] == 52
+    covered = sum(bool(club) for club in clubs.values())
+    assert covered == len(clubs) == roster["verified_players"] == 826
+    print(f"World Cup club coverage: {covered}/{len(clubs)} unique players across {len(checked)} fixtures.")
+    assert {pid: clubs[pid] for pid in (3336, 22084, 4354, 3009, 5503, 30714, 6909)} == {
+        3336: "Manchester United", 22084: "Arsenal", 4354: "Manchester City",
+        3009: "Paris Saint-Germain", 5503: "Paris Saint-Germain", 30714: "Borussia Dortmund",
+        6909: "Aston Villa",
+    }
 
 
 def test_pinned_final_starting_xis_coaches_substitutes_and_keepers(pinned_catalogue):

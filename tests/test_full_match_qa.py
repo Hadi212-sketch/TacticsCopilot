@@ -63,7 +63,8 @@ def source_events():
                      timestamp=f'00:{elapsed:02d}:{second:02d}.125', location=[65, 40],
                      type={'id': TYPE_IDS[kind], 'name': kind}, team=team, player=player)
         if action is not None:
-            event[kind.lower().replace(' ', '_')] = action
+            key = 'goalkeeper' if kind == 'Goal Keeper' else kind.lower().replace(' ', '_')
+            event[key] = action
         events.append(event | (extras or {}))
         if frame:
             frames.append(dict(match_id=MID, event_uuid=uid, visible_area=[0, 0, 120, 0, 120, 80, 0, 80, 0, 0],
@@ -343,7 +344,9 @@ class Model:
             assert self.release.wait(5)
         if self.fails:
             raise ValueError('LOCAL_MODEL_TIMEOUT')
-        if 'prose' in packet:
+        if 'player_spotlight' in packet:
+            draft = reading_choices(packet['player_spotlight'])[0]
+        elif 'prose' in packet:
             prose = deepcopy(packet['prose'])
             if prose['optional'] and len(prose['context']) < 2:
                 prose['context'].append(prose['optional'][0])
@@ -662,6 +665,120 @@ def test_prompt_pack_is_bounded_on_large_offline_match(tmp_path, match_workflow,
     check_prompt(packet, question, None)
 
 
+ENGLAND_SENEGAL = 3869118
+FODEN_QUESTION = "Analyze Philip Foden's goals, shots, and key moments in this match."
+SAKA_QUESTION = "Analyze Bukayo Saka's goals, shots, and key moments in this match."
+
+
+def pinned_spotlight_workflow(match_id, teams, tmp_path, monkeypatch):
+    from tacticscopilot import mcp_tools
+
+    root = Path(__file__).resolve().parents[1] / '.pytest_cache' / 'match-stats' / mcp_tools.REVISION
+    files = {kind: root / kind / f'{match_id}.json' for kind in ('events', 'lineups', 'three-sixty')}
+    if not all(path.is_file() for path in files.values()):
+        pytest.skip(f'Requires pinned event, lineup and 360 cache for match {match_id}')
+    data = {kind: json.loads(path.read_bytes()) for kind, path in files.items()}
+    match = mcp_tools.LocalMatchArtifacts(
+        tuple(dict(row, match_id=match_id) for row in data['events']),
+        {row['event_uuid']: dict(row, match_id=match_id) for row in data['three-sixty']},
+        teams, dict(dataset_revision=mcp_tools.REVISION))
+    app = Prototype()
+    app.workflow.private_root = tmp_path
+    app.workflow.model = Model()
+    monkeypatch.setattr(app.workflow.service, 'authenticated_match_log', {match_id: match}.__getitem__)
+    monkeypatch.setattr(mcp_tools, '_pinned_raw', {f'lineups/{match_id}.json': data['lineups']}.__getitem__)
+    try:
+        yield app.workflow
+    finally:
+        app.close()
+
+
+@pytest.fixture
+def england_senegal(tmp_path, monkeypatch):
+    yield from pinned_spotlight_workflow(ENGLAND_SENEGAL, ('England', 'Senegal'), tmp_path, monkeypatch)
+
+
+@pytest.mark.parametrize('question, role, evidence', [
+    (FODEN_QUESTION, 'FWD', ('0 goals and 0 shots', '2 assists', 'Harry Kane at 45+2:14',
+                            '45+2:17 goal', 'Bukayo Saka at 56:42', '56:43 goal', 'Jack Grealish at 64:27',
+                            '27 of 34 passes (79.4%)', 'Event Impact Score was 7.2')),
+    (SAKA_QUESTION, 'FWD', ('1 goal and 2 shots', '56:43', 'Philip Foden', '53:40', 'Harry Kane',
+                           '0.25 total xG', 'off-target', 'Marcus Rashford at 64:19',
+                           '24 of 30 passes (80.0%)', 'Event Impact Score was 7.7')),
+    ("How did Harry Maguire play?", 'DEF', ('2 of 4 tackles won', '3 clearances', '1 block',
+                                           '63 of 75 passes (84.0%)')),
+    ("Tell me about Jordan Pickford's saves and distribution.", 'GK',
+     ('1 save', '31:01 from Boulaye Dia', '38 of 48 passes (79.2%)')),
+])
+def test_pinned_player_spotlight_matches_the_full_profile(england_senegal, question, role, evidence):
+    for mode in ('B', 'C'):
+        safe = anyio.run(england_senegal.run_full_match, ENGLAND_SENEGAL, question, mode).safe()
+        assert safe['full_match_focus']['locator_kind'] == 'player_spotlight'
+        assert safe['full_match_focus']['matched_event_count'] > 0
+        assert safe['verified_facts']['player_profile']['role_group'] == role
+        assert 1 <= len(safe['layers']) == len(safe['snapshots']) <= 3
+        assert all(layer['spatial_view'] for layer in safe['layers'])
+        assert all(snapshot['sha256'] for snapshot in safe['snapshots'])
+        draft = safe['draft']
+        assert draft['visual_inspection'] == (mode == 'C')
+        assert draft['synthesis'] == 'EVIDENCE_BOUND_PLAYER_PROFILE'
+        assert draft['draft'] == safe['answer_fallback']
+        assert len(draft['draft'].split('\n\n')) == 2
+        assert 'StatsBomb 360' in draft['draft'] and 'cannot establish causes' in draft['draft']
+        for fact in evidence:
+            assert fact in draft['draft']
+        if question == FODEN_QUESTION:
+            profile = safe['verified_facts']['player_profile']
+            assert profile['club'] == 'Manchester City'
+            assert (profile['summary']['assists'], profile['summary']['statsbomb_assists']) == (2, 1)
+            assert [(assist['clock'], assist['goal_clock']) for assist in profile['assists']] == [
+                ('45+2:14', '45+2:17'), ('56:42', '56:43')]
+            assert {assist['event_id'] for assist in profile['assists']} <= {
+                layer['source']['event_uuid'] for layer in safe['layers']}
+        elif role == 'GK':
+            save = safe['verified_facts']['player_profile']['saves'][0]
+            assert save['event_id'] in {layer['source']['event_uuid'] for layer in safe['layers']}
+
+
+def test_player_spotlight_unused_substitute_and_grounded_fallback(england_senegal, monkeypatch):
+    workflow = england_senegal
+    for name, team in [('Aaron Ramsdale', 'England'), ('Timothy Dieng', 'Senegal')]:
+        question = f'Did {name} play in this match?'
+        safe = anyio.run(workflow.run_full_match, ENGLAND_SENEGAL, question, 'C').safe()
+        assert safe['verified_facts']['player_profile']['played'] is False
+        assert safe['answer_fallback'] == f'{name} was named on the {team} bench and did not enter the match.'
+        assert safe['model_calls'] == 0 and safe['layers'] == []
+
+    def injected_stats(*args):
+        return {'draft': '{"reading":"key_moments","goals":9,"minute":"91:64"}'}
+
+    monkeypatch.setattr(workflow.model, 'request', injected_stats)
+    safe = anyio.run(workflow.run_full_match, ENGLAND_SENEGAL, FODEN_QUESTION, 'C').safe()
+    assert safe['error'] == 'FULL_MATCH_PROSE_VALIDATION_FAILED'
+    assert safe['draft'] is None and '91:64' not in safe['answer_fallback']
+    assert '0 goals and 0 shots' in safe['answer_fallback'] and '2 assists' in safe['answer_fallback']
+    assert len(safe['answer_fallback'].split('\n\n')) == 2 and safe['layers']
+
+
+@pytest.mark.parametrize('match_id, teams, player, label', [
+    (3869685, ('Argentina', 'France'), 'Axel Disasi', 'After substitution'),
+    (3857284, ('Germany', 'Japan'), 'Youssoufa Moukoko', 'Related event'),
+])
+def test_late_substitute_frames_are_clearly_labeled(match_id, teams, player, label, tmp_path, monkeypatch):
+    question = f"Analyze {player}'s performance in this match."
+    sources = pinned_spotlight_workflow(match_id, teams, tmp_path, monkeypatch)
+    try:
+        safe = anyio.run(next(sources).run_full_match, match_id, question, 'C').safe()
+        assert safe['verified_facts']['player_profile']['played']
+        assert safe['full_match_focus']['matched_event_count'] > 0
+        assert safe['snapshots'] and safe['layers']
+        assert safe['verified_facts']['context_events']
+        assert all(view['title'] == label for view in safe['snapshots'])
+        assert all(panel['source']['player_event_context']['label'] == label for panel in safe['panels'])
+    finally:
+        sources.close()
+
+
 @pytest.mark.skipif(not os.getenv('TACTICSCOPILOT_REAL_FULL_MATCH_SMOKE'),
                     reason='Opt-in pinned StatsBomb and Qwen processor check')
 def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch):
@@ -671,7 +788,7 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
     app.workflow.private_root = tmp_path
     app.workflow.model = model = Model()
     try:
-        sources = {mid: app.workflow.service.authenticated_match_log(mid) for mid in (3869685, 3869354)}
+        sources = {mid: app.workflow.service.authenticated_match_log(mid) for mid in (3869685, 3869354, ENGLAND_SENEGAL)}
         source = sources[3869685]
         monkeypatch.setattr(app.workflow.service, 'authenticated_match_log', sources.__getitem__)
         assert len(source.events) == 4407
@@ -709,6 +826,8 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
              'Compare shooting chances in extra time for Argentina and France. What does the visible space show?'),
             ('player-rollups', 3869354, None, PLAYER_QUESTION),
             ('comparative-goals', 3869685, None, GOAL_QUESTION),
+            ('Foden', ENGLAND_SENEGAL, None, FODEN_QUESTION),
+            ('Saka', ENGLAND_SENEGAL, None, SAKA_QUESTION),
         ]
         for label, match, candidate, question in cases:
             for mode in ('B', 'C'):
@@ -747,6 +866,10 @@ def test_pinned_world_cup_final_with_actual_qwen_processor(tmp_path, monkeypatch
                     assert 'Philip Foden=4' in messages[1]['content'][-1]['text']
                 if label == 'comparative-goals':
                     check_prompt(packet, question, paths[0] if paths else None)
+                if label in ('Foden', 'Saka'):
+                    wire = json.loads(messages[1]['content'][-1]['text'])
+                    assert len(wire['permitted_evidence'].encode()) <= FULL_MATCH_EVIDENCE_BYTES
+                    assert packet['player_spotlight']['choices']
                 inputs.append((f'{label}-{mode}', messages, generation_cap('draft', packet)))
         code = """
 import json, sys

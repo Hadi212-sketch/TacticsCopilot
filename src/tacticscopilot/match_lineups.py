@@ -9,6 +9,7 @@ from .match_analytics import (
     _name, _pct, build_match_stats,
 )
 from .match_browser import source_clock
+from .wc2022_clubs import player_club
 
 # Tactical display slots in attacking orientation. These are role locations,
 # while the inspector map preserves the original StatsBomb event coordinates.
@@ -154,6 +155,7 @@ def _squads(match, metadata, events, lineups, end_minute, period_lengths):
             player = dict(
                 player_id=pid, full_name=full_name, short_name=row.get("player_nickname") or full_name,
                 jersey_number=number, team_id=tid, position_name=position.get("name"), role_group=role,
+                club=player_club(team["name"], number, pid),
                 starter=starter is not None, used=entry is not None,
                 minutes_played=None, observed_seconds_played=None, impact_score=None,
                 goals=0, shootout_goals=0, assists=0, yellow_cards=cards["Yellow Card"] + cards["Second Yellow"],
