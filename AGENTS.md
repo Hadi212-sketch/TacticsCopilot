@@ -11,7 +11,7 @@
 ## Launch command
 ```powershell
 Set-Location -LiteralPath 'C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot'
-& '.\.local_corpus\rag-restoration-20261107\Start-Verified-RAG.ps1'
+& '.\Run-TacticsCopilot.ps1'
 ```
 
 ## Verification commands

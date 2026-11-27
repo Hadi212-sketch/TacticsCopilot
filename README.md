@@ -5,6 +5,28 @@ Evidence-grounded multimodal tactical analysis from football event data.
 A HOWEST University of Applied Sciences Generative AI project (2026-2027)
 by **Hadi Hleihel** and **Hamzzah Kattan**.
 
+## Submission and demo
+
+- [Technical report](deliverables/report/TacticsCopilot-Technical-Report-Final.pdf)
+- [Defense presentation](deliverables/presentation/TacticsCopilot%20Presentation.pdf)
+
+From the repository root on Windows, start the full local demo in PowerShell.
+
+```powershell
+& .\Run-TacticsCopilot.ps1
+```
+
+Wait for the ready message, then open [the local app](http://127.0.0.1:8765).
+Press **Ctrl+C** in the same terminal to stop the server and its model worker.
+The launcher checks authenticated BM25 retrieval and loads Qwen3-VL-4B-Instruct
+with the v6 LoRA adapter before serving requests. It uses the local broadcast
+manifest and ffmpeg for calibrated replays.
+
+On a new laptop, follow the [local setup guide](docs/LOCAL_SETUP_AND_PARTNER_GUIDE.md),
+[RAG setup guide](docs/RAG_LOCAL_SETUP.md) and
+[broadcast calibration guide](docs/LOCAL_MEDIA_SYNC_GUIDE.md). Supply the local
+paths with `-ModelPython`, `-Foundation`, `-Adapter` and `-CorpusRoot` as needed.
+
 ## Purpose and status
 
 Event statistics describe what happened in a match but give limited insight into
