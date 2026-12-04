@@ -1,16 +1,13 @@
 # Repository instructions
 
-- Repository root: `C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot`. Never edit the parent workspace `C:\Users\Hoofdgebruiker\Documents\Generative AI`.
-- Pinned environments and external assets — DO NOT MOVE OR DELETE:
-  - App Python: `C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot\.venv\Scripts\python.exe`
-  - Model Python: `C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot-Hadi-previous\.local_corpus\qwen-v6-py313\Scripts\python.exe`
-  - Qwen3-VL-4B-Instruct foundation: `C:\Users\Hoofdgebruiker\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\TacticsCopilot\edd768e\TacticsCopilot_Hadi_Model_Assets\foundation\`
-  - v6 LoRA adapter: `C:\Users\Hoofdgebruiker\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\TacticsCopilot\edd768e\TacticsCopilot_Hadi_Model_Assets\adapter\`
-  - Prepared RAG corpus: `C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot\.local_corpus\prototype-literature\`
+- Work from the TacticsCopilot repository root. Never edit the parent workspace.
+- Preserve the pinned environments and external assets. Do not move or delete
+  the app venv, model Python, foundation, adapter or prepared RAG corpus.
+  See the launcher's presentation-machine defaults and the local setup guide
+  for portable configuration.
 
 ## Launch command
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot'
 & '.\Run-TacticsCopilot.ps1'
 ```
 

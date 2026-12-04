@@ -27,7 +27,7 @@ A/B/C evaluation remain pending.
 In PowerShell, choose a new folder and clone the branch:
 
 ```powershell
-git clone --single-branch --branch hadi/presentation-rag-delivery `
+git clone --single-branch --branch feat/interim-feedback `
   https://github.com/Hadi212-sketch/TacticsCopilot.git `
   'C:\TacticsCopilot'
 Set-Location -LiteralPath 'C:\TacticsCopilot'

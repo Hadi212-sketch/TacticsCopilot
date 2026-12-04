@@ -1,6 +1,10 @@
-# Direct dependencies tested with Python 3.14.3; see docs/data_interface.md.
+# Application and test dependencies. Use Python 3.13 for the final demo.
 statsbombpy==1.22.0
 pytest==9.1.1
 shapely==2.1.2
 matplotlib==3.11.2
 mcp==2.3.0
+requests==2.34.2
+requests-cache==1.3.3
+Pillow==13.0.0
+numpy==2.5.4

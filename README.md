@@ -10,6 +10,30 @@ by **Hadi Hleihel** and **Hamzzah Kattan**.
 - [Technical report](deliverables/report/TacticsCopilot-Technical-Report-Final.pdf)
 - [Defense presentation](deliverables/presentation/TacticsCopilot%20Presentation.pdf)
 
+From the extracted ZIP or the feat/interim-feedback checkout on Windows,
+open PowerShell in the project root and run:
+
+~~~powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+~~~
+
+The tests and deterministic Mode A require no model weights, private literature
+or broadcast videos. Mode A fetches public StatsBomb Open Data on a new machine.
+The model defaults are specific to the presentation machine. The prepared
+corpus defaults to .local_corpus/prototype-literature. Configure the broadcast
+manifest and authorized videos under .local_media/ and put ffmpeg on PATH.
+Use the absolute launcher path to start from another working directory.
+
+~~~powershell
+$env:PYTHONPATH = 'src;tests'
+.\.venv\Scripts\python.exe -m tacticscopilot.web --port 8765
+~~~
+
+## Full local demo
+
 From the repository root on Windows, start the full local demo in PowerShell.
 
 ```powershell

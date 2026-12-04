@@ -124,10 +124,10 @@ and source passages remain local and ignored.
 
 ## Private human-review packet
 
-The actual offline packet is at:
+The offline packet path is relative to the repository root.
 
 ```text
-C:\Users\Hoofdgebruiker\Documents\Generative AI\TacticsCopilot\.local_corpus\llm_review_integrity\5d028fb435ab6101582e871da2df7412381f83775fd240882e7af1040796e824\packets\941c049405b7a248a96ef0b913374b3b2eea78b07192e31987f77a63c77e9f6f.json
+.local_corpus\llm_review_integrity\5d028fb435ab6101582e871da2df7412381f83775fd240882e7af1040796e824\packets\941c049405b7a248a96ef0b913374b3b2eea78b07192e31987f77a63c77e9f6f.json
 ```
 
 The blank HR01 template is in the same selection directory, named
