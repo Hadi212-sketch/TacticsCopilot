@@ -136,6 +136,7 @@ checks; the prepared-folder marker alone does not authenticate any content.
 ## Checks and troubleshooting
 
 ```powershell
+$env:PYTHONPATH = 'src;tests'
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip check
 ```

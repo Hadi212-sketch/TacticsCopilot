@@ -17,6 +17,7 @@ open PowerShell in the project root and run:
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
+$env:PYTHONPATH = 'src;tests'
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
