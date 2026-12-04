@@ -18,10 +18,14 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 $env:PYTHONPATH = 'src;tests'
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q tests/test_local_web.py tests/test_assisted_workspace.py tests/test_intelligence_workflow.py
 ~~~
 
-The tests and deterministic Mode A require no model weights, private literature
+For the complete suite, use the Git clone and run
+`.\.venv\Scripts\python.exe -m pytest -q`. Some tests compare historical
+Git objects or check tracked and ignored files.
+
+The smoke tests above and deterministic Mode A require no model weights, private literature
 or broadcast videos. Mode A fetches public StatsBomb Open Data on a new machine.
 The model defaults are specific to the presentation machine. The prepared
 corpus defaults to .local_corpus/prototype-literature. Configure the broadcast

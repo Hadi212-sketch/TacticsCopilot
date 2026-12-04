@@ -135,6 +135,9 @@ checks; the prepared-folder marker alone does not authenticate any content.
 
 ## Checks and troubleshooting
 
+Use a Git clone for the full suite. Some tests require Git history and index
+metadata. For a submission ZIP, use the smoke tests in the README.
+
 ```powershell
 $env:PYTHONPATH = 'src;tests'
 .\.venv\Scripts\python.exe -m pytest -q
